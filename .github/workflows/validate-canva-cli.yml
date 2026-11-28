@@ -1,0 +1,32 @@
+name: Validate Canva CLI and MCP configuration
+on:
+  pull_request:
+    paths:
+      - ".mcp.json"
+      - ".vscode/mcp.json"
+      - ".github/workflows/validate-canva-cli.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CANVA_CLI_DISABLE_TELEMETRY: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate MCP configuration
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; const a=JSON.parse(readFileSync(".mcp.json")); const b=JSON.parse(readFileSync(".vscode/mcp.json")); assert.deepEqual(a.mcpServers,b.servers); assert.equal(a.mcpServers.canva.url,"https://api.canva.com/connect/v1/mcp"); assert.equal(a.mcpServers["canva-dev"].args[1],"--package=@canva/cli@2.20.0");'
+      - name: Install and check official Canva CLI (no authentication)
+        run: |
+          npm install -g @canva/cli@2.20.0
+          canva --version
+          canva api --help
+          canva mcp --help

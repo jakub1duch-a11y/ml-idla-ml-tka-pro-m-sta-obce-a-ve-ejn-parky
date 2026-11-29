@@ -17,7 +17,7 @@ export default function HomeZooPrahaHero() {
   }, []);
 
   if (!project) {
-    return <section aria-label="Úvodní prezentace MLŽIDLA.cz" className="flex min-h-[75svh] items-end bg-[#061f2b] px-6 pb-16 text-white">
+    return <section aria-label="Úvodní prezentace MLŽIDLA.cz" className="flex h-[100svh] min-h-[620px] max-h-[1050px] items-end bg-[#061f2b] px-6 pb-16 text-white">
       <div className="mx-auto w-full max-w-7xl">
         <p className="text-xs font-semibold uppercase tracking-[.2em] text-cyan-200">MLŽIDLA® / BY HOLMTEC</p>
         <h1 className="mt-5 max-w-3xl font-heading text-4xl sm:text-6xl">Mlžítka pro veřejný prostor</h1>

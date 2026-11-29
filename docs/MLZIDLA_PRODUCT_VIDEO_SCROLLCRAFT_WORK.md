@@ -24,3 +24,11 @@ Každá kapitola má vlastní střídající se texty, maximálně 3–4 kroky n
 - Work: připravit 6–12 s smyčky podle záběrů, webové kopie zmenšit (cílově 720p mobil, 1080p desktop pokud přínos), samostatný poster. Ověřit rotaci zdrojů; většina je na výšku. Na desktopu použít vertikální video vedle textu místo násilného ořezu.
 - Kontrola: 320/375/430 px, desktop, klávesnice, reduced motion, data saver, offline fallback, pauza, kontrast, správné varianty, navigace a CTA, jeden H1, nezměněný katalog. npm run build, lint a relevantní kontroly; preview a schválení, teprve potom merge/publikace přes ověřený Base44 dashboard (app ID dle projektové dokumentace). Žádné deploy nyní.
 - Stav: součást je izolovaný prototyp, nezapojený do veřejných tras; build a ověření integrace zůstávají pro Work. Není připravený k produkčnímu nasazení bez těchto kroků.
+
+## Doplnění druhé série médií (29.11.)
+Předběžná vizuální kontrola tří snímků z každého nového klipu: celkem 18 nahrávek v obou sériích. Zdroje zůstávají mimo veřejný GitHub.
+- LINEA: samostatná zahradní sekce; návrh nadpisů „Čistá linie v zeleni“ → „Jemné osvěžení zahrady“. Dodaný klip má již vložený nadpis; pro nové HTML titulky preferovat čistý originál.
+- ZOO Praha: čtyři související záběry skutečného prostoru a mlžení, kandidát na samostatnou referenci a produktový detail až po potvrzení MASTER varianty. Střídat celek a interakci návštěvníků, ne čtyři podobné sekce. Návrhy „Osvěžení na cestě za zážitky“ a „Mlha mezi stromy“. Prověřit souhlas s publikací identifikovatelných osob.
+- Klip se siluetou květinového tvaru při západu slunce: výrazný kandidát na filmové hero nebo detail mlžné sochy; přesný produkt nepotvrzen, nezaměňovat s MRAK/AURA. Návrh „Mlha jako součást krajiny“.
+- Dva širokoúhlé pohledy na veřejný prostor (náměstí, osázený pobytový prostor): kandidáti na atmosférické sekce Použití / městské prostory, ne na důkaz konkrétní instalace. Ověřit původ, zda jde o vizualizaci, a práva; označit jako vizualizaci, pokud se potvrdí.
+- Zachovat rozlišení mezi skutečnou realizací, vizualizací a výrobkem. Před napojením všech médií ověřit přesný slug, variantu, práva a původ. Žádný merge ani nasazení do obnovení práce ve Worku.

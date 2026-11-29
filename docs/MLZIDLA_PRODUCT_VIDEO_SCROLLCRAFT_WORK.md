@@ -56,3 +56,6 @@ Stav schválení: příprava ano, produkční nasazení odloženo do obnovení k
 7. Preview a lidská kontrola jednotlivých produktů, práv k médiím a MASTER; otevřený draft PR přepracovat na ready až po úspěšné kontrole. Merge a publikace až po výslovném potvrzení. Po publikaci ověřit skutečné URL na mlzidla.cz, zachovat předchozí checkpoint pro rollback.
 ### Co je nyní hotovo / co zbývá
 Hotovo: návrh storyboardů a textů, izolovaný React prototyp, vývojová větev, draft PR #151. Zbývá: přesné mapování klipů, export webových videí, napojení adminu, implementace scrollového střídání, build, preview a schválení. Produkce beze změn.
+
+### Mlžný efekt (doplnění zadání)
+Při vstupu do kapitoly jemná průsvitná mlžná maska odhalí další video nebo nadpis: opacity a blur-to-focus, cca 600–900 ms. Při scrollu lze použít jemný parallax a prolínání bílé/mist vrstvy na okrajích; skutečné mlžení zůstává ve videu, nepřidávat falešné trysky ani měnit geometrii. Dekorativní vrstva nesmí zhoršit kontrast, CTA ani čitelnost, nesmí blokovat pointer; preferovat CSS gradient a transform/opacity, bez WebGL. Reduced motion: statický přechod; mobil snížit intenzitu. Použít střídmě mezi kapitolami, nikoli trvale přes produkt. Bez nasazení.

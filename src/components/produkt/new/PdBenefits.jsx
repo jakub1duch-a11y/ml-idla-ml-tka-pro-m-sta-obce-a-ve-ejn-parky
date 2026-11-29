@@ -1,4 +1,5 @@
 import React from 'react';
+import MotionHeading from '@/components/MotionHeading';
 import { getProductDetailConfig } from '@/lib/productDetailConfig';
 
 export default function PdBenefits({ product }) {
@@ -14,9 +15,9 @@ export default function PdBenefits({ product }) {
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#153863]">// Proč {product.name}</p>
-            <h2 className="mt-3 max-w-2xl font-heading text-3xl font-bold leading-[1.02] tracking-[-.02em] text-[#0A1628] sm:text-4xl lg:text-5xl">
+            <MotionHeading className="mt-3 max-w-2xl font-heading text-3xl font-bold leading-[1.02] tracking-[-.02em] text-[#0A1628] sm:text-4xl lg:text-5xl">
               Co je důležité u tohoto řešení
-            </h2>
+            </MotionHeading>
           </div>
           <p className="max-w-sm text-sm leading-6 text-[#5A6B78]">
             {detailConfig.intro || 'Hlavní přínosy vycházejí z popisu konkrétního produktu. Technické parametry uvádíme pouze z ověřených údajů.'}

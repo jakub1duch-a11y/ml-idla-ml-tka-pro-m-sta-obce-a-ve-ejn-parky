@@ -1,22 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import MotionHeading from '@/components/MotionHeading';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sun, Sparkles, SlidersHorizontal, ShieldCheck, Wrench, Factory } from 'lucide-react';
-
-// Section text enters the viewport once; works with React.lazy and Suspense.
-function MotionHeading({ children, className, id }) {
-  const reduced = useReducedMotion();
-  return (
-    <motion.h2
-      id={id}
-      className={className}
-      initial={reduced ? false : { opacity: 0, y: 25, filter: 'blur(7px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.28 }}
-      transition={{ duration: reduced ? 0 : 0.68, ease: [0.22, 1, 0.36, 1] }}
-    >{children}</motion.h2>
-  );
-}
 
 // Jednorázový, nenápadný akcent při vstupu do zorného pole; bez scroll hijackingu.
 function ScrollAccent({ children }) {

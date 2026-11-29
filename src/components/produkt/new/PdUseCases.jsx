@@ -1,4 +1,5 @@
 import React from 'react';
+import MotionHeading from '@/components/MotionHeading';
 import { Building2, Trees, Footprints, Hotel, School, Store, MapPinned, Sparkles } from 'lucide-react';
 import { getProductDetailConfig } from '@/lib/productDetailConfig';
 
@@ -14,9 +15,9 @@ export default function PdUseCases({ product }) {
         <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#153863]">// Vhodné pro</p>
-            <h2 className="mt-3 font-heading text-3xl font-bold leading-[1.03] tracking-[-.03em] text-[#0A1628] sm:text-4xl">
+            <MotionHeading className="mt-3 font-heading text-3xl font-bold leading-[1.03] tracking-[-.03em] text-[#0A1628] sm:text-4xl">
               Kde tento produkt dává největší smysl
-            </h2>
+            </MotionHeading>
           </div>
           <p className="max-w-2xl text-sm leading-6 text-[#5A6B78] lg:justify-self-end">
             Finální počet prvků, rozestupy, směr mlžení a způsob řízení se vždy navrhují podle konkrétního prostoru. Níže jsou typické scénáře použití této produktové řady.

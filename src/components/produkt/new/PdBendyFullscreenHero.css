@@ -29,7 +29,7 @@
   padding: clamp(3rem, 8vw, 8rem) clamp(1.25rem, 6vw, 6rem) 5.5rem;
 }
 .bendy-full-hero__copy { max-width: min(510px, 44vw); }
-.bendy-full-hero__eyebrow, .bendy-full-story__eyebrow {
+.bendy-full-hero__eyebrow {
   display: flex; align-items: center; gap: .6rem; margin: 0 0 1rem;
   font-size: .75rem; font-weight: 700; letter-spacing: .12em; line-height: 1.5; text-transform: uppercase;
 }
@@ -57,29 +57,8 @@
   font-size: .8rem; line-height: 1.2; font-weight: 600; cursor: pointer;
 }
 .bendy-full-hero__play:hover { background: #0d2f4f; }
-.bendy-full-story {
-  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-  min-height: min(760px, calc(100svh - var(--site-header-height, 80px)));
-  background: #f5fbfd; color: #0d2f4f;
-}
-.bendy-full-story__visual {
-  min-width: 0; position: relative; display: flex; align-items: center; justify-content: center;
-  min-height: 440px; overflow: hidden; background: radial-gradient(ellipse at 55% 45%, #fff, #e6f5f9);
-  padding: clamp(1.5rem, 4vw, 4rem); padding-bottom: 4rem;
-}
-.bendy-full-story__visual img { display: block; width: 100%; max-height: 650px; object-fit: contain; }
-.bendy-full-story__visual > span { position: absolute; bottom: 1.25rem; left: 1.25rem; color: #35546b; font-size: .75rem; font-weight: 600; }
-.bendy-full-story__copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(2rem, 6vw, 6rem); min-width: 0; }
-.bendy-full-story__eyebrow { color: #0b5ea8; }
-.bendy-full-story h2 { margin: 0; max-width: 14ch; color: #0d2f4f; font-size: clamp(2rem, 4vw, 4.25rem); line-height: 1.07; font-weight: 750; letter-spacing: -.05em; }
-.bendy-full-story__copy > p:not(.bendy-full-story__eyebrow) { margin: 1.3rem 0 0; max-width: 38rem; color: #35546b; font-size: 1rem; line-height: 1.7; }
-.bendy-full-story__details { display: grid; gap: .9rem; width: 100%; margin: 1.5rem 0; }
-.bendy-full-story__details > div { display: grid; gap: .2rem; padding: .85rem 0 .85rem 1rem; border-left: 2px solid #18b7e6; color: #0d2f4f; }
-.bendy-full-story__details strong { font-size: .95rem; }
-.bendy-full-story__details span { color: #35546b; font-size: .9rem; line-height: 1.4; }
-.bendy-full-cta--blue { background: #0b5ea8; color: #fff; }
-.bendy-full-cta--blue:hover { background: #084a86; color: #fff; }
-@media (min-width: 768px) { .bendy-full-hero__intro, .bendy-full-story__copy > p:not(.bendy-full-story__eyebrow) { text-align: justify; hyphens: auto; } }
+.product-detail-page--bendy #galerie { scroll-margin-top: calc(var(--site-header-height, 68px) + 70px); }
+@media (min-width: 768px) { .bendy-full-hero__intro { text-align: justify; hyphens: auto; } }
 @media (max-width: 767px) {
   .bendy-full-hero { min-height: max(580px, calc(100svh - var(--site-header-height, 64px))); align-items: flex-end; }
   .bendy-full-hero__poster img, .bendy-full-hero__video { object-position: center 30%; }
@@ -93,9 +72,7 @@
   /* Leave the website-wide floating contact shortcut its own right-side gutter. */
   .bendy-full-actions { margin-top: 1.1rem; flex-direction: column; align-items: flex-start; width: min(100%, calc(100% - 52px)); }
   .bendy-full-actions > * { width: 100%; flex: 0 0 auto; }
-  .bendy-full-story { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .bendy-full-story__visual { min-height: 0; padding: 1.25rem 1.25rem 3rem; }
-  .bendy-full-story__visual img { max-height: 52svh; }
-  .bendy-full-story__copy { padding: 2.5rem 1.25rem 3rem; }
+  /* Full-width BENDY sections meet edge to edge; their own padding controls rhythm. */
+  .product-detail-page.product-detail-page--bendy > section + section { margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .bendy-full-hero__video, .bendy-full-cta { transition: none; } }

@@ -3,7 +3,7 @@ import { ArrowDown, ArrowRight, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './PdBendyFullscreenHero.css';
 
-import { BENDY60_MASTER as MASTER, BENDY60_MEDIA as MEDIA, getBendy60VideoMode } from '@/lib/bendy60Hero';
+import { BENDY60_MEDIA as MEDIA, getBendy60VideoMode } from '@/lib/bendy60Hero';
 
 export default function PdBendyFullscreenHero({ product }) {
   const root = useRef(null);
@@ -113,27 +113,6 @@ export default function PdBendyFullscreenHero({ product }) {
         {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
         <span>{playing ? 'Pozastavit' : 'Přehrát'}</span>
       </button>}
-    </section>
-  );
-}
-
-export function PdBendyFullSections() {
-  return (
-    <section className="bendy-full-story" aria-labelledby="bendy-shape-title">
-      <div className="bendy-full-story__visual">
-        <img src={MASTER} alt="Ověřený produktový obraz mlžítka BENDY s obloukovým vyústěním" loading="lazy" decoding="async" />
-        <span>Ověřený produktový obraz · BENDY</span>
-      </div>
-      <div className="bendy-full-story__copy">
-        <p className="bendy-full-story__eyebrow">BENDY / tvar a umístění</p>
-        <h2 id="bendy-shape-title">Jeden výrazný oblouk. Přirozené místo pro mlhu.</h2>
-        <p>Samostatné mlžítko s obloukovým vyústěním lze začlenit do zeleně, podél cesty nebo k místu odpočinku. Konkrétní umístění a připojení vody navrhneme podle podmínek na místě.</p>
-        <div className="bendy-full-story__details">
-          <div><strong>Zahrady a terasy</strong><span>Osvěžení v blízkosti posezení.</span></div>
-          <div><strong>Parky a veřejný prostor</strong><span>Doplňující prvek pobytových zón.</span></div>
-        </div>
-        <a className="bendy-full-cta bendy-full-cta--blue" href="#instalace">Jak mlžítko připravit k instalaci <ArrowRight size={18} aria-hidden="true" /></a>
-      </div>
     </section>
   );
 }

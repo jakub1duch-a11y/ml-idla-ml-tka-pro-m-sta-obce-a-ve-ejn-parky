@@ -6,8 +6,8 @@ import { trackProductView } from '@/lib/ga4';
 import { setSEO, getProductSEO } from '@/lib/seo';
 import { isArchived } from '@/lib/newMedia';
 import PdCompactHero from '@/components/produkt/new/PdCompactHero';
-import PdBendyFullscreenHero, { PdBendyFullSections } from '@/components/produkt/new/PdBendyFullscreenHero';
-import { isBendy60HeroEnabled } from '@/lib/bendy60Hero';
+import PdBendyFullscreenHero from '@/components/produkt/new/PdBendyFullscreenHero';
+import { BENDY60_MASTER, isBendy60HeroEnabled } from '@/lib/bendy60Hero';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
 import PdProductSuggestions from '@/components/produkt/new/PdProductSuggestions';
 import PdVisualGalleryCompact from '@/components/produkt/new/PdVisualGalleryCompact';
@@ -74,19 +74,18 @@ export default function ProduktDetail() {
   const bendyFullscreen = isBendy60HeroEnabled(product);
 
   return (
-    <div className="product-detail-page min-h-screen bg-background text-foreground pt-[var(--site-header-height)]">
+    <div className={`product-detail-page min-h-screen bg-background text-foreground pt-[var(--site-header-height)]${bendyFullscreen ? ' product-detail-page--bendy' : ''}`}>
       {bendyFullscreen ? <PdBendyFullscreenHero product={product} /> : product.slug === 'mlzna-brana-gate' ? <GateVariantHero product={product} /> : <PdCompactHero product={product} />}
       <PdFamilyNav product={product} />
       <PdSectionNav product={product} />
-      <PdDescription product={product} />
-      {bendyFullscreen && <PdBendyFullSections />}
+      <PdDescription product={bendyFullscreen ? { ...product, image_url: BENDY60_MASTER, image_alt: 'Ověřený studiový náhled mlžítka BENDY' } : product} />
       <div id="parametry" className="scroll-mt-36"><PdSpecs product={product} /></div>
       <AvenueConfigurator product={product} />
-      <div id="galerie" className="scroll-mt-36"><PdVisualGalleryCompact product={product} /></div>
-      <PdInSpace product={product} />
+      <div id={bendyFullscreen ? undefined : 'galerie'} className="scroll-mt-36"><PdVisualGalleryCompact product={product} /></div>
+      {!bendyFullscreen && <PdInSpace product={product} />}
       {product.slug === 'mlzna-spirála' && <SpiralEditorialSections product={product} />}
       {['mlzitko-lizatko', 'lolli'].includes(product.slug) && <LizatkoEditorialSections product={product} />}
-      <ProductMotionSection key={product.slug} product={product} />
+      {!bendyFullscreen && <ProductMotionSection key={product.slug} product={product} />}
       <div id="vyhody" className="scroll-mt-24"><PdBenefits product={product} /></div>
       <div id="instalace" className="scroll-mt-24"><PdInstallationPrep product={product} /></div>
       <PdSuplaControl product={product} />

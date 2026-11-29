@@ -54,7 +54,7 @@ export const MLZ_CANVA_AUTOFILL_TEMPLATES = Object.freeze({
     }),
   }),
   quote_duo: Object.freeze({
-    designId: 'DAHbICZZIgU', category: 'price_summary', label: 'Souhrn 2 modelů · A4',
+    designId: 'DAHcOdlHoac', category: 'price_summary', label: 'Souhrn 2 modelů · A4',
     fields: productFields(2), count: 2,
   }),
   quote_trio: Object.freeze({

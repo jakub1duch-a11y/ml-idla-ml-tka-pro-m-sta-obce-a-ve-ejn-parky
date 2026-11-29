@@ -7,6 +7,8 @@ import {
   ArrowDown, ArrowLeft, Pause, Play, Share2, Volume2, VolumeX,
 } from 'lucide-react';
 import { HERO_VISIBLE_LIMIT, pickHeroVideoCandidates, shouldSkipMicroHeroClip } from '@/lib/hero-video-sequences';
+import { HERO_MOTION } from '@/lib/hero-motion-tokens';
+import CinematicTextReveal from '@/components/home/new/CinematicTextReveal';
 
 // Keep short but meaningful clips; reject only near-instant video fragments.
 const SEQUENCE_MS = 9000;
@@ -38,7 +40,8 @@ export default function CinematicReferenceHero({
     offset: ['start start', 'end start'],
   });
   const scrollDarkening = useTransform(scrollYProgress, [0, 1], [0, 0.76]);
-  const headlineOpacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 0.85, 0.2]);
+  const headlineOpacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 0.88, 0.1]);
+  const headlineRise = useTransform(scrollYProgress, [0, 1], [0, -HERO_MOTION.scrollRisePx]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -192,13 +195,12 @@ export default function CinematicReferenceHero({
           {homeMode ? null : <ArrowLeft size={16} aria-hidden="true" />} {homeMode ? 'Prohlédnout realizaci ZOO Praha' : 'Všechny realizace'}
         </Link>
 
-        <motion.div style={{ opacity: headlineOpacity }} className="max-w-[900px] pb-8">
-          <motion.div
-            initial={reducedMotion ? false : { opacity: 0, y: 30 }}
+        <motion.div style={{ opacity: reducedMotion ? 1 : headlineOpacity, y: reducedMotion ? 0 : headlineRise }} className="max-w-[900px] pb-8">
+          <div>
+          <motion.div className="mb-4 flex flex-wrap items-center gap-3"
+            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, ease: 'easeOut' }}
-          >
-          <div className="mb-4 flex flex-wrap items-center gap-3">
+            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}>
             <p className="text-[11px] font-semibold uppercase tracking-[.23em] text-cyan-200 sm:text-xs">
               {homeMode ? 'MLŽIDLA® / REALIZACE / BY HOLMTEC' : 'MLŽIDLA® / REFERENCE / BY HOLMTEC'}
             </p>
@@ -207,19 +209,25 @@ export default function CinematicReferenceHero({
                 {badge}
               </span>
             )}
-          </div>
-          <h1 className="font-heading text-4xl leading-[1.06] tracking-tight drop-shadow-lg sm:text-6xl lg:text-[4.75rem]">
-            {title || project.name}
-          </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+          </motion.div>
+          <CinematicTextReveal
+            text={title || project.name}
+            className="font-heading text-4xl font-bold leading-[1.06] tracking-tight drop-shadow-lg sm:text-6xl lg:text-[4.75rem]"
+          />
+          <motion.p
+            className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg"
+            initial={reducedMotion ? false : { opacity: 0, y: 18, filter: 'blur(5px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: reducedMotion ? 0 : HERO_MOTION.descriptionDurationSeconds, delay: reducedMotion ? 0 : HERO_MOTION.descriptionDelaySeconds, ease: [0.22, 1, 0.36, 1] }}
+          >
             {description}
-          </p>
+          </motion.p>
           {isTechnicalVisual && (
             <span className="mt-4 inline-flex bg-black/55 px-4 py-2 text-xs">
               Technický podklad · nejde o fotografii realizace
             </span>
           )}
-          </motion.div>
+          </div>
         </motion.div>
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-4 text-xs sm:text-sm">
@@ -275,6 +283,11 @@ export default function CinematicReferenceHero({
           </div>
         </div>
       </div>
+      {homeMode && !reducedMotion && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-white/10" aria-hidden="true">
+          <motion.div style={{ scaleX: scrollYProgress, transformOrigin: 'left center' }} className="h-full w-full bg-cyan-300/85" />
+        </div>
+      )}
     </section>
   );
 }

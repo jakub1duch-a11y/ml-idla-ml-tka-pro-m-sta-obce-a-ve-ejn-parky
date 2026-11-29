@@ -51,7 +51,7 @@
 .bendy-full-cta--ghost:hover { color: #fff; background: #0d2f4f; border-color: #fff; }
 .bendy-full-cta:focus-visible, .bendy-full-hero__play:focus-visible { outline: 3px solid #18b7e6; outline-offset: 4px; }
 .bendy-full-hero__play {
-  position: absolute; right: clamp(1rem, 3.5vw, 3rem); bottom: 1.25rem; z-index: 3;
+  position: absolute; right: clamp(1rem, 3.5vw, 3rem); top: 1.25rem; z-index: 3;
   display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: .6rem 1rem;
   background: rgba(7,19,29,.85); border: 1px solid rgba(255,255,255,.72); border-radius: 999px; color: white;
   font-size: .8rem; line-height: 1.2; font-weight: 600; cursor: pointer;

@@ -90,12 +90,12 @@
   .bendy-full-hero__eyebrow { font-size: .64rem; letter-spacing: .09em; }
   .bendy-full-hero__headline { margin-top: .85rem; font-size: clamp(1.5rem, 6vw, 2.3rem); }
   .bendy-full-hero__intro { margin-top: .7rem; font-size: .9rem; line-height: 1.5; }
-  .bendy-full-actions { margin-top: 1.1rem; }
-  .bendy-full-actions > * { flex: 1 1 150px; }
+  /* Leave the website-wide floating contact shortcut its own right-side gutter. */
+  .bendy-full-actions { margin-top: 1.1rem; flex-direction: column; align-items: flex-start; width: min(100%, calc(100% - 52px)); }
+  .bendy-full-actions > * { width: 100%; flex: 0 0 auto; }
   .bendy-full-story { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .bendy-full-story__visual { min-height: 0; padding: 1.25rem 1.25rem 3rem; }
   .bendy-full-story__visual img { max-height: 52svh; }
   .bendy-full-story__copy { padding: 2.5rem 1.25rem 3rem; }
 }
-@media (max-width: 359px) { .bendy-full-actions > * { flex-basis: 100%; } }
 @media (prefers-reduced-motion: reduce) { .bendy-full-hero__video, .bendy-full-cta { transition: none; } }

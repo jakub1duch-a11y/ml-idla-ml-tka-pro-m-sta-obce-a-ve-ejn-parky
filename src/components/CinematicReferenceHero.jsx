@@ -6,14 +6,11 @@ import {
 import {
   ArrowDown, ArrowLeft, Pause, Play, Share2, Volume2, VolumeX,
 } from 'lucide-react';
+import { HERO_VISIBLE_LIMIT, pickHeroVideoCandidates, shouldSkipMicroHeroClip } from '@/lib/hero-video-sequences';
 
-// Native, browser-playable files only. Embedded/social videos remain in the
-// existing controlled video section; they cannot reliably autoplay as a background.
-const isBackgroundVideo = (url) => /^https?:\/\//i.test(url || '')
-  && /\.(mp4|webm)(\?.*)?$/i.test(url || '');
+// Keep short but meaningful clips; reject only near-instant video fragments.
 const SEQUENCE_MS = 9000;
-const DISSOLVE_SECONDS = 1.3;
-const MAX_SEQUENCES = 5;
+const DISSOLVE_SECONDS = 0.7;
 
 export default function CinematicReferenceHero({
   project, videos = [], description, isTechnicalVisual = false, title, badge, homeMode = false,
@@ -22,11 +19,13 @@ export default function CinematicReferenceHero({
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const attemptedRef = useRef(new Set());
+  const [excludedClips, setExcludedClips] = useState([]);
   const clips = useMemo(
-    () => [...new Set(videos.filter(isBackgroundVideo))].slice(0, MAX_SEQUENCES),
-    [videos],
+    () => pickHeroVideoCandidates(videos).filter((url) => !excludedClips.includes(url)).slice(0, HERO_VISIBLE_LIMIT),
+    [videos, excludedClips],
   );
   const [activeIndex, setActiveIndex] = useState(0);
+  const [readyClip, setReadyClip] = useState(null);
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(true);
   const [inViewport, setInViewport] = useState(true);
@@ -83,6 +82,12 @@ export default function CinematicReferenceHero({
     return () => window.clearTimeout(timer);
   }, [activeIndex, clips.length, hasVideo, playing, inViewport, tabVisible]);
 
+  const skipMicroClip = (url) => {
+    setExcludedClips((previous) => previous.includes(url) ? previous : [...previous, url]);
+    // The following clip shifts into the same index after removal.
+    setActiveIndex((i) => i >= clips.length - 1 ? 0 : i);
+  };
+
   const nextScene = () => {
     if (clips.length > 1) setActiveIndex((i) => (i + 1) % clips.length);
     else if (videoRef.current) {
@@ -123,8 +128,9 @@ export default function CinematicReferenceHero({
       className="relative isolate h-[100svh] min-h-[620px] max-h-[1050px] overflow-hidden bg-[#061f2b] text-white"
       data-reference-cinematic-hero
     >
-      {/* Real project photo stays beneath the video as an always-visible poster. */}
-      {project.image_url && (
+      {/* A photo is the fallback only. A video-first visit should not flash a
+          mismatched still photo before the actual opening scene is decoded. */}
+      {project.image_url && (!hasVideo || (!playing && readyClip !== activeClip)) && (
         <img
           src={project.image_url}
           alt=""
@@ -141,17 +147,22 @@ export default function CinematicReferenceHero({
             key={activeClip}
             ref={videoRef}
             src={activeClip}
-            poster={project.image_url || undefined}
             autoPlay
             muted={muted}
             playsInline
             preload="metadata"
             loop={clips.length === 1}
             initial={{ opacity: 0, scale: 1.025 }}
-            animate={{ opacity: 1, scale: 1 }}
+            animate={{ opacity: readyClip === activeClip ? 1 : 0, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ opacity: { duration: DISSOLVE_SECONDS, ease: 'easeInOut' }, scale: { duration: 8, ease: 'linear' } }}
             onPlay={() => { attemptedRef.current.clear(); }}
+            onLoadedMetadata={(event) => {
+              if (shouldSkipMicroHeroClip(event.currentTarget.duration)) skipMicroClip(activeClip);
+            }}
+            onLoadedData={(event) => {
+              if (!shouldSkipMicroHeroClip(event.currentTarget.duration)) setReadyClip(activeClip);
+            }}
             onEnded={nextScene}
             onError={() => {
               attemptedRef.current.add(activeClip);

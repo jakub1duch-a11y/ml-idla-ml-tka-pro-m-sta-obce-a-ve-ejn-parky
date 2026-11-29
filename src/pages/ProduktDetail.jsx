@@ -6,6 +6,8 @@ import { trackProductView } from '@/lib/ga4';
 import { setSEO, getProductSEO } from '@/lib/seo';
 import { isArchived } from '@/lib/newMedia';
 import PdCompactHero from '@/components/produkt/new/PdCompactHero';
+import PdBendyFullscreenHero, { PdBendyFullSections } from '@/components/produkt/new/PdBendyFullscreenHero';
+import { isBendy60HeroEnabled } from '@/lib/bendy60Hero';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
 import PdProductSuggestions from '@/components/produkt/new/PdProductSuggestions';
 import PdVisualGalleryCompact from '@/components/produkt/new/PdVisualGalleryCompact';
@@ -69,12 +71,15 @@ export default function ProduktDetail() {
   );
 
 
+  const bendyFullscreen = isBendy60HeroEnabled(product);
+
   return (
     <div className="product-detail-page min-h-screen bg-background text-foreground pt-[var(--site-header-height)]">
-      {product.slug === 'mlzna-brana-gate' ? <GateVariantHero product={product} /> : <PdCompactHero product={product} />}
+      {bendyFullscreen ? <PdBendyFullscreenHero product={product} /> : product.slug === 'mlzna-brana-gate' ? <GateVariantHero product={product} /> : <PdCompactHero product={product} />}
       <PdFamilyNav product={product} />
       <PdSectionNav product={product} />
       <PdDescription product={product} />
+      {bendyFullscreen && <PdBendyFullSections />}
       <div id="parametry" className="scroll-mt-36"><PdSpecs product={product} /></div>
       <AvenueConfigurator product={product} />
       <div id="galerie" className="scroll-mt-36"><PdVisualGalleryCompact product={product} /></div>

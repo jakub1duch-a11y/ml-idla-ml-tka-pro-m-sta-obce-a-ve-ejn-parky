@@ -32,3 +32,6 @@ Předběžná vizuální kontrola tří snímků z každého nového klipu: celk
 - Klip se siluetou květinového tvaru při západu slunce: výrazný kandidát na filmové hero nebo detail mlžné sochy; přesný produkt nepotvrzen, nezaměňovat s MRAK/AURA. Návrh „Mlha jako součást krajiny“.
 - Dva širokoúhlé pohledy na veřejný prostor (náměstí, osázený pobytový prostor): kandidáti na atmosférické sekce Použití / městské prostory, ne na důkaz konkrétní instalace. Ověřit původ, zda jde o vizualizaci, a práva; označit jako vizualizaci, pokud se potvrdí.
 - Zachovat rozlišení mezi skutečnou realizací, vizualizací a výrobkem. Před napojením všech médií ověřit přesný slug, variantu, práva a původ. Žádný merge ani nasazení do obnovení práce ve Worku.
+
+## Upřesnění majitele – varianty MRAK
+Majitel upřesnil, že první tři videa v jeho poslední sérii zobrazují MRAK 1414; v dalších je MRAK 2424 i MRAK 1413. Jde o potvrzení výskytu variant, nikoli jednoznačné mapování souborů (pořadí příloh se může lišit). Při importu identifikovat konkrétní klip a časový úsek podle MASTER; pokud jsou varianty v jednom klipu, oddělit jejich úseky nebo použít klip jako společnou referenci bez záměny produktů. Každé variantě připravit samostatný storyboard a připojit správnou realizaci. MRAK 2424 potvrzen majitelem jako přítomný v Zoo Praha. Bez změny produkce.

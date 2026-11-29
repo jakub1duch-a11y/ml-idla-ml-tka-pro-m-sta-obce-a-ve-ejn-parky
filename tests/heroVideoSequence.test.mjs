@@ -27,7 +27,7 @@ test('limit candidate prefetch size while allowing replacement for skipped clips
 // The BENDY hero is variant-specific and must not leak into other product details.
 import { BENDY60_MASTER, BENDY60_MEDIA, isBendy60HeroEnabled, getBendy60VideoMode } from '../src/lib/bendy60Hero.js';
 
-test('BENDY R02 requires the verified product master and exact family slug', () => {
+test('BENDY hero requires the verified product master and exact family slug', () => {
   const approved = { slug: 'mlzitko-bendy', visual_master_verified: true, visual_master_reference_url: BENDY60_MASTER };
   assert.equal(isBendy60HeroEnabled(approved), true);
   assert.equal(isBendy60HeroEnabled({ ...approved, slug: 'bendy-radius-s' }), false);
@@ -36,9 +36,11 @@ test('BENDY R02 requires the verified product master and exact family slug', () 
   assert.equal(isBendy60HeroEnabled(null), false);
 });
 
-test('BENDY R02 selects one resolution and a poster with no video on reduced motion or slow connections', () => {
+test('BENDY R04 desktop and R02 mobile select one resolution and a poster with no video on reduced motion or slow connections', () => {
   assert.equal(getBendy60VideoMode({ mobile: false }), 'desktop');
   assert.equal(getBendy60VideoMode({ mobile: true }), 'mobile');
+  assert.equal(getBendy60VideoMode({ mobile: false, effectiveType: '3g' }), null);
+  assert.equal(getBendy60VideoMode({ mobile: true, effectiveType: '3g' }), 'mobile');
   for (const settings of [{ reducedMotion: true }, { saveData: true }, { effectiveType: 'slow-2g' }, { effectiveType: '2g' }]) {
     assert.equal(getBendy60VideoMode({ mobile: true, ...settings }), null);
   }

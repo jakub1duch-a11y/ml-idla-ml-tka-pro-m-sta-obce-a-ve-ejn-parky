@@ -81,7 +81,7 @@ Deno.serve(async (req) => {
       !originalPhotosConfirmed ? 'MASTER geometrie produktu není schválena.' : '');
     if (matchingScenes.length === 0) blockers.push('Pro konkrétní produkt/poptávku zatím není schválená prostorová vizualizace; vizualizaci nelze vložit do klientské nabídky.');
     set('pricing', 'blocked', 'Cena musí být živě ověřena interní backendovou funkcí proti Kalkulaci 2026 v účtu meduna@holmtec.cz; lokální ProductOfferProfile nestačí.');
-    set('canva', 'blocked', 'Původní Brand Template EAHbBX1hTpE nemá Autofill; nové A4 Canva designy již mají ověřené datové sloty. Zatím ale chybí ověřené produkční napojení HubSpot/Base44→Canva, schválení vizuálů, QA každé strany a skutečný export PDF.');
+    set('canva', 'blocked', 'Původní Brand Template EAHbBX1hTpE nemá Autofill; nové A4 Canva designy již mají ověřené datové sloty. Interní test importu Base44 média a Canva Autofill prošel. Stále chybí serverové OAuth napojení, schválení vizuálů, QA každé strany a skutečný export PDF.');
     set('qa', existingPdf.length ? 'needs_review' : 'blocked',
       existingPdf.length ? 'Existuje PDF, ale jeho ceny, geometrie a přílohy vyžadují QA.' : 'Neexistuje ověřený PDF export klientské nabídky.');
     set('drive', verified('mlzny_disk_offer_archive') ? 'needs_review' : 'blocked',
@@ -103,6 +103,8 @@ Deno.serve(async (req) => {
       canva_template_id: 'EAHbBX1hTpE',
       canva_template_url: 'https://www.canva.com/brand/brand-templates/EAHbBX1hTpE',
       canva_autofill_ready: false,
+      canva_media_import_smoke_test: 'passed_manual_mcp',
+      canva_server_oauth_verified: false,
       email_delivery_mode: 'gmail_draft_only',
       next_step: 'Zkopírovat vybranou brand šablonu pro konkrétní poptávku, ručně ověřit výstup PDF a poté propojit koncept s kontaktem a Dealem bez odeslání.',
     });

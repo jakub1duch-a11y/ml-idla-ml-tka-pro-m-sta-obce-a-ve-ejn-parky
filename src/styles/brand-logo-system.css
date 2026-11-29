@@ -4,11 +4,11 @@
    mono = dokumenty, obchodní/tiskové materiály a černobílý tisk. */
 
 :root {
-  --mlzidla-navy: #07182b;
-  --mlzidla-cyan: #00c9f2;
+  --mlzidla-navy: #102B3A;
+  --mlzidla-cyan: #00C6D6;
   --mlzidla-white: #ffffff;
-  --mlzidla-logo-dark: url('/brand/mlzidla-logo-dark-master.png');
-  --mlzidla-logo-light: url('/brand/mlzidla-logo-horizontal-master.png');
+  --mlzidla-logo-dark: url("/brand/mlzidla-2026-petrol.png");
+  --mlzidla-logo-light: url("/brand/mlzidla-2026-white.png");
   --mlzidla-logo-tagline: url('/brand/mlzidla-logo-tagline-master.png');
   --mlzidla-logo-mono: url('/brand/mlzidla-logo-mono.svg');
 }

@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Loader, Clock, Eye } from 'lucide-react';
 import BlogArticleSidebar from '@/components/blog/BlogArticleSidebar';
+import ZooPrahaEditorial from '@/components/blog/ZooPrahaEditorial';
 import ReactMarkdown from 'react-markdown';
 import { base44 } from '@/api/base44Client';
 import { setSEO, getBlogPostSEO, getBlogFaqItems } from '@/lib/seo';
@@ -140,6 +141,9 @@ export default function BlogDetail() {
     </div>);
 
 
+  // Full-width magazine article with genuine project photography and video.
+  if (post.slug === 'zoo-praha-mlzitka-sest-nerezovych-soch') return <ZooPrahaEditorial post={post} />;
+
   const cleanContent = cleanArticleContent(post.content);
   const videoLink = (post.related_links || []).find((item) =>
     /^Video realizace/i.test(item?.label || '') && /^https:\/\//i.test(item?.url || '') && /\.(mp4|webm)(\?|$)/i.test(item.url)
@@ -154,11 +158,11 @@ export default function BlogDetail() {
 
       {/* Hero s overlay nadpisem */}
       {hasImage && (
-        <div className="relative h-[460px] overflow-hidden sm:h-[540px] lg:h-[640px]">
-          <img src={post.image_url} alt={post.image_alt || post.title} className="w-full h-full object-cover" />
+        <div className="mlz-blog-hero relative isolate flex min-h-[460px] flex-col justify-end overflow-hidden bg-[#041c28] sm:min-h-[540px] lg:min-h-[640px]">
+          <img src={post.image_url} alt={post.image_alt || post.title} className="absolute inset-0 h-full w-full object-cover"  />
           <div className="absolute inset-0 bg-gradient-to-t from-[#041c28]/95 via-[#041c28]/40 to-[#041c28]/20" />
-          <div className="absolute inset-0 flex items-end">
-            <div className="mx-auto w-full max-w-7xl px-6 pb-10 sm:pb-14 lg:px-10 lg:pb-16">
+          <div className="relative flex w-full items-end">
+            <div className="mx-auto w-full min-w-0 max-w-7xl px-5 pb-10 pt-12 sm:px-6 sm:pb-14 sm:pt-14 lg:px-10 lg:pb-16 lg:pt-16">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -177,7 +181,7 @@ export default function BlogDetail() {
                   <span className="text-xs font-mono text-white/50">· {readingTime} min čtení</span>
                   {viewCount > 0 && <span className="inline-flex items-center gap-1.5 text-xs font-mono text-white/50"><Eye size={12} /> {viewCount.toLocaleString('cs-CZ')} přečtení</span>}
                 </div>
-                <h1 className="mt-5 font-heading text-3xl leading-[1.06] tracking-[-0.035em] text-white sm:text-4xl lg:text-[3.25rem]">
+                <h1 className="mlz-blog-hero-title mt-5 break-words font-heading text-3xl leading-[1.12] tracking-[-0.035em] text-white sm:text-4xl lg:text-[3.25rem]">
                   {post.title}
                 </h1>
                 {post.perex && (
@@ -234,13 +238,9 @@ export default function BlogDetail() {
           </div>
         )}
 
-        {/* Share */}
-        <BlogArticleEngagement postId={post.id} title={post.title} />
-
-        {/* Content and article sidebar */}
+        {/* Main reading content first, including on narrow screens. */}
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <BlogArticleSidebar related={related} category={post.category} postId={post.id} title={post.title} />
-          <div id="article-content" className="lg:col-span-8 lg:col-start-4">
+          <div id="article-content" className="min-w-0 lg:col-span-8 lg:col-start-4 lg:row-start-1">
         {post.content ?
         <motion.div
           initial={{ opacity: 0 }}
@@ -265,6 +265,9 @@ export default function BlogDetail() {
         </motion.div> :
         <div className="pb-4 text-slate-400 font-light italic">Obsah článku brzy.</div>
         }
+          </div>
+          <div className="hidden lg:col-span-3 lg:col-start-1 lg:row-start-1 lg:block">
+            <BlogArticleSidebar related={related} category={post.category} postId={post.id} title={post.title} />
           </div>
         </div>
 
@@ -335,6 +338,12 @@ export default function BlogDetail() {
 
         {/* Safety notice */}
         <ArticleSafetyNotice />
+
+        {/* Engagement and assistance follow the main article and media. */}
+        <BlogArticleEngagement postId={post.id} title={post.title} />
+        <div className="my-8 min-w-0 lg:hidden">
+          <BlogArticleSidebar related={related} category={post.category} postId={post.id} title={post.title} />
+        </div>
 
         {/* Newsletter */}
         <BlogNewsletterInline />

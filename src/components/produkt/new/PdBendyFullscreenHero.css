@@ -58,7 +58,23 @@
 }
 .bendy-full-hero__play:hover { background: #0d2f4f; }
 .product-detail-page--bendy #galerie { scroll-margin-top: calc(var(--site-header-height, 68px) + 70px); }
-@media (min-width: 768px) { .bendy-full-hero__intro { text-align: justify; hyphens: auto; } }
+/* Desktop uses the native-width portrait crop instead of stretching a small
+   landscape extraction across the full monitor. Keep the full-height hero. */
+@media (min-width: 768px) {
+  .bendy-full-hero__poster, .bendy-full-hero__video, .bendy-full-hero__shade {
+    inset: 0 0 0 auto;
+    width: min(64%, 1360px);
+  }
+  .bendy-full-hero__poster img, .bendy-full-hero__video {
+    object-position: 50% 48%;
+  }
+  .bendy-full-hero__shade {
+    background:
+      linear-gradient(90deg, #07131d 0%, rgba(7,19,29,.90) 10%, rgba(7,19,29,.30) 30%, transparent 49%),
+      linear-gradient(0deg,rgba(7,19,29,.23), transparent 25%);
+  }
+  .bendy-full-hero__intro { text-align: justify; hyphens: auto; }
+}
 @media (max-width: 767px) {
   .bendy-full-hero { min-height: max(580px, calc(100svh - var(--site-header-height, 64px))); align-items: flex-end; }
   .bendy-full-hero__poster img, .bendy-full-hero__video { object-position: center 30%; }

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import * as Popover from '@radix-ui/react-popover';
 import { ArrowUpRight, MessageCircle, Phone, Send, X } from 'lucide-react';
 import '@/styles/contact-and-navigation.css';
+import { inquiryHref } from '@/lib/inquiryAssistant';
 
 const PHONE = '420774700390';
 const DEFAULT_MESSAGE = 'Dobrý den, rád/a bych se poradil/a o mlžení pro náš prostor.';
@@ -54,10 +55,10 @@ export default function WhatsAppContactWidget() {
             <textarea id="whatsapp-contact-message" value={message} onChange={(event) => setMessage(event.target.value)} maxLength={1200} rows={3} placeholder={DEFAULT_MESSAGE}
             className="mt-2 w-full resize-y rounded-2xl border-0 bg-[#F0F5F7] p-3 text-sm leading-6 text-[#17394C] placeholder:text-[#5A737F] focus:outline-none focus:ring-2 focus:ring-[#087C91]" />
             <a href={href} target="_blank" rel="noopener noreferrer" className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#167C49] px-4 text-sm font-bold text-white transition-colors hover:bg-[#106039] focus-visible:ring-2 focus-visible:ring-[#167C49] focus-visible:ring-offset-2"><MessageCircle size={19} /> Pokračovat na WhatsApp <ArrowUpRight size={15} /></a>
-            <p className="mt-2 text-center text-[11px] leading-5 text-[#5A737F]">Zprávu odešlete až ve WhatsAppu.</p>
+            <p className="mt-2 text-center text-[11px] leading-5 text-[#5A737F]">Zprávu odešlete až ve WhatsAppu. Pro potvrzení ceny využijte nezávaznou poptávku.</p>
             <div className="mt-4 grid grid-cols-2 gap-2">
               <a href={`tel:+${PHONE}`} className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#F0F5F7] text-xs font-semibold text-[#235568]"><Phone size={14} /> Zavolat</a>
-              <Link to="/poptavka" className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#F0F5F7] text-xs font-semibold text-[#235568]"><Send size={14} /> Poptávka</Link>
+              <Link to={inquiryHref(location.pathname, 'whatsapp')} className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#F0F5F7] text-xs font-semibold text-[#235568]"><Send size={14} /> Poptávka</Link>
             </div>
           </div>
         </Popover.Content>

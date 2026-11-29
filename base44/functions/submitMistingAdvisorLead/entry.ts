@@ -41,35 +41,7 @@ export default async function(req) {
       consent: true,
     });
 
-    let inquiry = null;
-    if (email) {
-      inquiry = await base44.asServiceRole.entities.Poptavka.create({
-        jmeno: name,
-        email,
-        telefon: phone,
-        produkt: recommendedProducts[0] || 'AI poradce — výběr mlžítka',
-        service_type: 'ai_misting_advisor',
-        request_type: 'standard',
-        zprava: [
-          'Zdroj: AI poradce webu MLŽIDLA.cz',
-          topic ? `Téma: ${topic}` : '',
-          summary ? `Shrnutí: ${summary}` : '',
-          recommendedProducts.length ? `Doporučené produkty: ${recommendedProducts.join(', ')}` : '',
-          sourcePage ? `Stránka: ${sourcePage}` : '',
-          '',
-          'Přepis komunikace:',
-          transcript,
-        ].filter(Boolean).join('\n'),
-        status: 'nova',
-        offer_status: 'nova_poptavka',
-        contact_source: 'manual',
-        contact_confirmed_by_user: true,
-        contact_confirmed_at: new Date().toISOString(),
-        privacy_contact_consent: true,
-        privacy_contact_consent_at: new Date().toISOString(),
-      });
-      await base44.asServiceRole.entities.WebAdvisorLead.update(lead.id, { inquiry_id: inquiry.id });
-    }
+    // Chat contact is a consultation lead only. A quote request must be submitted through /poptavka.
 
     const subject = `AI poradce — nový kontakt: ${name} | MLŽIDLA®`;
     const bodyHtml = `
@@ -98,7 +70,7 @@ export default async function(req) {
     return Response.json({
       ok: true,
       lead_id: lead.id,
-      inquiry_id: inquiry?.id || null,
+      inquiry_id: null,
       portal_url: '/klientska-sekce',
     }, {
       headers: {

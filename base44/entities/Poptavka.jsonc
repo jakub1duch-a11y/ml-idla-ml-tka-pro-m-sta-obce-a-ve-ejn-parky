@@ -27,6 +27,11 @@
       "description": "Firma / organizace",
       "type": "string"
     },
+    "inquiry_channel": {
+      "description": "Zdroj navigace do formulare; whatsapp_link neznamena dorucenou zpravu",
+      "type": "string",
+      "enum": ["website_form", "whatsapp_link", "advisor_form"]
+    },
     "contact_source": {
       "default": "manual",
       "description": "Zdroj kontaktn\u00edch \u00fadaj\u016f",
@@ -123,6 +128,10 @@
     "produkt": {
       "description": "Z\u00e1jem o produkt",
       "type": "string"
+    },
+    "quantity_confirmed": {
+      "description": "Pocet kusu byl skutecne zadan ve formulari",
+      "type": "boolean"
     },
     "quantity": {
       "default": 1,

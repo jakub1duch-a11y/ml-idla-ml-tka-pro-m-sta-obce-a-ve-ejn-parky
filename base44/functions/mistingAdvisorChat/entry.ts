@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.46';
+import { PRICE_POLICY, priceQuestion, safeAdvisorReply } from '../../shared/inquiryPolicy.mjs';
 
 const clean = (value: unknown, max = 2000) => String(value || '').trim().slice(0, max);
 
@@ -15,6 +16,9 @@ export default async function(req) {
       .filter((item: any) => item.text);
 
     if (!messages.length) return Response.json({ error: 'missing_message' }, { status: 400 });
+
+    const latestUserText = messages.filter((item: any) => item.role === 'user').at(-1)?.text || '';
+    if (priceQuestion(latestUserText)) return Response.json({ reply: PRICE_POLICY, topic: 'Nezávazná poptávka', recommended_products: [], follow_up_questions: [] }, { headers: { 'Cache-Control': 'no-store' } });
 
     const products = await base44.asServiceRole.entities.Product.list('name', 80).catch(() => []);
     const verifiedProducts = (products || []).map((product: any) => ({
@@ -46,7 +50,7 @@ export default async function(req) {
 
 Pevná pravidla:
 - Nevymýšlej ceny, rozměry, tlaky, průtoky, materiály, termíny ani jiné technické údaje.
-- Ceny ve veřejném chatu neuváděj; pro cenu odkaž na nezávaznou nabídku podle konkrétního projektu.
+- Ceny, procenta slev, závazné rozpočty ani garantované slevy ve veřejném chatu neuváděj. Při více kusech můžeme připravit individuální cenově výhodnější řešení. Konkrétní cenu potvrzuje obchodník po nezávazné poptávce na /poptavka. Nikdy neslibuj konkrétní zvýhodnění.
 - Konkrétní technický údaj smíš uvést jen tehdy, když je přesně uveden v OVĚŘENÉM KATALOGU.
 - Pokud údaj v katalogu není, napiš "je potřeba ověřit podle konkrétního projektu".
 - Nezaměňuj produktové řady ani jejich geometrii.
@@ -83,10 +87,10 @@ follow_up_questions = 2 až 4 krátké klikatelné pokračovací otázky.`;
     });
 
     return Response.json({
-      reply: clean((response as any)?.reply, 5000),
-      topic: clean((response as any)?.topic, 240),
+      reply: safeAdvisorReply(clean((response as any)?.reply, 5000)),
+      topic: safeAdvisorReply(clean((response as any)?.topic, 240)),
       recommended_products: Array.isArray((response as any)?.recommended_products) ? (response as any).recommended_products.slice(0, 5) : [],
-      follow_up_questions: Array.isArray((response as any)?.follow_up_questions) ? (response as any).follow_up_questions.slice(0, 4) : [],
+      follow_up_questions: Array.isArray((response as any)?.follow_up_questions) ? (response as any).follow_up_questions.map((question: any) => clean(question, 160)).filter((question: string) => safeAdvisorReply(question) === question).slice(0, 4) : [],
     }, {
       headers: {
         'Cache-Control': 'no-store',

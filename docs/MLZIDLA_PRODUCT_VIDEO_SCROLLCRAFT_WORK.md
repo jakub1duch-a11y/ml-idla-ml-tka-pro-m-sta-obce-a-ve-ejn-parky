@@ -35,3 +35,24 @@ Předběžná vizuální kontrola tří snímků z každého nového klipu: celk
 
 ## Upřesnění majitele – varianty MRAK
 Majitel upřesnil, že první tři videa v jeho poslední sérii zobrazují MRAK 1414; v dalších je MRAK 2424 i MRAK 1413. Jde o potvrzení výskytu variant, nikoli jednoznačné mapování souborů (pořadí příloh se může lišit). Při importu identifikovat konkrétní klip a časový úsek podle MASTER; pokud jsou varianty v jednom klipu, oddělit jejich úseky nebo použít klip jako společnou referenci bez záměny produktů. Každé variantě připravit samostatný storyboard a připojit správnou realizaci. MRAK 2424 potvrzen majitelem jako přítomný v Zoo Praha. Bez změny produkce.
+
+## Work — finální implementační a akceptační plán
+Stav schválení: příprava ano, produkční nasazení odloženo do obnovení kreditů a samostatného potvrzení.
+### Kapitoly a textové stavy
+- BENDY 60: „Osvěžení v pohybu“ → „Jemná mlha v zeleni“ → „Nerezový tvar v reálném prostoru“. Tři odlišné scény: celek, detail, realizace Bystřice po ověření.
+- GATE: „Vstupte do jemné mlhy“ → „Osvěžení na cestě“. Celek brány a skutečný provoz.
+- MRAK 1414: „Oblak v zahradě“ → „Jemné osvěžení mezi rostlinami“. Použít potvrzené první tři klipy série až po identifikaci souborů.
+- MRAK 1413: „Mlha v lidském měřítku“ → „Osvěžení pro společný prostor“. V záběrech Zoo před velkým MRAK 2424 dle majitele; řez oddělit od větší varianty.
+- MRAK 2424: „Mlžný oblak nad prostorem“ → „Osvěžení na cestě za zážitky“. Zoo Praha; samostatná realizace i produktová kapitola.
+- LINEA: „Čistá linie v zeleni“ → „Jemná mlha v zahradě“.
+- AURA: „Mlha v lehkém kruhu“ → „Příjemnější chvíle venku“. Pouze po potvrzení konkrétního zdroje.
+### Implementační pořadí
+1. Checkout pracovní větve, zkontrolovat diff s aktuálním main; ověřit aktivní Base44 app ID, doménu a synchronizaci; neprovádět deploy.
+2. Inventář příloh s SHA-256 (deduplikace), časové intervaly, orientace, původ, práva, produkt slug/variant, reference ID a schvalovatel. Původní videa ponechat beze změn, odvozené kopie nahrát do schváleného privátního mediálního workflow.
+3. Vyrobit krátké smyčky a postery, ověřit ostrost, kompresi, zvuk vypnutý, žádný nepřiměřený ořez nebo deformace; 9:16 vedle textu, široké klipy přes celou šířku. Případný text ve zdroji řešit čistým originálem.
+4. Doplnit existující prototyp PdVideoStory o datově řízené kapitoly, střídání nadpisů při scrollu přes GSAP ScrollTrigger nebo existující motion systém (neduplikovat globální scroll engine), přirozené sticky 3–4 kroky, cleanup na změně trasy, zkrácené mobilní sekvence. Bez ověřeného média zobrazit původní produktový detail. Obsah v HTML; jediný H1.
+5. Napojit admin média a realizace podle skutečné databáze, nikoli podle domnělé entity. Zachovat stávající varianty a katalogové karty, CTA, SEO, poptávkový formulář. Při absenci přístupu neoznačovat synchronizaci jako hotovou.
+6. Testy: npm run build, lint, framework:check dle package.json; ověřit 320/375/430 a 1440 px, dotyk, klávesnici, reduced motion, data saver, pauzu, návrat ze stránky, pomalé připojení, poster při chybě videa, čitelnost textů a jeden H1. Porovnat LCP/CLS a přenos média proti stávajícímu detailu. Zkontrolovat produktové varianty a odkazy na reference, CTA a poptávky.
+7. Preview a lidská kontrola jednotlivých produktů, práv k médiím a MASTER; otevřený draft PR přepracovat na ready až po úspěšné kontrole. Merge a publikace až po výslovném potvrzení. Po publikaci ověřit skutečné URL na mlzidla.cz, zachovat předchozí checkpoint pro rollback.
+### Co je nyní hotovo / co zbývá
+Hotovo: návrh storyboardů a textů, izolovaný React prototyp, vývojová větev, draft PR #151. Zbývá: přesné mapování klipů, export webových videí, napojení adminu, implementace scrollového střídání, build, preview a schválení. Produkce beze změn.

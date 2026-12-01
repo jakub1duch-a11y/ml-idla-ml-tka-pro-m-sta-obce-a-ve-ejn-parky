@@ -7,8 +7,8 @@ Původní soubory z projektového archivu zůstávají beze změny. Webové kopi
 |---|---|
 | ZOO Praha | Tři části existujícího anonymizovaného videa; nový záběr z projektového archivu s výřezem bez osob. |
 | MŠ Šiškova | Video ze školní zahrady a původní webové video; majitelem potvrzená fotografie školky (výřez bez osoby vlevo); původní fotografie. |
-| Šiškova – podobná instalace, jiná lokalita | Stávající skutečné zahradní video a tři fotografie JPEG schválené pro inspiraci. Zahradní materiály nejsou označeny jako fotografie školy. |
-| MRAK 1414 | Tři fotografie soukromé zahrady potvrzené majitelem; zařazeny přímo do fotogalerie reference i galerie konkrétního výrobku. |
+| Šiškova – podobná instalace, jiná lokalita | Dvě skutečná zahradní videa (celkový pohled a detail mlhy) a tři fotografie JPEG schválené pro inspiraci. Zahradní materiály nejsou označeny jako fotografie školy. |
+| MRAK 1414 | Tři fotografie soukromé zahrady potvrzené majitelem; zařazeny přímo do fotogalerie reference i galerie konkrétního výrobku. Dvě videa stejného mlžítka jsou v úvodu reference. |
 | Jičín | Dva ověřené záběry historického náměstí. |
 | Nemojov BENDY | Pět záběrů z projektového archivu; fotografie dočasné instalace se zemním vrutem. |
 | BENDY + LINEA | Ověřený záběr obou mlžítek ze stejné zahrady; zachovány dřívější externí video odkazy. Doplňující samostatná galerie BENDY v Nemojově je označena jako jiná lokalita. |

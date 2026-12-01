@@ -115,7 +115,7 @@ export default function ReferenceDetail({ fixedId }) {
  {curatedScenes ? <ReferenceGalleryHero
    key={referenceId}
    scenes={curatedScenes}
-   title={place?.title || (isJicin ? 'Mlžítko BENDY na Valdštejnově náměstí v Jičíně' : project.name)}
+   title={place?.title || (isJicin ? 'Mlžítko BENDY na Valdštejnově náměstí v Jičíně' : isMrak1414 ? 'Rodinná soukromá zahrada – Mlžítko MRAK 1414' : project.name)}
    description={heroText}
    location={place?.location || project.location}
  /> : <CinematicReferenceHero
@@ -139,7 +139,7 @@ export default function ReferenceDetail({ fixedId }) {
    ['Zahradní realizace', 'Zahrady Ing. Jana Švejkovského'],
    ['Výroba mlžného systému', 'HolmTec s.r.o.'],
  ].map(([label, value]) => <div key={label} className="border border-slate-200 rounded-xl p-5 bg-white"><p className="font-mono text-[10px] uppercase tracking-widest text-slate-400">{label}</p><p className="mt-3 text-sm font-semibold text-slate-900 leading-relaxed">{value}</p></div>)}</div></section>}
- {(!curatedScenes && (isZoo || isMrak1414)) && <ReferenceMediaStory project={project} images={allImages} videos={videos} isZoo={isZoo} onOpenPhoto={(url) => { const index = allImages.indexOf(url); if (index >= 0) setLightbox(index); }} />}
+ {((!curatedScenes && isZoo) || isMrak1414) && <ReferenceMediaStory project={project} images={allImages} videos={videos} isZoo={isZoo} onOpenPhoto={(url) => { const index = allImages.indexOf(url); if (index >= 0) setLightbox(index); }} />}
  {isSchool && <section className="bg-[#061f2b] py-16 text-white lg:py-24" aria-labelledby="siskova-related-heading">
    <div className="mx-auto max-w-7xl px-6 lg:px-10 grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
      <div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-cyan-200 mb-3">Inspirace z jiné lokality</p>

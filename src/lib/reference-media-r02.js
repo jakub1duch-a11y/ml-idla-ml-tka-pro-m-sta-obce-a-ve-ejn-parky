@@ -21,10 +21,13 @@ export const MRAK_1414_PHOTOS = [
   photo('/media/reference-stills/r02/mrak-related-3.webp', 'Detail vodní mlhy u trysky'),
 ];
 
-export const SISKOVA_RELATED_MEDIA = [
-  clip('mrak-related-zahrada', 'Mlžítko MRAK v soukromé zahradě'),
+export const MRAK_1414_MEDIA = [
+  clip('mrak-1414-celek', 'MRAK 1414 v soukromé zahradě – celkový pohled'),
+  clip('mrak-related-zahrada', 'Detail jemné mlhy v zahradě'),
   ...MRAK_1414_PHOTOS,
 ];
+
+export const SISKOVA_RELATED_MEDIA = MRAK_1414_MEDIA;
 
 export const REFERENCE_MEDIA = {
   '6a42491409abbf575447aaeb': ZOO_REFERENCE_MEDIA,
@@ -34,6 +37,7 @@ export const REFERENCE_MEDIA = {
     clip('siskova-detail', 'Mlžení u herních prvků'),
     photo('/media/optimized/81c84ca33_Mrakmlzitko-skolnizahrada.webp', 'Mlžítko v prostoru školní zahrady'),
   ],
+  '6a72947ef1579cba611a2f6b': MRAK_1414_MEDIA,
   '6a480c0da87022c6c9559115': [
     photo('/media/optimized/ad39c3ee1_mlzitkoprodomovsenioru.webp', 'AURA u fasády domova'),
     photo('/media/optimized/3ffb5387e_mlzitkoprodomovsenioru-2.webp', 'Detail mlžítka a výsadby'),

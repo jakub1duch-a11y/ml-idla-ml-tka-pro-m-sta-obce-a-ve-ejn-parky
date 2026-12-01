@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
-import { REFERENCE_MEDIA, ZOO_REFERENCE_MEDIA, SISKOVA_RELATED_MEDIA, BENDY_RELATED_MEDIA, MRAK_1414_PHOTOS, nextPlayableScene } from '../src/lib/reference-media-r02.js';
+import { REFERENCE_MEDIA, ZOO_REFERENCE_MEDIA, SISKOVA_RELATED_MEDIA, BENDY_RELATED_MEDIA, MRAK_1414_PHOTOS, MRAK_1414_MEDIA, nextPlayableScene } from '../src/lib/reference-media-r02.js';
 
 test('local curated video and poster files exist, with unique meaningful titles and bounded size', () => {
   for (const scenes of [...Object.values(REFERENCE_MEDIA), SISKOVA_RELATED_MEDIA]) {
@@ -24,12 +24,13 @@ test('each curated reference matches its own project, not a different garden or 
   assert.equal(ZOO_REFERENCE_MEDIA.length, 4);
   assert.equal(REFERENCE_MEDIA['6a480e05664f948152611f5f'].filter(x => x.src).length, 2);
   assert.ok(REFERENCE_MEDIA['6a480e05664f948152611f5f'].some(x => x.poster.endsWith('/siskova-confirmed.webp') && !x.src));
-  assert.equal(SISKOVA_RELATED_MEDIA.length, 4);
+  assert.equal(SISKOVA_RELATED_MEDIA.length, 5);
+  assert.equal(REFERENCE_MEDIA["6a72947ef1579cba611a2f6b"], MRAK_1414_MEDIA);
   assert.equal(MRAK_1414_PHOTOS.length, 3);
   assert.ok(MRAK_1414_PHOTOS.every(x => !x.src && SISKOVA_RELATED_MEDIA.includes(x)));
   assert.equal(BENDY_RELATED_MEDIA.length, 5);
   assert.ok(BENDY_RELATED_MEDIA.every(x => x.src.includes("/nemojov-")));
-  assert.equal(SISKOVA_RELATED_MEDIA.filter(x => x.src).length, 1);
+  assert.equal(SISKOVA_RELATED_MEDIA.filter(x => x.src).length, 2);
   assert.equal(REFERENCE_MEDIA['6a480c0da87022c6c9559115'].some(x => x.src), false);
   assert.ok(REFERENCE_MEDIA['6a71d1ff57598752eed27bfb'].every(x => x.src.includes('/jicin-')));
   assert.ok(REFERENCE_MEDIA['6ac7164f1b394c252d836779'].some(x => x.poster.endsWith('/nemojov-zemni-vrut.webp') && !x.src));

@@ -95,3 +95,19 @@ test('Zoo kids video follows the hero on both reference and editorial pages', ()
   assert.match(section, /controls muted playsInline preload="none"/);
   assert.doesNotMatch(section, /\bautoPlay\b/);
 });
+
+test('School detail has a standalone, manually playable video section immediately after hero', () => {
+  const reference = readFileSync('src/pages/ReferenceDetail.jsx', 'utf8');
+  const section = readFileSync('src/components/reference/SiskovaVideoSection.jsx', 'utf8');
+  const schoolVideos = REFERENCE_MEDIA['6a480e05664f948152611f5f'].filter(scene => scene.src);
+  assert.deepEqual(schoolVideos.map(s => s.src.split('/').at(-1)), ['siskova-zahrada.mp4', 'siskova-detail.mp4']);
+  assert.match(reference, /isSchool \? 'siskova-v-provozu'/);
+  assert.match(reference, /\{isSchool && <SiskovaVideoSection \/>\}/);
+  assert.ok(reference.indexOf('{isSchool && <SiskovaVideoSection />}') > reference.indexOf('{curatedScenes ? <ReferenceGalleryHero'));
+  assert.ok(reference.indexOf('{isSchool && <SiskovaVideoSection />}') < reference.indexOf('id="reference-story"'));
+  assert.match(section, /REFERENCE_MEDIA\['6a480e05664f948152611f5f'\]\.filter\(scene => scene\.src\)/);
+  assert.match(section, /controls muted playsInline preload="none"/);
+  assert.match(section, /aria-label=\{scene.title\}/);
+  assert.doesNotMatch(section, /\bautoPlay\b/);
+  assert.doesNotMatch(section, /SISKOVA_RELATED_MEDIA/);
+});

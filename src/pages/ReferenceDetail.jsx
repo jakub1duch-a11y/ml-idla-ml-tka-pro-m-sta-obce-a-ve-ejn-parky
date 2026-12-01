@@ -9,6 +9,9 @@ import SiteButton from '@/components/ui/SiteButton';
 import GalleryLightbox from '@/components/GalleryLightbox';
 import CinematicReferenceHero from '@/components/CinematicReferenceHero';
 import ReferenceMediaStory from '@/components/premium/ReferenceMediaStory';
+import ReferenceGalleryHero from '@/components/reference/ReferenceGalleryHero';
+import ReferenceVideoGallery from '@/components/reference/ReferenceVideoGallery';
+import { REFERENCE_MEDIA, SISKOVA_RELATED_MEDIA, BENDY_RELATED_MEDIA, MRAK_1414_PHOTOS } from '@/lib/reference-media-r02';
 import PolnaMrkevStory, { POLNA_REPORT_VIDEO } from '@/components/premium/PolnaMrkevStory';
 
 const CATEGORY_LABELS = { mestsky: 'Městský prostor', event: 'Event', soukromy: 'Soukromý', prumyslovy: 'Průmyslový' };
@@ -34,13 +37,13 @@ function getShortHeroText(project, isZoo) {
   return firstSentence.length > 190 ? `${firstSentence.slice(0, 187).trim()}…` : firstSentence;
 }
 
-function VideoSlider({ videos }) {
+function VideoSlider({ videos, poster }) {
   const [active, setActive] = useState(0);
   if (!videos.length) return null;
   const activeVideo = videos[active];
   const youtubeId = getYouTubeId(activeVideo);
   const drivePreview = getDrivePreviewUrl(activeVideo);
-  return <section className="bg-[#061f2b] py-16 lg:py-24 text-white"><div className="max-w-7xl mx-auto px-6 lg:px-10"><div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9"><div><p className="font-mono text-[11px] tracking-[.18em] uppercase text-cyan mb-3">Video / v provozu</p><h2 className="font-heading text-3xl lg:text-5xl">Podívejte se na mlžítka přímo v realizaci.</h2></div><p className="max-w-lg text-white/60 leading-relaxed">Skutečný provoz nejlépe ukazuje jemnost mlhy, měřítko instalace a způsob, jakým se řešení začlení do prostoru.</p></div><div className="overflow-hidden rounded-2xl border border-white/10 bg-black">{youtubeId ? <iframe key={activeVideo} src={`https://www.youtube.com/embed/${youtubeId}`} title={`Video realizace ${active + 1}`} className="aspect-video w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /> : drivePreview ? <iframe key={activeVideo} src={drivePreview} title={`Video realizace ${active + 1}`} className="aspect-video w-full" allow="autoplay; fullscreen" allowFullScreen /> : <video key={activeVideo} src={activeVideo} controls playsInline className="w-full max-h-[72vh] object-contain" />}</div>{videos.length > 1 && <div className="mt-5 flex gap-3 overflow-x-auto pb-2">{videos.map((v, i) => <button key={v} onClick={() => setActive(i)} className={`shrink-0 px-5 py-3 border text-sm ${active === i ? 'bg-white text-slate-950 border-white' : 'border-white/20 text-white/70'}`}><PlayCircle size={15} className="inline mr-2" />Ukázka {i + 1}</button>)}</div>}</div></section>;
+  return <section className="bg-[#061f2b] py-16 lg:py-24 text-white"><div className="max-w-7xl mx-auto px-6 lg:px-10"><div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9"><div><p className="font-mono text-[11px] tracking-[.18em] uppercase text-cyan mb-3">Video / v provozu</p><h2 className="font-heading text-3xl lg:text-5xl">Podívejte se na mlžítka přímo v realizaci.</h2></div><p className="max-w-lg text-white/60 leading-relaxed">Skutečný provoz nejlépe ukazuje jemnost mlhy, měřítko instalace a způsob, jakým se řešení začlení do prostoru.</p></div><div className="overflow-hidden rounded-2xl border border-white/10 bg-black">{youtubeId ? <iframe key={activeVideo} src={`https://www.youtube.com/embed/${youtubeId}`} title={`Video realizace ${active + 1}`} className="aspect-video w-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /> : drivePreview ? <iframe key={activeVideo} src={drivePreview} title={`Video realizace ${active + 1}`} className="aspect-video w-full" allow="autoplay; fullscreen" allowFullScreen /> : <video key={activeVideo} src={activeVideo} poster={poster} controls preload="none" playsInline className="w-full max-h-[72vh] object-contain" />}</div>{videos.length > 1 && <div className="mt-5 flex gap-3 overflow-x-auto pb-2">{videos.map((v, i) => <button key={v} onClick={() => setActive(i)} className={`shrink-0 px-5 py-3 border text-sm ${active === i ? 'bg-white text-slate-950 border-white' : 'border-white/20 text-white/70'}`}><PlayCircle size={15} className="inline mr-2" />Ukázka {i + 1}</button>)}</div>}</div></section>;
 }
 
 export default function ReferenceDetail({ fixedId }) {
@@ -59,6 +62,7 @@ export default function ReferenceDetail({ fixedId }) {
   };setSEO({ ...seo, canonicalPath: canonicalById[referenceId] || seo.canonicalPath });} else setNotFound(true);}).catch(() => setNotFound(true)).finally(() => setLoading(false));}, [referenceId]);
   if (loading) return <div className="min-h-screen flex items-center justify-center"><Loader className="animate-spin" /></div>;
   if (notFound || !project) return <div className="min-h-screen flex items-center justify-center"><Link to="/reference">← Zpět na reference</Link></div>;
+  const curatedScenes = REFERENCE_MEDIA[referenceId];
   const isZoo = referenceId === ZOO_ID;
   const isJicin = referenceId === JICIN_ID;
   const isPolna = referenceId === POLNA_ID;
@@ -68,46 +72,95 @@ export default function ReferenceDetail({ fixedId }) {
   const allImages = isJicin
     ? [project.image_url].filter(Boolean)
     : [...new Set([project.image_url, ...(project.gallery_urls || [])].filter(Boolean).filter((u) => !isVideoFile(u)))];
-  const contentImage = allImages[1] || allImages[0];
-  const heroText = getShortHeroText(project, isZoo);
+  const isSchool = referenceId === '6a480e05664f948152611f5f';
+  const isPalata = referenceId === '6a480c0da87022c6c9559115';
+  const place = isSchool ? {
+    title: 'Mlžítko MRAK v zahradě MŠ Šiškova',
+    location: 'Praha 8 · Kobylisy',
+    text: 'Nerezové mlžítko MRAK doplňuje zahradu mateřské školy. Záběr z místa ukazuje, kam se jemná mlha šíří mezi zelení a herními prvky.',
+    detail: 'Mlžítko stojí v zeleni u herních prvků. Na videu je vidět tvar nerezového rámu i to, jak se mlha rozptyluje nad trávníkem.',
+    clips: ['/media/optimized/da5bb1cbb_mlzitko-mrak-oblak.webm'],
+  } : isPalata ? {
+    title: 'Mlžítko AURA v domově Palata',
+    location: 'Praha 5 · Smíchov',
+    text: 'Mlžítko AURA je upevněné na fasádě technické budovy. Trysky směřují do záhonu a přilehlá cesta zůstává volná pro klienty domova pro zrakově postižené.',
+    detail: 'Kruhová část mlžítka přesahuje nad výsadbu podél fasády. Na fotografiích je vidět její odstup od zdi i orientace trysek vůči cestě.',
+    clips: [],
+  } : null;
+  const palataDetail = '/media/optimized/3ffb5387e_mlzitkoprodomovsenioru-2.webp';
+  if (isPalata && !allImages.includes(palataDetail)) allImages.push(palataDetail);
+  if (isMrak1414) {
+    // Put the owner-confirmed garden photos immediately after the existing cover.
+    const additions = MRAK_1414_PHOTOS.map(scene => scene.poster).filter(url => !allImages.includes(url));
+    allImages.splice(1, 0, ...additions);
+  }
+  const selectedPosters = curatedScenes?.map(scene => scene.poster) || [];
+  for (const poster of selectedPosters) if (!allImages.includes(poster)) allImages.push(poster);
+  const contentImage = curatedScenes?.[0]?.poster || allImages[1] || allImages[0];
+  const heroText = place?.text || getShortHeroText(project, isZoo);
   const videos = isJicin
     ? JICIN_VIDEOS
     : isPolna
       ? [POLNA_REPORT_VIDEO]
-      : [project.video_url, ...(project.gallery_urls || []).filter(isVideoFile)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
+      : [...(place?.clips || []), project.video_url, ...(project.gallery_urls || []).filter(isVideoFile)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
   const zooCopy = 'Pro Zoologickou zahradu hl. m. Prahy jsme realizovali šest nerezových mlžících soch jako funkční prvek pro ochlazení návštěvníků během horkých letních dnů. Biomorfní tvary inspirované větvením korálů vznikly jako součást širšího architektonického a krajinářského řešení. Systém byl navržen s důrazem na intenzivní veřejný provoz, odolnost, automatizaci a přirozené začlenění do prostředí areálu.';
   const stats = [
     { label: 'Rok realizace', value: project.year },
-    { label: 'Lokalita', value: isZoo ? 'ZOO Praha · Troja' : isPolna ? 'Husovo náměstí · Polná' : project.location },
+    { label: 'Lokalita', value: place?.location || (isZoo ? 'ZOO Praha · Troja' : isPolna ? 'Husovo náměstí · Polná' : project.location) },
     { label: 'Kategorie', value: CATEGORY_LABELS[project.category] || project.category },
     { label: 'Klient', value: project.client },
   ].filter((item) => item.value);
   const isTechnicalVisual = Boolean(project.concept_image_url && project.image_url === project.concept_image_url);
   return <div className="reference-detail-page min-h-screen bg-white">
- <CinematicReferenceHero
+ {curatedScenes ? <ReferenceGalleryHero
+   key={referenceId}
+   scenes={curatedScenes}
+   title={place?.title || (isJicin ? 'Mlžítko BENDY na Valdštejnově náměstí v Jičíně' : isMrak1414 ? 'Rodinná soukromá zahrada – Mlžítko MRAK 1414' : project.name)}
+   description={heroText}
+   location={place?.location || project.location}
+ /> : <CinematicReferenceHero
    project={project}
-   videos={videos}
+   videos={place || isJicin ? [] : videos}
    description={heroText}
    isTechnicalVisual={isTechnicalVisual}
-   title={isJicin ? 'Mlžítko BENDY na Valdštejnově náměstí v Jičíně' : isMrak1414 ? 'Rodinná soukromá zahrada – Mlžítko MRAK 1414' : undefined}
+   title={place?.title || (isJicin ? 'Mlžítko BENDY na Valdštejnově náměstí v Jičíně' : isMrak1414 ? 'Rodinná soukromá zahrada – Mlžítko MRAK 1414' : undefined)}
    badge={isJicin ? 'Městské mlžítko BENDY' : isMrak1414 ? 'Mlžítko MRAK 1414' : undefined}
- />
+ />}
  <section className="border-b border-slate-200 bg-white"><div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-2 lg:grid-cols-4">{stats.map(({ label, value }) => <div key={label} className="py-7 lg:py-9 border-r border-slate-200 last:border-r-0 px-4 first:pl-0"><p className="font-mono text-[10px] tracking-widest uppercase text-slate-400">{label}</p><p className="mt-2 font-heading text-lg text-slate-950">{value}</p></div>)}</div></section>
- <section id="reference-story" className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-24"><div className="grid lg:grid-cols-[1fr_.9fr] gap-12 lg:gap-20 items-start"><div><p className="font-mono text-[11px] tracking-[.18em] uppercase text-teal-700 mb-4">O projektu</p><h2 className="font-heading text-3xl lg:text-5xl text-slate-950 mb-7">{isZoo ? 'Ochlazení, které musí fungovat v reálném veřejném provozu.' : isJicin ? 'Nerezové mlžítko BENDY pro historické náměstí v Jičíně.' : 'Řešení navržené pro konkrétní místo.'}</h2><p className="text-lg leading-relaxed text-slate-600">{isZoo ? zooCopy : isJicin ? 'Na Valdštejnově náměstí v Jičíně je instalováno nerezové mlžítko BENDY. Zakřivený tvar doplňuje historické prostředí a jemná vodní mlha přináší osvěžení v horkých dnech. Na stránce představujeme městskou realizaci, fotografii z náměstí a video mlžítka v provozu. Zahradní instalace BENDY jsou vedené jako samostatné reference.' : project.description}</p><div className="mt-9 grid sm:grid-cols-3 gap-3">{[
+ <section id="reference-story" className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-24"><div className="grid lg:grid-cols-[1fr_.9fr] gap-12 lg:gap-20 items-start"><div><p className="font-mono text-[11px] tracking-[.18em] uppercase text-teal-700 mb-4">O projektu</p><h2 className="font-heading text-3xl lg:text-5xl text-slate-950 mb-7">{isZoo ? 'Ochlazení, které musí fungovat v reálném veřejném provozu.' : isJicin ? 'Nerezové mlžítko BENDY pro historické náměstí v Jičíně.' : place?.title || 'Řešení navržené pro konkrétní místo.'}</h2><p className="text-lg leading-relaxed text-slate-600">{isZoo ? zooCopy : isJicin ? 'Na Valdštejnově náměstí v Jičíně je instalováno nerezové mlžítko BENDY. Zakřivený tvar doplňuje historické prostředí a jemná vodní mlha přináší osvěžení v horkých dnech. Na stránce představujeme městskou realizaci, fotografii z náměstí a video mlžítka v provozu. Zahradní instalace BENDY jsou vedené jako samostatné reference.' : place?.detail || project.description}</p><div className="mt-9 grid sm:grid-cols-3 gap-3">{[
   { Icon: ShieldCheck, title: 'Odolnost', description: project.category === 'soukromy' ? 'Nerezové provedení pro dlouhou životnost' : 'Nerezové provedení pro každodenní provoz' },
   { Icon: Droplets, title: 'Komfort', description: 'Jemná vodní mlha pro příjemnější mikroklima' },
   { Icon: Wrench, title: 'Provoz', description: 'Řešení navržené s ohledem na údržbu a servis' },
 ].map(({ Icon, title, description }) => <div key={title} className="border border-slate-200 p-5"><Icon size={20} className="text-teal-700" /><h3 className="mt-4 font-semibold">{title}</h3><p className="mt-2 text-sm text-slate-500 leading-relaxed">{description}</p></div>)}</div></div>{contentImage && <button onClick={() => setLightbox(Math.max(0, allImages.indexOf(contentImage)))} className="group relative overflow-hidden rounded-2xl aspect-[4/5] bg-slate-100"><img src={contentImage} alt={isZoo ? 'Mlžítka v ZOO Praha' : isJicin ? 'Nerezové mlžítko BENDY na Valdštejnově náměstí v Jičíně' : `${project.name} – fotografie realizace`} className="w-full h-full object-cover transition duration-700 group-hover:scale-105" /><span className="absolute bottom-4 right-4 bg-white/90 p-3 rounded-full"><ZoomIn size={18} /></span></button>}</div></section>
- <section className="bg-slate-50 border-y border-slate-200"><div className="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-20 grid lg:grid-cols-2 gap-12"><div><p className="font-mono text-[11px] tracking-[.18em] uppercase text-teal-700 mb-3">{isZoo ? 'Veřejný prostor' : isJicin ? 'Jičín · skutečná realizace' : 'Návrh a realizace'}</p><h2 className="font-heading text-3xl lg:text-4xl">{isZoo ? 'Reference, která prověřuje řešení každý den.' : isJicin ? 'BENDY jako nenápadný ochlazovací prvek historického náměstí.' : 'Od návrhu k funkčnímu ochlazení prostoru.'}</h2></div><p className="text-lg leading-relaxed text-slate-600">{isZoo ? 'Zoologická zahrada je prostředí s vysokou návštěvností, dětmi, rodinami a dlouhými pěšími trasami. Právě zde je důležitá kombinace spolehlivosti, bezpečného provozu, snadné údržby a skutečného komfortu pro návštěvníka.' : isJicin ? 'Prohlédněte si náhled projektu, fotografie a videa mlžítka BENDY na Valdštejnově náměstí v Jičíně.' : `Každou realizaci řešíme podle charakteru místa, očekávaného provozu a způsobu instalace. U projektu ${project.name} jsme spojili čisté nerezové provedení s funkčním rozmístěním mlžicích prvků tak, aby výsledné řešení přirozeně zapadlo do prostoru a bylo dlouhodobě snadno provozovatelné.`}</p></div></section>
+ {!place && <section className="bg-slate-50 border-y border-slate-200"><div className="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-20 grid lg:grid-cols-2 gap-12"><div><p className="font-mono text-[11px] tracking-[.18em] uppercase text-teal-700 mb-3">{isZoo ? 'Veřejný prostor' : isJicin ? 'Jičín · skutečná realizace' : 'Návrh a realizace'}</p><h2 className="font-heading text-3xl lg:text-4xl">{isZoo ? 'Reference, která prověřuje řešení každý den.' : isJicin ? 'BENDY jako nenápadný ochlazovací prvek historického náměstí.' : 'Od návrhu k funkčnímu ochlazení prostoru.'}</h2></div><p className="text-lg leading-relaxed text-slate-600">{isZoo ? 'Zoologická zahrada je prostředí s vysokou návštěvností, dětmi, rodinami a dlouhými pěšími trasami. Právě zde je důležitá kombinace spolehlivosti, bezpečného provozu, snadné údržby a skutečného komfortu pro návštěvníka.' : isJicin ? 'Prohlédněte si náhled projektu, fotografie a videa mlžítka BENDY na Valdštejnově náměstí v Jičíně.' : `Každou realizaci řešíme podle charakteru místa, očekávaného provozu a způsobu instalace. U projektu ${project.name} jsme spojili čisté nerezové provedení s funkčním rozmístěním mlžicích prvků tak, aby výsledné řešení přirozeně zapadlo do prostoru a bylo dlouhodobě snadno provozovatelné.`}</p></div></section>}
  {isZoo && <section className="max-w-7xl mx-auto px-6 lg:px-10 py-14 lg:py-20" data-analytics-section="zoo-project-team"><p className="font-mono text-[11px] tracking-[.18em] uppercase text-teal-700 mb-3">Projektový tým</p><h2 className="font-heading text-3xl lg:text-4xl text-slate-950 mb-8">Spolupráce designu, projekce, krajiny a výroby.</h2><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">{[
    ['Koncept a design', 'SKULL studio · Matěj Hájek, Pavel Krajčík'],
    ['Projektová dokumentace', 'Atelier Apris'],
    ['Zahradní realizace', 'Zahrady Ing. Jana Švejkovského'],
    ['Výroba mlžného systému', 'HolmTec s.r.o.'],
  ].map(([label, value]) => <div key={label} className="border border-slate-200 rounded-xl p-5 bg-white"><p className="font-mono text-[10px] uppercase tracking-widest text-slate-400">{label}</p><p className="mt-3 text-sm font-semibold text-slate-900 leading-relaxed">{value}</p></div>)}</div></section>}
- {(isZoo || isJicin || isMrak1414) && <ReferenceMediaStory project={project} images={allImages} videos={videos} isZoo={isZoo} onOpenPhoto={(url) => { const index = allImages.indexOf(url); if (index >= 0) setLightbox(index); }} />}
+ {((!curatedScenes && isZoo) || isMrak1414) && <ReferenceMediaStory project={project} images={allImages} videos={videos} isZoo={isZoo} onOpenPhoto={(url) => { const index = allImages.indexOf(url); if (index >= 0) setLightbox(index); }} />}
+ {isSchool && <section className="bg-[#061f2b] py-16 text-white lg:py-24" aria-labelledby="siskova-related-heading">
+   <div className="mx-auto max-w-7xl px-6 lg:px-10 grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+     <div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-cyan-200 mb-3">Inspirace z jiné lokality</p>
+       <h2 id="siskova-related-heading" className="font-heading text-3xl lg:text-5xl">Podobné realizace MRAK</h2>
+       <p className="mt-5 max-w-lg text-white/75 leading-relaxed">Záběry z jiné zahradní instalace ukazují tvar mlžítka a jemnou vodní mlhu v zeleni. Nejde o záběry z MŠ Šiškova.</p>
+     </div>
+     <ReferenceVideoGallery scenes={SISKOVA_RELATED_MEDIA} label="Podobná realizace MRAK v jiné zahradě" />
+   </div>
+ </section>}
+ {referenceId === '6a9fdf2f153be3ee13d70207' && <section className="bg-[#061f2b] py-16 text-white lg:py-24" aria-labelledby="bendy-related-heading">
+   <div className="mx-auto max-w-7xl px-6 lg:px-10 grid items-start gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+     <div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-cyan-200 mb-3">Inspirace z jiné lokality</p>
+       <h2 id="bendy-related-heading" className="font-heading text-3xl lg:text-5xl">BENDY v zahradě v Nemojově</h2>
+       <p className="mt-5 max-w-lg text-white/75 leading-relaxed">Další ukázky mlžítka BENDY v samostatné zahradní realizaci, za denního světla i večer.</p>
+       <Link to="/reference/bendy-nemojov" className="mt-6 inline-flex min-h-11 items-center gap-2 underline underline-offset-4">Celá realizace Nemojov <ArrowRight size={16} aria-hidden="true"/></Link>
+     </div>
+     <ReferenceVideoGallery scenes={BENDY_RELATED_MEDIA} label="Další ukázky BENDY v Nemojově" />
+   </div>
+ </section>}
  {isPolna && <PolnaMrkevStory project={project} />}
- <VideoSlider videos={videos.filter((v) => !/\.(mp4|webm|mov|ogg)(\?|$)/i.test(v))} />
+ {(!curatedScenes || referenceId === '6a9fdf2f153be3ee13d70207') && <VideoSlider key={referenceId} poster={project.image_url} videos={place || isJicin ? videos : videos.filter((v) => !/\.(mp4|webm|mov|ogg)(\?|$)/i.test(v))} />}
  {referenceId === POLNA_ID && (project.gallery_urls || []).some(isPekloGateProposal) && (
    <section id="polna-peklo-gate" aria-labelledby="polna-peklo-gate-title" className="border-y border-[#CEE4EC] bg-[#F2F9FC]">
      <div className="mx-auto grid max-w-7xl items-center gap-7 px-5 py-12 sm:px-8 lg:grid-cols-[minmax(0,.78fr)_minmax(0,1.22fr)] lg:gap-10 lg:px-10 lg:py-20">

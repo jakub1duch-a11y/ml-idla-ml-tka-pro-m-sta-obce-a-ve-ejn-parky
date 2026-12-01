@@ -51,7 +51,7 @@ jobs:
         run: node --test tests/mlzCanvaAutofillRegistry.test.mjs tests/canvaOfferSafety.test.mjs tests/crmPipedriveHubSpotReview.test.mjs
 
       - name: Validate cinematic hero video sequencing
-        run: node --test tests/heroVideoSequence.test.mjs
+        run: node --test tests/heroVideoSequence.test.mjs tests/referenceMediaR02.test.mjs
 
       - name: Validate motion typography and semantic Czech headline
         run: node --test tests/heroMotionTypography.test.mjs

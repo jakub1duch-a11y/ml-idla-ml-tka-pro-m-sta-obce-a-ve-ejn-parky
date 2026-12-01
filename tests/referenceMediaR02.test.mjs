@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, statSync, readFileSync } from 'node:fs';
 import { REFERENCE_ROUTE_PAGES } from '../src/lib/reference-route-meta.js';
 import { REFERENCE_MEDIA, ZOO_REFERENCE_MEDIA, SISKOVA_RELATED_MEDIA, BENDY_RELATED_MEDIA, MRAK_1414_PHOTOS, MRAK_1414_MEDIA, nextPlayableScene } from '../src/lib/reference-media-r02.js';
 
@@ -56,4 +56,20 @@ test('static reference snapshots have unique direct paths and real local poster 
   }
   assert.ok(routes.includes('/reference/mlzitko-mrak-materska-skola-siskova'));
   assert.ok(routes.includes('/reference/6a480e05664f948152611f5f'));
+});
+
+test('reference hero uses full-bleed verified media with reduced-motion and manual playback controls', () => {
+  const component = readFileSync('src/components/reference/ReferenceGalleryHero.jsx', 'utf8');
+  assert.match(component, /data-reference-background-hero/);
+  assert.match(component, /<video key=\{scene\.src\}/);
+  assert.match(component, /muted playsInline/);
+  assert.match(component, /absolute inset-0 h-full w-full object-cover/);
+  assert.match(component, /prefers-reduced-motion: reduce/);
+  assert.match(component, /navigator\.connection\?\.saveData/);
+  assert.match(component, /IntersectionObserver/);
+  assert.match(component, /visibilitychange/);
+  assert.match(component, /aria-pressed=\{active === index\}/);
+  assert.match(component, /scene\?\.poster/);
+  assert.match(component, /nextPlayableScene\(scenes, active\)/);
+  assert.ok(Object.values(REFERENCE_MEDIA).every(scenes => scenes[0].poster));
 });

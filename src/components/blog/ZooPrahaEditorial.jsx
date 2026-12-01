@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { useInView, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import BlogArticleEngagement from '@/components/blog/BlogArticleEngagement';
@@ -72,23 +72,35 @@ function ZooVideo({ poster, photos = [] }) {
   </div>;
 }
 
+const frames = [
+  { src: '/media/reference-stills/zoo-areal.webp', label: 'Mlžné sochy podél návštěvnické cesty' },
+  { src: '/media/reference-stills/zoo-socha.webp', label: 'Tvar nerezové sochy mezi stromy' },
+  { src: '/media/reference-stills/zoo-mlha.webp', label: 'Detail mlžení v areálu' },
+];
+
 export default function ZooPrahaEditorial({ post }) {
-  const reducedMotion = useReducedMotion();
+  const [active, setActive] = useState(0);
   return <article className="min-h-screen bg-white">
-    <section className="relative isolate min-h-[760px] overflow-hidden bg-[#051f2b] text-white">
-      <img src={post.image_url} alt={post.image_alt || 'Mlžné sochy v areálu ZOO Praha'} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#041b27]/95 via-[#041b27]/65 to-[#041b27]/15" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#041b27]/95 via-transparent to-[#041b27]/30" />
-      <div className="relative mx-auto flex min-h-[760px] max-w-7xl flex-col justify-between px-5 pb-14 pt-28 sm:px-8 lg:px-10 lg:pb-20">
-        <Link to="/blog" className="inline-flex w-fit min-h-11 items-center gap-3 text-sm text-white/85 hover:text-white"><ArrowLeft size={17} /> Zpět na magazín</Link>
-        <motion.header initial={reducedMotion ? false : {opacity:0,y:35}} animate={{opacity:1,y:0}} transition={{duration:.75}} className="max-w-5xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[.24em] text-cyan-200">MLŽIDLA® / REDAKČNÍ PŘÍBĚH / ZOO PRAHA</p>
-          <h1 className="mt-6 max-w-4xl font-heading text-4xl leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">{post.title}</h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-white/80">{post.perex}</p>
-          <div className="mt-9 flex flex-wrap gap-5 text-xs font-medium uppercase tracking-[.1em] text-white/75">
-            <span>Redakční návrh: Jakub Duch</span><span>ZOO Praha · 2024</span><span>MLŽIDLA.cz / HolmTec</span>
-          </div>
-        </motion.header>
+    <section className="bg-[#051f2b] text-white">
+      <div className="mx-auto max-w-7xl px-5 pb-10 pt-24 sm:px-8 lg:px-10 lg:pt-28">
+        <Link to="/reference" className="inline-flex min-h-11 items-center gap-2 text-sm text-white/85 hover:text-white"><ArrowLeft size={16}/> Všechny realizace</Link>
+        <div className="mt-4 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          <header>
+            <p className="text-sm text-cyan-200">Zoo Praha · Troja</p>
+            <h1 className="mt-4 font-heading text-4xl leading-tight sm:text-5xl">{post.title}</h1>
+            <p className="mt-5 max-w-xl leading-7 text-white/80">{post.perex}</p>
+            <a href="#zoo-videa" className="mt-5 inline-flex min-h-11 items-center gap-2 underline underline-offset-4">Videa z realizace <ArrowRight size={16}/></a>
+          </header>
+          <figure className="min-w-0">
+            <img className="h-[min(52svh,32rem)] w-full rounded-xl bg-[#0b303d] object-contain" src={frames[active].src} alt={frames[active].label} fetchPriority="high"/>
+            <figcaption className="mt-3 text-sm" aria-live="polite">{active + 1} / {frames.length} · {frames[active].label}</figcaption>
+            <div className="mt-3 flex gap-2">
+              {frames.map((frame, i) => <button key={frame.src} type="button" onClick={() => setActive(i)} aria-label={frame.label} aria-pressed={i === active} className={`overflow-hidden rounded-md border-2 ${i === active ? 'border-cyan-200' : 'border-transparent'}`}>
+                <img src={frame.src} alt="" className="h-12 w-20 object-cover"/>
+              </button>)}
+            </div>
+          </figure>
+        </div>
       </div>
     </section>
     <div className="border-b border-slate-200 bg-[#f5f8f8]">
@@ -98,7 +110,7 @@ export default function ZooPrahaEditorial({ post }) {
         <div><p className="text-[10px] uppercase tracking-widest text-slate-500">Umístění</p><p className="mt-2 inline-flex items-center gap-1.5 text-base font-semibold text-[#0a3141]"><MapPin size={16} /> {PLACE}</p></div>
       </div>
     </div>
-    <section className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_.75fr] lg:gap-16 lg:px-10 lg:py-24">
+    <section id="zoo-videa" className="scroll-mt-24 mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_.75fr] lg:gap-16 lg:px-10 lg:py-24">
       <div>
         <p className="text-xs font-semibold uppercase tracking-[.2em] text-teal-700">Funkce, která má vlastní tvář</p>
         <h2 className="mt-5 max-w-2xl font-heading text-3xl leading-tight text-[#0c3040] sm:text-5xl">Když se voda stane součástí prostoru.</h2>

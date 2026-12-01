@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
+import { REFERENCE_ROUTE_PAGES } from '../src/lib/reference-route-meta.js';
 import { REFERENCE_MEDIA, ZOO_REFERENCE_MEDIA, SISKOVA_RELATED_MEDIA, BENDY_RELATED_MEDIA, MRAK_1414_PHOTOS, MRAK_1414_MEDIA, nextPlayableScene } from '../src/lib/reference-media-r02.js';
 
 test('local curated video and poster files exist, with unique meaningful titles and bounded size', () => {
@@ -42,4 +43,17 @@ test('playback advances only through later playable clips and stops at the last 
   assert.equal(nextPlayableScene(scenes, 0), 2);
   assert.equal(nextPlayableScene(scenes, 2), null);
   assert.equal(nextPlayableScene([{poster:'photo'}], 0), null);
+});
+
+
+test('static reference snapshots have unique direct paths and real local poster assets', () => {
+  assert.equal(REFERENCE_ROUTE_PAGES.length, 7);
+  const routes = REFERENCE_ROUTE_PAGES.flatMap(page => [page.canonicalPath, ...(page.aliasPaths || [])]);
+  assert.equal(new Set(routes).size, routes.length);
+  for (const page of REFERENCE_ROUTE_PAGES) {
+    assert.ok(existsSync('public' + page.image), page.image);
+    assert.ok(page.title && page.description);
+  }
+  assert.ok(routes.includes('/reference/mlzitko-mrak-materska-skola-siskova'));
+  assert.ok(routes.includes('/reference/6a480e05664f948152611f5f'));
 });

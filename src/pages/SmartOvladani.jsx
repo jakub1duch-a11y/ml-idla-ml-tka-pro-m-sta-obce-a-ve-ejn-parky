@@ -30,9 +30,9 @@ export default function SmartOvladani() {
 
   useEffect(() => {
     setSEO({
-      title: 'Automatizace MLŽIDLA® — chytré řízení městského ochlazování | mlzidla.cz',
-      description: 'Automatizace MLŽIDLA® propojuje designová mlžítka, chytré ventily, senzory, provozní scénáře a data. Řízené ochlazování pro města, parky, náměstí a sportoviště.',
-      keywords: 'smart cooling, chytré městské ochlazování, smart city mlžítka, automatizace mlžení, chytré senzory mlžítka, řízení mlžného systému, PEVEKO ventil',
+      title: 'Intervalové mlžení a automatizace SUPLA | MLŽIDLA.cz',
+      description: 'Automatizace mlžítek pomocí časových intervalů a pauz. Volitelné čidlo teploty, chytrý ventil a vzdálené řízení SUPLA podle konfigurace systému.',
+      keywords: 'intervalové mlžení, automatizace mlžítek, cykly mlžení, časové řízení mlžení, chytré mlžítko, SUPLA ovládání, řízení mlžného systému',
       canonicalPath: '/smart-ovladani',
       jsonLd: {
         '@context': 'https://schema.org',

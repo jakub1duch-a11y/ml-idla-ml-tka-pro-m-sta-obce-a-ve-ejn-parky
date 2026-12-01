@@ -73,3 +73,25 @@ test('reference hero uses full-bleed verified media with reduced-motion and manu
   assert.match(component, /nextPlayableScene\(scenes, active\)/);
   assert.ok(Object.values(REFERENCE_MEDIA).every(scenes => scenes[0].poster));
 });
+
+test('Zoo hero swaps first and fourth clips; background wraps to first after final clip', () => {
+  assert.deepEqual(ZOO_REFERENCE_MEDIA.map(x => x.src.split('/').at(-1)), [
+    'zoo-mrak.mp4', 'zoo-detail.mp4', 'zoo-mlha.mp4', 'zoo-prostor.mp4',
+  ]);
+  const hero = readFileSync('src/components/reference/ReferenceGalleryHero.jsx', 'utf8');
+  assert.match(hero, /else if \(first >= 0 && first !== active\) select\(first\)/);
+});
+
+test('Zoo kids video follows the hero on both reference and editorial pages', () => {
+  const editorial = readFileSync('src/components/blog/ZooPrahaEditorial.jsx', 'utf8');
+  const reference = readFileSync('src/pages/ReferenceDetail.jsx', 'utf8');
+  const section = readFileSync('src/components/reference/ZooKidsVideoSection.jsx', 'utf8');
+  assert.match(editorial, /storyAnchor="zoo-deti-v-provozu" \/>\s*<ZooKidsVideoSection \/>/);
+  assert.match(reference, /\{isZoo && <ZooKidsVideoSection \/>\}/);
+  assert.ok(reference.indexOf('{isZoo && <ZooKidsVideoSection />}') > reference.indexOf('{curatedScenes ? <ReferenceGalleryHero'));
+  assert.match(section, /ac8584da1_MLZIDLA_ZOO_Praha_REALNE_ZABERY_DETI_IG\.mp4/);
+  assert.match(section, /time: '4,10'/);
+  assert.match(section, /time: '10,17'/);
+  assert.match(section, /controls muted playsInline preload="none"/);
+  assert.doesNotMatch(section, /\bautoPlay\b/);
+});

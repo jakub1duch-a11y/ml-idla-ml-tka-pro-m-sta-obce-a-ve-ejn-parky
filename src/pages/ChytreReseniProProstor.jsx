@@ -54,7 +54,7 @@ export default function ChytreReseniProProstor() {
           <div>
             <div className="inline-flex border border-white/10 bg-white/[.04] p-4"><Logo size="lg" variant="full" /></div>
             <p className="mt-8 font-mono text-[10px] uppercase tracking-[.24em] text-[#00B7FF]">prezentační a interaktivní systém</p>
-            <h1 className="mt-5 max-w-[12ch] font-heading text-5xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl lg:text-7xl">Chytré mlžení jako součást architektury prostoru.</h1>
+            <h1 className="mt-5 max-w-[700px] font-heading text-5xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl lg:text-7xl">Chytré mlžení jako součást architektury prostoru.</h1>
             <p className="mt-7 max-w-2xl text-base leading-8 text-white/68 sm:text-lg">Stránka propojuje reálné produktové fotografie, vrstvenou animaci, smart řízení a konkrétní scénáře použití. Návštěvník rychle pochopí, co systém dělá, kde funguje a jak se ovládá.</p>
           </div>
           <div className="border border-white/10 bg-white/[.045] p-6 backdrop-blur-xl sm:p-8">
@@ -75,7 +75,7 @@ export default function ChytreReseniProProstor() {
         <div className="grid gap-10 lg:grid-cols-[.72fr_1.28fr]">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[.22em] text-[#0878E8]">Vizuální systém stránky</p>
-            <h2 className="mt-4 max-w-[11ch] font-heading text-4xl font-bold leading-tight tracking-[-.04em] sm:text-5xl">Méně textu. Více pochopení v pohybu.</h2>
+            <h2 className="mt-4 max-w-[620px] font-heading text-4xl font-bold leading-tight tracking-[-.04em] sm:text-5xl">Méně textu. Více pochopení v pohybu.</h2>
             <p className="mt-5 max-w-lg text-base leading-7 text-slate-600">Animace nejsou dekorace. Každá vrstva vysvětluje funkci produktu, provoz nebo přínos řešení.</p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
@@ -116,7 +116,7 @@ export default function ChytreReseniProProstor() {
         <div className="mx-auto flex max-w-[1180px] flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="font-brand-script text-4xl text-[#16BFFF]">Architektura, která dýchá.</p>
-            <h2 className="mt-5 max-w-[13ch] font-heading text-4xl font-bold tracking-[-.04em] sm:text-5xl">Připravíme variantu pro konkrétní prostor.</h2>
+            <h2 className="mt-5 max-w-[660px] font-heading text-4xl font-bold tracking-[-.04em] sm:text-5xl">Připravíme variantu pro konkrétní prostor.</h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-white/62">Z fotografie, plánku nebo zadání připravíme vhodný produkt, rozmístění, smart scénář a vizuální náhled.</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">

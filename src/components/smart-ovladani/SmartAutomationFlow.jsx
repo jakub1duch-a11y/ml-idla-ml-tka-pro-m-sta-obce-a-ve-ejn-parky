@@ -49,7 +49,7 @@ export default function SmartAutomationFlow() {
             className="max-w-3xl"
           >
             <p className="font-mono text-[11px] uppercase tracking-[.22em] text-[#7AE1EF]">Automatizace / 01</p>
-            <h2 className="mt-5 max-w-[12ch] font-heading text-[clamp(2.5rem,5vw,5rem)] font-black leading-[.95] tracking-[-.055em]">
+            <h2 className="mt-5 max-w-[660px] font-heading text-[clamp(2.5rem,5vw,5rem)] font-black leading-[.95] tracking-[-.055em]">
               Nastavte podmínky. Systém pracuje za vás.
             </h2>
           </motion.div>

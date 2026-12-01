@@ -217,7 +217,7 @@ export function MunicipalCustomProduction() {
         <div className="grid gap-12 lg:grid-cols-[.82fr_1.18fr] lg:items-end">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[.22em] text-cyan-300">Od myšlenky po provoz</p>
-            <h2 className="mt-4 max-w-[12ch] font-heading text-4xl font-medium leading-[.98] tracking-[-.05em] sm:text-5xl">
+            <h2 className="mt-4 max-w-[640px] font-heading text-4xl font-medium leading-[.98] tracking-[-.05em] sm:text-5xl">
               Zakázková výroba pro identitu konkrétního místa.
             </h2>
           </div>

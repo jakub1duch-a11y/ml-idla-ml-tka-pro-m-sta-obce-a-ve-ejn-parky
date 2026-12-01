@@ -32,7 +32,7 @@ export default function ProductHero({ slug = 'teepee', product: given, slogan = 
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-14 pt-32 sm:px-7 lg:px-10 lg:pb-20">
         <p className="font-mono text-[11px] uppercase tracking-[.24em] text-[#61D5E5]">{product.name}</p>
-        <h1 className="mt-4 max-w-[14ch] font-heading text-[clamp(2.4rem,9vw,4.6rem)] font-bold leading-[.95] text-white">{slogan}</h1>
+        <h1 className="mt-4 max-w-[680px] font-heading text-[clamp(2.4rem,9vw,4.6rem)] font-bold leading-[.95] text-white">{slogan}</h1>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-white/75">{product.short_description}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link to={`/poptavka?produkt=${encodeURIComponent(product.slug)}`} className="btn-brand-primary-dark">Poptat řešení <ArrowRight size={16} /></Link>

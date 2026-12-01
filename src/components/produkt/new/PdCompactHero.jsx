@@ -60,7 +60,7 @@ export default function PdCompactHero({ product }) {
             <span>{line.key === 'mrak' ? 'Mlžítko Mrak' : product.name}</span>
           </div>
 
-          <h1 className="mt-3 max-w-[14ch] font-heading break-words text-[clamp(2rem,9vw,5rem)] sm:mt-4 sm:max-w-[12ch] font-black leading-[1.02] tracking-[-.06em] text-[#07131D]">
+          <h1 className="mt-3 max-w-[680px] font-heading break-words text-[clamp(2rem,9vw,5rem)] sm:mt-4 sm:max-w-[680px] font-black leading-[1.02] tracking-[-.06em] text-[#07131D]">
             {product.name}
           </h1>
 

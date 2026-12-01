@@ -65,7 +65,7 @@ export default function SmartHero() {
                 <span className="font-mono text-[10px] font-bold uppercase tracking-[.22em] text-white/62">AUTOMATIZACE / SUPLA</span>
               </div>
 
-              <h1 className="mt-7 max-w-[11ch] font-heading text-[clamp(3.1rem,6.1vw,6.5rem)] font-black leading-[.9] tracking-[-.065em]">
+              <h1 className="mt-7 max-w-[700px] font-heading text-[clamp(3.1rem,6.1vw,6.5rem)] font-black leading-[.9] tracking-[-.065em]">
                 Nastavte pravidla. Systém poběží sám.
               </h1>
 

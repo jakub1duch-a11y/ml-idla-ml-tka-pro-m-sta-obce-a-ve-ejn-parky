@@ -118,7 +118,7 @@ export default function GateVariantHero({ product }) {
             </AnimatePresence>
             <AnimatePresence mode="wait" initial={false}>
               <motion.h1 key={`name-${current.name}`} {...enter(reducedMotion ? 0 : .08)}
-                className="max-w-[16ch] break-words font-heading text-[clamp(2.1rem,5vw,4.25rem)] font-extrabold leading-[1.04] tracking-[-.045em] text-[#081F32]">
+                className="max-w-[720px] break-words font-heading text-[clamp(2.1rem,5vw,4.25rem)] font-extrabold leading-[1.04] tracking-[-.045em] text-[#081F32]">
                 {current.name}
               </motion.h1>
             </AnimatePresence>

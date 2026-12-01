@@ -68,7 +68,9 @@ h5, h6 { font-size: var(--text-lg); }
 .architecture-site h4 { font-size: var(--text-lg) !important; }
 .architecture-site :is(h5, h6) { font-size: 1rem !important; }
 .architecture-site :is(article, nav, header, footer, [role='dialog'], .ref-product-card) h2 { font-size: var(--text-card-heading) !important; }
-.architecture-site .hero-motion-surface h1 { font-size: var(--text-display) !important; max-width: 14ch; }
+.architecture-site .hero-motion-surface h1 { font-size: var(--text-display) !important; max-width: min(100%, 720px); }
+/* Drobné titulky karet zůstávají malé, i když jsou v kódu nadpisem H2 (SEO beze změny). */
+.architecture-site h2.card-title { font-size: var(--text-card-heading) !important; font-weight: 600 !important; }
 .architecture-site p { line-height: var(--font-body-line-height); }
 .architecture-site main p.text-sm:not(.font-mono):not(.uppercase) { font-size: 1rem; }
 .architecture-site :is([class~='text-[8px]'], [class~='text-[9px]'], [class~='text-[10px]'], [class~='text-[11px]']) { font-size: var(--text-xs); }

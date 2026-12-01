@@ -68,7 +68,7 @@ export default function CollectionDetail({ forcedCollection, canonicalPath }) {
             {(isCity ? CITY_TRUST : GARDEN_TRUST).map(({ icon: Icon, title, text }) => (
               <div key={title} className="bg-white p-6 lg:p-7">
                 <Icon size={22} className="text-secondary" strokeWidth={1.6} />
-                <h2 className="mt-5 font-heading text-xl text-foreground">{title}</h2>
+                <h2 className="card-title mt-5 font-heading text-xl text-foreground">{title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
               </div>
             ))}

@@ -58,7 +58,7 @@ export default function PdBendyUsageGrid({ product }) {
         <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
           <div>
             <p className="font-mono text-[10px] font-bold uppercase tracking-[.24em] text-[#22D3EE]">BENDY® · jeden produkt, více sestav</p>
-            <h2 className="mt-4 max-w-[12ch] font-heading text-4xl font-black leading-[.95] tracking-[-.045em] sm:text-5xl lg:text-6xl">
+            <h2 className="mt-4 max-w-[660px] font-heading text-4xl font-black leading-[.95] tracking-[-.045em] sm:text-5xl lg:text-6xl">
               Jeden tvar. Různé způsoby použití.
             </h2>
           </div>

@@ -135,7 +135,7 @@ export default function HomepageVisualShowcase() {
           <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[.22em] text-[#26C6E9]">// Produktové kolekce</p>
-              <h2 id="products-title" className="mt-4 max-w-[11ch] font-heading text-4xl font-bold leading-[.98] tracking-[-.055em] sm:text-5xl lg:text-6xl">Vodní mlha jako součást architektury.</h2>
+              <h2 id="products-title" className="mt-4 max-w-[680px] font-heading text-4xl font-bold leading-[.98] tracking-[-.055em] sm:text-5xl lg:text-6xl">Vodní mlha jako součást architektury.</h2>
               <p className="mt-6 max-w-xl text-base leading-7 text-white/68">Kombinujeme nerezovou konstrukci, jemnou vodní mlhu a chytré řízení. Výsledkem jsou ochlazovací body, mlžné brány a pobytové zóny pro reálný městský provoz.</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link to="/mlzidla-mlzitka" className="inline-flex items-center gap-2 rounded-full bg-[#26C6E9] px-5 py-3 text-sm font-bold text-[#071A2F]">Zobrazit produkty <ArrowRight size={16} /></Link>

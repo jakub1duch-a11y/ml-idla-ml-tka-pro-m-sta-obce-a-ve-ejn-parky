@@ -36,7 +36,7 @@ export default function CollectionHero({ collection }) {
         <motion.div className="max-w-4xl" initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}>
           <p className="font-mono text-[11px] tracking-[.18em] uppercase text-accent">MLŽIDLA® / {collection.label}</p>
           <h1 className="mt-5 max-w-4xl font-heading text-4xl leading-[1.02] text-white sm:text-5xl lg:text-7xl">{collection.headline}</h1>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed text-slate-200 lg:text-xl">{collection.text}</p>
+          <p className="mt-7 max-w-2xl text-[16px] leading-relaxed text-slate-200 lg:text-[17px]">{collection.text}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/poptavka" className="catalog-sweep inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-accent-foreground shadow-xl transition hover:-translate-y-0.5">

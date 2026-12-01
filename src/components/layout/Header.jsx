@@ -137,14 +137,14 @@ export default function Header() {
                 onClick={() => { if (megaOpen) setMegaOpen(false); else openMega(); }}
                 aria-expanded={megaOpen}
                 aria-controls="desktop-products-menu"
-                className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[13px] font-medium transition-all ${megaOpen ? 'bg-white/15 text-white' : 'text-white/85 hover:text-white hover:bg-white/10'}`}>
+                className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${megaOpen ? 'bg-white/15 text-white' : 'text-white/85 hover:text-white hover:bg-white/10'}`}>
                 
                 Produkty
                 <ChevronDown size={14} className={`transition-transform duration-200 ${megaOpen ? 'rotate-180' : ''}`} />
               </button>
             </div>
             <div className="relative" onMouseEnter={openUsage} onMouseLeave={closeUsage}>
-              <button type="button" onClick={() => { if (usageOpen) setUsageOpen(false); else openUsage(); }} aria-expanded={usageOpen} aria-controls="desktop-usage-menu" className="flex min-h-11 items-center gap-1 rounded-full px-3.5 text-[13px] font-medium text-white/85 hover:bg-white/10 hover:text-white">Použití <ChevronDown size={14} aria-hidden="true" /></button>
+              <button type="button" onClick={() => { if (usageOpen) setUsageOpen(false); else openUsage(); }} aria-expanded={usageOpen} aria-controls="desktop-usage-menu" className="flex min-h-11 items-center gap-1 rounded-full px-3.5 text-[14px] font-medium text-white/85 hover:bg-white/10 hover:text-white">Použití <ChevronDown size={14} aria-hidden="true" /></button>
               {usageOpen && <UsageMenu links={USAGE_LINKS} onNavigate={() => setUsageOpen(false)} />}
             </div>
             <div className="relative" onMouseEnter={openTechnology} onMouseLeave={closeTechnology}>
@@ -152,7 +152,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setTechnologyOpen((value) => !value)}
                 aria-expanded={technologyOpen}
-                className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[13px] font-medium transition-all ${technologyOpen ? 'bg-white/15 text-white' : 'text-white/85 hover:text-white hover:bg-white/10'}`}>
+                className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${technologyOpen ? 'bg-white/15 text-white' : 'text-white/85 hover:text-white hover:bg-white/10'}`}>
                 Jak fungují <ChevronDown size={14} className={`transition-transform duration-200 ${technologyOpen ? 'rotate-180' : ''}`} />
               </button>
               <AnimatePresence>
@@ -177,11 +177,11 @@ export default function Header() {
                 )}
               </AnimatePresence>
             </div>
-            <Link to="/smart-ovladani" className="px-3.5 py-2.5 rounded-full text-[13px] font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">Automatizace</Link>
-            <Link to="/reference" className="px-3.5 py-2.5 rounded-full text-[13px] font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">Reference</Link>
-            <Link to="/blog" className="px-3.5 py-2.5 rounded-full text-[13px] font-semibold transition-all hover:text-white hover:bg-cyan-300/15 text-[hsl(var(--input))]">Blog a novinky</Link>
+            <Link to="/smart-ovladani" className="px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">Automatizace</Link>
+            <Link to="/reference" className="px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">Reference</Link>
+            <Link to="/blog" className="px-3.5 py-2.5 rounded-full text-[14px] font-semibold transition-all hover:text-white hover:bg-cyan-300/15 text-[hsl(var(--input))]">Blog a novinky</Link>
             <div className="relative" onMouseEnter={openInfo} onMouseLeave={closeInfo}>
-              <button type="button" onClick={() => setInfoOpen((value) => !value)} aria-expanded={infoOpen} className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[13px] font-medium transition-all ${
+              <button type="button" onClick={() => setInfoOpen((value) => !value)} aria-expanded={infoOpen} className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${
               infoOpen ? 'bg-white/15 text-white' : "text-white/85 hover:text-white hover:bg-white/10"}`
               }>
                 Informace a podpora <ChevronDown size={14} className={`transition-transform duration-200 ${infoOpen ? 'rotate-180' : ''}`} />
@@ -206,7 +206,7 @@ export default function Header() {
                 }
               </AnimatePresence>
             </div>
-            <Link to="/kontakt" className="px-3.5 py-2.5 rounded-full text-[13px] font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">Kontakt</Link>
+            <Link to="/kontakt" className="px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">Kontakt</Link>
           </nav> : <nav className="hidden xl:flex items-center gap-0.5 flex-1 justify-center mx-auto">
             <Link to={ROUTE_MAP.catalog[locale]} className="px-3.5 py-2.5 rounded-full text-sm font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">{internationalCopy.products}</Link>
             <Link to={ROUTE_MAP.city[locale]} className="px-3.5 py-2.5 rounded-full text-sm font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">{internationalCopy.urban}</Link>

@@ -1,5 +1,5 @@
 /* MLŽIDLA® homepage redesign, 2026-11-10. Scoped to the homepage; other routes remain unchanged. */
-.ml-home26{--m26-deep:#102c36;--m26-ink:#13343e;--m26-accent:#16b2b9;--m26-cloud:#f3f8f8;--m26-muted:#5a747b;--m26-max:1320px;overflow:hidden;background:#fff;color:var(--m26-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+.ml-home26{--m26-deep:#102c36;--m26-ink:#13343e;--m26-accent:#16b2b9;--m26-cloud:#f3f8f8;--m26-muted:#5a747b;--m26-max:1320px;overflow:hidden;background:#fff;color:var(--m26-ink);font-family:var(--font-body),-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
 .ml-home26 *{box-sizing:border-box}.ml-home26-container{width:min(calc(100% - 96px),var(--m26-max));margin-inline:auto}
 .ml-home26 h1,.ml-home26 h2,.ml-home26 h3{font-family:var(--font-heading,'Montserrat',Inter,Arial,sans-serif);text-wrap:balance}
 .ml-home26 a:focus-visible{outline:3px solid #ffd269;outline-offset:4px}.ml-home26-eyebrow{margin:0;color:#04858e;font-size:11px;line-height:1.5;font-weight:800;letter-spacing:.22em;text-transform:uppercase}

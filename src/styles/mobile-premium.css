@@ -7,9 +7,9 @@
   :root { --mobile-gutter: 18px; --mobile-section: 72px; }
   html { scroll-padding-top: 72px; }
   body { font-size: 15px; }
-  h1 { font-size: clamp(2.15rem, 11vw, 3.35rem); line-height: .98; text-wrap: balance; }
-  h2 { font-size: clamp(1.75rem, 8.5vw, 2.55rem); line-height: 1.02; text-wrap: balance; }
-  h3 { font-size: clamp(1.25rem, 6vw, 1.75rem); }
+  h1 { font-size: var(--text-5xl); line-height: 1.16; text-wrap: balance; }
+  h2 { font-size: var(--text-4xl); line-height: 1.2; text-wrap: balance; }
+  h3 { font-size: var(--text-card-heading); line-height: 1.25; }
   p { line-height: 1.62; }
 
   /* Prevent accidental horizontal overflow while keeping deliberate carousels swipeable. */
@@ -73,7 +73,7 @@
 
 @media (max-width: 390px) {
   :root { --mobile-gutter: 15px; --mobile-section: 60px; }
-  h1 { font-size: clamp(2rem, 10.5vw, 2.75rem); }
+  h1 { font-size: var(--text-5xl); }
 }
 
 @media (prefers-reduced-motion: reduce) {

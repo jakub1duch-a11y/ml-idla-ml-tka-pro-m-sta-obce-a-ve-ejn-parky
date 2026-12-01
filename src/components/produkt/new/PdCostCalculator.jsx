@@ -51,7 +51,7 @@ export default function PdCostCalculator({ product }) {
         {/* Výsledek */}
         <div className="border-t border-white/12 bg-white/[.04] p-6 text-center sm:p-8 lg:border-l lg:border-t-0">
           <p className="font-mono text-[10px] uppercase tracking-[.16em] text-white/50">Voda za sezónu</p>
-          <p className="mt-3 font-heading text-[clamp(2.5rem,8vw,4rem)] font-bold leading-none text-[#22D3EE]">
+          <p className="mt-3 font-heading text-[clamp(1.75rem,5vw,2.5rem)] font-bold leading-none text-[#22D3EE]">
             {fmt(costSeason)} <span className="text-xl">Kč</span>
           </p>
           <div className="mt-6 grid grid-cols-2 divide-x divide-white/12 border-t border-white/12 pt-5">

@@ -5,6 +5,7 @@ import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import BlogArticleEngagement from '@/components/blog/BlogArticleEngagement';
 import BlogCommentsSection from '@/components/blog/BlogCommentsSection';
 import ReferenceGalleryHero from '@/components/reference/ReferenceGalleryHero';
+import ZooKidsVideoSection from '@/components/reference/ZooKidsVideoSection';
 import { ZOO_REFERENCE_MEDIA } from '@/lib/reference-media-r02';
 
 const PLACE = 'ZOO Praha · Praha-Troja';
@@ -17,7 +18,8 @@ const CREDITS = [
 
 export default function ZooPrahaEditorial({ post }) {
   return <article className="min-h-screen bg-white">
-    <ReferenceGalleryHero id="zoo-videa" title={post.title} description={post.perex} location={PLACE} scenes={ZOO_REFERENCE_MEDIA} storyAnchor="zoo-editorial-text" />
+    <ReferenceGalleryHero id="zoo-videa" title={post.title} description={post.perex} location={PLACE} scenes={ZOO_REFERENCE_MEDIA} storyAnchor="zoo-deti-v-provozu" />
+    <ZooKidsVideoSection />
     <div className="border-b border-slate-200 bg-[#f5f8f8]">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 py-7 sm:grid-cols-3 sm:px-8 lg:px-10">
         <div><p className="text-[10px] uppercase tracking-widest text-slate-500">Realizace</p><p className="mt-2 text-lg font-semibold text-[#0a3141]">2024</p></div>

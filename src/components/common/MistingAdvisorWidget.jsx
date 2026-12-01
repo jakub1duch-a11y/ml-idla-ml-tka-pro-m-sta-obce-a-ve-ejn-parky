@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Bot, CheckCircle, ChevronDown, Loader2, Phone, Send, ShieldCheck, Sparkles, User, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { inquiryHref, PRICE_POLICY, priceQuestion } from '@/lib/inquiryAssistant';
 
 const STARTERS = [
 'Jaké mlžítko je vhodné na zahradu nebo terasu?',
@@ -19,7 +20,7 @@ const EXAMPLES = [
 
 const INITIAL = {
   role: 'assistant',
-  text: 'Dobrý den, jsem AI poradce MLŽIDLA®. Pomohu vám vybrat vhodné mlžítko, posoudit prostor a vysvětlit, co připravit pro instalaci. U konkrétních cen a technických parametrů používám pouze ověřené údaje.'
+  text: 'Dobrý den, jsem AI poradce MLŽIDLA®. Pomohu vám vybrat vhodné mlžítko, posoudit prostor a vysvětlit, co připravit pro instalaci. Pomohu také vyplnit nezávaznou poptávku. Konkrétní cenu potvrdíme až podle údajů z formuláře.'
 };
 
 function transcriptFrom(messages) {
@@ -52,6 +53,11 @@ export default function MistingAdvisorWidget() {
     const nextMessages = [...messages, { role: 'user', text }];
     setMessages(nextMessages);
     setInput('');
+    if (priceQuestion(text)) {
+      setMessages([...nextMessages, { role: 'assistant', text: PRICE_POLICY }]);
+      setError('');
+      return;
+    }
     setBusy(true);
     setError('');
     try {
@@ -147,8 +153,8 @@ export default function MistingAdvisorWidget() {
               <p className="mt-3 max-w-sm text-sm leading-6 text-slate-600">Tým MLŽIDLA.cz naváže na tuto komunikaci a ozve se vám nejpozději do 24 hodin.</p>
               <div className="mt-5 w-full rounded-2xl border border-cyan-100 bg-cyan-50 p-4 text-left">
                 <p className="text-[10px] font-bold uppercase tracking-[.14em] text-cyan-800">Další krok</p>
-                <p className="mt-1 text-xs leading-5 text-slate-600">V klientské sekci můžete sledovat svou poptávku, návrh a později obchodní nabídku. Pokud jste uvedli e-mail, používejte při přihlášení stejnou adresu.</p>
-                <Link to="/klientska-sekce" onClick={() => setOpen(false)} className="mt-3 inline-flex w-full items-center justify-center rounded-full bg-[#0d2d38] px-4 py-3 text-xs font-bold text-white">Přihlásit do klientské sekce</Link>
+                <p className="mt-1 text-xs leading-5 text-slate-600">Kontakt slouží ke konzultaci. Chcete-li připravit konkrétní návrh a cenu, vyplňte nezávaznou poptávku.</p>
+                <Link to={inquiryHref(location.pathname, 'poradce')} onClick={() => setOpen(false)} className="mt-3 inline-flex w-full items-center justify-center rounded-full bg-[#0d2d38] px-4 py-3 text-xs font-bold text-white">Vyplnit nezávaznou poptávku</Link>
               </div>
               <button type="button" onClick={() => {setSubmitted(null);setContactOpen(false);setMessages([INITIAL]);setFollowUps(STARTERS.slice(0, 4));}} className="mt-5 text-xs font-semibold text-slate-500 hover:text-slate-900">Začít nový dotaz</button>
             </div> :
@@ -161,6 +167,7 @@ export default function MistingAdvisorWidget() {
                       <div className="whitespace-pre-line">{message.text}</div>
                     </div>
               )}
+                  <Link to={inquiryHref(location.pathname, 'poradce')} onClick={() => setOpen(false)} className="block rounded-xl bg-teal-800 px-4 py-3 text-center text-xs font-bold text-white hover:bg-teal-900">Pomoci s nezávaznou poptávkou</Link>
                   {busy && <div className="mr-auto flex max-w-[88%] items-center gap-2 rounded-2xl border border-slate-200 bg-white px-3.5 py-3 text-xs text-slate-500"><Loader2 size={13} className="animate-spin" /> Připravuji doporučení…</div>}
                 </div>
 
@@ -204,7 +211,7 @@ export default function MistingAdvisorWidget() {
                       </label>
                       <label className="flex cursor-pointer items-start gap-2 text-[10px] leading-4 text-slate-500">
                         <input type="checkbox" required checked={contact.consent} onChange={(event) => setContact((current) => ({ ...current, consent: event.target.checked }))} className="mt-0.5" />
-                        <span>Souhlasím s použitím kontaktu pro zpracování dotazu, navazující konzultaci a přípravu nezávazné nabídky.</span>
+                        <span>Souhlasím s použitím kontaktu pro zpracování dotazu, navazující konzultaci. Pro cenovou nabídku vyplním nezávaznou poptávku.</span>
                       </label>
                       <button type="submit" disabled={submitting || !contact.name.trim() || !contact.phone.trim() || !contact.consent} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0d2d38] px-4 py-3 text-xs font-bold text-white disabled:opacity-40">{submitting ? <><Loader2 size={13} className="animate-spin" /> Odesílám…</> : <><Send size={13} /> Odeslat kontakt a komunikaci</>}</button>
                     </div>}

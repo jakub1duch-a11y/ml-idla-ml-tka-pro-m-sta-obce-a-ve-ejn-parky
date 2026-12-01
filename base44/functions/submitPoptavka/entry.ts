@@ -38,8 +38,13 @@ Deno.serve(async (req) => {
       if (body[field] !== undefined) safeExtra[field] = body[field];
     }
 
+    const verifiedQuantity = typeof body.quantity === 'number' && Number.isSafeInteger(body.quantity) && body.quantity >= 1 && body.quantity <= 10000;
+    if (!verifiedQuantity) delete safeExtra.quantity;
+
     const created = await base44.asServiceRole.entities.Poptavka.create({
       ...safeExtra,
+      quantity_confirmed: verifiedQuantity,
+      inquiry_channel: ['whatsapp_link', 'advisor_form'].includes(body.inquiry_channel) ? body.inquiry_channel : 'website_form',
       jmeno,
       email,
       zprava,

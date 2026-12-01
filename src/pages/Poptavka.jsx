@@ -7,6 +7,8 @@ import { setSEO } from '@/lib/seo';
 import InquiryHero from '@/components/premium/InquiryHero';
 import InquiryTrust from '@/components/premium/InquiryTrust';
 import GoogleContactBox from '@/components/forms/GoogleContactBox';
+import InquiryAssistant from '@/components/forms/InquiryAssistant';
+import { getInquiryChannel, mergeInquirySummary } from '@/lib/inquiryAssistant';
 
 const baseProducts = ['Návrh projektu', 'Městská mlžítka', 'Zahradní mlžítka', 'Zakázkové řešení', 'Chytré řízení', 'Ještě nevím'];
 const input = 'w-full border-b border-slate-300 bg-transparent px-0 py-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none';
@@ -20,6 +22,8 @@ export default function Poptavka() {
   const [googleContact, setGoogleContact] = useState({ email: '', name: '', imageUrl: '' });
   const [contactConfirmed, setContactConfirmed] = useState(false);
   const [privacyConsent, setPrivacyConsent] = useState(false);
+  const [assistantDetails, setAssistantDetails] = useState({ summary: '', fields: {} });
+  const inquiryChannel = getInquiryChannel(searchParams.get('zdroj'));
   const arSession = searchParams.get('ar_session') || '';
   const initialProduct = searchParams.get('produkt') || '';
   const mrakVariantId = initialProduct === 'mlzitko-mrak' ? searchParams.get('varianta') : null;
@@ -76,6 +80,11 @@ export default function Poptavka() {
 
   const change = (name) => (event) => setForm((values) => ({ ...values, [name]: event.target.value }));
 
+  const applyAssistantDetails = (details) => {
+    setForm(values => ({ ...values, zprava: mergeInquirySummary(values.zprava, assistantDetails.summary, details.summary) }));
+    setAssistantDetails(details);
+  };
+
   const applyGoogleContact = (contact) => {
     setGoogleContact(contact);
     setForm((values) => ({
@@ -92,6 +101,8 @@ export default function Poptavka() {
     try {
       const response = await base44.functions.invoke('submitPoptavka', {
         ...form,
+        ...(assistantDetails.summary && (form.zprava === assistantDetails.summary || form.zprava.endsWith('\n\n' + assistantDetails.summary)) ? assistantDetails.fields : {}),
+        inquiry_channel: inquiryChannel,
         ...(assembly ? { quantity: Math.min(20, Math.max(2, Number(assembly.pocet) || 2)), installation_location: assembly.lokalita.slice(0, 200), request_type: 'multi_unit_avenue' } : {}),
         use_google_contact: useGoogleContact,
         google_contact_email: googleContact.email,
@@ -175,7 +186,7 @@ export default function Poptavka() {
               </div>
 
               <label className="mt-7 block font-mono text-xs uppercase tracking-wider text-slate-500">Typ projektu
-                <select value={form.produkt} onChange={change('produkt')} className={input}>{products.map((item) => <option key={item}>{item}</option>)}</select>
+                <select value={form.produkt} onChange={change('produkt')} className={input}><option value="">Vyberte typ projektu</option>{products.map((item) => <option key={item}>{item}</option>)}</select>
               </label>
               {assembly && <div className="mt-3 rounded-xl border border-cyan-200 bg-cyan-50 px-4 py-3 text-sm text-[#0D2F4F]"><strong>Konfigurace sestavy převzata z produktu.</strong><pre className="mt-2 whitespace-pre-wrap font-sans text-xs">{assemblyDescription}</pre></div>}
               {mrakVariantName && (
@@ -183,6 +194,7 @@ export default function Poptavka() {
                   Vybraná varianta: <strong>{mrakVariantName}</strong>. Rozměry a výrobní parametry potvrdíme před nabídkou.
                 </div>
               )}
+              <InquiryAssistant product={form.produkt} assembly={assembly} onApply={applyAssistantDetails} />
               <label className="mt-7 block font-mono text-xs uppercase tracking-wider text-slate-500">Jaký prostor řešíte? *
                 <textarea required value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Město, místo instalace, přibližné rozměry, způsob využití a případně odkaz na fotografie prostoru…" className={`${input} resize-none`} />
               </label>

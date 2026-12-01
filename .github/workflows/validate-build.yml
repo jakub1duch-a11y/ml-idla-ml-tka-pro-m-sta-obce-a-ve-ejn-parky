@@ -56,5 +56,8 @@ jobs:
       - name: Validate motion typography and semantic Czech headline
         run: node --test tests/heroMotionTypography.test.mjs
 
+      - name: Validate inquiry assistant and WhatsApp intake preparation
+        run: node --test tests/inquiryAssistant.test.mjs tests/whatsappInbound.test.mjs
+
       - name: Build optimized website
         run: npm run build

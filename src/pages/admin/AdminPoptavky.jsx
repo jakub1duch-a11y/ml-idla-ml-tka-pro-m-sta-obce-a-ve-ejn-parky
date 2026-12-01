@@ -83,7 +83,7 @@ export default function AdminPoptavky() {
     ]);
     const normalized = [
       ...poptavky.map((p) => ({
-        id: p.id, entity: 'Poptavka', source: p.service_type === 'ai_misting_advisor' ? 'AI poradce 24/7' : 'Poptávka', name: p.jmeno, email: p.email, phone: p.telefon,
+        id: p.id, entity: 'Poptavka', source: p.inquiry_channel === 'whatsapp_link' ? 'Formulář (odkaz WhatsApp)' : p.inquiry_channel === 'advisor_form' || p.service_type === 'ai_misting_advisor' ? 'AI poradce 24/7' : 'Poptávka', name: p.jmeno, email: p.email, phone: p.telefon,
         company: p.firma, product: p.produkt, message: p.zprava, status: p.status, created_date: p.created_date,
         offer_status: p.offer_status || 'nova_poptavka',
       })),

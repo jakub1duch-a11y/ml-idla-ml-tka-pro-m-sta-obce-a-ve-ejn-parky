@@ -10,6 +10,7 @@ import GalleryLightbox from '@/components/GalleryLightbox';
 import CinematicReferenceHero from '@/components/CinematicReferenceHero';
 import ReferenceMediaStory from '@/components/premium/ReferenceMediaStory';
 import ReferenceGalleryHero from '@/components/reference/ReferenceGalleryHero';
+import ZooKidsVideoSection from '@/components/reference/ZooKidsVideoSection';
 import ReferenceVideoGallery from '@/components/reference/ReferenceVideoGallery';
 import { REFERENCE_MEDIA, SISKOVA_RELATED_MEDIA, BENDY_RELATED_MEDIA, MRAK_1414_PHOTOS } from '@/lib/reference-media-r02';
 import PolnaMrkevStory, { POLNA_REPORT_VIDEO } from '@/components/premium/PolnaMrkevStory';
@@ -118,6 +119,7 @@ export default function ReferenceDetail({ fixedId }) {
    title={place?.title || (isJicin ? 'Mlžítko BENDY na Valdštejnově náměstí v Jičíně' : isMrak1414 ? 'Rodinná soukromá zahrada – Mlžítko MRAK 1414' : project.name)}
    description={heroText}
    location={place?.location || project.location}
+   storyAnchor={isZoo ? 'zoo-deti-v-provozu' : 'reference-story'}
  /> : <CinematicReferenceHero
    project={project}
    videos={place || isJicin ? [] : videos}
@@ -126,6 +128,7 @@ export default function ReferenceDetail({ fixedId }) {
    title={place?.title || (isJicin ? 'Mlžítko BENDY na Valdštejnově náměstí v Jičíně' : isMrak1414 ? 'Rodinná soukromá zahrada – Mlžítko MRAK 1414' : undefined)}
    badge={isJicin ? 'Městské mlžítko BENDY' : isMrak1414 ? 'Mlžítko MRAK 1414' : undefined}
  />}
+ {isZoo && <ZooKidsVideoSection />}
  <section className="border-b border-slate-200 bg-white"><div className="max-w-7xl mx-auto px-6 lg:px-10 grid grid-cols-2 lg:grid-cols-4">{stats.map(({ label, value }) => <div key={label} className="py-7 lg:py-9 border-r border-slate-200 last:border-r-0 px-4 first:pl-0"><p className="font-mono text-[10px] tracking-widest uppercase text-slate-400">{label}</p><p className="mt-2 font-heading text-lg text-slate-950">{value}</p></div>)}</div></section>
  <section id="reference-story" className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-24"><div className="grid lg:grid-cols-[1fr_.9fr] gap-12 lg:gap-20 items-start"><div><p className="font-mono text-[11px] tracking-[.18em] uppercase text-teal-700 mb-4">O projektu</p><h2 className="font-heading text-3xl lg:text-5xl text-slate-950 mb-7">{isZoo ? 'Ochlazení, které musí fungovat v reálném veřejném provozu.' : isJicin ? 'Nerezové mlžítko BENDY pro historické náměstí v Jičíně.' : place?.title || 'Řešení navržené pro konkrétní místo.'}</h2><p className="text-lg leading-relaxed text-slate-600">{isZoo ? zooCopy : isJicin ? 'Na Valdštejnově náměstí v Jičíně je instalováno nerezové mlžítko BENDY. Zakřivený tvar doplňuje historické prostředí a jemná vodní mlha přináší osvěžení v horkých dnech. Na stránce představujeme městskou realizaci, fotografii z náměstí a video mlžítka v provozu. Zahradní instalace BENDY jsou vedené jako samostatné reference.' : place?.detail || project.description}</p><div className="mt-9 grid sm:grid-cols-3 gap-3">{[
   { Icon: ShieldCheck, title: 'Odolnost', description: project.category === 'soukromy' ? 'Nerezové provedení pro dlouhou životnost' : 'Nerezové provedení pro každodenní provoz' },

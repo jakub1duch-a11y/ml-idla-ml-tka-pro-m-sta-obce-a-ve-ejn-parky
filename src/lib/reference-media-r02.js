@@ -8,10 +8,10 @@ const clip = (name, title) => ({
 const photo = (poster, title) => ({ poster, title });
 
 export const ZOO_REFERENCE_MEDIA = [
-  clip('zoo-prostor', 'Mlžné sochy v prostoru'),
+  clip('zoo-mrak', 'Menší mlžná socha mezi stromy'),
   clip('zoo-detail', 'Detail nerezového provedení'),
   clip('zoo-mlha', 'Jemná mlha v provozu'),
-  clip('zoo-mrak', 'Menší mlžná socha mezi stromy'),
+  clip('zoo-prostor', 'Mlžné sochy v prostoru'),
 ];
 
 // Keys are the existing Base44 Realizace IDs, not inferred product names.

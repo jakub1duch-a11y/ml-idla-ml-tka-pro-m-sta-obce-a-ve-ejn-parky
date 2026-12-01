@@ -50,10 +50,12 @@ export default function ReferenceGalleryHero({ title, description, location, sce
 
   const select = (index) => {
     if (!scenes.length) return;
+    const next = (index + scenes.length) % scenes.length;
+    if (next === active) return;
     videoRef.current?.pause();
     setPlaying(false);
     setError(false);
-    setActive((index + scenes.length) % scenes.length);
+    setActive(next);
   };
 
   const togglePlayback = () => {

@@ -85,7 +85,7 @@ export default function ProduktDetail() {
       {!bendyFullscreen && <PdInSpace product={product} />}
       {product.slug === 'mlzna-spirála' && <SpiralEditorialSections product={product} />}
       {['mlzitko-lizatko', 'lolli'].includes(product.slug) && <LizatkoEditorialSections product={product} />}
-      {!bendyFullscreen && <ProductMotionSection key={product.slug} product={product} />}
+      <ProductMotionSection key={product.slug} product={product} />
       <div id="vyhody" className="scroll-mt-24"><PdBenefits product={product} /></div>
       <div id="instalace" className="scroll-mt-24"><PdInstallationPrep product={product} /></div>
       <PdSuplaControl product={product} />

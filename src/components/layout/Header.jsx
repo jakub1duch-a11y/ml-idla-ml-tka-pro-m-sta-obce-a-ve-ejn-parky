@@ -72,6 +72,8 @@ export default function Header() {
   const [accountOpen, setAccountOpen] = useState(false);
   const location = useLocation();
   const locale = getLocaleFromPath(location.pathname);
+  const productDetail = location.pathname.startsWith('/produkt/');
+  const referenceDetail = location.pathname.startsWith('/reference/');
   const internationalCopy = INTERNATIONAL_NAV[locale];
   const homePath = ROUTE_MAP.home[locale];
   const inquiryPath = ROUTE_MAP.inquiry[locale];
@@ -137,7 +139,7 @@ export default function Header() {
                 onClick={() => { if (megaOpen) setMegaOpen(false); else openMega(); }}
                 aria-expanded={megaOpen}
                 aria-controls="desktop-products-menu"
-                className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${megaOpen ? 'bg-white/15 text-white' : 'text-white/85 hover:text-white hover:bg-white/10'}`}>
+                className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${megaOpen || productDetail ? 'bg-cyan-300/15 text-cyan-100 ring-1 ring-cyan-200/30' : 'text-white/85 hover:text-white hover:bg-white/10'}`}>
                 
                 Produkty
                 <ChevronDown size={14} className={`transition-transform duration-200 ${megaOpen ? 'rotate-180' : ''}`} />
@@ -178,7 +180,7 @@ export default function Header() {
               </AnimatePresence>
             </div>
             <Link to="/smart-ovladani" className="px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">Automatizace</Link>
-            <Link to="/reference" className="px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">Reference</Link>
+            <Link to="/reference" aria-current={referenceDetail ? "location" : undefined} className={`px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${referenceDetail ? "bg-cyan-300/15 text-cyan-100 ring-1 ring-cyan-200/30" : "text-white/85 hover:text-white hover:bg-white/10"}`}>Reference</Link>
             <Link to="/blog" className="px-3.5 py-2.5 rounded-full text-[14px] font-semibold transition-all hover:text-white hover:bg-cyan-300/15 text-[hsl(var(--input))]">Blog a novinky</Link>
             <div className="relative" onMouseEnter={openInfo} onMouseLeave={closeInfo}>
               <button type="button" onClick={() => setInfoOpen((value) => !value)} aria-expanded={infoOpen} className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${

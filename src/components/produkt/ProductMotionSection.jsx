@@ -11,7 +11,7 @@ export function productVideoScenes(product) {
   }[product.slug] || [];
   const own = [product.motion_video_url, product.video_url].map(src => ({ src, title: product.name + ' v pohybu', poster: product.image_url }));
   const seen = new Set();
-  return [...own, ...curated].filter(scene => typeof scene.src === 'string' && /\\.(mp4|webm|mov|ogg)([?#]|$)/i.test(scene.src) && !seen.has(scene.src) && seen.add(scene.src)).slice(0, 4);
+  return [...own, ...curated].filter(scene => typeof scene.src === 'string' && /\.(mp4|webm|mov|ogg)([?#]|$)/i.test(scene.src) && !seen.has(scene.src) && seen.add(scene.src)).slice(0, 4);
 }
 
 function VideoScene({ scene, index, total, product }) {

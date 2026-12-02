@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Droplets, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Droplets, ExternalLink } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { getLine } from '@/lib/productFamilies';
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
@@ -57,6 +57,7 @@ export default function PdCompactHero({ product }) {
       <div className="mx-auto grid max-w-[1500px] gap-5 px-4 pb-8 pt-4 sm:gap-7 sm:px-8 sm:pt-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-stretch lg:px-12 lg:pb-14 lg:pt-12 xl:px-20">
         <div className="order-2 min-w-0 flex flex-col justify-center lg:order-1">
           <div className="flex flex-wrap items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[.17em] text-[#0B8EC5]">
+            <Link to="/katalog-mlzitek" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#B8D9E8] bg-white px-3 text-xs font-bold tracking-normal text-[#0B5EA8] hover:bg-[#E7F8FC]"><ArrowLeft size={15} aria-hidden="true" /> Zpět do katalogu</Link>
             <span>{line.key === 'mrak' ? 'Mlžítko Mrak' : product.name}</span>
           </div>
 

@@ -1,34 +1,77 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Volume2, VolumeX } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { REFERENCE_MEDIA, MRAK_1414_MEDIA } from '@/lib/reference-media-r02';
+
+export function productVideoScenes(product) {
+  const curated = {
+    'mlzitko-bendy': [...REFERENCE_MEDIA['6a71d1ff57598752eed27bfb'], ...REFERENCE_MEDIA['6ac7164f1b394c252d836779']],
+    'mlzny-mrak-1414': MRAK_1414_MEDIA,
+    'mlzitko-mrak': REFERENCE_MEDIA['6a480e05664f948152611f5f'],
+  }[product.slug] || [];
+  const own = [product.motion_video_url, product.video_url].map(src => ({ src, title: product.name + ' v pohybu', poster: product.image_url }));
+  const seen = new Set();
+  return [...own, ...curated].filter(scene => typeof scene.src === 'string' && /\\.(mp4|webm|mov|ogg)([?#]|$)/i.test(scene.src) && !seen.has(scene.src) && seen.add(scene.src)).slice(0, 4);
+}
+
+function VideoScene({ scene, index, total, product }) {
+  const root = useRef(null);
+  const video = useRef(null);
+  const reduced = useReducedMotion();
+  const [entered, setEntered] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const { scrollYProgress } = useScroll({ target: root, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 0.5, 1], [24, 0, -24]);
+  const opacity = useTransform(scrollYProgress, [0, .22, .78, 1], [.25, 1, 1, .25]);
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    if (!('IntersectionObserver' in window)) { setEntered(true); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setEntered(true);
+      else video.current?.pause();
+    }, { threshold: .12 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!entered || failed || !video.current) return;
+    const node = video.current;
+    const play = () => {
+      const rect = root.current?.getBoundingClientRect();
+      if (!document.hidden && !reduced && !navigator.connection?.saveData && rect && rect.top < innerHeight * .8 && rect.bottom > innerHeight * .2 && node.muted && !node.dataset.userPaused) node.play().catch(() => {});
+      else if (document.hidden || !rect || rect.top >= innerHeight || rect.bottom <= 0) node.pause();
+    };
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(play, { threshold: [0, .35, .65] }) : null;
+    if (observer) observer.observe(root.current);
+    document.addEventListener('visibilitychange', play);
+    play();
+    return () => { observer?.disconnect(); document.removeEventListener('visibilitychange', play); node.pause(); };
+  }, [entered, failed, reduced]);
+  return <article ref={root} className="relative isolate min-h-[420px] overflow-hidden bg-[#071A2A] sm:min-h-[560px] lg:min-h-[70svh]">
+    {scene.poster && <img src={scene.poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+    {entered && !failed && <video ref={video} src={scene.src} poster={scene.poster} muted playsInline loop controls preload="metadata" onPause={() => { if (root.current && video.current && !document.hidden) { const r = root.current.getBoundingClientRect(); if (r.top >= 0 && r.bottom <= innerHeight) video.current.dataset.userPaused = 'true'; } }} onError={() => setFailed(true)}
+      aria-label={scene.title} className="absolute inset-0 h-full w-full object-cover object-center" />}
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A2A]/95 via-[#071A2A]/25 to-transparent" />
+    <motion.div style={reduced ? undefined : { y, opacity }} className="pointer-events-none relative z-10 mx-auto flex min-h-[420px] max-w-7xl flex-col justify-end px-5 pb-20 pt-24 sm:min-h-[560px] sm:px-8 lg:min-h-[70svh] lg:px-10">
+      <p className="font-mono text-sm font-bold tracking-widest text-cyan-200">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</p>
+      <h3 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-5xl">{scene.title}</h3>
+      <p className="mt-3 max-w-xl text-white/90">Prohlédněte si tvar a vodní mlhu produktu {product.name}.</p>
+      {failed && <p className="mt-2 text-sm text-white">Video nyní není dostupné.</p>}
+    </motion.div>
+  </article>;
+}
 
 export default function ProductMotionSection({ product }) {
-  const video = useRef(null);
-  const [muted, setMuted] = useState(true);
-  const [failed, setFailed] = useState(false);
-  const url = product?.motion_video_url || product?.video_url;
-  useEffect(() => {
-    const element = video.current;
-    if (!element || !('IntersectionObserver' in window)) return undefined;
-    const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) element.pause(); });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [url, failed]);
-  if (!url || failed) return null;
-  return (
-    <section id="mlzeni-v-pohybu" className="bg-[#071A2A] py-16 text-white sm:py-20">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-7 lg:grid-cols-[.75fr_1.25fr] lg:px-10">
-        <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-widest text-cyan-200">Prohlédněte si produkt</p>
-          <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">{product.name} v pohybu</h2>
-          <p className="mt-4 leading-7 text-white/80">Pusťte si video a prohlédněte si provedení produktu. Zvuk záznamu můžete zapnout podle potřeby.</p>
-          <Link to={`/poptavka?produkt=${encodeURIComponent(product.slug)}`} className="mt-6 inline-flex min-h-12 items-center rounded-xl bg-cyan-100 px-5 py-3 font-semibold text-[#071A2A]">Poptat tento produkt</Link>
-        </div>
-        <div className="min-w-0">
-          <video ref={video} src={url} poster={product.image_url} controls muted={muted} playsInline preload="none" onError={() => setFailed(true)} onVolumeChange={() => setMuted(video.current?.muted ?? true)} aria-label={`Video produktu ${product.name}`} className="aspect-video w-full rounded-2xl bg-black object-contain" />
-          <button type="button" onClick={() => { if(video.current) { video.current.muted = !muted; setMuted(!muted); } }} aria-pressed={!muted} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/30 px-4 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200">{muted ? <VolumeX size={18} /> : <Volume2 size={18} />}{muted ? 'Zapnout zvuk' : 'Vypnout zvuk'}</button>
-        </div>
-      </div>
-    </section>
-  );
+  const scenes = productVideoScenes(product);
+  if (!scenes.length) return null;
+  return <section id="mlzeni-v-pohybu" className="scroll-mt-36 bg-[#071A2A] text-white">
+    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-10">
+      <p className="text-sm font-bold uppercase tracking-widest text-cyan-200">Prohlédněte si produkt</p>
+      <h2 className="mt-3 text-3xl font-bold sm:text-5xl">{product.name} v pohybu</h2>
+      <p className="mt-3 max-w-2xl text-white/85">Posouvejte stránku a objevujte jednotlivé záběry. Video lze pozastavit nebo přehrát se zvukem.</p>
+    </div>
+    {scenes.map((scene, index) => <VideoScene key={scene.src} scene={scene} index={index} total={scenes.length} product={product} />)}
+    <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10"><Link to={`/poptavka?produkt=${encodeURIComponent(product.slug)}`} className="inline-flex min-h-12 items-center rounded-full bg-cyan-100 px-6 py-3 font-bold text-[#071A2A]">Poptat tento produkt</Link></div>
+  </section>;
 }

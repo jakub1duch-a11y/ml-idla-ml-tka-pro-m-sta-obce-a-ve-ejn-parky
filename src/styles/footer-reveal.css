@@ -37,6 +37,9 @@
   /* Reserve the fixed navigation height for every public route. */
   padding-top: var(--site-header-height, 68px);
 }
+/* The layout alone reserves the fixed header. Route roots with legacy header spacers must not reserve it again. */
+.architecture-site > .site-footer-page-cover > :is(main,div)[class~="pt-16"] { padding-top: 0; }
+.architecture-site > .site-footer-page-cover > :is(main,div)[class~="pt-[var(--site-header-height)]"] { padding-top: 0; }
 /* Existing explicit header offsets must not be counted twice. */
 .architecture-site .site-footer-page-cover :is(.product-detail-page, .reference-detail-page, .mlz-product-hero, .home-media-slider) {
   padding-top: 0;

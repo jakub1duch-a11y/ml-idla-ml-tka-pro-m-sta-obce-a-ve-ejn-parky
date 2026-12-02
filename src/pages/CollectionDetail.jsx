@@ -55,7 +55,7 @@ export default function CollectionDetail({ forcedCollection, canonicalPath }) {
   }, [collection, slug, canonicalPath, isCity, isGarden]);
 
   return (
-    <main className="bg-background pt-16">
+    <div className="bg-background collection-detail-page">
       <CollectionHero collection={collection} />
 
       {(isCity || isGarden) && <UseCaseExperience variant={isGarden ? 'garden' : 'city'} />}
@@ -63,10 +63,10 @@ export default function CollectionDetail({ forcedCollection, canonicalPath }) {
       {isCity && <StebloSpaceFeature context="city" />}
 
       {(isCity || isGarden) && (
-        <section className="border-b border-border bg-white">
+        <section className="border-b border-border bg-white" data-scroll-style={isCity ? "stagger" : "soft"}>
           <div className="mx-auto grid max-w-7xl gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
             {(isCity ? CITY_TRUST : GARDEN_TRUST).map(({ icon: Icon, title, text }) => (
-              <div key={title} className="bg-white p-6 lg:p-7">
+              <div key={title} data-motion-reveal="item" className="bg-white p-6 lg:p-7">
                 <Icon size={22} className="text-secondary" strokeWidth={1.6} />
                 <h2 className="card-title mt-5 font-heading text-xl text-foreground">{title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
@@ -105,7 +105,7 @@ export default function CollectionDetail({ forcedCollection, canonicalPath }) {
             </div>
             <div className="mt-12 grid gap-5 md:grid-cols-3">
               {(isCity ? CITY_STEPS : GARDEN_STEPS).map(({ code, icon: Icon, title, text }) => (
-                <article key={code} className="border border-border bg-white p-7">
+                <article key={code} data-motion-reveal="item" className="border border-border bg-white p-7">
                   <div className="flex items-center justify-between">
                     <Icon size={22} className="text-secondary" strokeWidth={1.6} />
                     <span className="font-mono text-xs text-muted-foreground">{code}</span>
@@ -145,6 +145,6 @@ export default function CollectionDetail({ forcedCollection, canonicalPath }) {
           <Link to="/poptavka" className="inline-flex shrink-0 items-center gap-2 bg-accent px-6 py-3 text-base font-semibold text-accent-foreground">Nezávazná poptávka <ArrowRight size={17} /></Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

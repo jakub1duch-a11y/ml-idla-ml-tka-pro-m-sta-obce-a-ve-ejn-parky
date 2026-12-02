@@ -20,9 +20,11 @@ function VideoScene({ scene, index, total, product }) {
   const reduced = useReducedMotion();
   const [entered, setEntered] = useState(false);
   const [failed, setFailed] = useState(false);
+  const autoStarted = useRef(false);
   const { scrollYProgress } = useScroll({ target: root, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 0.5, 1], [24, 0, -24]);
-  const opacity = useTransform(scrollYProgress, [0, .22, .78, 1], [.25, 1, 1, .25]);
+  const opacity = useTransform(scrollYProgress, [0, .22, .78, 1], [.72, 1, 1, .72]);
+  const scale = useTransform(scrollYProgress, [0, .5, 1], [1.035, 1, 1.035]);
   useEffect(() => {
     const node = root.current;
     if (!node) return;
@@ -39,7 +41,7 @@ function VideoScene({ scene, index, total, product }) {
     const node = video.current;
     const play = () => {
       const rect = root.current?.getBoundingClientRect();
-      if (!document.hidden && !reduced && !navigator.connection?.saveData && rect && rect.top < innerHeight * .8 && rect.bottom > innerHeight * .2 && node.muted && !node.dataset.userPaused) node.play().catch(() => {});
+      if (!document.hidden && !reduced && !navigator.connection?.saveData && rect && rect.top < innerHeight * .8 && rect.bottom > innerHeight * .2 && node.muted && !autoStarted.current) { autoStarted.current = true; node.play().catch(() => {}); }
       else if (document.hidden || !rect || rect.top >= innerHeight || rect.bottom <= 0) node.pause();
     };
     const observer = 'IntersectionObserver' in window ? new IntersectionObserver(play, { threshold: [0, .35, .65] }) : null;
@@ -49,9 +51,9 @@ function VideoScene({ scene, index, total, product }) {
     return () => { observer?.disconnect(); document.removeEventListener('visibilitychange', play); node.pause(); };
   }, [entered, failed, reduced]);
   return <article ref={root} className="relative isolate min-h-[420px] overflow-hidden bg-[#071A2A] sm:min-h-[560px] lg:min-h-[70svh]">
-    {scene.poster && <img src={scene.poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
-    {entered && !failed && <video ref={video} src={scene.src} poster={scene.poster} muted playsInline loop controls preload="metadata" onPause={() => { if (root.current && video.current && !document.hidden) { const r = root.current.getBoundingClientRect(); if (r.top >= 0 && r.bottom <= innerHeight) video.current.dataset.userPaused = 'true'; } }} onError={() => setFailed(true)}
-      aria-label={scene.title} className="absolute inset-0 h-full w-full object-cover object-center" />}
+    <motion.div style={reduced ? undefined : { scale }} className="absolute inset-0">{scene.poster && <img src={scene.poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
+    {entered && !failed && <video ref={video} src={scene.src} poster={scene.poster} muted playsInline loop controls preload="metadata" onError={() => setFailed(true)}
+      aria-label={scene.title} className="absolute inset-0 h-full w-full object-cover object-center" />}</motion.div>
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A2A]/95 via-[#071A2A]/25 to-transparent" />
     <motion.div style={reduced ? undefined : { y, opacity }} className="pointer-events-none relative z-10 mx-auto flex min-h-[420px] max-w-7xl flex-col justify-end px-5 pb-20 pt-24 sm:min-h-[560px] sm:px-8 lg:min-h-[70svh] lg:px-10">
       <p className="font-mono text-sm font-bold tracking-widest text-cyan-200">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</p>

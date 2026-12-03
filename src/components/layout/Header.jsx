@@ -226,17 +226,6 @@ export default function Header() {
           <div className="flex items-center gap-2 lg:gap-3 ml-auto">
             <div className="hidden xl:flex items-center gap-2 rounded-none">
               <LanguageSwitcher />
-              <div className="relative">
-                <button type="button" onClick={() => setAccountOpen((value) => !value)} aria-label="Přihlášení a klientská sekce" aria-expanded={accountOpen} className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-cyan-300/30 bg-cyan-300/12 text-cyan-100 transition hover:bg-cyan-300/18 hover:text-white">
-                  <LogIn size={17} />
-                </button>
-                <AnimatePresence>
-                  {accountOpen && <motion.div initial={{ opacity: 0, y: -6, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -6, scale: .98 }} transition={{ duration: .16 }} className="absolute right-0 top-full mt-2 w-56 rounded-2xl border border-white/15 bg-[#071A2F]/98 p-2 shadow-2xl backdrop-blur-2xl">
-                    <Link to="/klientska-sekce" onClick={() => setAccountOpen(false)} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-white/90 transition hover:bg-white/10 hover:text-white"><LogIn size={15} /> Klientská sekce</Link>
-                    <Link to="/register" onClick={() => setAccountOpen(false)} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-white/90 transition hover:bg-white/10 hover:text-white"><UserPlus size={15} /> Vytvořit účet</Link>
-                  </motion.div>}
-                </AnimatePresence>
-              </div>
               <Link to={inquiryPath}
               className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#08B5B7] px-5 py-2.5 text-sm font-bold text-[#052B3E] shadow-sm transition-colors hover:bg-[#55D6D4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55D6D4]">{locale === 'cs' ? 'Poptat řešení' : internationalCopy.quote}
               </Link>

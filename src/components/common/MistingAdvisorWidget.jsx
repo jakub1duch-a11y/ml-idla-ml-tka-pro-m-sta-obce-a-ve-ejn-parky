@@ -148,7 +148,7 @@ export default function MistingAdvisorWidget() {
               <div className="mt-5 w-full rounded-2xl border border-cyan-100 bg-cyan-50 p-4 text-left">
                 <p className="text-[10px] font-bold uppercase tracking-[.14em] text-cyan-800">Další krok</p>
                 <p className="mt-1 text-xs leading-5 text-slate-600">V klientské sekci můžete sledovat svou poptávku, návrh a později obchodní nabídku. Pokud jste uvedli e-mail, používejte při přihlášení stejnou adresu.</p>
-                <Link to="/klientska-sekce" onClick={() => setOpen(false)} className="mt-3 inline-flex w-full items-center justify-center rounded-full bg-[#0d2d38] px-4 py-3 text-xs font-bold text-white">Přihlásit do klientské sekce</Link>
+                <Link to="/kontakt" onClick={() => setOpen(false)} className="mt-3 inline-flex w-full items-center justify-center rounded-full bg-[#0d2d38] px-4 py-3 text-xs font-bold text-white">Kontaktovat MLŽIDLA.cz</Link>
               </div>
               <button type="button" onClick={() => {setSubmitted(null);setContactOpen(false);setMessages([INITIAL]);setFollowUps(STARTERS.slice(0, 4));}} className="mt-5 text-xs font-semibold text-slate-500 hover:text-slate-900">Začít nový dotaz</button>
             </div> :

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Wifi } from 'lucide-react';
+import { ArrowRight, Wifi, Clock3, Thermometer, Smartphone } from 'lucide-react';
 
 /**
  * Shared, product-specific smart-control presentation.
@@ -9,11 +9,12 @@ import { ArrowRight, Wifi } from 'lucide-react';
 export default function PdSuplaControl({ product }) {
   const productName = product?.name || 'mlžítko';
   const productSlug = product?.slug || '';
+  const packages = [[Clock3,'BASIC','Časový program','Předem nastavené intervaly a ruční spuštění dle vybavení.'],[Thermometer,'SMART','Čas a teplota','Teplotní podmínka a časový scénář s vhodným čidlem.'],[Smartphone,'SMART PLUS','Vzdálená správa','Více zón a monitoring podle kompatibilního vybavení a připojení.']];
 
 
 
   return (
-    <section id="chytre-rizeni" aria-labelledby="pd-supla-title" className="scroll-mt-36 overflow-hidden bg-[#071A2A] py-16 text-white sm:py-20 lg:py-24">
+    <section id="chytre-rizeni" aria-labelledby="pd-supla-title" className="scroll-mt-36 overflow-hidden bg-[#071A2A] py-16 [background-image:radial-gradient(ellipse_at_90%_15%,rgba(32,143,161,.18),transparent_60%)] text-white sm:py-20 lg:py-24">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-10">
         <div className="grid min-w-0 gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-16">
           <div className="min-w-0 text-center lg:text-left">
@@ -45,9 +46,9 @@ export default function PdSuplaControl({ product }) {
           </div>
 
           <div className="grid gap-3" data-scroll-style="stagger">
-            {['Start', 'Standard', 'Profi'].map((name, index) => <article key={name} data-motion-reveal="item" className="rounded-2xl border border-white/15 bg-white/5 p-5 sm:p-6">
-              <div className="flex items-center justify-between gap-3"><h3 className="font-heading text-xl font-bold">SUPLA {name}</h3><span className="font-mono text-sm text-cyan-200">0{index + 1}</span></div>
-              <p className="mt-2 text-sm text-white/80">Konkrétní rozsah řízení a příslušenství potvrdíme v nabídce.</p>
+            {packages.map(([Icon,name,label,description], index) => <article key={name} data-motion-reveal="item" className="rounded-2xl border border-white/15 bg-white/5 p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-3"><div className="flex items-center gap-3"><span className="rounded-xl bg-cyan-200/10 p-3 text-cyan-200"><Icon size={20}/></span><div><h3 className="font-heading text-xl font-bold">SUPLA {name}</h3><span className="text-xs text-cyan-200">{label}</span></div></div><span className="font-mono text-sm text-cyan-200">0{index + 1}</span></div>
+              <p className="mt-2 text-sm text-white/80">{description}</p>
             </article>)}
             <p className="px-1 text-sm leading-6 text-white/80">Možnost řešení v šachtě nebo bez šachty podle stavební připravenosti, ochrany techniky a zvolené sestavy.</p>
           </div>

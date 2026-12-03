@@ -115,7 +115,6 @@ export default function MobileMenu({ open, onClose, productLinks = [], locale = 
                   <Link to="/pronajem" onClick={onClose} className="flex min-h-12 items-center justify-between rounded-2xl bg-[#DDEFF2] px-4 text-xs font-semibold">Pronájem <Droplets size={15} /></Link>
                   <Link to="/kalkulacka" onClick={onClose} className="flex min-h-12 items-center justify-between rounded-2xl bg-[#DDEFF2] px-4 text-xs font-semibold">Kalkulace provozu <Calculator size={15} /></Link>
                 </div>
-                <Link to="/klientska-sekce" onClick={onClose} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#235568]"><LogIn size={17} /> Klientská sekce</Link>
               </>}
             </div>
           </div>

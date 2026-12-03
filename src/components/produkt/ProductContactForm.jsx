@@ -63,8 +63,7 @@ export default function ProductContactForm({ productName, product }) {
       <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-emerald-50"><CheckCircle2 size={22} className="text-emerald-600" /></div>
       <p className="font-semibold text-slate-950">Děkujeme, poptávku máme.</p>
       <p className="mt-2 text-sm leading-relaxed text-slate-500">Ozveme se a technické podklady doplníme společně až podle vašeho projektu.</p>
-      <Link to="/klientska-sekce" className="mt-5 inline-flex items-center justify-center rounded-full bg-[#0d2d38] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#123c49]">Otevřít klientskou sekci</Link>
-      <p className="mt-2 text-[11px] leading-5 text-slate-400">Použijte stejný e-mail jako v této poptávce.</p>
+      <p className="mt-4 text-xs text-slate-500">Není potřeba registrace. Ozveme se na uvedený kontakt.</p>
     </div>
   );
 
@@ -76,12 +75,7 @@ export default function ProductContactForm({ productName, product }) {
         <p className="mt-2 text-sm leading-relaxed text-slate-500">Stačí kontakt. Rozměry, instalaci a smart řízení s vámi dořešíme následně.</p>
       </div>
 
-      <GoogleContactBox
-        checked={useGoogleContact}
-        onCheckedChange={setUseGoogleContact}
-        onApply={applyGoogleContact}
-        contactFieldsId="product-contact-fields"
-      />
+
 
       <div id="product-contact-fields" className="grid gap-3 sm:grid-cols-2">
         <label className="text-[11px] font-semibold text-slate-600">Jméno *<input required value={form.name} onChange={(e) => setForm((v) => ({ ...v, name: e.target.value }))} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm outline-none transition focus:border-cyan-500" placeholder="Jméno a příjmení" /></label>

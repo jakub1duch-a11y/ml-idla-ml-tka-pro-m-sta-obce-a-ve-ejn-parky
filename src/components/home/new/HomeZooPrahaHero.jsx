@@ -17,10 +17,10 @@ export default function HomeZooPrahaHero() {
   }, []);
 
   if (!project) {
-    return <section aria-label="Úvodní prezentace MLŽIDLA.cz" className="flex h-[100svh] min-h-[620px] max-h-[1050px] items-end bg-[#061f2b] px-6 pb-16 text-white">
+    return <section aria-label="Úvodní prezentace MLŽIDLA.cz" className="flex h-[60svh] min-h-[410px] sm:min-h-[440px] items-end bg-[#061f2b] px-6 pb-16 text-white">
       <div className="mx-auto w-full max-w-7xl">
         <p className="text-xs font-semibold uppercase tracking-[.2em] text-cyan-200">MLŽIDLA® / BY HOLMTEC</p>
-        <h1 className="mt-5 max-w-3xl font-heading text-4xl sm:text-6xl">Mlžítka pro veřejný prostor</h1>
+        <h1 className="mt-5 max-w-3xl font-heading text-4xl sm:text-6xl">Ochlazení, které má tvar.</h1>
       </div>
     </section>;
   }
@@ -31,9 +31,9 @@ export default function HomeZooPrahaHero() {
   return <CinematicReferenceHero
     project={project}
     videos={videos}
-    title="Mlžítka pro veřejný prostor"
+    title="Ochlazení, které má tvar."
     badge="Realizace ZOO Praha"
-    description="Nerezové mlžné sochy pro osvěžení návštěvníků. Prohlédněte si realizaci v Zoologické zahradě hl. m. Prahy."
+    description="Nerezová mlžítka a mlžné sochy HolmTec pro města, parky, školy i zahrady. Jemná vodní mlha v reálném prostoru ZOO Praha."
     homeMode
   />;
 }

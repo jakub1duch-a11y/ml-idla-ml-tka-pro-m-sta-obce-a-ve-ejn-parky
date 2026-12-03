@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Ruler, Droplets } from 'lucide-react';
+import NozzleOperatingEstimate from '@/components/poradce/NozzleOperatingEstimate';
+import { nozzleCountFromProduct } from '@/lib/m2OperatingModel';
 import { getProductSpatialConfigurations } from '@/lib/productDetailConfig';
 
 function specificOptions(product) {
@@ -19,6 +21,8 @@ export default function ProductSpaceConfigurator({ product }) {
   const options = specificOptions(product);
   const [selection, setSelection] = useState(0);
   const [count, setCount] = useState(1);
+  const [nozzleOverride, setNozzleOverride] = useState(null);
+  const nozzles = nozzleOverride ?? count * nozzleCountFromProduct(product);
   const [place, setPlace] = useState('');
   const [space, setSpace] = useState('');
   const [length, setLength] = useState('');
@@ -28,7 +32,7 @@ export default function ProductSpaceConfigurator({ product }) {
   const [smart, setSmart] = useState(false);
   const [option, subtitle, description] = options[selection] || options[0];
   const teepee = product.slug === 'teepee';
-  const query = new URLSearchParams({ produkt: product.slug, sestava: '1', pocet: String(count), rozmisteni: option, prostor: space, delka: length, sirka: width, lokalita: place, supla: smart ? 'ano' : 'ne', voda: water, kotveni: anchor });
+  const query = new URLSearchParams({ produkt: product.slug, sestava: '1', pocet: String(count), rozmisteni: option, prostor: space, delka: length, sirka: width, lokalita: place, supla: smart ? 'ano' : 'ne', voda: water, kotveni: anchor, trysky_celkem: String(nozzles) });
   return <section id="konfigurator-aleje" className="scroll-mt-36 bg-[#EDF8FA] px-5 py-16 sm:px-8" aria-labelledby="space-config-title">
     <div className="mx-auto max-w-7xl">
       <p className="text-xs font-bold uppercase tracking-[.18em] text-[#087A9B]">Navrhněte sestavu pro svůj prostor</p>
@@ -36,9 +40,9 @@ export default function ProductSpaceConfigurator({ product }) {
       <p className="mt-3 max-w-2xl text-[#35546B]">Vyberte způsob použití a doplňte podmínky místa. Návrh připravíme individuálně, bez odhadování technických parametrů.</p>
       <div className="mt-8 grid gap-5 lg:grid-cols-[1.2fr_.8fr]">
         <div className="rounded-3xl border border-white bg-white p-5 shadow-sm sm:p-8">
-          <div className="grid gap-3 sm:grid-cols-2">{options.map(([label, sub, desc], i) => <button key={label} type="button" aria-pressed={i===selection} onClick={() => {setSelection(i); setCount(/dvojice|duo|back-to-back|gate/i.test(label) && !teepee ? 2 : 1);}} className={'rounded-2xl border p-4 text-left transition '+(i===selection?'border-cyan-600 bg-cyan-50 ring-1 ring-cyan-600':'border-slate-200 hover:bg-slate-50')}><strong className="block text-[#0D2F4F]">{label}</strong><span className="text-xs text-slate-600">{sub}</span><p className="mt-2 text-sm leading-6 text-slate-600">{desc}</p></button>)}</div>
+          <div className="grid gap-3 sm:grid-cols-2">{options.map(([label, sub, desc], i) => <button key={label} type="button" aria-pressed={i===selection} onClick={() => {setSelection(i); setNozzleOverride(null); setCount(/dvojice|duo|back-to-back|gate/i.test(label) && !teepee ? 2 : 1);}} className={'rounded-2xl border p-4 text-left transition '+(i===selection?'border-cyan-600 bg-cyan-50 ring-1 ring-cyan-600':'border-slate-200 hover:bg-slate-50')}><strong className="block text-[#0D2F4F]">{label}</strong><span className="text-xs text-slate-600">{sub}</span><p className="mt-2 text-sm leading-6 text-slate-600">{desc}</p></button>)}</div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-semibold">Počet kusů<input type="number" min="1" max="100" value={count} onChange={e=>setCount(Math.min(100,Math.max(1,Number(e.target.value)||1)))} className={field}/></label>
+            <label className="text-sm font-semibold">Počet kusů<input type="number" min="1" max="100" value={count} onChange={e=>{setNozzleOverride(null);setCount(Math.min(100,Math.max(1,Number(e.target.value)||1)));}} className={field}/></label>
             <label className="text-sm font-semibold">Typ prostoru<select value={space} onChange={e=>setSpace(e.target.value)} className={field}><option value="">Vyberte</option>{(teepee?['Festival / event','Letní gastro','Náměstí','Sportoviště','Jiné']:['Zahrada / terasa','Park / promenáda','Náměstí','Škola / hřiště','Sportoviště','Gastro / hotel','Jiné']).map(x=><option key={x}>{x}</option>)}</select></label>
             <label className="text-sm font-semibold">Délka místa (m)<input type="number" min="0" step=".1" value={length} onChange={e=>setLength(e.target.value)} className={field}/></label>
             <label className="text-sm font-semibold">Šířka místa (m)<input type="number" min="0" step=".1" value={width} onChange={e=>setWidth(e.target.value)} className={field}/></label>
@@ -53,6 +57,7 @@ export default function ProductSpaceConfigurator({ product }) {
           <h3 className="mt-3 text-3xl font-semibold">{option}</h3><p className="mt-2 text-white/80">{description}</p>
           {product.image_url && <img src={product.image_url} alt={product.name} loading="lazy" className="mt-5 h-48 w-full rounded-2xl bg-white/95 object-contain p-3"/>}
           <div className="mt-5 space-y-3 text-sm"><p className="flex items-center gap-3"><Ruler size={18}/>{count} ks · {length && width ? length+' × '+width+' m' : 'rozměry dle místa'}</p><p className="flex items-center gap-3"><MapPin size={18}/>{place || 'Lokalita k doplnění'}</p><p className="flex items-center gap-3"><Droplets size={18}/>Voda: {water}</p></div>
+          <div className="mt-5"><NozzleOperatingEstimate product={product} nozzles={nozzles} setNozzles={setNozzleOverride}/></div>
           <Link to={'/poptavka?'+query.toString()} className="mt-7 flex min-h-14 items-center justify-center gap-2 rounded-xl bg-cyan-100 px-5 font-bold text-[#0A2535]">Poptat tuto sestavu <ArrowRight size={18}/></Link>
           <p className="mt-4 text-xs leading-5 text-white/70">Fotografie a podklady přiložíte v následujícím kroku. Konečné rozměry, stabilitu, kotvení a hydrauliku ověříme před nabídkou.</p>
         </aside>

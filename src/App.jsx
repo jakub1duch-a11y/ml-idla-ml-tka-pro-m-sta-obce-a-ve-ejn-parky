@@ -154,10 +154,10 @@ const AuthenticatedApp = () => {
         <Route path="/produkt/:slug" element={<ProduktDetail />} />
         <Route path="/produkt2/:slug" element={<ProduktDetail />} />
         <Route path="/search-analytics" element={<SearchAnalytics />} />
-        <Route path="/klientska-sekce" element={<CustomerPortal />} />
+        <Route path="/klientska-sekce" element={<Navigate to="/kontakt" replace />} />
         <Route path="/muj-projekt" element={<Navigate to="/kontakt" replace />} />
-        <Route path="/klient" element={<CustomerPortal />} />
-        <Route path="/klient-prihlaseni" element={<CustomerPortal />} />
+        <Route path="/klient" element={<Navigate to="/kontakt" replace />} />
+        <Route path="/klient-prihlaseni" element={<Navigate to="/kontakt" replace />} />
         <Route path="/poradce" element={<Poradce />} />
         <Route path="/ai-vizualizace" element={<Navigate to="/poptavka" replace />} />
         <Route path="/ar/bendy-single" element={<BendyARPrototype />} />
@@ -247,11 +247,11 @@ const AuthenticatedApp = () => {
       </Route>
       <Route path="/mlzidla" element={<Navigate to="/katalog-mlzitek" replace />} />
       <Route path="/mlzidla/produkt/:id" element={<Navigate to="/katalog-mlzitek" replace />} />
-      <Route path="/aplikace" element={<AppStart />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/aplikace" element={<Navigate to="/kontakt" replace />} />
+      <Route path="/login" element={<Navigate to="/kontakt" replace />} />
+      <Route path="/register" element={<Navigate to="/kontakt" replace />} />
+      <Route path="/forgot-password" element={<Navigate to="/kontakt" replace />} />
+      <Route path="/reset-password" element={<Navigate to="/kontakt" replace />} />
       <Route path="/admin" element={<Admin />} />
       <Route path="/admin-login" element={<AdminLogin />} />
       <Route path="/admin-logout" element={<AdminLogout />} />

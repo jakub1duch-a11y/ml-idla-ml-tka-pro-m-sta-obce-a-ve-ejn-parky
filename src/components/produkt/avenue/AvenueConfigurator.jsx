@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Droplets, Ruler, SlidersHorizontal } from 'lucide-react';
 
+import NozzleOperatingEstimate from '@/components/poradce/NozzleOperatingEstimate';
+import { nozzleCountFromProduct } from '@/lib/m2OperatingModel';
 import ProductSpaceConfigurator from './ProductSpaceConfigurator';
 
 const CONFIGS = {
@@ -22,20 +24,15 @@ export default function AvenueConfigurator({ product }) {
   const [spacing, setSpacing] = useState(3);
   const [layout, setLayout] = useState('single');
   const [space, setSpace] = useState('Park nebo promenáda');
-  const [flow, setFlow] = useState('');
-  const [waterPrice, setWaterPrice] = useState('');
+  const [totalNozzleOverride, setTotalNozzleOverride] = useState(null);
   const [supla, setSupla] = useState(true);
   const [length, setLength] = useState('');
   const [width, setWidth] = useState('');
   const [place, setPlace] = useState('');
   const [customNozzles, setCustomNozzles] = useState('');
-  const nozzlesPerUnit = config?.nozzles ?? (customNozzles ? integer(customNozzles, 1, 30) : null);
-  const totalNozzles = nozzlesPerUnit === null ? null : count * nozzlesPerUnit;
+  const nozzlesPerUnit = customNozzles ? integer(customNozzles, 1, 100) : nozzleCountFromProduct(product);
+  const totalNozzles = totalNozzleOverride ?? count * nozzlesPerUnit;
   const span = layout === 'double' ? (Math.ceil(count / 2) - 1) * spacing : (count - 1) * spacing;
-  const flowNumber = flow === '' ? null : Number(flow);
-  const priceNumber = waterPrice === '' ? null : Number(waterPrice);
-  const hourlyLitres = totalNozzles !== null && flowNumber > 0 ? totalNozzles * flowNumber : null;
-  const cost = hourlyLitres !== null && priceNumber >= 0 && priceNumber !== null ? hourlyLitres * 8 / 1000 * priceNumber : null;
   const positions = useMemo(() => Array.from({ length: count }, (_, index) => {
     if (layout === 'double') return { x: Math.floor(index / 2), y: index % 2 ? 1 : 0 };
     return { x: index, y: layout === 'alternate' ? index % 2 : 0 };
@@ -54,8 +51,7 @@ export default function AvenueConfigurator({ product }) {
     lokalita: place,
     supla: supla ? 'ano' : 'ne',
     trysky_na_kus: nozzlesPerUnit === null ? '' : String(nozzlesPerUnit),
-    prutok_l_h_tryska: flowNumber > 0 ? String(flowNumber) : '',
-    cena_vody_m3: priceNumber !== null && priceNumber >= 0 ? String(priceNumber) : '',
+    trysky_celkem: String(totalNozzles),
   });
   return (
     <section id="konfigurator-aleje" className="scroll-mt-36 bg-[#EDF8FA] px-4 py-16 sm:px-8" aria-labelledby="avenue-title">
@@ -67,10 +63,10 @@ export default function AvenueConfigurator({ product }) {
           <div className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
             <div className="mb-5 flex items-center gap-2 font-bold text-[#0D2F4F]"><SlidersHorizontal size={20} /> Parametry sestavy</div>
             <div className="grid grid-cols-3 gap-2">
-              {[3, 5, 10].map(n => <button key={n} type="button" onClick={() => setCount(n)} className={`rounded-xl border px-2 py-3 text-sm font-semibold ${count === n ? 'border-[#0B5EA8] bg-[#E6F5FC] text-[#0B5EA8]' : 'border-slate-200 text-slate-600'}`}>{n} ks · {n === 3 ? 'MINI' : n === 5 ? 'CITY' : 'PARK'}</button>)}
+              {[3, 5, 10].map(n => <button key={n} type="button" onClick={() => {setTotalNozzleOverride(null); setCount(n);}} className={`rounded-xl border px-2 py-3 text-sm font-semibold ${count === n ? 'border-[#0B5EA8] bg-[#E6F5FC] text-[#0B5EA8]' : 'border-slate-200 text-slate-600'}`}>{n} ks · {n === 3 ? 'MINI' : n === 5 ? 'CITY' : 'PARK'}</button>)}
             </div>
             <label className="mt-6 block text-sm font-semibold text-[#0D2F4F]">Počet mlžítek: {count}
-              <input className="mt-3 w-full accent-[#0B5EA8]" type="range" min="2" max="20" value={count} onChange={e => setCount(integer(e.target.value, 2, 20))} />
+              <input className="mt-3 w-full accent-[#0B5EA8]" type="range" min="2" max="20" value={count} onChange={e => {setTotalNozzleOverride(null); setCount(integer(e.target.value, 2, 20));}} />
             </label>
             <label className="mt-5 block text-sm font-semibold text-[#0D2F4F]">Rozteč: {format(spacing)} m
               <input className="mt-3 w-full accent-[#0B5EA8]" type="range" min="1" max="8" step="0.5" value={spacing} onChange={e => setSpacing(Number(e.target.value))} />
@@ -109,17 +105,7 @@ export default function AvenueConfigurator({ product }) {
               <div className="rounded-2xl bg-[#E8F8FC] p-4"><p className="text-xs text-[#35546B]">Rozpětí sestavy</p><p className="mt-1 text-2xl font-bold text-[#0D2F4F]">{format(span)} m</p></div>
               <div className="rounded-2xl bg-[#E8F8FC] p-4"><p className="text-xs text-[#35546B]">Automatizace</p><p className="mt-1 text-xl font-bold text-[#0D2F4F]">{supla ? 'SUPLA' : 'Dle návrhu'}</p></div>
             </div>
-            <div className="mt-6 border-t border-slate-100 pt-5">
-              <div className="flex items-center gap-2 font-bold text-[#0D2F4F]"><Droplets size={19} /> Spotřeba a provoz</div>
-              <p className="mt-2 text-xs leading-5 text-slate-500">Pro výpočet zadejte skutečný průtok trysky při pracovním tlaku. Bez tohoto údaje neuvádíme smyšlenou spotřebu ani cenu.</p>
-              <div className="mt-3 grid grid-cols-2 gap-3">
-                <label className="text-xs font-semibold text-[#35546B]">Průtok jedné trysky (l/h)<input type="number" min="0" step="0.01" className="mt-2 w-full rounded-xl border border-slate-200 p-3" value={flow} onChange={e => setFlow(e.target.value)} placeholder="Dle výrobce" /></label>
-                <label className="text-xs font-semibold text-[#35546B]">Cena vody (Kč/m³)<input type="number" min="0" step="0.01" className="mt-2 w-full rounded-xl border border-slate-200 p-3" value={waterPrice} onChange={e => setWaterPrice(e.target.value)} placeholder="Dle lokality" /></label>
-              </div>
-              <p className="mt-4 text-sm text-[#0D2F4F]">Spotřeba: <strong>{hourlyLitres === null ? 'čeká na průtok trysky' : `${format(hourlyLitres)} l/h`}</strong></p>
-              <p className="mt-1 text-sm text-[#0D2F4F]">Voda za 8 hodin: <strong>{hourlyLitres === null ? '—' : `${format(hourlyLitres * 8)} l`}</strong></p>
-              <p className="mt-1 text-sm text-[#0D2F4F]">Cena vody za 8 hodin: <strong>{cost === null ? '—' : `${format(cost)} Kč`}</strong></p>
-            </div>
+            <div className="mt-6"><NozzleOperatingEstimate product={product} nozzles={totalNozzles} setNozzles={setTotalNozzleOverride}/></div>
             <Link to={`/poptavka?${query.toString()}`} className="mt-7 inline-flex w-full min-h-14 items-center justify-center gap-3 rounded-xl bg-[#0B5EA8] px-5 py-4 text-center font-bold text-white transition hover:bg-[#084A86]">Poptat tuto sestavu <ArrowRight size={19} /></Link>
             <p className="mt-3 text-xs text-slate-500">Nezávazná poptávka. Cenu výrobků a technologie připravíme podle aktuální kalkulace.</p>
           </div>

@@ -104,7 +104,7 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    const desktop = window.matchMedia('(min-width: 1280px)');
+    const desktop = window.matchMedia('(min-width: 1536px)');
     const closeOnDesktop = () => { if (desktop.matches) setMobileOpen(false); };
     desktop.addEventListener('change', closeOnDesktop);
     return () => desktop.removeEventListener('change', closeOnDesktop);
@@ -135,7 +135,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav — centered elegant style */}
-          {locale === 'cs' ? <nav className="hidden xl:flex min-w-0 items-center gap-0 flex-1 justify-center mx-auto whitespace-nowrap">
+          {locale === 'cs' ? <nav className="hidden 2xl:flex min-w-0 items-center gap-0 flex-1 justify-center mx-auto whitespace-nowrap">
             {/* Produkty megamenu */}
             <div className="relative" onMouseEnter={() => megaOpen && cancelClose()} onMouseLeave={() => megaOpen && closeMega()}>
               <button
@@ -213,7 +213,7 @@ export default function Header() {
               </AnimatePresence>
             </div>
             <Link to="/kontakt" className="px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">Kontakt</Link>
-          </nav> : <nav className="hidden xl:flex items-center gap-0.5 flex-1 justify-center mx-auto">
+          </nav> : <nav className="hidden 2xl:flex items-center gap-0.5 flex-1 justify-center mx-auto">
             <Link to={ROUTE_MAP.catalog[locale]} className="px-3.5 py-2.5 rounded-full text-sm font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">{internationalCopy.products}</Link>
             <Link to={ROUTE_MAP.city[locale]} className="px-3.5 py-2.5 rounded-full text-sm font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">{internationalCopy.urban}</Link>
             <Link to={ROUTE_MAP.technology[locale]} className="px-3.5 py-2.5 rounded-full text-sm font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">{internationalCopy.technology}</Link>
@@ -224,10 +224,10 @@ export default function Header() {
 
           {/* CTA right + mobile toggle */}
           <div className="flex items-center gap-2 lg:gap-3 ml-auto">
-            <div className="hidden xl:flex items-center gap-2 rounded-none">
+            <div className="hidden 2xl:flex items-center gap-2 rounded-none">
               <LanguageSwitcher />
               <Link to={inquiryPath}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#08B5B7] px-5 py-2.5 text-sm font-bold text-[#052B3E] shadow-sm transition-colors hover:bg-[#55D6D4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55D6D4]">{locale === 'cs' ? 'Poptat řešení' : internationalCopy.quote}
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#08B5B7] px-5 py-2.5 text-sm font-bold text-[#052B3E] shadow-sm transition-colors hover:bg-[#55D6D4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55D6D4]">{locale === 'cs' ? 'Nezávazná poptávka' : internationalCopy.quote}
               </Link>
             </div>
             
@@ -242,7 +242,7 @@ export default function Header() {
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.94 }}
               transition={{ duration: 0.12, ease: 'easeOut' }}
-              className="group relative xl:hidden flex h-11 w-11 items-center justify-center rounded-full text-white outline-none transition-colors duration-300 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cyan-200/70">
+              className="group relative 2xl:hidden flex h-11 w-11 items-center justify-center rounded-full text-white outline-none transition-colors duration-300 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cyan-200/70">
               
               {mobileOpen ? <X size={24} strokeWidth={1.8} aria-hidden="true" /> : <Menu size={24} strokeWidth={1.8} aria-hidden="true" />}
               

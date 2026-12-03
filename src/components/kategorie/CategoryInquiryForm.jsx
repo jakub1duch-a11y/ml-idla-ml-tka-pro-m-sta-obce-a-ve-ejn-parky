@@ -1,9 +1,11 @@
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { Loader, CheckCircle, ArrowRight } from 'lucide-react';
 import { trackContactFormSubmit, trackFunnelStep } from '@/lib/ga4';
 
 export default function CategoryInquiryForm({ category, projectScope = 'urban', analyticsSegment = projectScope }) {
+  const attachments = useInquiryAttachments();
   const [form, setForm] = useState({ name: '', email: '', phone: '', organization: '', location: '', message: '' });
   const [status, setStatus] = useState('idle');
 
@@ -11,6 +13,7 @@ export default function CategoryInquiryForm({ category, projectScope = 'urban', 
     e.preventDefault();
     setStatus('sending');
     try {
+      const uploaded = await uploadInquiryAttachments(attachments.files);
       const created = await base44.entities.ContactInquiry.create({
         name: form.name,
         email: form.email, phone: form.phone.trim(),
@@ -21,7 +24,7 @@ export default function CategoryInquiryForm({ category, projectScope = 'urban', 
         form.location ? `Lokalita: ${form.location}` : '',
         form.phone ? `Telefon: ${form.phone}` : ''].
         filter(Boolean).join(' | '),
-        message: `[${category}] ${form.message}`,
+        message: `[${category}] ${form.message}` + attachmentMessage(uploaded),
         status: 'new'
       });
       trackContactFormSubmit(`kategorie:${projectScope}`, category, created?.id || '');
@@ -57,7 +60,8 @@ export default function CategoryInquiryForm({ category, projectScope = 'urban', 
       <textarea required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
       placeholder="Co řešíte? Stačí typ prostoru, přibližná plocha a fáze projektu." rows={3} className="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white sm:col-span-2 resize-none" />
       {status === 'error' ? <p className="sm:col-span-2 text-sm text-red-700">Poptávku se nepodařilo odeslat. Zkuste to prosím znovu nebo nás kontaktujte telefonicky.</p> : null}
-      <button type="submit" disabled={status === 'sending'}
+      <InquiryAttachments attachments={attachments} disabled={status === 'sending'}/>
+          <button type="submit" disabled={status === 'sending'}
       className="btn-inquiry-pulse sm:col-span-2 justify-center rounded-full bg-primary px-8 py-4 text-sm font-bold text-primary-foreground disabled:opacity-60">
         {status === 'sending' ? <Loader size={16} className="animate-spin" /> : <>Získat návrh a cenu <ArrowRight size={15} className="opacity-100 text-[hsl(var(--background))]" /></>}
       </button>

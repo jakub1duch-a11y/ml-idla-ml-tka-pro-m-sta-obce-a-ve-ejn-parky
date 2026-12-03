@@ -1,3 +1,4 @@
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { ArrowRight, Check, Loader, Mail, Phone } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
@@ -11,6 +12,7 @@ const TYPES = [
 ];
 
 export default function SpoluPartnerForm() {
+  const attachments = useInquiryAttachments();
   const [form, setForm] = useState({ name: '', email: '', phone: '', partner_type: 'architekt', message: '' });
   const [state, setState] = useState('idle');
 
@@ -20,13 +22,16 @@ export default function SpoluPartnerForm() {
     e.preventDefault();
     setState('sending');
     const typeLabel = TYPES.find((t) => t.value === form.partner_type)?.label;
+    try {
+    const uploaded = await uploadInquiryAttachments(attachments.files);
     await base44.entities.ContactInquiry.create({
       name: form.name,
       email: form.email, phone: form.phone.trim(),
       service_type: `partnerstvi-${form.partner_type}`,
-      message: `Zájem o partnerskou spolupráci (${typeLabel}).\n\n${form.message}`,
+      message: `Zájem o partnerskou spolupráci (${typeLabel}).\n\n${form.message}` + attachmentMessage(uploaded),
     });
     setState('done');
+    } catch { setState('error'); }
   };
 
   if (state === 'done') return (
@@ -84,6 +89,8 @@ export default function SpoluPartnerForm() {
               className="w-full resize-none rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-white/25 focus:border-cyan-400/50 focus:outline-none"
               placeholder="Např. revitalizace náměstí, hledáme mlžnou bránu + podklady pro projekt…" />
           </label>
+          {state === 'error' && <p role="alert" className="text-rose-200 text-sm">Odeslání se nezdařilo. Zkuste to znovu.</p>}
+          <InquiryAttachments attachments={attachments} disabled={state === 'sending'}/>
           <button type="submit" disabled={state === 'sending'} className="btn-metallic-mist w-full justify-center px-6 py-3.5 text-sm font-bold disabled:opacity-60">
             {state === 'sending' ? <><Loader size={15} className="animate-spin" /> Odesílám…</> : <>Odeslat a získat podmínky <ArrowRight size={15} /></>}
           </button>

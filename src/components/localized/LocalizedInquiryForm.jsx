@@ -1,3 +1,4 @@
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
@@ -7,6 +8,7 @@ import { trackInquirySubmitted } from '@/lib/ga4';
 export default function LocalizedInquiryForm({ locale, routeKey, sourcePath }) {
   const ui = getLocalizedUi(locale);
   const copy = ui.form;
+  const attachments = useInquiryAttachments();
   const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', message: '', consent: false });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -23,7 +25,9 @@ export default function LocalizedInquiryForm({ locale, routeKey, sourcePath }) {
     setSending(true);
     setError('');
     try {
+      const uploaded = await uploadInquiryAttachments(attachments.files);
       const created = await base44.entities.Poptavka.create({
+        ...uploaded,
         jmeno: form.name.trim(),
         email: form.email.trim(),
         telefon: form.phone.trim(),
@@ -77,6 +81,7 @@ export default function LocalizedInquiryForm({ locale, routeKey, sourcePath }) {
             <span>{copy.consent} <a href="/gdpr" target="_blank" rel="noreferrer" className="font-semibold text-secondary underline decoration-secondary/30 underline-offset-2">{copy.privacy}</a>.</span>
           </label>
           {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+          <InquiryAttachments attachments={attachments} disabled={sending}/>
           <button type="submit" disabled={sending || !form.consent} className="btn-metallic-mist mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto">
             {sending ? <><Loader2 size={16} className="animate-spin" />{copy.sending}</> : <><Send size={16}/>{copy.submit}</>}
           </button>

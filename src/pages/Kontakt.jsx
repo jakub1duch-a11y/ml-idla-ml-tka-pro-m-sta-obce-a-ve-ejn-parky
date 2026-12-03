@@ -1,3 +1,4 @@
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -26,11 +27,13 @@ const PRODUCTS = [
 
 
 export default function Kontakt() {
+  const attachments = useInquiryAttachments();
   const [form, setForm] = useState({
     name: '', email: '', phone: '', company: '',
     request_type: '', product_interest: '', qty: '', message: ''
   });
   const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -44,8 +47,9 @@ export default function Kontakt() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setSending(true);
+    setSending(true); setSendError(false);
     try {
+      const uploaded = await uploadInquiryAttachments(attachments.files);
       const reqLabel = REQUEST_TYPES.find((r) => r.value === form.request_type)?.label || '';
       const msg = [
       form.request_type ? `[Typ poptávky: ${reqLabel}]` : '',
@@ -59,13 +63,13 @@ export default function Kontakt() {
       const created = await base44.entities.ContactInquiry.create({
         name: form.name,
         email: form.email, phone: form.phone.trim(),
-        message: msg,
+        message: msg + attachmentMessage(uploaded),
         service_type: form.request_type || 'contact',
         status: 'new'
       });
       trackInquirySubmitted(form.request_type || 'kontakt', form.product_interest, created?.id || '');
       navigate('/dekujeme?zdroj=kontakt');
-    } finally {
+    } catch { setSendError(true); } finally {
       setSending(false);
     }
   };
@@ -188,7 +192,9 @@ export default function Kontakt() {
               value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
               className={inputCls + ' resize-none'} />
 
-                <button type="submit" disabled={sending}
+                {sendError && <p role="alert" className="text-red-700 text-sm">Odeslání se nezdařilo. Zkuste to znovu.</p>}
+                <InquiryAttachments attachments={attachments} disabled={sending}/>
+          <button type="submit" disabled={sending}
               className="btn-inquiry-pulse w-full rounded-full bg-primary py-4 justify-center text-sm font-bold text-primary-foreground disabled:opacity-50">
                   {sending ? 'Odesílám...' : <>Odeslat poptávku <ArrowRight size={16} /></>}
                 </button>

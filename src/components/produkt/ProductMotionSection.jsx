@@ -21,6 +21,7 @@ function VideoScene({ scene, index, total, product }) {
   const [failed, setFailed] = useState(false);
   const autoStarted = useRef(false);
   const { scrollYProgress } = useScroll({ target: root, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, .5, 1], [20, 0, -20]);
   const opacity = useTransform(scrollYProgress, [0, .22, .78, 1], [.72, 1, 1, .72]);
   const scale = useTransform(scrollYProgress, [0, .5, 1], [1.035, 1, 1.035]);
   useEffect(() => {
@@ -52,9 +53,9 @@ function VideoScene({ scene, index, total, product }) {
     <motion.div style={reduced ? undefined : { scale }} className="absolute inset-0">{scene.poster && <img src={scene.poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
     {entered && !failed && <video ref={video} src={scene.src} poster={scene.poster} muted playsInline loop controls preload="metadata" onError={() => setFailed(true)}
       aria-label={scene.title} className="absolute inset-0 h-full w-full object-cover object-center" />}</motion.div>
-    <motion.div style={reduced ? undefined : { opacity }} className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#071A2A]/80 to-transparent px-5 pb-12 pt-16 sm:px-8" aria-hidden="true" />
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#071A2A]/80 to-transparent px-5 pb-16 pt-16 sm:px-8"><motion.div style={reduced ? undefined : { opacity, y }} className="mx-auto max-w-7xl"><p className="font-mono text-xs font-bold tracking-widest text-cyan-100">{index + 1} / {total}</p><h3 className="mt-2 max-w-2xl text-2xl font-bold text-white sm:text-4xl">{scene.title}</h3></motion.div></div>
     {failed && <p className="relative z-10 p-4 text-white">Video nyní není dostupné.</p>}
-    <span className="sr-only">{scene.title} – {index + 1} z {total}, {product.name}</span>
+    <span className="sr-only">{product.name}</span>
   </article>;
 }
 

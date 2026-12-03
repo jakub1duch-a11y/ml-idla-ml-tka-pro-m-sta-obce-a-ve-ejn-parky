@@ -1,48 +1,40 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Check, ArrowRight, Clock3, Thermometer, Smartphone, Network, ShieldCheck, Wrench, CloudSun, MapPin, Radio, Droplets } from 'lucide-react';
+import { ArrowRight, Check, Clock3, Thermometer, Smartphone, Plus } from 'lucide-react';
 
 const PACKAGES = [
   {
     name: 'START',
-    label: 'Základní automatizace',
-    description: 'Pro menší instalace, kde je prioritou spolehlivý časový provoz bez každodenní obsluhy.',
+    label: 'Časové řízení',
+    description: 'Mlžení v předem nastavených intervalech.',
     icon: Clock3,
-    features: ['Automatické zapnutí a vypnutí', 'Časový program a provozní intervaly', 'Manuální spuštění systému', 'Sezónní nastavení', 'Cyklický režim mlžení'],
-    use: 'Menší instalace, terasy, zahrady a jednoduchá veřejná mlžítka.'
+    features: ['Automatický časový program', 'Cyklický provoz a sezónní nastavení', 'Možnost ručního spuštění'],
+    use: 'Zahrady, terasy a menší samostatné instalace.',
   },
   {
     name: 'SMART',
-    label: 'Doporučujeme pro města',
-    description: 'Řízení podle teploty, času a skutečných provozních podmínek v místě instalace.',
+    label: 'Čas + teplota',
+    description: 'Mlžení v době provozu a při nastavené teplotě.',
     icon: Thermometer,
     featured: true,
-    features: ['Vše z varianty START', 'Teplotní čidlo', 'Nastavitelné teplotní limity', 'Časová okna provozu', 'Automatický / manuální režim', 'Možnost více samostatných zón'],
-    use: 'Náměstí, parky, školy, školky, hřiště, sportoviště a koupaliště.'
+    features: ['Funkce varianty START', 'Teplotní čidlo a nastavitelný limit', 'Automatický i ruční režim'],
+    use: 'Náměstí, parky, školy a sportoviště.',
   },
   {
     name: 'SMART PRO',
     label: 'Vzdálená správa',
-    description: 'Pro rozsáhlejší instalace a provozovatele, kteří potřebují centrálně řídit více zařízení nebo lokalit.',
+    description: 'Přehled a ovládání více zón nebo lokalit.',
     icon: Smartphone,
-    features: ['Vše z varianty SMART', 'Vzdálené ovládání', 'Správa více zón a lokalit', 'Monitoring provozního stavu', 'Pokročilé automatizační scénáře', 'Možnost rozšíření o další senzory'],
-    use: 'Města, technické služby, velké areály a vícezónové instalace.'
-  }
-];
-
-const EXTENSIONS = [
-  { icon: CloudSun, title: 'Počasí', text: 'Provozní logiku lze podle projektu doplnit o reakci na déšť, vítr nebo další podmínky.' },
-  { icon: Network, title: 'Více zón', text: 'Náměstí, park i sportoviště mohou mít vlastní režim a přitom být součástí jednoho systému.' },
-  { icon: Radio, title: 'SUPLA', text: 'U vhodné konfigurace lze využít platformu SUPLA pro vzdálené ovládání, automatizaci a přehled o stavu systému.' },
-  { icon: Droplets, title: 'PEVEKO', text: 'Řešení lze podle projektu kombinovat s vhodným ventilem PEVEKO jako součástí řízené vodní větve.' }
+    features: ['Funkce varianty SMART', 'Vzdálené ovládání při připojení k internetu', 'Správa zón a monitoring podle osazení'],
+    use: 'Technické služby a rozsáhlejší areály.',
+  },
 ];
 
 const STEPS = [
-  ['01', 'Konzultace', 'Zjistíme typ mlžítek, počet zařízení, místo instalace a požadovaný způsob provozu.'],
-  ['02', 'Návrh řízení', 'Navrhneme vhodnou úroveň automatizace, senzory, zóny a provozní logiku.'],
-  ['03', 'Konfigurace a instalace', 'Připravíme řídicí prvky, nastavíme provozní scénáře a koordinujeme zapojení podle rozsahu projektu.'],
-  ['04', 'Předání', 'Otestujeme funkce, nastavíme finální parametry a předáme informace obsluze.']
+  ['01', 'Konzultace', 'Typ instalace, počet mlžítek a provozní režim.'],
+  ['02', 'Technický návrh', 'Ventily, senzory, zóny a způsob napájení.'],
+  ['03', 'Konfigurace a instalace', 'Nastavení a koordinace zapojení podle projektu.'],
+  ['04', 'Předání', 'Zkouška funkcí, nastavení a zaškolení obsluhy.'],
 ];
 
 const FAQ = [
@@ -51,81 +43,70 @@ const FAQ = [
   ['Lze řídit několik mlžítek samostatně?', 'Ano. Pokud je projekt navržen jako vícezónový, mohou mít jednotlivé větve vlastní provozní režim.'],
   ['Je možné systém ovládat ručně?', 'Ano. Podle konfigurace lze zachovat manuální ovládání vedle automatického režimu.'],
   ['Lze chytré řízení doplnit ke stávajícímu systému?', 'Často ano. Nejdříve je ale potřeba posoudit stávající hydraulické a elektrické řešení a způsob ovládání ventilů.'],
-  ['Je možné ovládání na dálku?', 'Ano, u konfigurace určené pro vzdálenou správu a při dostupném datovém připojení.']
+  ['Je možné ovládání na dálku?', 'Ano, u konfigurace určené pro vzdálenou správu a při dostupném datovém připojení.'],
 ];
 
 export default function SmartOfferSection() {
   return <>
-    <section id="varianty" className="scroll-mt-24 bg-white py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <section id="varianty" data-no-scroll-motion aria-labelledby="smart-variants-title" className="scroll-mt-32 bg-[#edf5f7] py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl">
-          <p className="font-mono text-[11px] uppercase tracking-[.18em] text-secondary">Varianty řešení</p>
-          <h2 className="mt-4 font-heading text-3xl leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">Od jednoduchého časovače po správu několika lokalit.</h2>
-          <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">Neplatíte za funkce, které nepotřebujete. Úroveň řízení navrhneme podle velikosti instalace, způsobu využití a požadavků správce.</p>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[.15em] text-[#08758b]">Automatizace / 3 varianty</p>
+          <h2 id="smart-variants-title" className="mt-3 font-heading text-3xl leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">Vyberte způsob řízení mlžení.</h2>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">Od časového programu po vzdálenou správu. Mlžítko může fungovat i bez automatizace.</p>
         </div>
 
-        <div className="mt-12 grid gap-5 lg:grid-cols-3">
-          {PACKAGES.map((p, i) => <motion.article key={p.name} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .07 }} className={`relative rounded-3xl border p-7 sm:p-8 ${p.featured ? 'border-secondary bg-slate-950 text-white shadow-xl' : 'border-slate-200 bg-white text-slate-900'}`}>
-            {p.featured && <span className="absolute right-5 top-5 rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-primary">Doporučeno</span>}
-            <p.icon size={32} strokeWidth={1.5} className={p.featured ? 'text-accent' : 'text-secondary'} />
-            <p className={`mt-7 font-mono text-[11px] uppercase tracking-[.18em] ${p.featured ? 'text-white/50' : 'text-slate-400'}`}>{p.label}</p>
-            <h3 className="mt-2 font-heading text-3xl">{p.name}</h3>
-            <p className={`mt-4 min-h-[72px] text-sm leading-relaxed ${p.featured ? 'text-white/65' : 'text-slate-600'}`}>{p.description}</p>
-            <div className={`my-6 h-px ${p.featured ? 'bg-white/10' : 'bg-slate-200'}`} />
-            <ul className="space-y-3">{p.features.map(f => <li key={f} className={`flex items-start gap-3 text-sm ${p.featured ? 'text-white/80' : 'text-slate-700'}`}><Check size={16} className={`mt-0.5 shrink-0 ${p.featured ? 'text-accent' : 'text-secondary'}`} />{f}</li>)}</ul>
-            <p className={`mt-7 text-xs leading-relaxed ${p.featured ? 'text-white/45' : 'text-slate-500'}`}><strong className={p.featured ? 'text-white/70' : 'text-slate-700'}>Vhodné pro:</strong> {p.use}</p>
-            <Link to={`/poptavka?produkt=${encodeURIComponent(`Smart Cooling ${p.name}`)}`} className={`mt-7 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold transition-all ${p.featured ? 'bg-white text-slate-950 hover:bg-white/90' : 'border border-slate-300 text-slate-900 hover:border-slate-500'}`}>Navrhnout {p.name} <ArrowRight size={15} /></Link>
-          </motion.article>)}
+        <div className="mt-7 grid items-stretch gap-4 md:grid-cols-3 lg:mt-10 lg:gap-5">
+          {PACKAGES.map((p, i) => (
+            <article key={p.name} aria-labelledby={`smart-package-${i}`} className={`flex min-w-0 flex-col rounded-[22px] border p-5 lg:p-7 ${p.featured ? 'border-[#0d4159] bg-[#0c2638] text-white shadow-lg shadow-cyan-950/10' : 'border-slate-200 bg-white text-slate-950'}`}>
+              <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
+                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${p.featured ? 'bg-white/10 text-[#8be8ee]' : 'bg-[#e8f6f8] text-[#086b81]'}`}><p.icon size={23} strokeWidth={1.7} aria-hidden="true" /></span>
+                {p.featured && <span className="rounded-full bg-[#8be8ee] px-3 py-1.5 text-xs font-bold text-[#0c2638]">Doporučeno pro města</span>}
+                {!p.featured && <span aria-hidden="true" className="font-mono text-xs text-slate-500">0{i + 1} / 03</span>}
+              </div>
+              <h3 id={`smart-package-${i}`} className="mt-4 font-heading text-2xl font-bold leading-tight tracking-tight">{p.name}</h3>
+              <p className={`mt-1 text-sm font-semibold ${p.featured ? 'text-[#a6eef2]' : 'text-[#086b81]'}`}>{p.label}</p>
+              <p className={`mt-3 text-sm leading-6 md:min-h-[72px] lg:min-h-[48px] ${p.featured ? 'text-slate-100' : 'text-slate-700'}`}>{p.description}</p>
+              <ul aria-label={`Funkce ${p.name}`} className={`mt-4 space-y-2.5 border-t pt-4 ${p.featured ? 'border-white/20' : 'border-slate-200'}`}>
+                {p.features.map(f => <li key={f} className="flex items-start gap-2.5 text-sm leading-6"><Check size={17} aria-hidden="true" className={`mt-1 shrink-0 ${p.featured ? 'text-[#8be8ee]' : 'text-[#08758b]'}`} /><span>{f}</span></li>)}
+              </ul>
+              <div className="mt-auto pt-5">
+                <p className={`text-sm leading-6 ${p.featured ? 'text-slate-100' : 'text-slate-600'}`}><strong className="font-semibold">Vhodné pro:</strong> {p.use}</p>
+                <Link to={`/poptavka?produkt=${encodeURIComponent(`Smart Cooling ${p.name}`)}`} className={`mt-4 flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${p.featured ? 'bg-[#8be8ee] text-[#0c2638] hover:bg-[#b5f4f7] focus-visible:outline-[#8be8ee]' : 'border border-slate-300 text-slate-950 hover:bg-slate-50 focus-visible:outline-cyan-700'}`}>
+                  Navrhnout {p.name} <ArrowRight size={17} className="shrink-0" aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
+          ))}
         </div>
-        <p className="mt-6 text-center text-xs text-slate-400">Cena a přesný rozsah se stanovují podle počtu zón, senzorů, způsobu připojení a požadované automatizace.</p>
+
+        <div className="mt-5 rounded-2xl border border-[#c6dfe4] bg-white/80 p-4 sm:p-5">
+          <p className="text-sm font-semibold text-slate-950">Výbava podle konkrétní instalace</p>
+          <p className="mt-1.5 max-w-5xl text-sm leading-6 text-slate-700">Další zóny, čidla (např. déšť, vítr, pohyb), měření spotřeby, SUPLA, vhodný ventil PEVEKO a servisní šachtu řešíme podle projektu a ověřené kompatibility. Pro vzdálenou správu je nutné odpovídající připojení. Přesný rozsah a cenu stanovíme v nabídce.</p>
+        </div>
       </div>
     </section>
 
-    <section className="border-y border-slate-200 bg-slate-50 py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid gap-12 lg:grid-cols-[.85fr_1.15fr] lg:items-start">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[.18em] text-slate-400">Integrace a rozšíření</p>
-            <h2 className="mt-4 font-heading text-3xl tracking-tight text-slate-900 lg:text-4xl">Řízení, které může růst s projektem.</h2>
-            <p className="mt-5 leading-relaxed text-slate-600">Základ může tvořit jedno mlžítko. Stejnou architekturu lze podle projektu rozšířit o další zóny, senzory a vzdálenou správu. Konkrétní komponenty vždy volíme podle technických podmínek instalace.</p>
+    <section data-no-scroll-motion aria-labelledby="smart-process-title" className="bg-white py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <h2 id="smart-process-title" className="font-heading text-3xl tracking-tight text-slate-950 lg:text-4xl">Od návrhu po předání.</h2>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map(([num, title, text]) => <div key={num} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 lg:p-5">
+            <span className="font-mono text-xs font-bold text-[#08758b]">{num}</span>
+            <h3 className="mt-2 font-heading text-lg font-semibold text-slate-950">{title}</h3>
+            <p className="mt-1 text-sm leading-6 text-slate-700">{text}</p>
+          </div>)}
+        </div>
+        <p className="mt-5 max-w-4xl text-sm leading-6 text-slate-700">Při návrhu ověříme umístění technologie, přívod vody, napájení, servisní přístup a sezónní odstavení. Rozsah dokumentace a dodávky stanovíme podle projektu.</p>
+        <div className="mt-10 border-t border-slate-200 pt-8">
+          <h2 className="font-heading text-2xl tracking-tight text-slate-950 sm:text-3xl">Nejčastější otázky</h2>
+          <div className="mt-4 divide-y divide-slate-200">
+            {FAQ.map(([q, a]) => <details key={q} className="group">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-semibold leading-6 text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-700 sm:text-base"><span>{q}</span><Plus size={19} aria-hidden="true" className="shrink-0 text-[#08758b] group-open:rotate-45" /></summary>
+              <p className="max-w-3xl pb-4 text-sm leading-6 text-slate-700">{a}</p>
+            </details>)}
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">{EXTENSIONS.map(({icon: Icon, title, text}) => <div key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><Icon size={28} strokeWidth={1.5} className="text-secondary" /><h3 className="mt-5 font-heading text-xl text-slate-900">{title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-500">{text}</p></div>)}</div>
         </div>
-      </div>
-    </section>
-
-    <section className="bg-white py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="grid gap-14 lg:grid-cols-2">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[.18em] text-secondary">Veřejný prostor</p>
-            <h2 className="mt-4 font-heading text-3xl tracking-tight text-slate-900 lg:text-4xl">Jedna správa. Více zařízení.</h2>
-            <p className="mt-5 text-slate-600 leading-relaxed">Náměstí, park, dětské hřiště i sportoviště mohou fungovat jako samostatné zóny. Každá může mít vlastní časový režim a podmínky spuštění.</p>
-            <div className="mt-8 space-y-3">{[['Náměstí','Mlžná brána · Zóna 01'],['Park','Bendy mlžiště · Zóna 02'],['Dětské hřiště','Mlžné body · Zóna 03'],['Sportoviště','Ochladicí zóna · Zóna 04']].map(([place, desc]) => <div key={place} className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 px-5 py-4"><span className="flex items-center gap-3 font-semibold text-slate-900"><MapPin size={16} className="text-secondary" />{place}</span><span className="text-right text-xs text-slate-500">{desc}</span></div>)}</div>
-          </div>
-          <div className="rounded-3xl bg-slate-950 p-7 text-white sm:p-9">
-            <p className="font-mono text-[10px] uppercase tracking-[.18em] text-accent">Příklad letního dne</p>
-            <div className="mt-7 space-y-0">{[['07:00','19 °C','Mimo provoz'],['10:00','25 °C','Čeká na teplotu'],['12:18','27,5 °C','Mlžení aktivní'],['15:40','31 °C','Automatický režim'],['19:00','—','Automaticky vypnuto']].map(([time,temp,status], i) => <div key={time} className="grid grid-cols-[64px_70px_1fr] items-center gap-3 border-b border-white/10 py-4 last:border-0"><span className="font-mono text-xs text-white/45">{time}</span><span className="font-semibold">{temp}</span><span className={`text-right text-xs ${i === 2 || i === 3 ? 'text-accent' : 'text-white/55'}`}>{status}</span></div>)}</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section className="border-y border-slate-200 bg-slate-50 py-20 lg:py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="max-w-3xl"><p className="font-mono text-[11px] uppercase tracking-[.18em] text-slate-400">Od návrhu po předání</p><h2 className="mt-4 font-heading text-3xl tracking-tight text-slate-900 lg:text-4xl">Jak probíhá realizace Smart Cooling.</h2></div>
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{STEPS.map(([num,title,text]) => <div key={num} className="rounded-2xl border border-slate-200 bg-white p-6"><span className="font-mono text-xs text-secondary">{num}</span><h3 className="mt-5 font-heading text-xl text-slate-900">{title}</h3><p className="mt-3 text-sm leading-relaxed text-slate-500">{text}</p></div>)}</div>
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          <div className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6"><ShieldCheck className="shrink-0 text-secondary" size={28}/><div><h3 className="font-heading text-xl text-slate-900">Pro veřejný provoz</h3><p className="mt-2 text-sm leading-relaxed text-slate-500">Při návrhu řešíme umístění technologie, provozní harmonogram, servisní přístup, sezónní odstavení a návaznost na vodní a elektrickou část instalace.</p></div></div>
-          <div className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6"><Wrench className="shrink-0 text-secondary" size={28}/><div><h3 className="font-heading text-xl text-slate-900">Připraveno na servis</h3><p className="mt-2 text-sm leading-relaxed text-slate-500">Rozsah dodávky může zahrnovat řídicí jednotku, senzory, ventily, konfiguraci, uvedení do provozu, zaškolení a dokumentaci konkrétního projektu.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section className="bg-white py-20 lg:py-24">
-      <div className="mx-auto max-w-4xl px-6 lg:px-10">
-        <div className="text-center"><p className="font-mono text-[11px] uppercase tracking-[.18em] text-slate-400">FAQ</p><h2 className="mt-4 font-heading text-3xl tracking-tight text-slate-900 lg:text-4xl">Nejčastější otázky.</h2></div>
-        <div className="mt-10 divide-y divide-slate-200 border-y border-slate-200">{FAQ.map(([q,a]) => <details key={q} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-semibold text-slate-900"><span>{q}</span><span className="text-xl font-light text-slate-400 transition-transform group-open:rotate-45">+</span></summary><p className="max-w-3xl pt-3 text-sm leading-relaxed text-slate-500">{a}</p></details>)}</div>
       </div>
     </section>
   </>;

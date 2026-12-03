@@ -1,23 +1,26 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { productVideoScenes } from '@/components/produkt/ProductMotionSection';
 
 const ITEMS = [
   ['prehled', 'Přehled'],
   ['popis', 'Popis produktu'],
   ['parametry', 'Technické parametry'],
   ['varianty', 'Varianty'],
+  ['konfigurator-aleje', 'Navrhnout sestavu'],
   ['galerie', 'Galerie'],
+  ['mlzeni-v-pohybu', 'Video'],
   ['vyhody', 'Výhody'],
   ['instalace', 'Instalace'],
-  ['reference', 'Reference'],
+  ['chytre-rizeni', 'Doplňky · SUPLA'],
   ['faq', 'Otázky'],
-  ['chytre-rizeni', 'SUPLA'],
+  ['reference', 'Reference'],
 ];
 
 export default function PdSectionNav({ product }) {
   const [active, setActive] = useState('prehled');
-  const items = ITEMS.filter(([id]) => id !== 'varianty' || product.variants?.length || product.slug === 'mlzitko-mrak' || product.slug.startsWith('mlzny-mrak-'));
+  const items = ITEMS.filter(([id]) => (id !== 'mlzeni-v-pohybu' || productVideoScenes(product).length > 0) && (id !== 'varianty' || product.variants?.length || product.slug === 'mlzitko-mrak' || product.slug.startsWith('mlzny-mrak-')));
 
   useEffect(() => {
     const sections = ITEMS.map(([id]) => document.getElementById(id)).filter(Boolean);
@@ -46,7 +49,7 @@ export default function PdSectionNav({ product }) {
   };
 
   return (
-    <div data-product-section-nav className="sticky top-[var(--site-header-height)] z-40 border-y border-[#D8E8ED] bg-white/95 backdrop-blur-xl">
+    <div data-product-section-nav className="sticky top-[var(--site-header-height)] z-40 border-y border-[#B8D9E8] bg-white/95 shadow-sm backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-10">
         <div className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <nav className="flex min-w-max items-center" aria-label="Navigace detailu produktu">
@@ -56,10 +59,10 @@ export default function PdSectionNav({ product }) {
                 type="button"
                 onClick={() => { setActive(id); scrollTo(id); }}
                 aria-current={active === id ? 'location' : undefined}
-                className={`relative min-h-[54px] px-3 text-xs font-semibold transition-colors sm:px-4 ${active === id ? 'text-[#0A1628]' : 'text-[#5A6B78] hover:text-[#0A1628]'}`}
+                className={`relative min-h-[54px] px-3 text-sm font-bold transition-colors sm:px-4 ${active === id ? 'bg-[#E7F8FC] text-[#0B5EA8]' : 'text-[#435A68] hover:bg-[#F4FAFC] hover:text-[#0A1628]'}`}
               >
                 {label}
-                {active === id && <span className="absolute inset-x-3 bottom-0 h-0.5 bg-[#22D3EE] sm:inset-x-4" />}
+                {active === id && <span className="absolute inset-x-3 bottom-0 h-1 rounded-t bg-[#0B8EC5] sm:inset-x-4" />}
               </button>
             ))}
           </nav>

@@ -1,3 +1,4 @@
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Loader, Mail, MapPin, Phone } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -9,10 +10,11 @@ import InquiryTrust from '@/components/premium/InquiryTrust';
 import GoogleContactBox from '@/components/forms/GoogleContactBox';
 
 const baseProducts = ['Návrh projektu', 'Městská mlžítka', 'Zahradní mlžítka', 'Zakázkové řešení', 'Chytré řízení', 'Ještě nevím'];
-const input = 'w-full border-b border-slate-300 bg-transparent px-0 py-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none';
+const input = 'mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none focus:ring-4 focus:ring-cyan-100';
 
 export default function Poptavka() {
   const navigate = useNavigate();
+  const attachments = useInquiryAttachments();
   const [searchParams] = useSearchParams();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
@@ -37,20 +39,24 @@ export default function Poptavka() {
     sirka: searchParams.get('sirka') || '',
     lokalita: searchParams.get('lokalita') || '',
     supla: searchParams.get('supla') || '',
+    voda: searchParams.get('voda') || '',
+    kotveni: searchParams.get('kotveni') || '',
     trysky: searchParams.get('trysky_na_kus') || '',
     prutok: searchParams.get('prutok_l_h_tryska') || '',
     cenaVody: searchParams.get('cena_vody_m3') || '',
   } : null;
   const assemblyDescription = assembly ? [
-    'Konfigurace víceprvkové sestavy (orientační návrh):',
+    'Konfigurace sestavy (orientační návrh):',
     `Počet mlžítek: ${assembly.pocet}`,
-    `Rozteč: ${assembly.roztec} m`,
+    assembly.roztec ? `Rozteč: ${assembly.roztec} m` : '',
     `Rozmístění: ${assembly.rozmisteni}`,
     `Typ prostoru: ${assembly.prostor}`,
     assembly.delka ? `Délka prostoru: ${assembly.delka} m` : '',
     assembly.sirka ? `Šířka prostoru: ${assembly.sirka} m` : '',
     assembly.lokalita ? `Lokalita: ${assembly.lokalita}` : '',
     `Řízení SUPLA: ${assembly.supla}`,
+    assembly.voda ? `Přívod vody: ${assembly.voda}` : '',
+    assembly.kotveni ? `Kotvení: ${assembly.kotveni}` : '',
     assembly.trysky ? `Trysky na prvek: ${assembly.trysky}` : 'Počet trysek na prvek: k ověření',
     assembly.prutok ? `Průtok trysky: ${assembly.prutok} l/h (zadaný zákazníkem)` : '',
     assembly.cenaVody ? `Cena vody: ${assembly.cenaVody} Kč/m³ (zadaná zákazníkem)` : '',
@@ -90,9 +96,11 @@ export default function Poptavka() {
     setSending(true);
     setError('');
     try {
+      const uploaded = await uploadInquiryAttachments(attachments.files);
       const response = await base44.functions.invoke('submitPoptavka', {
+        ...uploaded,
         ...form,
-        ...(assembly ? { quantity: Math.min(20, Math.max(2, Number(assembly.pocet) || 2)), installation_location: assembly.lokalita.slice(0, 200), request_type: 'multi_unit_avenue' } : {}),
+        ...(assembly ? { quantity: Math.min(100, Math.max(1, Number(assembly.pocet) || 1)), installation_location: assembly.lokalita.slice(0, 200), request_type: 'standard' } : {}),
         use_google_contact: useGoogleContact,
         google_contact_email: googleContact.email,
         google_contact_name: googleContact.name,
@@ -152,7 +160,7 @@ export default function Poptavka() {
 
           <div>
             <InquiryTrust />
-            <form onSubmit={submit} className="border border-slate-200 bg-white p-6 lg:p-10">
+            <form onSubmit={submit} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 lg:p-10">
               <GoogleContactBox
                 checked={useGoogleContact}
                 onCheckedChange={setUseGoogleContact}
@@ -187,6 +195,7 @@ export default function Poptavka() {
                 <textarea required value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Město, místo instalace, přibližné rozměry, způsob využití a případně odkaz na fotografie prostoru…" className={`${input} resize-none`} />
               </label>
 
+              <InquiryAttachments attachments={attachments} disabled={sending}/>
               <div className="mt-7 space-y-3 border-t border-slate-100 pt-6">
                 <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-slate-600">
                   <input required type="checkbox" checked={contactConfirmed} onChange={(event) => setContactConfirmed(event.target.checked)} className="mt-0.5 h-4 w-4 rounded border-slate-300" />

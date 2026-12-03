@@ -58,7 +58,7 @@ export default function MobileMenu({ open, onClose, productLinks = [], locale = 
           <Dialog.Title className="sr-only">{locale === 'cs' ? 'Hlavní navigace MLŽIDLA' : 'MLŽIDLA navigation'}</Dialog.Title>
           <Dialog.Description className="sr-only">{locale === 'cs' ? 'Katalog, řešení podle prostoru, reference a kontakt.' : 'Products, projects, technology and contact.'}</Dialog.Description>
           <div className="flex h-[68px] shrink-0 items-center justify-between bg-[#082C3F] px-5 text-white">
-            <Link to={ROUTE_MAP.home[locale]} onClick={onClose} aria-label="MLŽIDLA — home"><Logo size="sm" /></Link>
+            <Link to={ROUTE_MAP.home[locale]} onClick={onClose} aria-label="MLŽIDLA — home"><Logo size="sm" variant="header" /></Link>
             <div className="flex items-center gap-2"><LanguageSwitcher mobile onNavigate={onClose} />
               <Dialog.Close aria-label={locale === 'cs' ? 'Zavřít menu' : 'Close menu'} className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-cyan-200"><X size={22} /></Dialog.Close>
             </div>
@@ -86,7 +86,7 @@ export default function MobileMenu({ open, onClose, productLinks = [], locale = 
                     onClick={() => setTechnologyOpen((value) => !value)}
                     aria-expanded={technologyOpen}
                     aria-controls="mobile-technology-links"
-                    className="flex min-h-14 w-full items-center justify-between gap-3 px-4 text-left text-sm font-semibold text-[#16374B]">
+                    className="flex min-h-14 w-full items-center justify-between gap-3 px-4 text-left text-[15px] font-semibold text-[#16374B]">
                     <span className="flex items-center gap-2"><Cpu size={18} /> Jak fungují · Technologie</span>
                     <ChevronDown size={18} className={`shrink-0 transition-transform motion-reduce:transition-none ${technologyOpen ? 'rotate-180' : ''}`} />
                   </button>
@@ -109,7 +109,7 @@ export default function MobileMenu({ open, onClose, productLinks = [], locale = 
               {locale === 'cs' && <>
                 <div className="mt-4 rounded-[1.3rem] bg-white p-1">
                   <h3 className="px-4 py-3 font-heading text-base">Kolekce podle prostoru</h3>
-                  <div className="space-y-1 px-1 pb-1">{collections.map((item) => <Link key={item.path} to={item.path} onClick={onClose} className="flex min-h-11 items-center justify-between rounded-xl bg-[#F0F7FA] px-3 text-sm text-[#235568]">{item.label}<ArrowRight size={14} /></Link>)}</div>
+                  <div className="space-y-1 px-1 pb-1">{collections.map((item) => <Link key={item.path} to={item.path} onClick={onClose} className="flex min-h-11 items-center justify-between rounded-xl bg-[#F0F7FA] px-3 text-[15px] text-[#235568]">{item.label}<ArrowRight size={14} /></Link>)}</div>
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   <Link to="/pronajem" onClick={onClose} className="flex min-h-12 items-center justify-between rounded-2xl bg-[#DDEFF2] px-4 text-xs font-semibold">Pronájem <Droplets size={15} /></Link>

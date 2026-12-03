@@ -1,6 +1,25 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import MotionHeading from '@/components/MotionHeading';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Droplets, Sun, Sparkles, SlidersHorizontal, ShieldCheck, Wrench, Factory } from 'lucide-react';
+import { ArrowRight, Sun, Sparkles, SlidersHorizontal, ShieldCheck, Wrench, Factory } from 'lucide-react';
+
+// Jednorázový, nenápadný akcent při vstupu do zorného pole; bez scroll hijackingu.
+function ScrollAccent({ children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        node.classList.add('ml-scroll-accent-visible');
+        observer.disconnect();
+      }
+    }, { threshold: 0.55 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+  return <span ref={ref} className="ml-scroll-accent">{children}</span>;
+}
 
 // Přehledné informace o výrobcích, funkci a výrobě.
 // Záměrně bez dalšího obrazového slideru, pohybujících se kulis a duplicitního loga.
@@ -24,7 +43,7 @@ export function HomeOverview() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.03fr_.97fr] lg:gap-16">
           <div className="max-w-[610px]">
             <p className="text-xs font-bold uppercase tracking-[.1em] text-[#076EDC]">MLŽIDLA.CZ · česká výroba HolmTec</p>
-            <h1 id="home-about-title" className="mt-5 font-heading text-[clamp(2.2rem,4.35vw,4.45rem)] font-extrabold leading-[1.09] tracking-[-.048em]">Designová mlžítka, která mění veřejný prostor.</h1>
+            <MotionHeading id="home-about-title" className="mt-5 font-heading text-[clamp(2.2rem,4.35vw,4.45rem)] font-extrabold leading-[1.09] tracking-[-.048em]">Designová mlžítka, která <ScrollAccent>mění veřejný prostor.</ScrollAccent></MotionHeading>
             <p className="mt-7 max-w-[580px] text-base leading-8 text-[#39556B] sm:text-lg">Navrhujeme a vyrábíme nerezová mlžítka, mlžné brány a originální mlžné instalace na míru pro města, parky, školy, sportovní areály i soukromé prostory.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link to="/katalog-mlzitek" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#086EF2] px-6 text-sm font-bold text-white transition-colors hover:bg-[#095DC6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#086EF2]">Prohlédnout mlžítka <ArrowRight size={18} /></Link>
@@ -41,7 +60,7 @@ export function HomeOverview() {
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-5" aria-label="Hlavní přednosti našich mlžítek">
           {benefits.map(({ icon: Icon, title, text }) => (
-            <article key={title} className="flex items-start gap-4 rounded-[20px] border border-[#E5EBF1] bg-[#FAFCFE] p-5 shadow-[0_5px_22px_rgba(10,35,66,.035)] sm:flex-col sm:gap-3 sm:p-6">
+            <article key={title} className={`flex items-start gap-4 rounded-[20px] border border-[#E5EBF1] bg-[#FAFCFE] p-5 shadow-[0_5px_22px_rgba(10,35,66,.035)] sm:flex-col sm:gap-3 sm:p-6 ${title === 'Osvěžení' ? 'ml-first-benefit' : ''}`}>
               <Icon className="mt-0.5 shrink-0 text-[#086EF2]" size={30} strokeWidth={1.7} aria-hidden="true" />
               <div><h2 className="font-heading text-base font-bold leading-snug sm:text-lg">{title}</h2><p className="mt-1 text-sm leading-6 text-[#526B7D]">{text}</p></div>
             </article>
@@ -58,7 +77,7 @@ export function HomeTechnology() {
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20 lg:px-10">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#087EAA]">Jak mlžení funguje</p>
-          <h2 id="home-technology-title" className="mt-4 font-heading text-3xl font-bold tracking-[-.04em] sm:text-4xl">Jednoduchý princip. Promyšlená technologie.</h2>
+          <MotionHeading id="home-technology-title" className="mt-4 font-heading text-3xl font-bold tracking-[-.04em] sm:text-4xl">Jednoduchý princip. Promyšlená technologie.</MotionHeading>
           <p className="mt-6 max-w-lg text-base leading-8 text-[#526B7D]">Voda prochází rozvodem k mlžným tryskám, které ji rozptylují na jemné kapky. Konkrétní tlak, spotřeba, počet trysek i způsob řízení závisí na zvoleném modelu a podmínkách instalace.</p>
           <Link to="/smart-ovladani" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#0A6795] hover:underline">Více o chytrém ovládání <ArrowRight size={17} /></Link>
         </div>
@@ -85,7 +104,7 @@ export function HomeHolmTec() {
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#087EAA]">Za značkou Mlžidla.cz</p>
-            <h2 id="home-holmtec-title" className="mt-4 font-heading text-3xl font-bold tracking-[-.04em] sm:text-4xl">Design s technickým zázemím HolmTec.</h2>
+            <MotionHeading id="home-holmtec-title" className="mt-4 font-heading text-3xl font-bold tracking-[-.04em] sm:text-4xl">Design s technickým zázemím HolmTec.</MotionHeading>
             <p className="mt-6 max-w-xl text-base leading-8 text-[#526B7D]">Naše zkušenosti se zpracováním nerezových trubek promítáme do návrhu a výroby mlžítek. Od prvního nápadu přes konstrukční řešení až po instalaci a údržbu.</p>
             <div className="mt-7 flex flex-wrap gap-5">
               <Link to="/ke-stazeni" className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A6795] hover:underline"><ShieldCheck size={18} /> Technické podklady <ArrowRight size={16} /></Link>

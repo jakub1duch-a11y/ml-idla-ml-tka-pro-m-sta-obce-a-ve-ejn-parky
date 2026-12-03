@@ -90,3 +90,15 @@
   .bento-card, .bento-card .bento-media img { transition: none; }
   .bento-card:hover { transform: none; }
 }
+.bento-card:hover .bento-media img{transform:none}.bento-card .bento-media img{padding:8%;object-fit:contain}.bento-card .bento-media img[aria-hidden=true]{padding:0}
+
+/* Ranked results preserve reading order; dense bento packing is intentionally disabled. */
+.bento-grid.bento-ranked { grid-auto-flow: row; grid-auto-rows: auto; grid-template-columns: repeat(auto-fit,minmax(min(100%, 280px),1fr)); }
+.bento-ranked .bento-card { grid-column: auto; grid-row: auto; }
+.bento-ranked .bento-media { flex: none; aspect-ratio: 4/3; }
+.bento-ranked .bento-body { flex: 1; display: flex; flex-direction: column; }
+.bento-ranked .bento-foot { margin-top: auto; padding-top: 12px; }
+.bento-recommendation { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.bento-recommendation span { background: #d7f3f5; color: #093b4d; border-radius: 999px; padding: 4px 8px; font-size: 11px; font-weight: 700; }
+.bento-mobility { font-size: 13px; line-height: 1.5; margin-top: 8px; }
+.mist-brand-flow { background: #f0fafb url('/media/brand/textures/mist-flow.svg') right center / 380px auto no-repeat; }

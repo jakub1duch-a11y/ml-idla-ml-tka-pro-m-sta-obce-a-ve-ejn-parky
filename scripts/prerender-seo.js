@@ -22,6 +22,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SEO_PAGES } from '../src/lib/seo.js';
+import { REFERENCE_ROUTE_PAGES } from '../src/lib/reference-route-meta.js';
 import { LOCALIZED_SEO_PAGES } from '../src/lib/localized-content.js';
 import { LOCALE_CONFIG, getLanguageAlternates, getRouteKeyFromPath } from '../src/lib/i18n.js';
 
@@ -36,9 +37,13 @@ const DEFAULT_IMAGE = 'https://media.base44.com/images/public/6a3ee88c10959cd358
 // we emit exact static redirect documents with noindex + canonical + instant
 // meta/JS redirect. Static route files take precedence over the SPA fallback.
 const LEGACY_REDIRECTS = {
+  '/reference/mlzitka-pro-zoo-praha': '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
+  '/reference/6a42491409abbf575447aaeb': '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
+  '/reference/6a60d9d9702abda4e28159d3': '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
   '/produkt/linea-solo': '/produkt/Linea-ce',
   '/produkt/linea-ce': '/produkt/Linea-ce',
   '/mlziste': '/mlhoviste',
+  '/realizace': '/reference',
   '/domu': '/',
   '/hello-world': '/',
   '/category/uncategorized': '/blog',
@@ -119,7 +124,7 @@ function renderPage(page) {
 }
 
 let count = 0;
-const pagesToRender = [...Object.values(SEO_PAGES), ...LOCALIZED_SEO_PAGES, ...productPages.filter(page => /^\/produkt\/[\p{L}\p{N}-]+$/u.test(page.canonicalPath))];
+const pagesToRender = [...Object.values(SEO_PAGES), ...LOCALIZED_SEO_PAGES, ...REFERENCE_ROUTE_PAGES, ...productPages.filter(page => /^\/produkt\/[\p{L}\p{N}-]+$/u.test(page.canonicalPath))];
 for (const page of pagesToRender) {
   if (!page.canonicalPath) continue;
 
@@ -134,12 +139,20 @@ for (const page of pagesToRender) {
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, 'index.html'), html);
   }
+  // Numeric reference URLs used by older links load the same SPA document
+  // with the preferred readable canonical URL.
+  for (const alias of page.aliasPaths || []) {
+    const outDir = join(distDir, alias.replace(/^\//, ''));
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(join(outDir, 'index.html'), html);
+  }
   count++;
 }
 
 let redirectCount = 0;
 for (const [fromPath, toPath] of Object.entries(LEGACY_REDIRECTS)) {
   const targetUrl = `${BASE_URL}${toPath === '/' ? '/' : toPath}`;
+  const navigationUrl = fromPath.startsWith('/reference/') ? toPath : targetUrl;
   const outDir = join(distDir, fromPath.replace(/^\//, ''));
   mkdirSync(outDir, { recursive: true });
   const redirectHtml = `<!doctype html>
@@ -149,12 +162,12 @@ for (const [fromPath, toPath] of Object.entries(LEGACY_REDIRECTS)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="${escapeAttr(targetUrl)}" />
-    <meta http-equiv="refresh" content="0;url=${escapeAttr(targetUrl)}" />
+    <meta http-equiv="refresh" content="0;url=${escapeAttr(navigationUrl)}" />
     <title>Přesměrování | ${SITE_NAME}</title>
-    <script>window.location.replace(${JSON.stringify(targetUrl)});</script>
+    <script>window.location.replace(${JSON.stringify(navigationUrl)});</script>
   </head>
   <body>
-    <p>Tato adresa byla přesunuta. <a href="${escapeAttr(targetUrl)}">Pokračovat na MLŽIDLA.cz</a>.</p>
+    <p>Tato adresa byla přesunuta. <a href="${escapeAttr(navigationUrl)}">Pokračovat na MLŽIDLA.cz</a>.</p>
   </body>
 </html>`;
   writeFileSync(join(outDir, 'index.html'), redirectHtml);

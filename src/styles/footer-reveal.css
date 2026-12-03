@@ -1,0 +1,80 @@
+/* MLŽIDLA: scroll-uncovered footer. No scroll handlers, transforms of page content,
+   or layout jumps; the footer remains fully interactive once it is revealed. */
+.site-footer-reveal-active {
+  isolation: isolate;
+  background: transparent;
+}
+.site-footer-reveal-active > .site-footer-page-cover {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  background: hsl(var(--background));
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 22px 42px rgba(5, 30, 47, .19);
+}
+.site-footer-reveal-fixed {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 0;
+  width: 100%;
+}
+.site-footer-reveal-spacer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 0;
+  pointer-events: none;
+  background: transparent;
+}
+.site-footer-normal {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.architecture-site .site-footer-page-cover {
+  min-width: 0;
+  /* Reserve the fixed navigation height for every public route. */
+  padding-top: var(--site-header-height, 68px);
+}
+/* The layout alone reserves the fixed header. Route roots with legacy header spacers must not reserve it again. */
+.architecture-site > .site-footer-page-cover > :is(main,div)[class~="pt-16"] { padding-top: 0; }
+.architecture-site > .site-footer-page-cover > :is(main,div)[class~="pt-[var(--site-header-height)]"] { padding-top: 0; }
+/* Full-bleed editorial pages also used an old 80px spacer. Preserve intentional padding on text/form pages. */
+.architecture-site > .site-footer-page-cover > :is(main,div)[class~="pt-20"]:has(> section:first-child) { padding-top: 0; }
+/* Existing explicit header offsets must not be counted twice. */
+.architecture-site .site-footer-page-cover :is(.product-detail-page, .reference-detail-page, .mlz-product-hero, .home-media-slider, .gate-page, .catalog-video-hero, .steblo-detail, .mist-field-page) {
+  padding-top: 0;
+}
+.architecture-site .site-footer-page-cover .ml-home26-hero-inner {
+  padding-top: clamp(24px, 5vw, 58px);
+}
+.architecture-site .site-footer-page-cover .home-hero-copy {
+  padding-top: clamp(24px, 4vw, 48px);
+}
+.architecture-site .site-footer-page-cover .ml-home26-hero {
+  min-height: max(650px, calc(100svh - var(--site-header-height, 68px)));
+}
+.architecture-site .site-footer-page-cover .mlz-product-hero {
+  height: calc(100svh - var(--site-header-height, 68px));
+}
+@media print {
+  .architecture-site .site-footer-page-cover { padding-top: 0; }
+}
+.architecture-site :is(svg[aria-label="MLŽIDLA.CZ"], .site-footer-page-cover h1, .site-footer-page-cover h2) {
+  max-width: 100%;
+}
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .architecture-site > .site-footer-page-cover {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+@media print {
+  .site-footer-reveal-fixed {
+    position: static;
+  }
+  .site-footer-reveal-spacer {
+    display: none;
+  }
+}

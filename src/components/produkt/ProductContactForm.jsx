@@ -1,3 +1,4 @@
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Loader, Paperclip, Trash2, UploadCloud } from 'lucide-react';
@@ -12,20 +13,10 @@ export default function ProductContactForm({ productName, product }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '', gdpr: false, contactConfirmed: false });
   const [useGoogleContact, setUseGoogleContact] = useState(false);
   const [googleContact, setGoogleContact] = useState({ email: '', name: '', imageUrl: '' });
-  const [files, setFiles] = useState([]);
+  const attachments = useInquiryAttachments();
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
-  const fileInputRef = useRef(null);
-
-  const addFiles = (event) => {
-    const incoming = Array.from(event.target.files || []);
-    const valid = incoming.filter((file) => (file.type.startsWith('image/') || file.type === 'application/pdf') && file.size <= MAX_FILE_SIZE);
-    setFiles((current) => [...current, ...valid].slice(0, MAX_FILES));
-    if (valid.length !== incoming.length) setError('Přijímáme fotografie nebo PDF do 12 MB za soubor.');
-    event.target.value = '';
-  };
-
   const applyGoogleContact = (contact) => {
     setGoogleContact(contact);
     setForm((values) => ({ ...values, name: contact.name || values.name, email: contact.email || values.email }));
@@ -36,10 +27,7 @@ export default function ProductContactForm({ productName, product }) {
     setSending(true);
     setError('');
     try {
-      const uploaded = await Promise.all(files.map(async (file) => {
-        const result = await base44.integrations.Core.UploadFile({ file });
-        return { name: file.name, url: result.file_url };
-      }));
+      const uploaded = await uploadInquiryAttachments(attachments.files);
 
       const response = await base44.functions.invoke('submitPoptavka', {
         jmeno: form.name,
@@ -55,10 +43,8 @@ export default function ProductContactForm({ productName, product }) {
         google_profile_image_url: googleContact.imageUrl,
         contact_confirmed_by_user: form.contactConfirmed,
         privacy_contact_consent: form.gdpr,
-        attachment_names: uploaded.map((item) => item.name),
-        attachment_urls: uploaded.map((item) => item.url),
-        photo_count: uploaded.filter((item) => /\.(avif|gif|heic|jpeg|jpg|png|webp)$/i.test(item.name)).length,
-        requested_visualization: uploaded.some((item) => /\.(avif|gif|heic|jpeg|jpg|png|webp)$/i.test(item.name))
+        ...uploaded,
+        requested_visualization: uploaded.photo_count > 0
       });
       const created = response?.data?.inquiry || response?.inquiry;
 
@@ -104,13 +90,7 @@ export default function ProductContactForm({ productName, product }) {
         <label className="text-[11px] font-semibold text-slate-600 sm:col-span-2">Krátce o projektu<textarea rows={3} value={form.message} onChange={(e) => setForm((v) => ({ ...v, message: e.target.value }))} className="mt-1.5 w-full resize-none rounded-xl border border-slate-200 px-3.5 py-3 text-sm outline-none transition focus:border-cyan-500" placeholder="Např. náměstí, park, zahrada, počet prvků nebo termín…" /></label>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => fileInputRef.current?.click()} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 text-xs font-semibold text-slate-700 hover:bg-white"><UploadCloud size={14}/> Přidat foto místa</button>
-        <span className="text-[10px] text-slate-400">volitelné · až {MAX_FILES} soubory</span>
-        <input ref={fileInputRef} type="file" accept="image/*,.pdf,application/pdf" multiple onChange={addFiles} className="sr-only" />
-      </div>
-
-      {files.length > 0 && <div className="mt-3 space-y-2">{files.map((file, index) => <div key={file.name + file.lastModified} className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"><Paperclip size={13} className="text-cyan-700"/><span className="min-w-0 flex-1 truncate text-xs text-slate-600">{file.name}</span><button type="button" onClick={() => setFiles((current) => current.filter((_, i) => i !== index))} aria-label={`Odebrat ${file.name}`} className="text-slate-400 hover:text-rose-600"><Trash2 size={13}/></button></div>)}</div>}
+      <InquiryAttachments attachments={attachments} disabled={sending}/>
 
       <div className="mt-4 space-y-3">
         <label className="flex items-start gap-2.5 text-[11px] leading-relaxed text-slate-500"><input required type="checkbox" checked={form.contactConfirmed} onChange={(e) => setForm((v) => ({ ...v, contactConfirmed: e.target.checked }))} className="mt-0.5 h-4 w-4 rounded border-slate-300"/><span>Potvrzuji, že uvedené kontaktní údaje jsou správné.</span></label>

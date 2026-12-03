@@ -115,3 +115,6 @@
     max-width: none;
   }
 }
+/* Show the entire approved portrait product at a larger scale; no geometry alteration. */
+.pd-desc-studio { aspect-ratio: 4 / 4.5; }
+.pd-desc-studio img { padding: clamp(4px, .7vw, 10px); }

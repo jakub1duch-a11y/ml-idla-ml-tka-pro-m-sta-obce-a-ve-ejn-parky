@@ -1,4 +1,5 @@
 import detailPhotos from '../../data/product-detail-photos.json';
+import { MRAK_1414_PHOTOS } from './reference-media-r02.js';
 
 export const CURATED_PRODUCT_MEDIA = {
   "mlzitko-bendy": [
@@ -29,6 +30,12 @@ export const CURATED_PRODUCT_MEDIA = {
       "kind": "photo"
     }
   ],
+  "mlzny-mrak-1414": MRAK_1414_PHOTOS.map(scene => ({
+    url: scene.poster,
+    title: 'MRAK 1414 — ' + scene.title,
+    caption: 'Fotografie skutečné soukromé zahradní realizace',
+    kind: 'photo'
+  })),
   "mlzitko-kvet-4": [
     {
       "url": "/media/optimized/25683a407_file_0000000091fc8210b6b21eb1cdf55ece1.webp",

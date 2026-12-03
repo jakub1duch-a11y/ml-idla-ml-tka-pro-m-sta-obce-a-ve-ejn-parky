@@ -7,12 +7,12 @@ export const LINES = {
   aura: { label: 'AURA', family: 'prime', slugs: ['aura-mlzitko', 'aura-duo'], tagline: 'Designové mlžítko pro zahrady a areály.' },
   linea: { label: 'LINEA', family: 'prime', slugs: ['linea-mlzitko'], tagline: 'Sloupové mlžítko.' },
   lineaCe: { label: 'LINEA CE', family: 'prime', slugs: ['Linea-ce'], tagline: 'Samostatný produkt LINEA CE.' },
-  yarmist: { label: 'Y‑ARMIST', family: 'prime', slugs: ['y-armist-tr60', 'y-armist-j70', 'ostrev-mlzitko'], tagline: 'Vícearmenné mlžítko pro parky a školy.' },
-  ostrev: { label: 'Ostrev', family: 'prime', slugs: ['ostrev-city', 'mlzny-sloupost-ostrev'], tagline: 'Mlžný sloup s rozevřenými rameny.' },
-  mrak: { label: 'MRAK', family: 'prime', slugs: ['mlzitko-mrak', 'mlzny-mrak-1413', 'mlzny-mrak-1414', 'mlzny-mrak-1480', 'mlzny-mrak-2424'], tagline: 'Mlžný oblak nad hlavou.' },
+  yarmist: { label: 'Y‑ARMIST', family: 'prime', slugs: ['y-armist-tr60', 'y-armist-j70'], tagline: 'Vícearmenné mlžítko pro parky a školy.' },
+  ostrev: { label: 'Ostrev', family: 'prime', slugs: ['ostrev-city', 'ostrev-mlzitko', 'mlzny-sloupost-ostrev'], tagline: 'Mlžný sloup s rozevřenými rameny.' },
+  mrak: { label: 'MRAK', family: 'prime', slugs: ['mlzny-mrak-1414', 'mlzny-mrak-1413', 'mlzny-mrak-1480', 'mlzny-mrak-2424'], tagline: 'Mlžný oblak nad hlavou.' },
   teepee: { label: 'TEEPEE', family: 'prime', slugs: ['teepee'], tagline: 'Samostojící mlžiště pro eventy a slavnosti.' },
   spirala: { label: 'SPIRÁLA', family: 'prime', slugs: ['mlzna-spirála'], tagline: 'Skulpturální spirála mlhy.' },
-  lizatko: { label: 'LÍZÁTKO', family: 'prime', slugs: ['mlzitko-lizatko'], tagline: 'Kruhové halo pro školky a hřiště.' },
+  lizatko: { label: 'LÍZÁTKO / MLHOFUK', family: 'prime', slugs: ['mlzitko-lizatko'], tagline: 'Kruhové halo pro školky a hřiště.' },
   kruh: { label: 'KRUH', family: 'gates', slugs: ['mlzitko-kruh'], tagline: 'Kruhový mlžný portál pro průchozí zóny a veřejný prostor.' },
   mrkev: { label: 'MRKEV', family: 'prime', slugs: ['mlzitko-mrkev'], tagline: 'Hravá plastika z Polné.' },
   gate: { label: 'BRÁNA GATE', family: 'gates', slugs: ['mlzna-brana-gate', 'city-arc-3', 'city-arc-4', 'city-arc-5'], tagline: 'Klasická nebo lomená V brána pro náměstí, promenády a vstupní zóny.' },
@@ -54,6 +54,8 @@ export function getLineKey(product) {
   if (s.includes('mrak')) return 'mrak';
   if (s.includes('gate') || s.includes('brána') || s.includes('brana')) return 'gate';
   if (s.includes('spir')) return 'spirala';
+  if (/lízátko|lizatko|mlhofuk|lolli/.test(s)) return 'lizatko';
+  if (/mrkev/.test(s)) return 'mrkev';
   return 'smart';
 }
 

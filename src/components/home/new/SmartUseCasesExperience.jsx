@@ -101,7 +101,7 @@ export default function SmartUseCasesExperience({ compact = false }) {
         <div className="grid gap-10 lg:grid-cols-[.76fr_1.24fr] lg:items-end">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[.24em] text-[#00B7FF]">MLŽIDLA® · chytré řešení prostoru</p>
-            <h2 id="smart-usecases-heading" className="mt-5 max-w-[12ch] font-heading text-4xl font-bold leading-[1.02] tracking-[-.045em] sm:text-5xl lg:text-6xl">
+            <h2 id="smart-usecases-heading" className="mt-5 max-w-[680px] font-heading text-4xl font-bold leading-[1.02] tracking-[-.045em] sm:text-5xl lg:text-6xl">
               Jemná atraktivní mlha. Pro lepší klima.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-7 text-white/68 sm:text-lg">

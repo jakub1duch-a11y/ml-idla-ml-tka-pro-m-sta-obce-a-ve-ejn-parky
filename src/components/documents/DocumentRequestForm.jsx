@@ -1,3 +1,4 @@
+import InquiryAttachments from '@/components/forms/InquiryAttachments';
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Loader2 } from 'lucide-react';
@@ -6,7 +7,7 @@ import useDocumentRequest from '@/components/documents/useDocumentRequest';
 import '@/components/documents/document-request.css';
 
 export default function DocumentRequestForm({ initialValues }) {
-  const { values, change, submit, sending, sent, error } = useDocumentRequest(initialValues);
+  const { attachments, values, change, submit, sending, sent, error } = useDocumentRequest(initialValues);
   const confirmation = useRef(null);
   useEffect(() => { if (sent) confirmation.current?.focus(); }, [sent]);
   if (sent) return (
@@ -22,6 +23,7 @@ export default function DocumentRequestForm({ initialValues }) {
       <fieldset disabled={sending}>
         <legend className="sr-only">Žádost o technické podklady</legend>
         <DocumentRequestFields values={values} onChange={change} />
+        <InquiryAttachments attachments={attachments} disabled={sending}/>
         <label className="mt-6 flex items-start gap-3 text-sm text-muted-foreground">
           <input type="checkbox" name="consent" required checked={values.consent} onChange={change} className="mt-1 h-4 w-4 shrink-0 accent-primary" />
           <span>Souhlasím se zpracováním kontaktních údajů pro vyřízení této žádosti a zaslání podkladů. <Link to="/gdpr" className="text-primary underline underline-offset-4">Ochrana osobních údajů</Link></span>

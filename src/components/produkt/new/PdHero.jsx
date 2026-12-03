@@ -149,7 +149,7 @@ export default function PdHero({ product }) {
           </div>
 
           <p className="mt-7 font-heading text-sm font-bold uppercase tracking-[.12em] text-[#8AEAF5]">{product.name}</p>
-          <h1 className="mt-4 max-w-[13ch] font-heading text-[clamp(2.9rem,7.8vw,6.4rem)] font-black leading-[.88] tracking-[-.065em] text-white">
+          <h1 className="mt-4 max-w-[700px] font-heading text-[clamp(2.9rem,7.8vw,6.4rem)] font-black leading-[.88] tracking-[-.065em] text-white">
             {getHeroTitle(product, detailConfig)}
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-8 text-white/72 sm:text-lg">

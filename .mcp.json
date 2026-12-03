@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "canva": {
+      "type": "http",
+      "url": "https://api.canva.com/connect/v1/mcp"
+    },
+    "canva-dev": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--package=@canva/cli@2.20.0",
+        "canva",
+        "mcp"
+      ],
+      "env": {
+        "CANVA_CLI_DISABLE_TELEMETRY": "true"
+      }
+    }
+  }
+}

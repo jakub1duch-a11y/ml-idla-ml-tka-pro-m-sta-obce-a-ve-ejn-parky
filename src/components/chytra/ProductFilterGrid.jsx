@@ -33,7 +33,7 @@ export default function ProductFilterGrid() {
       <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div>
           <p className="mb-3 font-mono text-xs uppercase tracking-widest text-slate-400">Celý katalog</p>
-          <h2 className="max-w-[13ch] font-heading text-4xl font-semibold leading-[1.02] tracking-[-.045em] text-slate-950 lg:text-6xl">Vyberte si mlžítko podle prostoru.</h2>
+          <h2 className="max-w-[680px] font-heading text-4xl font-semibold leading-[1.02] tracking-[-.045em] text-slate-950 lg:text-6xl">Vyberte si mlžítko podle prostoru.</h2>
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => setActiveCategory('all')} className={"rounded-full border px-4 py-2 text-xs font-medium transition-all " + (activeCategory === 'all' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 text-slate-500 hover:border-slate-300')}>Vše</button>

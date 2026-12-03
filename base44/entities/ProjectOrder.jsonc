@@ -47,6 +47,10 @@
     "quote_pdf_url": {
       "type": "string"
     },
+    "quote_drive_file_url": {
+      "type": "string",
+      "description": "Intern\u00ed p\u0159\u00edm\u00fd odkaz na PDF nab\u00eddky ve sd\u00edlen\u00e9m Ml\u017en\u00e9m disku; nezve\u0159ej\u0148ovat v z\u00e1kaznick\u00e9m port\u00e1lu."
+    },
     "canva_design_url": {
       "type": "string",
       "description": "Editovateln\u00fd Canva n\u00e1vrh nab\u00eddky, v\u00e1zan\u00fd k \u010d\u00edslu t\u00e9to zak\u00e1zky"

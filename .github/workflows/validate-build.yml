@@ -47,5 +47,14 @@ jobs:
       - name: Check framework compatibility
         run: npm run framework:check
 
+      - name: Validate Canva A4 autofill mappings and offer safety
+        run: node --test tests/mlzCanvaAutofillRegistry.test.mjs tests/canvaOfferSafety.test.mjs tests/crmPipedriveHubSpotReview.test.mjs
+
+      - name: Validate cinematic hero video sequencing
+        run: node --test tests/heroVideoSequence.test.mjs tests/referenceMediaR02.test.mjs
+
+      - name: Validate motion typography and semantic Czech headline
+        run: node --test tests/heroMotionTypography.test.mjs
+
       - name: Build optimized website
         run: npm run build

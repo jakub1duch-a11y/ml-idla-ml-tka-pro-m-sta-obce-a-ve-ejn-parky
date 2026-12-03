@@ -81,8 +81,8 @@ function MistPrincipleGraphic() {
 export default function VodniMlha() {
   useEffect(() => {
     setSEO({
-      title: 'Vodní mlha: princip, použití a ochlazení',
-      description: 'Jak funguje vodní mlha, kde ji použít a co ovlivňuje účinek. Princip trysek, nízkotlaké mlžení, chytré řízení a návrh pro zahrady i města.',
+      title: 'Vodní mlha na zahradu a terasu | Mlžítka a ochlazení',
+      description: 'Vodní mlha pro zahrady, terasy i veřejná prostranství. Jak fungují mlžicí trysky, jak vybrat mlžítko a odhadnout spotřebu vody. Prohlédněte si řešení MLŽIDLA.cz.',
       keywords: 'vodní mlha, vodní mlha na zahradu, vodní mlha na terasu, mlha na zahradu, zahradní mlha, vodní mlha na pergolu, trysky na vodní mlhu, nízkotlaké mlžení',
       canonicalPath: '/vodni-mlha',
       jsonLd: {
@@ -110,7 +110,7 @@ export default function VodniMlha() {
   }, []);
 
   return (
-    <main className="bg-white pt-[68px]">
+    <div className="bg-white">
       <section className="relative isolate min-h-[76svh] overflow-hidden bg-[#071d2b] text-white sm:min-h-[680px]">
         <img src={HERO_POSTER} alt="" aria-hidden="true" className="absolute inset-0 -z-30 h-full w-full object-cover object-center" />
         <video
@@ -125,7 +125,7 @@ export default function VodniMlha() {
           aria-hidden="true"
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,24,36,.94)_0%,rgba(4,24,36,.82)_45%,rgba(4,24,36,.38)_100%)] sm:bg-[linear-gradient(90deg,rgba(4,24,36,.95)_0%,rgba(4,24,36,.72)_52%,rgba(4,24,36,.22)_100%)]" />
-        <div className="mx-auto flex min-h-[76svh] max-w-7xl items-end px-5 pb-12 pt-20 sm:min-h-[680px] sm:items-center sm:px-6 sm:py-20 lg:px-10">
+        <div className="mx-auto flex min-h-[76svh] max-w-7xl items-end px-5 pb-12 pt-20 sm:min-h-[680px] sm:items-center sm:px-6 sm:pb-20 sm:pt-[calc(var(--site-header-height)+3rem)] lg:px-10">
           <div className="max-w-4xl">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[.18em] text-cyan-200 sm:text-xs sm:tracking-[.2em]">JAK FUNGUJÍ · TECHNOLOGIE · VODNÍ MLHA</p>
             <h1 className="mt-4 max-w-4xl font-heading text-[clamp(2.5rem,11vw,5.4rem)] font-semibold leading-[.94] tracking-[-.04em] text-white">
@@ -136,11 +136,20 @@ export default function VodniMlha() {
             </p>
             <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap">
               <a href="#princip" className="btn-metallic-mist inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold">Jak mlha vzniká <ArrowRight size={16} /></a>
-              <Link to="/mlzidla-mlzitka" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm">Vybrat mlžítko <ArrowRight size={16} /></Link>
+              <Link to="/katalog-mlzitek" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm">Vybrat mlžítko <ArrowRight size={16} /></Link>
             </div>
           </div>
         </div>
       </section>
+
+      <nav aria-label="Rychlý výběr řešení" className="border-b border-[#d6e8ed] bg-[#edf7f9]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-4 sm:px-6 lg:px-10">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#176b7b]">Vyberte svůj prostor</span>
+          {[
+            ['/zahradni-mlzitka','Zahrada a terasa'],['/mestske-mlzitka','Města a parky'],['/mlzne-brany','Mlžné brány'],['/kategorie/skoly-skolky-deti','Školy a školky'],['/kalkulacka','Spotřeba vody']
+          ].map(([to,label]) => <Link key={to} to={to} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#12415e] hover:underline">{label}<ArrowRight size={14}/></Link>)}
+        </div>
+      </nav>
 
       <section id="princip" className="mx-auto grid max-w-7xl scroll-mt-24 gap-10 px-5 py-14 sm:px-6 sm:py-16 lg:grid-cols-[.82fr_1.18fr] lg:items-center lg:px-10 lg:py-24">
         <div>
@@ -195,6 +204,6 @@ export default function VodniMlha() {
           <Link to="/poptavka" className="btn-metallic-mist inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold">Nezávazná konzultace <ArrowRight size={16} /></Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

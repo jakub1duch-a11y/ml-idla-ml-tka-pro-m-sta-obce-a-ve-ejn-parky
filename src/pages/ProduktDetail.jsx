@@ -12,7 +12,7 @@ import GateVariantHero from '@/components/produkt/new/GateVariantHero';
 import PdProductSuggestions from '@/components/produkt/new/PdProductSuggestions';
 import PdVisualGalleryCompact from '@/components/produkt/new/PdVisualGalleryCompact';
 import PdInSpace from '@/components/produkt/new/PdInSpace';
-import ProductMotionSection from '@/components/produkt/ProductMotionSection';
+import ProductMotionSection, { isCinematicProduct } from '@/components/produkt/ProductMotionSection';
 import SpiralEditorialSections from '@/components/produkt/SpiralEditorialSections';
 import LizatkoEditorialSections from '@/components/produkt/LizatkoEditorialSections';
 import PdBenefits from '@/components/produkt/new/PdBenefits';
@@ -78,6 +78,7 @@ export default function ProduktDetail() {
       {bendyFullscreen ? <PdBendyFullscreenHero product={product} /> : product.slug === 'mlzna-brana-gate' ? <GateVariantHero product={product} /> : <PdCompactHero product={product} />}
       <PdFamilyNav product={product} />
       <PdSectionNav product={product} />
+      {isCinematicProduct(product) && <ProductMotionSection key={product.slug} product={product} />}
       <PdDescription product={bendyFullscreen ? { ...product, image_url: BENDY60_MASTER, image_alt: 'Ověřený studiový náhled mlžítka BENDY' } : product} />
       <div id="parametry" className="scroll-mt-36"><PdSpecs product={product} /></div>
       <AvenueConfigurator product={product} />
@@ -85,7 +86,7 @@ export default function ProduktDetail() {
       {!bendyFullscreen && <PdInSpace product={product} />}
       {product.slug === 'mlzna-spirála' && <SpiralEditorialSections product={product} />}
       {['mlzitko-lizatko', 'lolli'].includes(product.slug) && <LizatkoEditorialSections product={product} />}
-      <ProductMotionSection key={product.slug} product={product} />
+      {!isCinematicProduct(product) && <ProductMotionSection key={product.slug} product={product} />}
       <div id="vyhody" className="scroll-mt-24"><PdBenefits product={product} /></div>
       <div id="instalace" className="scroll-mt-24"><PdInstallationPrep product={product} /></div>
       <PdSuplaControl product={product} />

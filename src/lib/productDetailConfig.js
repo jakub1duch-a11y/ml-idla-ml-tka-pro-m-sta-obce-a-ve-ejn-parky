@@ -39,12 +39,12 @@ const CONFIG = {
     intro: 'TEEPEE je samostojící nerezové mlžítko pro rychlé sezónní nasazení na náměstích, festivalech, eventech a v gastro zónách. Přináší jemnou nízkotlakou mlhu bez nutnosti trvalého betonování a lze jej doplnit chytrým řízením.',
     benefits: [
       ['Rychlá instalace', 'Samostojící konstrukce je navržená pro rychlé sezónní nebo dočasné nasazení.'],
-      ['Bez betonování', 'Podle konkrétního řešení lze TEEPEE instalovat bez trvalého zásahu do povrchu.'],
+      ['Přenosné a samostojné', 'TEEPEE lze přesouvat po odpojení. Zatížení nebo přikotvení navrhneme podle povrchu, stability a podmínek místa.'],
       ['Nízkotlaká mlha', 'Jemné kapky 50–100 μm využívají dostupný tlak vody podle konfigurace.'],
       ['Smart řízení', 'Volitelně Wi‑Fi ventil nebo SUPLA pro časové a provozní scénáře.'],
       ['Nerez AISI 316L', 'Odolná konstrukce pro městské akce, veřejný prostor a sezónní provoz.'],
     ],
-    useCases: ['Městské slavnosti', 'Festivaly', 'Eventy', 'Náměstí', 'Gastro zóny'],
+    useCases: ['Městské slavnosti', 'Festivaly', 'Eventy', 'Náměstí', 'Sportoviště', 'Gastro zóny'],
   },
   'mlzitko-bendy': {
     tagline: 'Svěžest, která ladí s městem',

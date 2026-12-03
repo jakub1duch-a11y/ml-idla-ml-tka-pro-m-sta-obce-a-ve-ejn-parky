@@ -3,9 +3,20 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Ruler, Droplets } from 'lucide-react';
 import { getProductSpatialConfigurations } from '@/lib/productDetailConfig';
 
+function specificOptions(product) {
+  const name = `${product.slug} ${product.name}`.toLowerCase();
+  const base = getProductSpatialConfigurations(product);
+  if (base[0]?.[0] !== 'Solitér') return base;
+  if (/aura/.test(name)) return [['Terasa','pobytová zóna','Umístění k posezení s ohledem na nábytek a okolní povrch.'],['Zahrada','samostatný prvek','Citlivé umístění do zahradní kompozice.'],['Gastro','venkovní posezení','Sestava podle členění terasy.']];
+  if (/linea|alej/.test(name)) return [['Jedna řada','promenáda','Liniové rozmístění podél pěší trasy.'],['Dvě řady','pěší zóna','Protilehlé rozmístění dle šířky cesty.'],['Solitér','samostatný prvek','Umístění u pobytové plochy.']];
+  if (/spir[aá]l|kruh|ring|gate|br[aá]n/.test(name)) return [['Průchozí zóna','orientace průchodu','Umístění s ohledem na pohyb návštěvníků.'],['Samostatný prvek','pobytová plocha','Volné okolí a přístup pro údržbu.'],['Sestava','opakování prvků','Rozmístění podle trasy a prostoru.']];
+  if (/mrak|l[ií]z[aá]t|lolli|mlhofuk|mrkev|kv[eě]t/.test(name)) return [['Hřiště','zážitkové mlžení','Umístění s ohledem na pohyb dětí a povrch.'],['Park','pobytová zóna','Prvek v kompozici zeleně a mobiliáře.'],['Školní zahrada','sezónní provoz','Návrh s ohledem na dohled a provoz místa.']];
+  if (/armist|ypsilon|ostrev|ostev/.test(name)) return [['Náměstí','architektonický solitér','Výrazný prvek v otevřeném prostoru.'],['Pobytová plocha','více prvků','Rozmístění podle pohybu návštěvníků a mobiliáře.'],['Park','sestava v zeleni','Umístění podle konkrétních podmínek.']];
+  return base;
+}
 const field = 'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#0D2F4F] focus:border-cyan-600 focus:outline-none focus:ring-4 focus:ring-cyan-100';
 export default function ProductSpaceConfigurator({ product }) {
-  const options = getProductSpatialConfigurations(product);
+  const options = specificOptions(product);
   const [selection, setSelection] = useState(0);
   const [count, setCount] = useState(1);
   const [place, setPlace] = useState('');

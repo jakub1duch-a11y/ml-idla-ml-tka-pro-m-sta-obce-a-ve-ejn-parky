@@ -56,31 +56,29 @@ Deno.serve(async (req) => {
       privacy_contact_consent_at: confirmedAt,
     });
 
-    const notifyBody = [
-      `Nová poptávka z webu MLŽIDLA.cz`,
-      `Jméno: ${jmeno}`,
-      `E-mail: ${email}`,
-      `Telefon: ${clean(body.telefon, 60)}`,
-      `Firma: ${clean(body.firma, 160)}`,
-      `Produkt: ${clean(body.produkt, 200)}`,
-      `Místo: ${clean(body.installation_location, 200)}`,
-      '',
-      zprava,
-      '',
-      `Admin: https://mlzidla.cz/admin`,
-    ].join('\n');
-    // Globální zákaz automatického odesílání (18. 11. 2026): pouze evidence poptávky.
-    if (false) await Promise.allSettled(['meduna@holmtec.cz', 'jakub1duch@gmail.com'].map((to) =>
-      base44.asServiceRole.integrations.Core.SendEmail({
-        to,
-        subject: `Nová poptávka: ${jmeno}${body.produkt ? ' · ' + clean(body.produkt, 80) : ''}`,
-        text: notifyBody,
-        category: 'transactional',
-        from_name: 'MLŽIDLA.cz poptávky',
-      })
-    ));
+    // Owner explicitly approved internal notifications after persistence (2026-12-03).
+    // No recipient is accepted from a public request; never notify the customer automatically.
+    const escape = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] || c));
+    const id = encodeURIComponent(String(created.id));
+    const detailUrl = `https://mlzidla.cz/admin?tab=poptavky&inquiry=${id}`;
+    const printUrl = detailUrl + '&print=1';
+    const rows = [
+      ['ID poptávky', created.id], ['Datum evidence', confirmedAt], ['Jméno', jmeno], ['E-mail', email],
+      ['Telefon', body.telefon], ['Firma / organizace', body.firma], ['Produkt', body.produkt], ['Počet', body.quantity],
+      ['Lokalita', body.installation_location], ['Typ požadavku', body.request_type], ['Zdroj', body.service_type],
+      ['Zadání a konfigurace', zprava], ['Přílohy', Array.isArray(body.attachment_names) ? body.attachment_names.join(', ') : ''],
+    ];
+    const html = `<html lang="cs"><body style="font-family:Arial,sans-serif;background:#f1f7f8;margin:0;padding:24px;color:#0d2f4f"><div style="max-width:720px;margin:auto;background:white;border-top:5px solid #23b6c8;padding:26px"><img src="https://mlzidla.cz/brand/mlzidla-2026-petrol.png" width="190" alt="MLŽIDLA.cz by HolmTec"><p style="font-size:12px;color:#087a9b">INTERNÍ · OBCHODNÍ EVIDENCE</p><h1 style="font-size:24px">Nová poptávka z webu MLŽIDLA.cz</h1><table style="width:100%;border-collapse:collapse;font-size:13px">${rows.map(([k,v])=>`<tr><th style="text-align:left;background:#edf6f8;padding:10px;border-bottom:1px solid #dce8ed;vertical-align:top">${escape(k)}</th><td style="padding:10px;border-bottom:1px solid #dce8ed;white-space:pre-wrap">${escape(v || 'Neuvedeno')}</td></tr>`).join('')}</table><p style="margin-top:24px"><a style="color:#087a9b;font-weight:bold" href="${detailUrl}">Otevřít kartu poptávky</a> · <a style="color:#087a9b" href="${printUrl}">Tisk / uložit PDF A4</a></p><p><a href="https://mlzidla.cz/admin?tab=chatgpt">ChatGPT / obchodní nástroje v administraci</a> · <a href="https://chatgpt.com/">ChatGPT</a></p><p style="font-size:12px;color:#60777d">HolmTec s.r.o. · interní zpráva. Podklady jsou dostupné v autorizované administraci.</p></div></body></html>`;
+    let notified = false;
+    try {
+      await base44.asServiceRole.integrations.Core.SendEmail({to:'meduna@holmtec.cz',subject:'Nová poptávka z webu MLŽIDLA.cz',body:html,from_name:'MLŽIDLA.cz poptávky'});
+      notified = true;
+    } catch (notificationError) {
+      // A notification failure must not invalidate an already stored inquiry.
+      console.error('Internal inquiry notification failed', created.id, notificationError);
+    }
 
-    return Response.json({ ok: true, inquiry: created }, {
+    return Response.json({ ok: true, inquiry: created, internal_notification_sent: notified }, {
       headers: {
         'Cache-Control': 'no-store',
         'Pragma': 'no-cache',

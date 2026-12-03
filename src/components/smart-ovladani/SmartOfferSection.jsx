@@ -4,7 +4,7 @@ import { ArrowRight, Check, Clock3, Thermometer, Smartphone, Plus } from 'lucide
 
 const PACKAGES = [
   {
-    name: 'START',
+    name: 'BASIC',
     label: 'Časové řízení',
     description: 'Mlžení v předem nastavených intervalech.',
     icon: Clock3,
@@ -17,11 +17,11 @@ const PACKAGES = [
     description: 'Mlžení v době provozu a při nastavené teplotě.',
     icon: Thermometer,
     featured: true,
-    features: ['Funkce varianty START', 'Teplotní čidlo a nastavitelný limit', 'Automatický i ruční režim'],
+    features: ['Funkce varianty BASIC', 'Teplotní čidlo a nastavitelný limit', 'Automatický i ruční režim'],
     use: 'Náměstí, parky, školy a sportoviště.',
   },
   {
-    name: 'SMART PRO',
+    name: 'SMART PLUS',
     label: 'Vzdálená správa',
     description: 'Přehled a ovládání více zón nebo lokalit.',
     icon: Smartphone,
@@ -72,7 +72,7 @@ export default function SmartOfferSection() {
               </ul>
               <div className="mt-auto pt-5">
                 <p className={`text-sm leading-6 ${p.featured ? 'text-slate-100' : 'text-slate-600'}`}><strong className="font-semibold">Vhodné pro:</strong> {p.use}</p>
-                <Link to={`/poptavka?produkt=${encodeURIComponent(`Smart Cooling ${p.name}`)}`} className={`mt-4 flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${p.featured ? 'bg-[#8be8ee] text-[#0c2638] hover:bg-[#b5f4f7] focus-visible:outline-[#8be8ee]' : 'border border-slate-300 text-slate-950 hover:bg-slate-50 focus-visible:outline-cyan-700'}`}>
+                <Link to={`/poptavka?produkt=${encodeURIComponent(`SUPLA ${p.name}`)}`} className={`mt-4 flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${p.featured ? 'bg-[#8be8ee] text-[#0c2638] hover:bg-[#b5f4f7] focus-visible:outline-[#8be8ee]' : 'border border-slate-300 text-slate-950 hover:bg-slate-50 focus-visible:outline-cyan-700'}`}>
                   Navrhnout {p.name} <ArrowRight size={17} className="shrink-0" aria-hidden="true" />
                 </Link>
               </div>

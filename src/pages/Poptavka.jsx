@@ -42,6 +42,7 @@ export default function Poptavka() {
     voda: searchParams.get('voda') || '',
     kotveni: searchParams.get('kotveni') || '',
     trysky: searchParams.get('trysky_na_kus') || '',
+    tryskyCelkem: searchParams.get('trysky_celkem') || '',
     prutok: searchParams.get('prutok_l_h_tryska') || '',
     cenaVody: searchParams.get('cena_vody_m3') || '',
   } : null;
@@ -57,7 +58,8 @@ export default function Poptavka() {
     `Řízení SUPLA: ${assembly.supla}`,
     assembly.voda ? `Přívod vody: ${assembly.voda}` : '',
     assembly.kotveni ? `Kotvení: ${assembly.kotveni}` : '',
-    assembly.trysky ? `Trysky na prvek: ${assembly.trysky}` : 'Počet trysek na prvek: k ověření',
+    assembly.tryskyCelkem ? `Požadovaný počet trysek celkem: ${assembly.tryskyCelkem}` : '',
+    assembly.trysky ? `Trysky na prvek: ${assembly.trysky}` : '',
     assembly.prutok ? `Průtok trysky: ${assembly.prutok} l/h (zadaný zákazníkem)` : '',
     assembly.cenaVody ? `Cena vody: ${assembly.cenaVody} Kč/m³ (zadaná zákazníkem)` : '',
     'Konečné technické řešení a cenu je nutné potvrdit.',
@@ -161,11 +163,7 @@ export default function Poptavka() {
           <div>
             <InquiryTrust />
             <form onSubmit={submit} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 lg:p-10">
-              <GoogleContactBox
-                checked={useGoogleContact}
-                onCheckedChange={setUseGoogleContact}
-                onApply={applyGoogleContact}
-              />
+
 
               <div id="contact-fields" className="grid gap-x-7 gap-y-6 sm:grid-cols-2">
                 <label className="font-mono text-xs uppercase tracking-wider text-slate-500">Jméno a příjmení *

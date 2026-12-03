@@ -51,6 +51,21 @@ export default function AdminSalesHub() {
         <AdminCrmAgentWorkspace />
         <OutreachContactQueue />
         <OfferWorkflowInbox />
+        <section className="rounded-2xl border border-slate-200 bg-white p-5" aria-labelledby="linked-apps-title">
+          <h2 id="linked-apps-title" className="text-xl font-bold text-[#102b3a]">Propojené aplikace HolmTec</h2>
+          <p className="mt-2 text-sm text-slate-600">Ověřené cílové aplikace · ruční předání. Automatický přenos dat není aktivní; stavy ani odměny se zde nemění.</p>
+          <div className="mt-4 grid gap-3 md:grid-cols-3">
+            {[
+              ['Obchodní přehled a zakázky','https://holmtec-obchod.base44.app','Obchodní případ, zákazník, nabídka a další krok.','SalesOpportunity / source_key'],
+              ['Obchodní centrum','https://obchodnicentrum.base44.app','Cíle, úkoly a odpovědnost týmu.','Task / goal_id'],
+              ['Evidence práce a odměny','https://spoluprace-evidence.base44.app','Pracovní výstup, doložená činnost a schvalování času.','WorkItem / external_id'],
+            ].map(([label,url,desc,model]) => <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-slate-200 p-4 hover:border-[#008ea5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#008ea5]">
+              <h3 className="flex items-center justify-between gap-2 font-semibold text-[#102b3a]">{label}<ExternalLink size={16}/></h3>
+              <p className="mt-2 text-sm text-slate-600">{desc}</p><p className="mt-3 text-xs text-[#007b92]">{model}</p>
+            </a>)}
+          </div>
+          <p className="mt-4 text-xs leading-5 text-slate-600">Při předávání používejte ID původní poptávky. Jeden případ = jeden stabilní klíč; nový úkol jen k existujícímu cíli. Čas a odměnu evidujte až po doložení a schválení.</p>
+        </section>
         <AdminBusinessSyncPanel />
         <HubspotCatalogSync />
         <AdminBrandDocuments />

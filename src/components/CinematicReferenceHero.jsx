@@ -128,7 +128,7 @@ export default function CinematicReferenceHero({
     <section
       ref={containerRef}
       aria-label={homeMode ? 'Úvodní prezentace MLŽIDLA.cz – ZOO Praha' : `Úvod realizace ${project.name}`}
-      className="relative isolate h-[100svh] min-h-[620px] max-h-[1050px] overflow-hidden bg-[#061f2b] text-white"
+      className={`relative isolate overflow-hidden bg-[#061f2b] text-white ${homeMode ? "h-[60svh] min-h-[410px] sm:min-h-[440px]" : "h-[100svh] min-h-[620px] max-h-[1050px]"}`}
       data-reference-cinematic-hero
     >
       {/* A photo is the fallback only. A video-first visit should not flash a
@@ -187,7 +187,7 @@ export default function CinematicReferenceHero({
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-5 pb-7 pt-24 sm:px-8 lg:px-10 lg:pb-12 lg:pt-32">
+      <div className={`relative mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-5 sm:px-8 lg:px-10 ${homeMode ? "pb-3 pt-3 sm:pb-5 sm:pt-5" : "pb-7 pt-24 lg:pb-12 lg:pt-32"}`}>
         <Link
           to={homeMode ? '/reference/mlzitka-pro-zoo-praha' : '/reference'}
           className="inline-flex w-fit min-h-11 items-center gap-2 text-sm text-white/85 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -195,7 +195,7 @@ export default function CinematicReferenceHero({
           {homeMode ? null : <ArrowLeft size={16} aria-hidden="true" />} {homeMode ? 'Prohlédnout realizaci ZOO Praha' : 'Všechny realizace'}
         </Link>
 
-        <motion.div style={{ opacity: reducedMotion ? 1 : headlineOpacity, y: reducedMotion ? 0 : headlineRise }} className="max-w-[900px] pb-8">
+        <motion.div style={{ opacity: reducedMotion ? 1 : headlineOpacity, y: reducedMotion ? 0 : headlineRise }} className={homeMode ? "max-w-[900px] pb-2" : "max-w-[900px] pb-8"}>
           <div>
           <motion.div className="mb-4 flex flex-wrap items-center gap-3"
             initial={reducedMotion ? false : { opacity: 0, y: 14 }}
@@ -212,10 +212,10 @@ export default function CinematicReferenceHero({
           </motion.div>
           <CinematicTextReveal
             text={title || project.name}
-            className="font-heading text-4xl font-bold leading-[1.06] tracking-tight drop-shadow-lg sm:text-6xl lg:text-[4.75rem]"
+            className={`font-heading font-bold leading-[1.06] tracking-tight drop-shadow-lg ${homeMode ? "text-3xl sm:text-5xl lg:text-6xl" : "text-4xl sm:text-6xl lg:text-[4.75rem]"}`}
           />
           <motion.p
-            className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg"
+            className={`max-w-2xl leading-relaxed text-white/85 ${homeMode ? "mt-3 text-sm sm:text-base" : "mt-6 text-base sm:text-lg"}`}
             initial={reducedMotion ? false : { opacity: 0, y: 18, filter: 'blur(5px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: reducedMotion ? 0 : HERO_MOTION.descriptionDurationSeconds, delay: reducedMotion ? 0 : HERO_MOTION.descriptionDelaySeconds, ease: [0.22, 1, 0.36, 1] }}

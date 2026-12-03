@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Loader, Mail, Phone, Building2, Package, MessageSquare, CheckCircle, Clock, AlertCircle,
   FileText, Printer, Sparkles, Eye, Send, Inbox, FolderOpen, ArrowRight, Image as ImageIcon,
@@ -68,6 +68,7 @@ export default function AdminPoptavky() {
   const [expanded, setExpanded] = useState(null);
   const [view, setView] = useState('dashboard'); // dashboard | board | list | studio
   const [printingItem, setPrintingItem] = useState(null);
+  const deepLinkHandled = useRef(false);
   const [preparingConcept, setPreparingConcept] = useState(null);
   const [generatingPdf, setGeneratingPdf] = useState(null);
 
@@ -85,7 +86,7 @@ export default function AdminPoptavky() {
       ...poptavky.map((p) => ({
         id: p.id, entity: 'Poptavka', source: p.service_type === 'ai_misting_advisor' ? 'AI poradce 24/7' : 'Poptávka', name: p.jmeno, email: p.email, phone: p.telefon,
         company: p.firma, product: p.produkt, message: p.zprava, status: p.status, created_date: p.created_date,
-        offer_status: p.offer_status || 'nova_poptavka',
+        offer_status: p.offer_status || 'nova_poptavka', quantity: p.quantity, location: p.installation_location, attachment_names: p.attachment_names || [], attachment_urls: p.attachment_urls || [],
       })),
       ...inquiries.map((item) => ({
         id: item.id, entity: 'ContactInquiry', source: 'Kontakt', name: item.name, email: item.email, phone: item.phone || '',
@@ -213,6 +214,16 @@ export default function AdminPoptavky() {
     }, 300);
   };
 
+  useEffect(() => {
+    if (loading || deepLinkHandled.current) return;
+    const search = new URLSearchParams(window.location.search);
+    const item = items.find(row => row.id === search.get('inquiry'));
+    if (!item) return;
+    deepLinkHandled.current = true;
+    setView('list'); setFilter('all'); setExpanded(item.id);
+    if (search.get('print') === '1') printA4(item);
+  }, [items, loading]);
+
   const prepareConcept = async (item) => {
     setPreparingConcept(item.id);
     try {
@@ -286,7 +297,8 @@ export default function AdminPoptavky() {
         <div className="fixed inset-0 z-[200] bg-white print:block hidden">
           <div className="max-w-[210mm] mx-auto p-8 print:p-0">
             <div className="border-b-2 border-slate-900 pb-4 mb-6">
-              <h1 className="text-2xl font-bold text-slate-900">MLŽIDLA® / HolmTec s.r.o.</h1>
+              <img src="/brand/mlzidla-2026-petrol.png" alt="MLŽIDLA.cz by HolmTec" className="mb-3 w-44"/>
+              <h1 className="text-2xl font-bold text-slate-900">Poptávkový list · MLŽIDLA.cz</h1>
               <p className="text-sm text-slate-500 mt-1">Poptávka — {printingItem.name}</p>
             </div>
             <div className="grid grid-cols-2 gap-6 mb-6">
@@ -304,9 +316,10 @@ export default function AdminPoptavky() {
               </div>
             </div>
             <div>
-              <p className="text-xs font-mono uppercase text-slate-400 mb-2">Zpráva klienta</p>
+              <p className="mb-3 text-xs text-slate-700">ID: {printingItem.id} · Počet: {printingItem.quantity || "neuvedeno"} · Lokalita: {printingItem.location || "neuvedeno"}</p><p className="text-xs font-mono uppercase text-slate-400 mb-2">Zpráva klienta</p>
               <div className="border border-slate-200 rounded p-4 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">{printingItem.message}</div>
             </div>
+            <div className="mt-4 text-xs text-slate-700">{printingItem.attachment_names?.length > 0 && <><strong>Přílohy:</strong> {printingItem.attachment_names.join(", ")}</>}</div>
             <div className="mt-8 pt-4 border-t border-slate-200 text-xs text-slate-400">
               <p>Ing. Radek Meduna · MLŽIDLA® / HolmTec s.r.o. · +420 774 700 390 · meduna@holmtec.cz</p>
             </div>

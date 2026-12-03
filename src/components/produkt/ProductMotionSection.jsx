@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { REFERENCE_MEDIA, MRAK_1414_MEDIA } from '@/lib/reference-media-r02';
 
@@ -22,7 +21,6 @@ function VideoScene({ scene, index, total, product }) {
   const [failed, setFailed] = useState(false);
   const autoStarted = useRef(false);
   const { scrollYProgress } = useScroll({ target: root, offset: ['start end', 'end start'] });
-  const y = useTransform(scrollYProgress, [0, 0.5, 1], [24, 0, -24]);
   const opacity = useTransform(scrollYProgress, [0, .22, .78, 1], [.72, 1, 1, .72]);
   const scale = useTransform(scrollYProgress, [0, .5, 1], [1.035, 1, 1.035]);
   useEffect(() => {
@@ -54,13 +52,9 @@ function VideoScene({ scene, index, total, product }) {
     <motion.div style={reduced ? undefined : { scale }} className="absolute inset-0">{scene.poster && <img src={scene.poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
     {entered && !failed && <video ref={video} src={scene.src} poster={scene.poster} muted playsInline loop controls preload="metadata" onError={() => setFailed(true)}
       aria-label={scene.title} className="absolute inset-0 h-full w-full object-cover object-center" />}</motion.div>
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071A2A]/95 via-[#071A2A]/25 to-transparent" />
-    <motion.div style={reduced ? undefined : { y, opacity }} className="pointer-events-none relative z-10 mx-auto flex min-h-[420px] max-w-7xl flex-col justify-end px-5 pb-20 pt-24 sm:min-h-[560px] sm:px-8 lg:min-h-[70svh] lg:px-10">
-      <p className="font-mono text-sm font-bold tracking-widest text-cyan-200">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</p>
-      <h3 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-5xl">{scene.title}</h3>
-      <p className="mt-3 max-w-xl text-white/90">Prohlédněte si tvar a vodní mlhu produktu {product.name}.</p>
-      {failed && <p className="mt-2 text-sm text-white">Video nyní není dostupné.</p>}
-    </motion.div>
+    <motion.div style={reduced ? undefined : { opacity }} className="pointer-events-none absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#071A2A]/80 to-transparent px-5 pb-12 pt-16 sm:px-8" aria-hidden="true" />
+    {failed && <p className="relative z-10 p-4 text-white">Video nyní není dostupné.</p>}
+    <span className="sr-only">{scene.title} – {index + 1} z {total}, {product.name}</span>
   </article>;
 }
 
@@ -71,9 +65,8 @@ export default function ProductMotionSection({ product }) {
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:px-10">
       <p className="text-sm font-bold uppercase tracking-widest text-cyan-200">Prohlédněte si produkt</p>
       <h2 className="mt-3 text-3xl font-bold sm:text-5xl">{product.name} v pohybu</h2>
-      <p className="mt-3 max-w-2xl text-white/85">Posouvejte stránku a objevujte jednotlivé záběry. Video lze pozastavit nebo přehrát se zvukem.</p>
+      <p className="mt-3 max-w-2xl text-white/85">Skutečné záběry a produktové ukázky.</p>
     </div>
     {scenes.map((scene, index) => <VideoScene key={scene.src} scene={scene} index={index} total={scenes.length} product={product} />)}
-    <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10"><Link to={`/poptavka?produkt=${encodeURIComponent(product.slug)}`} className="inline-flex min-h-12 items-center rounded-full bg-cyan-100 px-6 py-3 font-bold text-[#071A2A]">Poptat tento produkt</Link></div>
   </section>;
 }

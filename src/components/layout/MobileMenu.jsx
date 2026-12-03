@@ -52,9 +52,9 @@ export default function MobileMenu({ open, onClose, productLinks = [], locale = 
   return (
     <Dialog.Root open={open} onOpenChange={(next) => { if (!next) onClose(); }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="mobile-nav-overlay fixed inset-0 z-[70] bg-[#041622]/50 xl:hidden" />
+        <Dialog.Overlay className="mobile-nav-overlay fixed inset-0 z-[70] bg-[#041622]/50 2xl:hidden" />
         <Dialog.Content id="mobile-site-menu" aria-modal="true" onCloseAutoFocus={(event) => { event.preventDefault(); triggerRef?.current?.focus(); }}
-          className="mobile-nav-panel fixed inset-0 z-[80] flex h-[100dvh] flex-col bg-[#F4F8FA] text-[#16374B] focus:outline-none xl:hidden">
+          className="mobile-nav-panel fixed inset-0 z-[80] flex h-[100dvh] flex-col bg-[#F4F8FA] text-[#16374B] focus:outline-none 2xl:hidden">
           <Dialog.Title className="sr-only">{locale === 'cs' ? 'Hlavní navigace MLŽIDLA' : 'MLŽIDLA navigation'}</Dialog.Title>
           <Dialog.Description className="sr-only">{locale === 'cs' ? 'Katalog, řešení podle prostoru, reference a kontakt.' : 'Products, projects, technology and contact.'}</Dialog.Description>
           <div className="flex h-[68px] shrink-0 items-center justify-between bg-[#082C3F] px-5 text-white">

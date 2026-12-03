@@ -1,3 +1,4 @@
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
@@ -15,6 +16,7 @@ const SPACE_TYPES = [
 
 
 export default function HomeInquiryForm() {
+  const attachments = useInquiryAttachments();
   const [form, setForm] = useState({ jmeno: '', email: '', telefon: '', typ_prostoru: '', zprava: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -25,7 +27,9 @@ export default function HomeInquiryForm() {
     setSending(true);
     setError('');
     try {
+      const uploaded = await uploadInquiryAttachments(attachments.files);
       await base44.entities.Poptavka.create({
+        ...uploaded,
         jmeno: form.jmeno,
         email: form.email,
         telefon: form.telefon,

@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Droplets, Ruler, SlidersHorizontal } from 'lucide-react';
 
+import ProductSpaceConfigurator from './ProductSpaceConfigurator';
+
 const CONFIGS = {
   'linea-avenue': { name: 'LINEA AVENUE', nozzles: 4, singular: 'LINEA' },
   'bendy-alej': { name: 'STÉBLO ALEJ', nozzles: null, singular: 'STÉBLO' },
@@ -38,7 +40,7 @@ export default function AvenueConfigurator({ product }) {
     if (layout === 'double') return { x: Math.floor(index / 2), y: index % 2 ? 1 : 0 };
     return { x: index, y: layout === 'alternate' ? index % 2 : 0 };
   }), [count, layout]);
-  if (!config) return null;
+  if (!config) return <ProductSpaceConfigurator key={product.slug} product={product} />;
   const maxX = Math.max(...positions.map(p => p.x), 1);
   const query = new URLSearchParams({
     produkt: product.slug,

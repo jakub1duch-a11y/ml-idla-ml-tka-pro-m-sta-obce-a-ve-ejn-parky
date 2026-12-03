@@ -41,6 +41,14 @@ import AdminUnifiedPipeline from './AdminUnifiedPipeline';
 import AdminApprovals from './AdminApprovals';
 import AdminOrders from './AdminOrders';
 
+const AdminOutreachPilot = () => (
+  <section className="space-y-4 rounded-xl border border-white/10 bg-white/5 p-5 text-white">
+    <h2 className="text-xl font-medium">Akvizice MLŽIDLA</h2>
+    <p className="text-sm text-white/70">Kontakty, zdroje a koncepty jsou v jednom interním CRM. Tady se neukládají ani neposílají.</p>
+    <a className="inline-flex rounded-lg bg-cyan px-4 py-2 text-sm font-semibold text-ink" href="https://holmtec-obchod.base44.app/akvizice?znacka=mlzidla" target="_blank" rel="noopener noreferrer">Otevřít frontu MLŽIDLA ↗</a>
+  </section>
+);
+
 const TABS = [
   { id: 'dashboard', label: 'Obchodní přehled', icon: LayoutDashboard },
   { id: 'orders', label: 'Objednávky a výroba', icon: Package },
@@ -64,6 +72,7 @@ const TABS = [
   { id: 'crm', label: 'Kontakty a CRM', icon: BriefcaseBusiness },
   { id: 'hubspot', label: 'HubSpot CRM', icon: BriefcaseBusiness },
   { id: 'poptavky', label: 'Poptávky', icon: MessageSquare },
+  { id: 'outreach-pilot', label: 'Akvizice ke schválení', icon: ClipboardCheck },
   { id: 'approvals', label: 'Schvalovací centrum', icon: ClipboardCheck },
   { id: 'offers', label: 'Nabídky', icon: Send },
   { id: 'sales-hub', label: 'Obchodní centrum', icon: BriefcaseBusiness },
@@ -77,7 +86,7 @@ const TABS = [
 ];
 
 const TAB_GROUPS = [
-  { label: 'Obchodní agenda', ids: ['dashboard', 'poptavky', 'offers', 'approvals', 'orders', 'crm', 'tasks', 'unified-pipeline', 'sales-hub'] },
+  { label: 'Obchodní agenda', ids: ['dashboard', 'poptavky', 'offers', 'outreach-pilot', 'approvals', 'orders', 'crm', 'tasks', 'unified-pipeline', 'sales-hub'] },
   { label: 'Správa webu', secondary: true, ids: ['products', 'references', 'blog', 'pages', 'media', 'marketing', 'instagram', 'analytics'] },
   { label: 'Integrace a další nástroje', secondary: true, ids: ['integrations', 'hubspot', 'prospects', 'notifications', 'mobile-sales', 'chat', 'chatgpt', 'development', 'product-analytics', 'reference-analytics', 'ai-optimalizace', 'brand-visuals', 'ar', 'terminal', 'databricks'] },
 ];
@@ -140,6 +149,7 @@ export default function Admin() {
 
   const ActiveComponent = {
     dashboard: AdminDashboard,
+    'outreach-pilot': AdminOutreachPilot,
     orders: AdminOrders,
     'mobile-sales': AdminMobileSalesHub,
     terminal: AdminTerminal,

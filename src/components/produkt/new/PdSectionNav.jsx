@@ -8,6 +8,7 @@ const ITEMS = [
   ['popis', 'Popis produktu'],
   ['parametry', 'Technické parametry'],
   ['varianty', 'Varianty'],
+  ['konfigurator-aleje', 'Navrhnout sestavu'],
   ['galerie', 'Galerie'],
   ['mlzeni-v-pohybu', 'Video'],
   ['vyhody', 'Výhody'],

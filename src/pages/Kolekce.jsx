@@ -8,7 +8,7 @@ import { preparePublicCatalogProducts } from '@/lib/publicCatalogProducts';
 import { getLine, getFamily, getFamilyById, sortByStructure } from '@/lib/productFamilies';
 import KolekceHero from '@/components/kolekce/KolekceHero';
 import ProductCategoryExplorer from '@/components/kolekce/ProductCategoryExplorer';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import FamilyNav from '@/components/kolekce/FamilyNav';
 import LineChips from '@/components/kolekce/LineChips';
 import BentoCatalogGrid from '@/components/kolekce/BentoCatalogGrid';
@@ -74,7 +74,7 @@ export default function Kolekce() {
   filter((p) => !family || getFamily(p).id === family).
   filter((p) => !line || getLine(p).key === line).
   filter((p) => matchesSpace(p, space)).
-  filter((p) => !search.trim() || `${p.name} ${p.short_description || ''}`.toLowerCase().includes(search.toLowerCase()))
+  filter((p) => !search.trim() || `${p.name} ${p.short_description || ''} ${getLine(p).label} ${p.slug === 'y-armist-tr60' ? 'Ypsilon trubka' : p.slug === 'y-armist-j70' ? 'Ypsilon jekl' : ''}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(search.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()))
   ), [products, family, line, space, search, selectedCategory]);
 
   const activeFamily = family ? getFamilyById(family) : null;
@@ -99,6 +99,10 @@ export default function Kolekce() {
           {!loading && <span className="badge-brand-secondary shrink-0">{displayed.length} produktů</span>}
         </div>
 
+        <nav aria-label="Produktové kolekce" className="mb-5 flex flex-wrap gap-2">
+          <Link className="rounded-full border border-[#B8DAE3] bg-[#F0FAFC] px-4 py-3 text-sm font-semibold text-[#0A2536] hover:bg-[#D8F1F6]" to="/kolekce/mrak">MRAK · 4 modely →</Link>
+          <Link className="rounded-full border border-[#B8DAE3] bg-[#F0FAFC] px-4 py-3 text-sm font-semibold text-[#0A2536] hover:bg-[#D8F1F6]" to="/kolekce/yarmist">Y-ARMIST · TRUBKA / JEKL →</Link>
+        </nav>
         <motion.div initial={reduced ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="sticky top-[72px] z-30 mb-12 rounded-[1.5rem] border border-white/70 bg-white/[.78] p-3 shadow-[0_18px_60px_rgba(7,19,29,.10)] backdrop-blur-2xl sm:p-4">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
             <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1 xl:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

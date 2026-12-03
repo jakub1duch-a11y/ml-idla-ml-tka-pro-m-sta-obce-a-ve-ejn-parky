@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Gauge, Droplets, ShieldCheck } from 'lucide-r
 import ProductHoverImage from '@/components/ui/ProductHoverImage';
 import ProductViewMenu from '@/components/produkt/ProductViewMenu';
 import { getLine, getFamily } from '@/lib/productFamilies';
+import { TEEPEE_DESCRIPTION, isTopSpacePick } from '@/lib/catalogSpaceRecommendations';
 import './bento.css';
 
 const VARIANT_CLASS = {
@@ -15,10 +16,12 @@ const VARIANT_CLASS = {
 
 const materialLabel = (m) => (m.includes('316') ? 'Nerez AISI 316L' : m.includes('304') ? 'Nerez AISI 304' : m);
 
-export default function BentoProductCard({ product, size = 'std', onProductClick }) {
+export default function BentoProductCard({ product, size = 'std', onProductClick, space = 'all' }) {
   const line = getLine(product);
   const family = getFamily(product);
   const open = () => onProductClick?.(product);
+  const teepee = product.slug === 'teepee';
+  const topPick = isTopSpacePick(product, space);
   const big = size === 'lg' || size === 'wide';
   const chips = [
     product.material && [ShieldCheck, materialLabel(product.material)],
@@ -33,9 +36,11 @@ export default function BentoProductCard({ product, size = 'std', onProductClick
       </Link>
       <div className="bento-menu" onClick={(e) => e.preventDefault()}><ProductViewMenu product={product} /></div>
       <div className="bento-body">
+        {(teepee || topPick) && <div className="bento-recommendation">{topPick && <span>Doporučujeme</span>}{teepee && <span>Přenosné · samostojné</span>}</div>}
         <p className="bento-eyebrow">{line.label} · {family.label}</p>
         <h3 className="bento-title"><Link to={`/produkt/${product.slug}`} onClick={open}>{product.name}</Link></h3>
-        {big && product.short_description && <p className="bento-desc">{product.short_description}</p>}
+        {teepee && <p className="bento-mobility">{TEEPEE_DESCRIPTION}</p>}
+        {!teepee && big && product.short_description && <p className="bento-desc">{product.short_description}</p>}
         {chips.length > 0 && (
           <div className="bento-meta">
             {chips.map(([Icon, label]) => <span key={label} className="bento-chip"><Icon size={13} strokeWidth={1.6} />{label}</span>)}

@@ -11,11 +11,11 @@ export const sizeAt = (index, total) => {
   return PATTERN[index % PATTERN.length];
 };
 
-export default function BentoCatalogGrid({ products = [], onProductClick, children }) {
+export default function BentoCatalogGrid({ products = [], onProductClick, children, space = 'all' }) {
   return (
-    <div className="bento-grid">
+    <div className={`bento-grid ${space !== "all" ? "bento-ranked" : ""}`}>
       {products.map((product, index) => (
-        <BentoProductCard key={product.id || product.slug} product={product} size={sizeAt(index, products.length)} onProductClick={onProductClick} />
+        <BentoProductCard key={product.id || product.slug} product={product} size={space === "all" ? sizeAt(index, products.length) : "std"} space={space} onProductClick={onProductClick} />
       ))}
       {children}
     </div>

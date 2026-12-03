@@ -1,11 +1,12 @@
 import ProductExperience from '@/components/ui/ProductExperience';
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Loader, Search, X, Building2, Home, Dumbbell, School, UtensilsCrossed, SlidersHorizontal } from 'lucide-react';
+import { Loader, Search, X, Building2, Home, Dumbbell, School, UtensilsCrossed, SlidersHorizontal, CalendarDays } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { setSEO, SEO_PAGES } from '@/lib/seo';
 import { preparePublicCatalogProducts } from '@/lib/publicCatalogProducts';
 import { getLine, getFamily, getFamilyById, sortByStructure } from '@/lib/productFamilies';
+import { SPACE_RECOMMENDATIONS, rankProductsForSpace } from '@/lib/catalogSpaceRecommendations';
 import KolekceHero from '@/components/kolekce/KolekceHero';
 import ProductCategoryExplorer from '@/components/kolekce/ProductCategoryExplorer';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -18,26 +19,13 @@ import LiveDemoSection from '@/components/kolekce/LiveDemoSection';
 import CatalogAudience from '@/components/kolekce/CatalogAudience';
 
 const SPACE_FILTERS = [
-{ value: 'all', label: 'Všechny prostory', icon: SlidersHorizontal },
+{ value: 'all', label: 'Všechny prostory', icon: SlidersHorizontal, CalendarDays },
 { value: 'city', label: 'Města a obce', icon: Building2 },
 { value: 'garden', label: 'Zahrady', icon: Home },
 { value: 'sport', label: 'Sportoviště', icon: Dumbbell },
 { value: 'school', label: 'Školy & hřiště', icon: School },
-{ value: 'gastro', label: 'Gastro & hotel', icon: UtensilsCrossed }];
-
-const SPACE_TERMS = {
-  city: ['měst', 'náměst', 'park', 'promenád', 'veřejn', 'urban', 'brána', 'gate', 'linea', 'stébl'],
-  garden: ['zahrad', 'terasa', 'reziden', 'soukrom'],
-  sport: ['sport', 'stadion', 'hřiště', 'koupaliště'],
-  school: ['škol', 'dětsk', 'hřiště', 'školk'],
-  gastro: ['gastro', 'restaur', 'hotel', 'resort', 'terasa']
-};
-
-function matchesSpace(p, filter) {
-  if (filter === 'all') return true;
-  const hay = `${p.name} ${p.slug} ${p.short_description || ''} ${p.description || ''}`.toLowerCase();
-  return SPACE_TERMS[filter].some((t) => hay.includes(t));
-}
+{ value: 'gastro', label: 'Gastro & hotel', icon: UtensilsCrossed },
+{ value: 'event', label: 'Eventy & letní akce', icon: CalendarDays }];
 
 export default function Kolekce() {
   const reduced = useReducedMotion();
@@ -69,13 +57,12 @@ export default function Kolekce() {
   const familyCounts = useMemo(() => products.reduce((acc, p) => {const id = getFamily(p).id;acc[id] = (acc[id] || 0) + 1;return acc;}, {}), [products]);
   const lineCounts = useMemo(() => products.reduce((acc, p) => {const k = getLine(p).key;acc[k] = (acc[k] || 0) + 1;return acc;}, {}), [products]);
 
-  const displayed = useMemo(() => sortByStructure(products.
+  const displayed = useMemo(() => rankProductsForSpace(sortByStructure(products.
   filter((p) => !selectedCategory || p.category_id === selectedCategory.id).
   filter((p) => !family || getFamily(p).id === family).
   filter((p) => !line || getLine(p).key === line).
-  filter((p) => matchesSpace(p, space)).
   filter((p) => !search.trim() || `${p.name} ${p.short_description || ''} ${getLine(p).label} ${p.slug === 'y-armist-tr60' ? 'Ypsilon trubka' : p.slug === 'y-armist-j70' ? 'Ypsilon jekl' : ''}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(search.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()))
-  ), [products, family, line, space, search, selectedCategory]);
+  ), space), [products, family, line, space, search, selectedCategory]);
 
   const activeFamily = family ? getFamilyById(family) : null;
   const hasFilter = selectedCategory || family || line || space !== 'all' || search.trim();
@@ -105,7 +92,7 @@ export default function Kolekce() {
         </nav>
         <motion.div initial={reduced ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="sticky top-[72px] z-30 mb-12 rounded-[1.5rem] border border-white/70 bg-white/[.78] p-3 shadow-[0_18px_60px_rgba(7,19,29,.10)] backdrop-blur-2xl sm:p-4">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
-            <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto pb-1 xl:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-w-0 flex-1 flex-wrap gap-2">
               {SPACE_FILTERS.map(({ value, label, icon: Icon }) => {
                 const active = space === value;
                 return (
@@ -132,12 +119,13 @@ export default function Kolekce() {
           }
         </motion.div>
 
+        {space !== 'all' && <div className="mist-brand-flow mb-6 rounded-2xl border border-[#D1E6EB] p-5 sm:p-6" role="status"><p className="text-xs font-bold uppercase tracking-widest text-[#08738B]">Doporučené pořadí · {SPACE_RECOMMENDATIONS[space].label}</p><p className="mt-2 text-sm text-[#173847]">{SPACE_RECOMMENDATIONS[space].text} Další modely najdete níže; vhodnost instalace potvrdíme podle místa.</p></div>}
         {loading ?
         <div className="flex justify-center py-24"><Loader size={24} className="animate-spin text-[#D3E2E8]" /></div> :
 
         <ProductExperience products={displayed}>
 <AnimatePresence mode="popLayout"><motion.div layout>
-            <BentoCatalogGrid products={displayed}>
+            <BentoCatalogGrid products={displayed} space={space}>
               {displayed.length === 0 && <p className="col-span-full py-16 text-center text-sm text-[#5A6B78]" role="status">{loadError ? 'Produkty se nepodařilo načíst. Obnovte stránku nebo nás kontaktujte s výběrem řešení.' : 'Žádné produkty neodpovídají výběru. Zkuste jiný výraz nebo zrušte filtry.'}</p>}
             </BentoCatalogGrid>
           </motion.div></AnimatePresence>

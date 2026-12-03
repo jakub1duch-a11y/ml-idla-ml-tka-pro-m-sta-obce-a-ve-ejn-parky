@@ -43,7 +43,7 @@
 /* Full-bleed editorial pages also used an old 80px spacer. Preserve intentional padding on text/form pages. */
 .architecture-site > .site-footer-page-cover > :is(main,div)[class~="pt-20"]:has(> section:first-child) { padding-top: 0; }
 /* Existing explicit header offsets must not be counted twice. */
-.architecture-site .site-footer-page-cover :is(.product-detail-page, .reference-detail-page, .mlz-product-hero, .home-media-slider) {
+.architecture-site .site-footer-page-cover :is(.product-detail-page, .reference-detail-page, .mlz-product-hero, .home-media-slider, .gate-page, .catalog-video-hero, .steblo-detail, .mist-field-page) {
   padding-top: 0;
 }
 .architecture-site .site-footer-page-cover .ml-home26-hero-inner {

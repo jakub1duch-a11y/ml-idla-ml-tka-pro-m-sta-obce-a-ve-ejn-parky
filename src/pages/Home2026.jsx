@@ -1,9 +1,9 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import HomeFaqTeaser from '@/components/home/HomeFaqTeaser';
-import HomeZooPrahaHero from '@/components/home/new/HomeZooPrahaHero';
+import CalmHomeHero from '@/components/home/new/CalmHomeHero';
 import MotionHeading from '@/components/MotionHeading';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, Factory, School, Trees, Wifi, Waves, Check, Droplets, Wrench, Clock3, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, Building2, School, Trees, Wifi, Waves, Check, Droplets, Clock3, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
 import { setSEO } from '@/lib/seo';
 import '@/styles/home-2026-redesign.css';
@@ -13,7 +13,6 @@ const ReferencesStrip = lazy(() => import('@/components/home/new/ReferencesStrip
 const HomeInquiryForm = lazy(() => import('@/components/home/new/HomeInquiryForm'));
 const HomeHolmTec = lazy(() => import('@/components/home/new/HomeEditorialSections').then(m => ({ default: m.HomeHolmTec })));
 const MobileStickyBar = lazy(() => import('@/components/home/new/MobileStickyBar'));
-const MistSceneSelector = lazy(() => import('@/components/home/new/MistSceneSelector'));
 
 const MEDIA = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
 const collections = [
@@ -27,22 +26,6 @@ const spaces = [
   { number: '03', icon: School, title: 'Školy a školky', subtitle: 'Pobytové zóny pro horké dny', path: '/kategorie/skoly-skolky-deti' },
   { number: '04', icon: Sparkles, title: 'Eventy a areály', subtitle: 'Výrazný zážitek pro návštěvníky', path: '/pronajem' },
 ];
-
-function HomeIntro() {
-  return (
-    <section className="ml-home26-intro" id="ml-home26-intro" aria-labelledby="ml-home26-intro-title">
-      <div className="ml-home26-container ml-home26-intro-grid">
-        <div><p className="ml-home26-eyebrow">MLŽIDLA × HOLMTEC</p><MotionHeading id="ml-home26-intro-title" className="ml-home26-heading">Funkční prvek.<br /><span>Silný vizuální zážitek.</span></MotionHeading></div>
-        <div className="ml-home26-intro-info"><p>Propojujeme přesnou nerezovou výrobu s lehkostí vodní mlhy. Navrhujeme řešení pro městská náměstí, parky, školy, zahrady i architektonické projekty — od jediného mlžítka po celé ochlazovací zóny.</p><Link className="ml-home26-textlink" to="/katalog-mlzitek">Prozkoumat celý katalog <ArrowRight size={19} aria-hidden="true" /></Link></div>
-      </div>
-      <div className="ml-home26-container ml-home26-proof-grid">
-        <div><Factory size={28} aria-hidden="true" /><span>01</span><strong>Vlastní návrh a výroba</strong><p>Česká kovovýroba HolmTec v Trutnově.</p></div>
-        <div><Wrench size={28} aria-hidden="true" /><span>02</span><strong>Nerezové provedení</strong><p>Materiál a konstrukce podle zvolené sestavy.</p></div>
-        <div><Wifi size={28} aria-hidden="true" /><span>03</span><strong>Řízení provozu</strong><p>Manuální nebo automatické ovládání.</p></div>
-      </div>
-    </section>
-  );
-}
 
 function HomeCollections() {
   return (
@@ -64,8 +47,22 @@ function HomeCollections() {
 }
 
 function HomeSpaces() {
+  const marker = useRef(null);
+  useEffect(() => {
+    if (!marker.current || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const node = marker.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        node.dataset.visible = 'true';
+        observer.disconnect();
+      }
+    }, { threshold: 1 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   return <section className="ml-home26-spaces" id="ml-home26-spaces" aria-labelledby="ml-home26-spaces-title"><div className="ml-home26-container">
-    <div className="ml-home26-section-header"><div><p className="ml-home26-eyebrow">PRO KAŽDÝ TYP PROSTORU</p><MotionHeading id="ml-home26-spaces-title" className="ml-home26-heading">Jeden princip.<br /><span>Mnoho možností.</span></MotionHeading></div><Link className="ml-home26-textlink" to="/poptavka">Navrhnout řešení pro mé místo <ArrowRight size={18} aria-hidden="true" /></Link></div>
+    <div className="ml-home26-section-header"><div><div ref={marker} className="mist-choice-line" aria-hidden="true" /><p className="ml-home26-eyebrow">VYBERTE PROSTOR</p><h2 id="ml-home26-spaces-title" className="ml-home26-heading">Kam chcete mlžítko <span>umístit?</span></h2></div><Link className="ml-home26-textlink" to="/poptavka">Navrhnout řešení pro mé místo <ArrowRight size={18} aria-hidden="true" /></Link></div>
     <div className="ml-home26-spaces-grid">{spaces.map(({number,icon:Icon,title,subtitle,path})=><Link to={path} className="ml-home26-space" key={number}><span className="ml-home26-space-top"><span>{number}</span><Icon size={27} strokeWidth={1.6} aria-hidden="true" /></span><strong>{title}</strong><span>{subtitle}</span><ArrowRight size={20} aria-hidden="true" /></Link>)}</div>
   </div></section>;
 }
@@ -92,11 +89,9 @@ export default function Home2026() {
   }, []);
 
   return <div className="ml-home26"><MotionConfig reducedMotion="user">
-    <HomeZooPrahaHero />
-    <HomeIntro />
-    <Suspense fallback={null}><MistSceneSelector /></Suspense>
-    <HomeCollections />
+    <CalmHomeHero />
     <HomeSpaces />
+    <HomeCollections />
     <Suspense fallback={<div className="ml-home26-loading" aria-hidden="true" />}><ProductPhotoGallery /></Suspense>
     <HomeSmart />
     <Suspense fallback={null}><ReferencesStrip /><HomeHolmTec /></Suspense>

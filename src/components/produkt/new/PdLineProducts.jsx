@@ -12,11 +12,12 @@ export default function PdLineProducts({ product }) {
     .filter(([key, value]) => value.family === family.id && (line.key !== 'mrak' || key !== 'mrak'))
     .flatMap(([, value]) => value.slugs)
     .filter((slug) => slug !== product.slug && isPublicCatalogProduct({ slug }));
+  const relatedSlugs = line.key === 'yarmist' ? [...line.slugs.filter((slug) => slug !== product.slug), ...slugs.filter((slug) => !line.slugs.includes(slug))] : slugs;
   const { data, isPending, isError } = useQuery({
     queryKey: ['product-recommendations', product.slug, family.id],
-    queryFn: () => base44.entities.Product.filter({ slug: { $in: slugs }, active: { $ne: false } }, '-featured', 3),
+    queryFn: () => base44.entities.Product.filter({ slug: { $in: relatedSlugs }, active: { $ne: false } }, '-featured', 100),
   });
-  const items = (Array.isArray(data) ? data : data?.items || []).filter((item) => item.slug !== product.slug && isPublicCatalogProduct(item)).slice(0, 3);
+  const items = (Array.isArray(data) ? data : data?.items || []).filter((item) => item.slug !== product.slug && isPublicCatalogProduct(item)).sort((a, b) => relatedSlugs.indexOf(a.slug) - relatedSlugs.indexOf(b.slug)).slice(0, 3);
   if (!isPending && !isError && items.length === 0) return null;
 
   return (

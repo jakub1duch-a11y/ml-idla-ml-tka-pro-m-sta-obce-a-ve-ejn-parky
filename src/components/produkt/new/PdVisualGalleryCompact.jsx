@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, X, Droplets } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { productVideoScenes } from '@/components/produkt/ProductMotionSection';
 import { getCuratedProductMedia } from '@/lib/curatedProductMedia';
 import { getOptimizedMediaUrl } from '@/lib/optimizedMedia';
 import { responsiveProductSrcSet } from '@/lib/responsiveProductMedia';
@@ -84,7 +85,7 @@ function Fullscreen({ items, index, onClose, onChange, productName, reduced }) {
       <button type="button" onClick={onClose} aria-label="Zavřít galerii" className="pdpc-lightbox-close"><X size={20} /></button>
       <div className="pdpc-lightbox-stage">
         <AnimatePresence mode="wait" initial={false}>
-          {VIDEO_RE.test(item.url) ? <motion.video key={item.url} src={item.url} poster={item.poster} controls autoPlay playsInline className="pdpc-lightbox-image" initial={reduced ? false : { opacity: 0, scale: 0.99, x: 10 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.99, x: -10 }} transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }} /> : <motion.img key={item.url} src={optimize(item.url)} alt={item.alt || (productName + ' — ' + (item.title || ('fotografie ' + (index + 1))))} className="pdpc-lightbox-image" initial={reduced ? false : { opacity: 0, scale: 0.99, x: 10 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.99, x: -10 }} transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }} />}
+          {VIDEO_RE.test(item.url) ? <motion.video key={item.url} src={item.url} poster={item.poster} controls muted autoPlay playsInline className="pdpc-lightbox-image" initial={reduced ? false : { opacity: 0, scale: 0.99, x: 10 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.99, x: -10 }} transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }} /> : <motion.img key={item.url} src={optimize(item.url)} alt={item.alt || (productName + ' — ' + (item.title || ('fotografie ' + (index + 1))))} className="pdpc-lightbox-image" initial={reduced ? false : { opacity: 0, scale: 0.99, x: 10 }} animate={{ opacity: 1, scale: 1, x: 0 }} exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.99, x: -10 }} transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }} />}
         </AnimatePresence>
         {items.length > 1 && <>
           <button type="button" onClick={() => onChange((index - 1 + items.length) % items.length)} aria-label="Předchozí fotografie" className="pdpc-lightbox-arrow is-left"><ChevronLeft size={22} /></button>
@@ -100,7 +101,14 @@ function Fullscreen({ items, index, onClose, onChange, productName, reduced }) {
   );
 }
 
-function GalleryImage({ item, index, productName, onOpen, onFailed }) {
+function GalleryImage({ item, index, productName, onOpen, onFailed, playing, onEnded }) {
+  const videoRef = useRef(null);
+  useEffect(() => {
+    const node = videoRef.current;
+    if (!node) return;
+    if (playing) node.play().catch(() => {});
+    else node.pause();
+  }, [playing, item.url]);
   const src = optimize(item.url);
   const cached = loadedImages.has(src);
   const [loaded, setLoaded] = useState(cached);
@@ -113,6 +121,7 @@ function GalleryImage({ item, index, productName, onOpen, onFailed }) {
     return () => window.clearTimeout(timer);
   }, [loaded, failed, src]);
   const shown = loaded || cached;
+  if (VIDEO_RE.test(item.url)) return <video ref={videoRef} src={item.url} poster={item.poster} controls muted playsInline preload="metadata" aria-label={item.title} onEnded={onEnded} onError={() => onFailed(item.url)} className="pdpc-image is-cover is-loaded" />;
   return (
     <button type="button" className="pdpc-image-open" onClick={onOpen} aria-label={'Zvětšit fotografii ' + (index + 1) + ': ' + productName}>
       {!shown && !failed && !VIDEO_RE.test(item.url) && <span className="pdpc-image-loading" aria-hidden="true"><span className="pdpc-loading-mark"><Droplets size={21} /></span><span className="pdpc-loading-line" /></span>}
@@ -251,7 +260,8 @@ export default function PdVisualGalleryCompact({ product }) {
       fit: 'cover',
       alt: 'Vizualizace návrhu mlžné brány GATE pro rybník Peklo v Polné, nikoli hotová realizace'
     }] : [];
-    return dedupe([...primaryProductItems, ...pekloProposal, ...approved.slice(0, 4), ...admin.slice(0, 3), ...curated, ...additionalProductItems])
+    const projectClips = productVideoScenes(product).map(scene => ({ url: scene.src, poster: scene.poster, title: scene.title, badge: 'Video', fit: 'cover' }));
+    return dedupe([...primaryProductItems, ...projectClips, ...pekloProposal, ...approved.slice(0, 4), ...admin.slice(0, 3), ...curated, ...additionalProductItems])
       .filter((item) => !failedUrls.includes(item.url))
       .slice(0, 12);
   }, [mediaFiles, approvedVisuals, product, failedUrls]);
@@ -297,16 +307,16 @@ export default function PdVisualGalleryCompact({ product }) {
     }, { threshold: 0.18 });
     observer.observe(node);
     return () => observer.disconnect();
-  }, [product.slug]);
+  }, [product.slug, items.length]);
 
   useEffect(() => {
-    if (!autoPlay || !inView || reduced || hovered || focused || lightbox !== null || items.length < 2) return undefined;
+    if (!autoPlay || !inView || reduced || hovered || focused || lightbox !== null || items.length < 2 || VIDEO_RE.test(items[activeIndex]?.url || '')) return undefined;
     const timer = window.setInterval(() => setActiveIndex((current) => {
       const next = (current + 1) % items.length;
       return isReady(items[next]) ? next : current;
     }), 3600);
     return () => window.clearInterval(timer);
-  }, [autoPlay, inView, reduced, hovered, focused, lightbox, items]);
+  }, [autoPlay, inView, reduced, hovered, focused, lightbox, items, activeIndex]);
 
   useEffect(() => {
     const onVisibility = () => { if (document.hidden) setAutoPlay(false); };
@@ -352,7 +362,7 @@ export default function PdVisualGalleryCompact({ product }) {
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 exit={reduced ? { opacity: 0 } : { opacity: 0, x: -18, scale: 0.995 }}
                 transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}>
-                <GalleryImage item={item} index={index} productName={product.name} onOpen={() => setLightbox(index)} onFailed={(url) => setFailedUrls((current) => current.includes(url) ? current : [...current, url])} />
+                <GalleryImage item={item} index={index} productName={product.name} playing={inView && lightbox === null && autoPlay && !reduced} onEnded={() => { if (autoPlay && !reduced) move(1); }} onOpen={() => setLightbox(index)} onFailed={(url) => setFailedUrls((current) => current.includes(url) ? current : [...current, url])} />
               </motion.div>
             </AnimatePresence>
             {items.length > 1 && <>
@@ -362,7 +372,7 @@ export default function PdVisualGalleryCompact({ product }) {
             <div className="pdpc-counter" aria-live="polite" aria-atomic="true">
               {String(index + 1).padStart(2, '0')} <span>/</span> {String(items.length).padStart(2, '0')}
             </div>
-            {items.length > 1 && autoPlay && !reduced && !hovered && !focused && <div key={item.url} className="pdpc-timer"><span /></div>}
+            {items.length > 1 && autoPlay && !reduced && !hovered && !focused && !VIDEO_RE.test(item.url) && <div key={item.url} className="pdpc-timer"><span /></div>}
           </div>
 
           <div className="pdpc-caption-row">

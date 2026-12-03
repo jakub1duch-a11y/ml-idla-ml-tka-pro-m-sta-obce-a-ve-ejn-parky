@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Wifi } from 'lucide-react';
-import PdSuplaCityShowcase from './PdSuplaCityShowcase';
+import { ArrowRight, Wifi } from 'lucide-react';
 
 /**
  * Shared, product-specific smart-control presentation.
@@ -28,19 +27,10 @@ export default function PdSuplaControl({ product }) {
               Pro {productName} lze podle zvoleného technického řešení navrhnout dálkové a automatické spínání mlžení. Z mobilu nastavíte provozní čas, případně scénář podle údajů z osazených čidel.
             </p>
 
-            <div className="mt-8 grid gap-3 text-left sm:grid-cols-2">
-              {[
-                ['Ovládání z mobilu', 'Ruční zapnutí a vypnutí přes podporovaný SUPLA modul.'],
-                ['Časové scénáře', 'Mlžení běží jen v nastavených obdobích.'],
-                ['Teplota a vlhkost', 'Automatizace je možná po doplnění příslušných čidel.'],
-                ['Řešení v šachtě', 'Ventil, napájení a rozvaděč podle místních podmínek.'],
-              ].map(([heading, desc]) => (
-                <div key={heading} className="rounded-2xl border border-white/10 bg-white/[.055] p-4 backdrop-blur-sm">
-                  <CheckCircle2 size={18} className="text-[#72DDEB]" aria-hidden="true" />
-                  <h3 className="mt-3 font-heading text-base font-bold text-white">{heading}</h3>
-                  <p className="mt-2 text-sm leading-6 text-white/70">{desc}</p>
-                </div>
-              ))}
+            <div className="mt-6 rounded-2xl border border-white/15 bg-white/5 p-5 text-left">
+              <p className="text-sm font-bold text-cyan-100">Příklad intervalového režimu</p>
+              <div className="mt-3 flex overflow-hidden rounded-full text-center text-sm font-bold"><span className="flex-[5] bg-cyan-200 px-2 py-3 text-[#071A2A]">5 min mlžení</span><span className="flex-[2] bg-white/15 px-2 py-3">2 min pauza</span></div>
+              <p className="mt-3 text-sm text-white/80">Délku intervalů a vybavení upřesníme podle konkrétního projektu.</p>
             </div>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -54,7 +44,13 @@ export default function PdSuplaControl({ product }) {
             </div>
           </div>
 
-          <PdSuplaCityShowcase />
+          <div className="grid gap-3" data-scroll-style="stagger">
+            {['Start', 'Standard', 'Profi'].map((name, index) => <article key={name} data-motion-reveal="item" className="rounded-2xl border border-white/15 bg-white/5 p-5 sm:p-6">
+              <div className="flex items-center justify-between gap-3"><h3 className="font-heading text-xl font-bold">SUPLA {name}</h3><span className="font-mono text-sm text-cyan-200">0{index + 1}</span></div>
+              <p className="mt-2 text-sm text-white/80">Konkrétní rozsah řízení a příslušenství potvrdíme v nabídce.</p>
+            </article>)}
+            <p className="px-1 text-sm leading-6 text-white/80">Možnost řešení v šachtě nebo bez šachty podle stavební připravenosti, ochrany techniky a zvolené sestavy.</p>
+          </div>
         </div>
       </div>
     </section>

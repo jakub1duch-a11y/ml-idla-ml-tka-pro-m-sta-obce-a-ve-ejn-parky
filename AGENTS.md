@@ -63,3 +63,8 @@ npx skills add base44/skills
 - Při každé změně e-mailové šablony, webové prezentace, Canva nabídky nebo CRM výstupu dodržuj `docs/MLZIDLA_BRAND_OMNICHANNEL_WORKFLOW.md`.
 - Zachovej profesionální HTML fotobloky a ověř jejich čitelnost i celé fotografie na mobilu; respektuj aktuální schválené brand soubory.
 - Po schválené změně koordinuj kontrolované aktualizace navazujících aplikací, bez předstírání automatické synchronizace a bez neověřeného publikování.
+
+## Kurátorované webové dovednosti MLŽIDLA × HolmTec
+
+- Pro návrh webu, produktový pohyb a QA čti nejdřív `skills/mlzidla-web-design-motion-qa/SKILL.md` společně s existujícími produktovými a brand pravidly. Veřejný web nesmí získat novou závislost, pozadí nebo autoplay jen proto, že je ve zdrojové knihovně.
+- Produktové změny nejdřív v testovací větvi. Tato změna přidává pouze dovednosti, nepublikuje web ani nemění jeho obsah.

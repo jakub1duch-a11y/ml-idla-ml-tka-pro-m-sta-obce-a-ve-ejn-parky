@@ -1,3 +1,4 @@
+import BrandViewportVideo from '@/components/media/BrandViewportVideo';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Droplets, Filter, Gauge, ArrowRight, ShieldCheck } from 'lucide-react';
@@ -24,13 +25,18 @@ export default function UpravaVody() {
     canonicalPath: '/uprava-vody'
   }), []);
   return <main className="min-h-screen bg-white text-slate-900 pt-20">
-    <section className="relative overflow-hidden bg-[#0d171c] text-white py-24 lg:py-32">
+    <section className="relative overflow-hidden bg-[#0d171c] py-12 text-white md:py-16 lg:py-20">
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-36 h-[32rem] w-[32rem] rounded-full bg-cyan-400/15 blur-[100px]" />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-10 lg:px-10"><div className="min-w-0">
         <p className="font-mono text-xs uppercase tracking-[.3em] text-cyan-300">MLŽIDLA® · Technologie vody</p>
-        <h1 className="mt-6 max-w-4xl font-heading text-4xl font-semibold leading-tight sm:text-6xl">Čistá voda. Spolehlivé mlžení.</h1>
-        <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-300">Správně zvolená filtrace a případné změkčování pomáhají chránit trysky nízkotlakých mlžítek před nečistotami a vodním kamenem. Řešení navrhujeme podle kvality vody a konkrétní instalace.</p>
-        <div className="mt-9 flex flex-wrap gap-3"><Link to="/kontakt" className="rounded-full bg-white px-7 py-3.5 font-semibold text-slate-900 hover:bg-cyan-100">Poptat úpravu vody <ArrowRight className="ml-2 inline" size={17}/></Link><Link to="/servis-udrzba" className="rounded-full border border-white/30 px-7 py-3.5 font-semibold hover:bg-white/10">Servis a údržba</Link></div>
+        <h1 className="mt-4 max-w-3xl font-heading text-4xl font-semibold leading-tight sm:text-5xl xl:text-6xl">Čistá voda. Spolehlivé mlžení.</h1>
+        <p className="mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8 text-slate-300">Správně zvolená filtrace a případné změkčování pomáhají chránit trysky nízkotlakých mlžítek před nečistotami a vodním kamenem. Řešení navrhujeme podle kvality vody a konkrétní instalace.</p>
+        <div className="mt-7 flex flex-wrap gap-3"><Link to="/kontakt" className="rounded-full bg-white px-7 py-3.5 font-semibold text-slate-900 hover:bg-cyan-100">Poptat úpravu vody <ArrowRight className="ml-2 inline" size={17}/></Link><Link to="/servis-udrzba" className="rounded-full border border-white/30 px-7 py-3.5 font-semibold hover:bg-white/10">Servis a údržba</Link></div>
+        </div>
+        <figure className="min-w-0 self-center">
+          <BrandViewportVideo src="https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/cf018848c43e05e240de7d8ae5d8c9b4_MLZIDLA_Technologie_vody_Hero.mp4" poster="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/337e14525d04a6bdd87c849a7e6d7342_MLZIDLA_Technologie_vody_Poster.webp" label="Od pitné vody přes filtraci k jemné mlze" descriptionId="water-hero-summary"/>
+          <figcaption className="mt-3 text-sm text-slate-300" id="water-hero-summary">8 sekund bez zvuku · Pitná voda → filtrace → změkčení podle tvrdosti (volitelné) → jemné mlžení.</figcaption>
+        </figure>
       </div>
     </section>
     <section className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-10">

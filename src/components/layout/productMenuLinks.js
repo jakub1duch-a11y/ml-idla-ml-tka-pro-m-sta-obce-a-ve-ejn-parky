@@ -1,10 +1,12 @@
 // Oddělené geometrie kolekce LINEA; původní URL zachovány.
 export const PRODUCT_MENU_GROUPS = [
-  { title: 'MRAK a STÉBLO', links: [
-    { label: 'MLŽNÝ MRAK 1413', path: '/produkt/mlzny-mrak-1413' },
-    { label: 'MLŽNÝ MRAK 1414', path: '/produkt/mlzny-mrak-1414' },
-    { label: 'MLŽNÝ MRAK 1480', path: '/produkt/mlzny-mrak-1480' },
-    { label: 'MLŽNÝ MRAK 2424', path: '/produkt/mlzny-mrak-2424' },
+  { title: 'Mlžítka a sochy', links: [
+    { label: 'Kolekce MRAK', path: '/produkt/mlzny-mrak-1414#tvar-mraku', variants: [
+      { label: 'MRAK 1413', path: '/produkt/mlzny-mrak-1413' },
+      { label: 'MRAK 1414', path: '/produkt/mlzny-mrak-1414' },
+      { label: 'MRAK 1480', path: '/produkt/mlzny-mrak-1480' },
+      { label: 'MRAK 2424', path: '/produkt/mlzny-mrak-2424' },
+    ] },
     { label: 'STÉBLO', path: '/produkt/mlzitko-steblo' },
     { label: 'AURA GARDEN', path: '/produkt/aura-mlzitko' },
   ] },

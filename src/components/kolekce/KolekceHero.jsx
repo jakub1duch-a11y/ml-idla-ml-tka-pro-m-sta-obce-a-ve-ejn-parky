@@ -10,40 +10,74 @@ export default function KolekceHero() {
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
   const [visible, setVisible] = useState(false);
-  const [desired, setDesired] = useState(false);
+  const [autoAllowed, setAutoAllowed] = useState(false);
+  const [intent, setIntent] = useState('auto');
+  const [armed, setArmed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const [tabVisible, setTabVisible] = useState(() => typeof document === 'undefined' || !document.hidden);
+  const wanted = intent === 'play' || (intent === 'auto' && autoAllowed);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setDesired(false);
-    const onReduced = () => { if (reduced.matches) setDesired(false); };
+    const connection = navigator.connection;
+    const updateAuto = () => setAutoAllowed('IntersectionObserver' in window && !reduced.matches && !connection?.saveData &&
+      !/^(slow-)?2g$/.test(connection?.effectiveType || ''));
     const onVisibility = () => setTabVisible(!document.hidden);
-    reduced.addEventListener('change', onReduced);
+    updateAuto();
+    reduced.addEventListener('change', updateAuto);
+    connection?.addEventListener?.('change', updateAuto);
     document.addEventListener('visibilitychange', onVisibility);
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.15 });
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => { observer.disconnect(); reduced.removeEventListener('change', onReduced); document.removeEventListener('visibilitychange', onVisibility); };
+    // Without an observer, keep a poster until the visitor chooses playback.
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.28), { threshold: [0, 0.28] }) : null;
+    if (sectionRef.current) observer?.observe(sectionRef.current);
+    const onPagePosition = () => {
+      const r = sectionRef.current?.getBoundingClientRect();
+      if (r) setVisible(r.bottom > 0 && r.top < window.innerHeight);
+    };
+    if (!observer) {
+      window.addEventListener('scroll', onPagePosition, { passive: true });
+      window.addEventListener('resize', onPagePosition);
+      onPagePosition();
+    }
+    return () => {
+      observer?.disconnect();
+      reduced.removeEventListener('change', updateAuto);
+      connection?.removeEventListener?.('change', updateAuto);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('scroll', onPagePosition);
+      window.removeEventListener('resize', onPagePosition);
+    };
   }, []);
+
+  useEffect(() => {
+    if (visible && tabVisible && wanted && !failed) setArmed(true);
+  }, [visible, tabVisible, wanted, failed]);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (desired && visible && tabVisible && !failed) video.play().catch(() => setPlaying(false));
+    if (wanted && visible && tabVisible && !failed) video.play().catch(() => setPlaying(false));
     else video.pause();
-  }, [desired, visible, tabVisible, failed]);
+  }, [wanted, visible, tabVisible, failed, armed]);
+
+  const toggle = () => {
+    if (playing) { setIntent('pause'); return; }
+    setIntent('play');
+    if (visible && tabVisible && videoRef.current) videoRef.current.play().catch(() => setPlaying(false));
+  };
 
   return <section ref={sectionRef} className="catalog-video-hero" aria-labelledby="catalog-hero-title">
     <div className="catalog-video-hero-media">
       <picture><source media="(max-width: 767px)" srcSet={POSTER} />
-        <img src={POSTER} alt="Nerezový tvarový mlžicí prvek v zahradě s jemnou vodní mlhou" width="1280" height="720" fetchPriority="high" decoding="async" />
+        <img src={POSTER} alt="Nerezový tvarový mlžicí prvek v zahradě s jemnou vodní mlhou" width="1280" height="720" fetchpriority="high" decoding="async" />
       </picture>
-      {!failed && <video ref={videoRef} src={desired && visible ? VIDEO : undefined} poster={POSTER} muted loop playsInline preload="none"
+      {armed && !failed && <video ref={videoRef} src={VIDEO} poster={POSTER} muted loop playsInline preload="none"
         className={playing ? 'is-playing' : ''} aria-label="Ukázka mlžení v zahradním prostoru"
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false); }} />}
       <div className="catalog-video-hero-shade" />
-      {!failed && <button type="button" className="catalog-video-toggle" aria-label={playing ? 'Pozastavit video' : 'Přehrát video mlžení'} onClick={() => { if (playing) setDesired(false); else if (desired) videoRef.current?.play().catch(() => setPlaying(false)); else setDesired(true); }}>
+      {!failed && <button type="button" className="catalog-video-toggle" aria-label={playing ? 'Pozastavit video' : 'Přehrát video mlžení'} onClick={toggle}>
         {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}<span>{playing ? 'Pozastavit video' : 'Přehrát video'}</span>
       </button>}
     </div>

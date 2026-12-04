@@ -42,27 +42,27 @@ export default function CookieConsent({ locale = 'cs' }) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 40 }}
         transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-4 sm:max-w-sm z-[60] bg-slate-900/95 backdrop-blur-xl text-white rounded-2xl border border-white/10 shadow-2xl shadow-black/30 p-5">
-        <button onClick={() => setPreferences((v) => !v)} aria-label="Nastavení cookies" className="absolute top-3 right-3 text-white/70 hover:text-white transition-colors">
+        className="mlz-cookie-notice fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-4 sm:max-w-sm z-[60] bg-slate-900/95 backdrop-blur-xl text-white rounded-2xl border border-white/10 shadow-2xl shadow-black/30 p-5">
+        <button onClick={() => setPreferences((v) => !v)} aria-label={copy.details} aria-expanded={preferences} aria-controls={preferences ? 'mlz-cookie-preferences' : undefined} type="button" className="absolute top-2 right-2 grid h-11 w-11 place-items-center rounded-lg text-white/85 hover:bg-white/10 hover:text-white transition-colors">
           <Settings size={16} />
         </button>
-        <div className="flex items-start gap-3 mb-4 pr-5">
+        <div className="flex items-start gap-3 mb-4 pr-12">
           <div className="w-9 h-9 rounded-xl bg-cyan/10 border border-cyan/20 flex items-center justify-center shrink-0">
             <Cookie size={16} className="text-cyan" />
           </div>
-          <p className="text-xs text-white/60 leading-relaxed">
+          <p className="text-sm text-white/90 leading-relaxed">
             {copy.text}{' '}
             <Link to="/gdpr" className="text-cyan hover:underline">{copy.details}</Link>.
           </p>
         </div>
-        {preferences && <p className="mb-4 text-xs leading-relaxed text-white/75">Nezbytné ukládání zajišťuje fungování webu. Analytika (Google Analytics) a marketingové měření (Google Ads, Meta) se aktivují pouze po přijetí všech cookies. Volbu lze kdykoliv změnit na stránce GDPR.</p>}
-        <div className="flex items-center gap-2">
+        {preferences && <p id="mlz-cookie-preferences" className="mb-4 text-xs leading-relaxed text-white/75">Nezbytné ukládání zajišťuje fungování webu. Analytika (Google Analytics) a marketingové měření (Google Ads, Meta) se aktivují pouze po přijetí všech cookies. Volbu lze kdykoliv změnit na stránce GDPR.</p>}
+        <div className="flex flex-wrap items-stretch gap-2">
           <button onClick={() => choose('essential')}
-            className="flex-1 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium transition-colors">
+            type="button" className="flex-[1_1_115px] min-h-11 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium transition-colors">
             {copy.essential}
           </button>
           <button onClick={() => choose('accepted')}
-            className="flex-1 px-4 py-2.5 rounded-xl bg-cyan text-ink hover:bg-cyan/90 text-xs font-bold transition-colors">
+            type="button" className="flex-[1_1_115px] min-h-11 px-2.5 py-2 rounded-xl bg-[#006C82] text-white hover:bg-[#005468] text-sm font-bold transition-colors">
             {copy.accept}
           </button>
         </div>

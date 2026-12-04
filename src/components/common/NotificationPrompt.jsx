@@ -8,16 +8,21 @@ export default function NotificationPrompt() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const dismissed = localStorage.getItem('mz_notif_dismissed');
-    if (
-      isStandalone() &&
-      pushSupported() &&
-      Notification.permission === 'default' &&
-      !dismissed
-    ) {
-      const t = setTimeout(() => setVisible(true), 2500);
-      return () => clearTimeout(t);
-    }
+    let timer;
+    const queueAfterCookieChoice = () => {
+      clearTimeout(timer);
+      if (!['accepted', 'essential'].includes(localStorage.getItem('cookie_consent'))) return;
+      if (isStandalone() && pushSupported() && Notification.permission === 'default' &&
+          !localStorage.getItem('mz_notif_dismissed')) {
+        timer = setTimeout(() => setVisible(true), 2500);
+      }
+    };
+    queueAfterCookieChoice();
+    window.addEventListener('mlzidla:cookie-consent', queueAfterCookieChoice);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('mlzidla:cookie-consent', queueAfterCookieChoice);
+    };
   }, []);
 
   const handleAllow = async () => {
@@ -39,7 +44,7 @@ export default function NotificationPrompt() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 30 }}
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[200] w-[92%] max-w-sm bg-slate-900 text-white rounded-2xl shadow-xl p-5 flex items-start gap-3"
+          className="mlz-install-notice fixed bottom-5 left-1/2 -translate-x-1/2 z-[200] w-[92%] max-w-sm bg-slate-900 text-white rounded-2xl shadow-xl p-5 flex items-start gap-3"
         >
           <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center shrink-0">
             <Bell size={16} />
@@ -60,7 +65,7 @@ export default function NotificationPrompt() {
               </button>
             </div>
           </div>
-          <button onClick={handleDismiss} className="text-white/40 hover:text-white transition-colors shrink-0">
+          <button type="button" aria-label="Zavřít oznámení" onClick={handleDismiss} className="grid min-h-11 min-w-11 place-items-center text-white/70 hover:text-white transition-colors shrink-0">
             <X size={15} />
           </button>
         </motion.div>

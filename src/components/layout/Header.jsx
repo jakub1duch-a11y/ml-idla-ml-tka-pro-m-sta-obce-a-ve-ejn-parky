@@ -76,11 +76,13 @@ export default function Header() {
   const referenceDetail = location.pathname.startsWith('/reference/');
   const internationalCopy = INTERNATIONAL_NAV[locale];
   const homePath = ROUTE_MAP.home[locale];
+  const menuToggleLabel = locale === 'cs' ? (mobileOpen ? 'Zavřít menu' : 'Otevřít menu') : (mobileOpen ? 'Close menu' : 'Open menu');
   const inquiryPath = ROUTE_MAP.inquiry[locale];
   const timeoutRef = useRef(null);
   const headerRef = useRef(null);
   const cancelClose = () => clearTimeout(timeoutRef.current);
   const mobileTriggerRef = useRef(null);
+  const productTriggerRef = useRef(null);
   const lastScrollYRef = useRef(0);
 
   useEffect(() => {
@@ -96,7 +98,11 @@ export default function Header() {
 
   useEffect(() => {setMobileOpen(false);setMegaOpen(false);setUsageOpen(false);setInfoOpen(false);setTechnologyOpen(false);setAccountOpen(false);}, [location]);
   useEffect(() => {
-    const closeOnEscape = (event) => { if (event.key === 'Escape') { setMegaOpen(false); setUsageOpen(false); setInfoOpen(false); setTechnologyOpen(false); setAccountOpen(false); } };
+    const closeOnEscape = (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (document.activeElement?.closest?.('#desktop-products-menu')) productTriggerRef.current?.focus();
+      setMegaOpen(false); setUsageOpen(false); setInfoOpen(false); setTechnologyOpen(false); setAccountOpen(false);
+    };
     const outside = event => { if (!headerRef.current?.contains(event.target)) { clearTimeout(timeoutRef.current); setMegaOpen(false); setUsageOpen(false); setTechnologyOpen(false); setInfoOpen(false); setAccountOpen(false); } };
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', closeOnEscape);
@@ -126,7 +132,7 @@ export default function Header() {
 
 
 
-      <header ref={headerRef} className={`fixed left-0 right-0 top-0 z-50 border-b border-white/10 text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none bg-[#000000]/[0.9] ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-full'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
+      <header ref={headerRef} className={`mlz-site-header fixed left-0 right-0 top-0 z-50 border-b border-white/10 text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none bg-[#000000]/[0.9] ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-full'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
         <div className="mx-auto flex h-[var(--site-header-height)] max-w-[1560px] items-center justify-between gap-3 px-4 xl:px-6 lg:gap-4">
 
           {/* Logo */}
@@ -135,14 +141,15 @@ export default function Header() {
           </Link>
 
           {/* Desktop nav — centered elegant style */}
-          {locale === 'cs' ? <nav className="hidden xl:flex min-w-0 items-center gap-0 flex-1 justify-center mx-auto whitespace-nowrap">
+          {locale === 'cs' ? <nav aria-label="Hlavní navigace" className="mlz-desktop-nav hidden xl:flex min-w-0 items-center gap-0 flex-1 justify-center mx-auto whitespace-nowrap">
             {/* Produkty megamenu */}
             <div className="relative" onMouseEnter={() => megaOpen && cancelClose()} onMouseLeave={() => megaOpen && closeMega()}>
               <button
                 type="button"
                 onClick={() => { if (megaOpen) setMegaOpen(false); else openMega(); }}
                 aria-expanded={megaOpen}
-                aria-controls="desktop-products-menu"
+                ref={productTriggerRef}
+                aria-controls={megaOpen ? "desktop-products-menu" : undefined}
                 className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${megaOpen || productDetail ? 'bg-cyan-300/15 text-cyan-100 ring-1 ring-cyan-200/30' : 'text-white/85 hover:text-white hover:bg-white/10'}`}>
                 
                 Produkty
@@ -185,7 +192,7 @@ export default function Header() {
             </div>
             <Link to="/smart-ovladani" className="px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">Automatizace</Link>
             <Link to="/reference" aria-current={referenceDetail ? "location" : undefined} className={`px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${referenceDetail ? "bg-cyan-300/15 text-cyan-100 ring-1 ring-cyan-200/30" : "text-white/85 hover:text-white hover:bg-white/10"}`}>Reference</Link>
-            <Link to="/blog" className="px-3.5 py-2.5 rounded-full text-[14px] font-semibold transition-all hover:text-white hover:bg-cyan-300/15 text-[hsl(var(--input))]">Blog a novinky</Link>
+            <Link to="/blog" className="px-3.5 py-2.5 rounded-full text-[14px] font-medium text-white/85 transition-all hover:text-white hover:bg-white/10">Blog a novinky</Link>
             <div className="relative" onMouseEnter={() => infoOpen && cancelClose()} onMouseLeave={() => infoOpen && closeInfo()}>
               <button type="button" onClick={() => infoOpen ? setInfoOpen(false) : openInfo()} aria-expanded={infoOpen} className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${
               infoOpen ? 'bg-white/15 text-white' : "text-white/85 hover:text-white hover:bg-white/10"}`
@@ -213,7 +220,7 @@ export default function Header() {
               </AnimatePresence>
             </div>
             <Link to="/kontakt" className="px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">Kontakt</Link>
-          </nav> : <nav className="hidden xl:flex items-center gap-0.5 flex-1 justify-center mx-auto">
+          </nav> : <nav aria-label="Main navigation" className="mlz-desktop-nav hidden xl:flex min-w-0 items-center gap-0.5 flex-1 justify-center mx-auto whitespace-nowrap">
             <Link to={ROUTE_MAP.catalog[locale]} className="px-3.5 py-2.5 rounded-full text-sm font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">{internationalCopy.products}</Link>
             <Link to={ROUTE_MAP.city[locale]} className="px-3.5 py-2.5 rounded-full text-sm font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">{internationalCopy.urban}</Link>
             <Link to={ROUTE_MAP.technology[locale]} className="px-3.5 py-2.5 rounded-full text-sm font-medium transition-all text-white/85 hover:text-white hover:bg-white/10">{internationalCopy.technology}</Link>
@@ -235,7 +242,7 @@ export default function Header() {
               type="button"
               ref={mobileTriggerRef}
               onClick={toggleMobileMenu}
-              aria-label={mobileOpen ? 'Zavřít menu' : 'Otevřít menu'}
+              aria-label={menuToggleLabel}
               aria-expanded={mobileOpen}
               aria-haspopup="dialog"
               aria-controls={mobileOpen ? 'mobile-site-menu' : undefined}

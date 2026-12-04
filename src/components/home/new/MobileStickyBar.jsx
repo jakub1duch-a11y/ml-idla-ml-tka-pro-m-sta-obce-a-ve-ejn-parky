@@ -7,6 +7,7 @@ export default function MobileStickyBar() {
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 600);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -14,7 +15,7 @@ export default function MobileStickyBar() {
   if (!show) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 flex border-t border-[#0B5EA8]/15 bg-white/95 backdrop-blur-md lg:hidden">
+    <nav aria-label="Rychlý kontakt" className="mlz-home-mobile-actions fixed inset-x-0 bottom-0 z-50 flex border-t border-[#DCE5E9] bg-white/95 backdrop-blur-md lg:hidden">
       <a
         href="tel:+420774700390"
         className="flex flex-1 items-center justify-center gap-2 py-4 text-sm font-semibold text-[#0D2F4F]"
@@ -24,10 +25,10 @@ export default function MobileStickyBar() {
       </a>
       <Link
         to="/poptavka"
-        className="flex flex-1 items-center justify-center bg-[#0B5EA8] py-4 text-sm font-semibold uppercase tracking-wide text-white"
+        className="flex flex-1 items-center justify-center bg-[#006C82] py-4 text-sm font-semibold text-white"
       >
         Nezávazně poptat
       </Link>
-    </div>
+    </nav>
   );
 }

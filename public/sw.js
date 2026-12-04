@@ -22,3 +22,34 @@ self.addEventListener('fetch', (event) => {
     ))
   );
 });
+
+function localTarget(path) {
+  try {
+    const target = new URL(typeof path === 'string' ? path : '/', self.location.origin);
+    if (target.origin === self.location.origin) return target.href;
+  } catch { /* invalid push route */ }
+  return self.location.origin + '/';
+}
+
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try { payload = event.data?.json() || {}; } catch { /* use fallback text */ }
+  event.waitUntil(self.registration.showNotification(
+    typeof payload.title === 'string' && payload.title.trim() ? payload.title.slice(0, 100) : 'MLŽIDLA.cz',
+    {
+      body: typeof payload.body === 'string' ? payload.body.slice(0, 240) : '',
+      data: { url: localTarget(payload.url) },
+    }
+  ));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = localTarget(event.notification.data?.url);
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const exact = windows.find((client) => client.url === url);
+    if (exact) return exact.focus();
+    return self.clients.openWindow(url);
+  })());
+});

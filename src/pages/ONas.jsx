@@ -1,6 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react';
+import BrandViewportVideo from '@/components/media/BrandViewportVideo';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { setSEO } from '@/lib/seo';
 import './o-nas-r01.css';
 
@@ -14,16 +15,8 @@ const STEPS = [
 ];
 
 function AboutFilm() {
-  const [playing, setPlaying] = useState(false);
-  const player = useRef(null);
-  useEffect(() => {
-    if (!playing || !player.current) return;
-    player.current.focus();
-    player.current.play()?.catch(() => {});
-  }, [playing]);
   return <figure className="about-r01-film">
-    {playing ? <video ref={player} controls playsInline muted preload="none" poster={POSTER} aria-label="Od nerezu k jemné mlze: dílna HolmTec a mlžítka v Zoo Praha"><source src={VIDEO} type="video/mp4"/>Video lze <a href={VIDEO}>otevřít jako MP4</a>.</video> :
-    <><img src={POSTER} alt="Práce na nerezovém mlžítku v dílně HolmTec" width="960" height="540" fetchpriority="high"/><button type="button" className="about-r01-play" onClick={()=>setPlaying(true)}><Play size={16} aria-hidden="true"/> Přehrát 13s ukázku</button></>}
+    <BrandViewportVideo src={VIDEO} poster={POSTER} label="Od nerezu k jemné mlze: dílna HolmTec a mlžítka v Zoo Praha" loop={false}/>
     <figcaption>Skutečné záběry z dílny HolmTec a Zoo Praha · bez zvuku</figcaption>
   </figure>;
 }

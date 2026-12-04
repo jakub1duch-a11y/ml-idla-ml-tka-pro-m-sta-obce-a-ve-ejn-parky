@@ -8,7 +8,7 @@ const CURATED_SCENES = Object.freeze({
   'linea-mlzitko': '/media/optimized/6af16b6a9_linea-rezidencni-mlzeni.webp',
   'aura-mlzitko': '/media/optimized/3bd7f70e9_MlitkoAURA-zahradnimlzidlo.webp',
   'mlzitko-volavka': '/media/optimized/25f7cd749_volavka-rezidencnizahrady.webp',
-  'teepee': '/media/optimized/06c42b5dc_Screenshot_20260920_171920.webp',
+  'teepee': '/media/optimized/f0a31cb3f_08_teepee_brno_landscape.webp',
 });
 const MRAK_SCENES = Object.freeze({
   'mlzny-mrak-1413': 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1f9721ea3_a_bright_realistic_high_detail_outdoor_commercia.png',
@@ -21,11 +21,14 @@ export default function PdInSpace({ product }) {
   // Only explicitly assigned product scenes; never infer a product from a filename.
   const scene = MRAK_SCENES[slug] || CURATED_SCENES[slug];
   if (!scene) return null;
+  // Prefer the curated full-resolution reference over a cropped screenshot for TEEPEE.
   const fullImage = scene;
   const displayName = product?.name || 'Mlžítko';
   return (
     <section aria-labelledby="product-in-space-title" className="relative isolate w-full overflow-hidden bg-[#163E48]">
-      <img src={fullImage} alt={`${displayName} v prostoru`} loading="lazy" className="absolute inset-0 h-full w-full object-contain object-center" />
+      {/* Blurred edge fill avoids empty stripes; the sharp foreground keeps the complete image visible. */}
+      <img src={fullImage} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full scale-105 object-cover opacity-65 blur-[14px]" />
+      <img src={fullImage} alt={`${displayName} v prostoru`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain object-center" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#082C36]/90 via-[#082C36]/25 to-transparent md:bg-gradient-to-r md:from-[#082C36]/85 md:via-[#082C36]/30 md:to-transparent" />
       <div className="relative mx-auto flex min-h-[680px] max-w-7xl flex-col justify-end px-6 pb-10 pt-28 sm:min-h-[720px] sm:px-10 md:min-h-[620px] md:justify-center md:py-20 lg:min-h-[760px] lg:px-14">
         <div className="max-w-xl text-white">

@@ -1,4 +1,4 @@
-# MLŽIDLA.cz • webové barvy a loga (R09)
+# MLŽIDLA.cz • webové barvy, loga a typografie (R10)
 
 Tato specifikace je výchozí pro stránku Partnerství. Další části webu přizpůsobovat po stránkách podle schválených náhledů, nikoli plošnou výměnou stylů.
 
@@ -72,3 +72,8 @@ Orientace je dána umístěním symbolu a názvu, nikoli poměrem stran plátna.
 - V případě společného použití zůstává pořadí HolmTec → MLŽIDLA.
 
 - U stínované prezentační varianty na tmavém pozadí má být za symbolem **jemný světlý, poloprůhledný stín (halo)** místo tmavého. Má jen oddělit symbol od podkladu, bez výrazné záře a bez zásahu do barev ikony či světlé výplně. Na světlé ploše může zůstat původní tmavý stín. Plochému logu efekty nepřidávat; nemá-li stínovaná inverzní varianta schválený soubor, použít dostupné schválené ploché logo nebo světlý podklad.
+
+### Webová typografie MLŽIDLA.cz
+
+- Vycházet z existujícího `src/index.css`: `--font-heading` a `--font-display` používají Quicksand; `--font-body` a `--font-reading` používají Nunito. Nadpisy typicky Quicksand 700, texty, štítky a formuláře Nunito, se systémovou bezpatkovou zálohou a českou diakritikou. Patkové experimenty (Georgia/Times New Roman) v běžném webovém rozhraní nepoužívat.
+- Důraz v titulku řešit barvou nebo vahou, ne falešnou kurzívou. U nových videí a prezentačních titulků MLŽIDLA.cz používat stejnou dvojici fontů. Před nasazením zkontrolovat zalomení nadpisů a čitelnost na 320 a 390 px. Pravidlo nemění kresbu oficiálních log.

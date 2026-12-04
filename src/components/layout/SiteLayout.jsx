@@ -4,7 +4,6 @@ import Header from './Header';
 import Footer from './Footer';
 import LocalizedFooter from './LocalizedFooter';
 import { getLocaleFromPath } from '@/lib/i18n';
-import NotificationPrompt from '@/components/common/NotificationPrompt';
 import CookieConsent from '@/components/common/CookieConsent';
 import WhatsAppContactWidget from '@/components/common/WhatsAppContactWidget';
 import useGlobalLenis from '@/hooks/useGlobalLenis';
@@ -74,7 +73,6 @@ export default function SiteLayout() {
         aria-hidden={revealEnabled && !footerVisible ? 'true' : undefined}>
         {locale === 'cs' ? <Footer /> : <LocalizedFooter locale={locale} />}
       </div>
-      {locale === 'cs' && <NotificationPrompt />}
       {locale === 'cs' && <WhatsAppContactWidget />}
       <CookieConsent locale={locale} />
     </div>

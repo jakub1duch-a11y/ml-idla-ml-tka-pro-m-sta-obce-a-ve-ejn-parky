@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Cookie, Settings } from 'lucide-react';
+import NotificationPrompt from './NotificationPrompt';
 
 const STORAGE_KEY = 'cookie_consent';
 
@@ -42,7 +43,7 @@ export default function CookieConsent({ locale = 'cs' }) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 40 }}
         transition={{ duration: 0.3, ease: 'easeOut' }}
-        className="mlz-cookie-notice fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-4 sm:max-w-sm z-[60] bg-slate-900/95 backdrop-blur-xl text-white rounded-2xl border border-white/10 shadow-2xl shadow-black/30 p-5">
+        className="mlz-cookie-notice fixed bottom-4 max-h-[calc(100dvh-2rem)] overflow-y-auto inset-x-4 sm:inset-x-auto sm:right-4 sm:max-w-sm z-[60] bg-slate-900/95 backdrop-blur-xl text-white rounded-2xl border border-white/10 shadow-2xl shadow-black/30 p-5">
         <button onClick={() => setPreferences((v) => !v)} aria-label={copy.details} aria-expanded={preferences} aria-controls={preferences ? 'mlz-cookie-preferences' : undefined} type="button" className="absolute top-2 right-2 grid h-11 w-11 place-items-center rounded-lg text-white/85 hover:bg-white/10 hover:text-white transition-colors">
           <Settings size={16} />
         </button>
@@ -56,6 +57,7 @@ export default function CookieConsent({ locale = 'cs' }) {
           </p>
         </div>
         {preferences && <p id="mlz-cookie-preferences" className="mb-4 text-xs leading-relaxed text-white/75">Nezbytné ukládání zajišťuje fungování webu. Analytika (Google Analytics) a marketingové měření (Google Ads, Meta) se aktivují pouze po přijetí všech cookies. Volbu lze kdykoliv změnit na stránce GDPR.</p>}
+        {locale === 'cs' && <NotificationPrompt showPreviouslyDismissed={preferences} />}
         <div className="flex flex-wrap items-stretch gap-2">
           <button onClick={() => choose('essential')}
             type="button" className="flex-[1_1_115px] min-h-11 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium transition-colors">

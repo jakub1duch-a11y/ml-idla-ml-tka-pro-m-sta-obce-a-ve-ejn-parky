@@ -1,4 +1,4 @@
-# MLŽIDLA.cz • webové barvy a loga (R05)
+# MLŽIDLA.cz • webové barvy a loga (R06)
 
 Tato specifikace je výchozí pro stránku Partnerství. Další části webu přizpůsobovat po stránkách podle schválených náhledů, nikoli plošnou výměnou stylů.
 
@@ -40,3 +40,14 @@ Tato specifikace je výchozí pro stránku Partnerství. Další části webu p�
 
 - Referenční PNG `92A18564-F61F-4D0F-8EA6-BC783A98B695.png` (765 × 1024 px) ukazuje **symbol nad vlastním slovním logem**, obojí opticky na střed. Dva samostatné vertikální celky jsou na předloze stále vedle sebe, HolmTec vlevo, MLŽIDLA vpravo. Nezaměňovat s řazením obou celků pod sebe, kde zůstává HolmTec nahoře.
 - Používat jako předlohu pro kompaktní plochy. Dodržet proporce, odstupy, čitelný název a původní symbol u každé značky. Reliéf a stín z této vizualizace do plochých log nepřenášet. Vertikální provedení patří jako varianta ke každému samostatnému grafickému aktivu, nikoli jako třetí značka nebo jako náhrada schválených digitálních masterů.
+
+### Rejstřík čtyř dodaných vizuálních předloh (4. 12. 2026)
+
+| Značka | Orientace | Soubor | Rozměr doručeného souboru |
+| --- | --- | --- | --- |
+| HolmTec | Horizontální | `IMG_7112.jpeg` | 2048 × 1143 px |
+| MLŽIDLA | Horizontální | `IMG_7113.jpeg` | 2048 × 1143 px |
+| HolmTec | Vertikální | `IMG_7114.jpeg` | 2048 × 2048 px |
+| MLŽIDLA | Vertikální | `IMG_7115.jpeg` | 2048 × 2048 px |
+
+V doručených JPEG je šachovnice součást obrazu; soubory nemají průhlednost. Jsou vizuální předlohou s reliéfem, nikoli náhradou plochých schválených digitálních originálů. Pro web žádat původní soubory bez šachovnice (SVG nebo PNG s průhledností), nikoli pouhé přejmenování či konverzi této sady. Loga vždy vést samostatně.

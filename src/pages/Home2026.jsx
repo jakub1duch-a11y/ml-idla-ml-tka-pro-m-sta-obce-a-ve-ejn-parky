@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import HomeFaqTeaser from '@/components/home/HomeFaqTeaser';
 import CalmHomeHero from '@/components/home/new/CalmHomeHero';
+import MistComparison from '@/components/home/new/MistComparison';
 import MotionHeading from '@/components/MotionHeading';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, School, Trees, Wifi, Waves, Check, Droplets, Clock3, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
@@ -91,6 +92,7 @@ export default function Home2026() {
   return <div className="ml-home26"><MotionConfig reducedMotion="user">
     <CalmHomeHero />
     <HomeSpaces />
+    <MistComparison />
     <HomeCollections />
     <Suspense fallback={<div className="ml-home26-loading" aria-hidden="true" />}><ProductPhotoGallery /></Suspense>
     <HomeSmart />

@@ -90,7 +90,7 @@ export default function Kolekce() {
           <Link className="rounded-full border border-[#B8DAE3] bg-[#F0FAFC] px-4 py-3 text-sm font-semibold text-[#0A2536] hover:bg-[#D8F1F6]" to="/kolekce/mrak">MRAK · 4 modely →</Link>
           <Link className="rounded-full border border-[#B8DAE3] bg-[#F0FAFC] px-4 py-3 text-sm font-semibold text-[#0A2536] hover:bg-[#D8F1F6]" to="/kolekce/yarmist">Y-ARMIST · TRUBKA / JEKL →</Link>
         </nav>
-        <motion.div initial={reduced ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="sticky top-[72px] z-30 mb-12 rounded-[1.5rem] border border-white/70 bg-white/[.78] p-3 shadow-[0_18px_60px_rgba(7,19,29,.10)] backdrop-blur-2xl sm:p-4">
+        <motion.div initial={reduced ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="sticky top-[var(--site-header-height,72px)] z-30 mb-12 rounded-[1.5rem] border border-white/70 bg-white/[.78] p-3 shadow-[0_18px_60px_rgba(7,19,29,.10)] backdrop-blur-2xl sm:p-4">
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
             <div className="flex min-w-0 flex-1 flex-wrap gap-2">
               {SPACE_FILTERS.map(({ value, label, icon: Icon }) => {
@@ -133,7 +133,7 @@ export default function Kolekce() {
         }
       </div>
 
-      <FamilyNav activeFamily={family} onSelect={selectFamily} counts={familyCounts} />
+      {!loading && !loadError && <FamilyNav activeFamily={family} onSelect={selectFamily} counts={familyCounts} />}
       {!selectedCategory && <ProductCategoryExplorer />}
       <GatesSlider />
       <FeaturesBenefitsSection />

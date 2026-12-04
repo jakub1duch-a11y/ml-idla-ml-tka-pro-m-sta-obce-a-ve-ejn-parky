@@ -39,7 +39,7 @@ function HeroMedia(){
   useEffect(()=>{ if(playing && player.current){player.current.focus();player.current.play()?.catch(()=>{});} },[playing]);
   return <figure className="rent-hero-media">
     {playing && rentalMedia.video ? <video key={rentalMedia.video} ref={player} controls playsInline muted preload="none" poster={rentalMedia.poster} aria-label="Krátká ukázka mlžítek v provozu"><source src={rentalMedia.video} type="video/mp4"/>Video není dostupné v tomto prohlížeči.</video> :
-    <><img src={rentalMedia.poster} alt={rentalMedia.alt} width="960" height="540" fetchPriority="high"/>{rentalMedia.video && <button type="button" className="rent-play" onClick={()=>setPlaying(true)}><Play size={16} aria-hidden="true"/> Přehrát ukázku</button>}</>}
+    <><img src={rentalMedia.poster} alt={rentalMedia.alt} width="960" height="540" fetchpriority="high"/>{rentalMedia.video && <button type="button" className="rent-play" onClick={()=>setPlaying(true)}><Play size={16} aria-hidden="true"/> Přehrát ukázku</button>}</>}
     <figcaption>{rentalMedia.caption}</figcaption>
   </figure>;
 }

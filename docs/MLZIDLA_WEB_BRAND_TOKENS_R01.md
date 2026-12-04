@@ -1,4 +1,4 @@
-# MLŽIDLA.cz • webové barvy a loga (R04)
+# MLŽIDLA.cz • webové barvy a loga (R05)
 
 Tato specifikace je výchozí pro stránku Partnerství. Další části webu přizpůsobovat po stránkách podle schválených náhledů, nikoli plošnou výměnou stylů.
 
@@ -35,3 +35,8 @@ Tato specifikace je výchozí pro stránku Partnerství. Další části webu p�
 - HolmTec zůstává samostatná značka: červený znak s bílým motivem vedle tmavého slovního loga. U MLŽIDLA zachovat tyrkysovou kapku a schválený slovní logotyp včetně upravených rozestupů. Značky neslučovat, nepřekreslovat, nepřebarvovat a nepřepisovat systémovým písmem.
 - Dvojici používat pro společnou prezentaci, nikoli povinně všude. Na materiálech čistě HolmTec používat logo HolmTec. Pokud materiál primárně prezentuje MLŽIDLA, hlavní značka je MLŽIDLA; HolmTec je výrobce nebo podpis podle schváleného použití.
 - JPG se světlem, stíny a reliéfem je předloha kompozice, nikoli master. V digitálních výstupech používat ploché schválené originály (SVG/transparentní PNG) a neodvozovat přesné barvy, stíny ani tvary z vizualizace. Dosud schválené soubory v podpisu a nabídkách zůstávají platné.
+
+### Vertikální varianta jednotlivých log
+
+- Referenční PNG `92A18564-F61F-4D0F-8EA6-BC783A98B695.png` (765 × 1024 px) ukazuje **symbol nad vlastním slovním logem**, obojí opticky na střed. Dva samostatné vertikální celky jsou na předloze stále vedle sebe, HolmTec vlevo, MLŽIDLA vpravo. Nezaměňovat s řazením obou celků pod sebe, kde zůstává HolmTec nahoře.
+- Používat jako předlohu pro kompaktní plochy. Dodržet proporce, odstupy, čitelný název a původní symbol u každé značky. Reliéf a stín z této vizualizace do plochých log nepřenášet. Vertikální provedení patří jako varianta ke každému samostatnému grafickému aktivu, nikoli jako třetí značka nebo jako náhrada schválených digitálních masterů.

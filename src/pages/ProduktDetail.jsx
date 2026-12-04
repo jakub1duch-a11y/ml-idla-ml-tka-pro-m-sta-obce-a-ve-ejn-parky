@@ -7,7 +7,7 @@ import { setSEO, getProductSEO } from '@/lib/seo';
 import { isArchived } from '@/lib/newMedia';
 import PdCompactHero from '@/components/produkt/new/PdCompactHero';
 import PdBendyFullscreenHero from '@/components/produkt/new/PdBendyFullscreenHero';
-import BendyScrollScene from '@/components/produkt/new/BendyScrollScene';
+import { lazy, Suspense } from 'react';
 import { BENDY60_MASTER, isBendy60HeroEnabled } from '@/lib/bendy60Hero';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
 import PdProductSuggestions from '@/components/produkt/new/PdProductSuggestions';
@@ -28,6 +28,8 @@ import PdFamilyNav from '@/components/produkt/new/PdFamilyNav';
 import PdSectionNav from '@/components/produkt/new/PdSectionNav';
 import PdDescription from '@/components/produkt/new/PdDescription';
 import BrandLoadingContent from '@/components/common/BrandLoadingContent';
+
+const MlzidlaMotionCards = lazy(() => import('@/components/home/new/MlzidlaMotionCards'));
 
 export default function ProduktDetail() {
   const { slug } = useParams();
@@ -79,7 +81,7 @@ export default function ProduktDetail() {
       {bendyFullscreen ? <PdBendyFullscreenHero product={product} /> : product.slug === 'mlzna-brana-gate' ? <GateVariantHero product={product} /> : <PdCompactHero product={product} />}
       <PdFamilyNav product={product} />
       <PdSectionNav product={product} />
-      {bendyFullscreen && <BendyScrollScene />}
+      {bendyFullscreen && <div id="galerie" className="scroll-mt-36"><Suspense fallback={null}><MlzidlaMotionCards mode="bendy" /></Suspense></div>}
       {!bendyFullscreen && isCinematicProduct(product) && <ProductMotionSection key={product.slug} product={product} />}
       <PdDescription product={bendyFullscreen ? { ...product, image_url: BENDY60_MASTER, image_alt: 'Ověřený studiový náhled mlžítka BENDY' } : product} />
       <div id="parametry" className="scroll-mt-36"><PdSpecs product={product} /></div>

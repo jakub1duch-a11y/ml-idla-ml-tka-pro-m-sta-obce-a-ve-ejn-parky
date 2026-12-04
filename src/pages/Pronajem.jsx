@@ -1,6 +1,7 @@
+import BrandViewportVideo from '@/components/media/BrandViewportVideo';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowDown, ArrowRight, CalendarDays, Droplets, MapPin, Play } from 'lucide-react';
+import { ArrowDown, ArrowRight, CalendarDays, Droplets, MapPin } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { setSEO, SEO_PAGES } from '@/lib/seo';
 import RentalInquiryForm from '@/components/pronajem/RentalInquiryForm';
@@ -34,12 +35,8 @@ function Figure({ type }) {
 }
 
 function HeroMedia(){
-  const [playing,setPlaying]=useState(false);
-  const player=useRef(null);
-  useEffect(()=>{ if(playing && player.current){player.current.focus();player.current.play()?.catch(()=>{});} },[playing]);
   return <figure className="rent-hero-media">
-    {playing && rentalMedia.video ? <video key={rentalMedia.video} ref={player} controls playsInline muted preload="none" poster={rentalMedia.poster} aria-label="Krátká ukázka mlžítek v provozu"><source src={rentalMedia.video} type="video/mp4"/>Video není dostupné v tomto prohlížeči.</video> :
-    <><img src={rentalMedia.poster} alt={rentalMedia.alt} width="960" height="540" fetchpriority="high"/>{rentalMedia.video && <button type="button" className="rent-play" onClick={()=>setPlaying(true)}><Play size={16} aria-hidden="true"/> Přehrát ukázku</button>}</>}
+    {rentalMedia.video ? <BrandViewportVideo src={rentalMedia.video} poster={rentalMedia.poster} label="Krátká ukázka mlžítek v provozu"/> : <img src={rentalMedia.poster} alt={rentalMedia.alt} width="960" height="540"/>}
     <figcaption>{rentalMedia.caption}</figcaption>
   </figure>;
 }

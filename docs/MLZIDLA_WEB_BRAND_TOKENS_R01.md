@@ -1,4 +1,4 @@
-# MLŽIDLA.cz • webové barvy, loga a typografie (R10)
+# MLŽIDLA.cz • webové barvy, loga a typografie (R11)
 
 Tato specifikace je výchozí pro stránku Partnerství. Další části webu přizpůsobovat po stránkách podle schválených náhledů, nikoli plošnou výměnou stylů.
 
@@ -16,7 +16,7 @@ Tato specifikace je výchozí pro stránku Partnerství. Další části webu p�
 
 - Používat oficiální schválené logo. Nepřekreslovat, neměnit proporce, odstíny ani znak. Na fotografii zachovat dostatečné oddělení loga od podkladu.
 - V referencích používat skutečné realizace. Návrh pro budoucí místo označit jako vizualizaci, nikoli jako dokončenou instalaci.
-- Animace podporuje obsah a nevynucuje přehrávání. Pro video mít statický náhled, tlačítko, ovládání a zobrazení v řádku na mobilu.
+- Animace podporuje obsah. Video má statický náhled, jednoduchou pauzu a zobrazuje se v řádku na mobilu; automatiku upřesňují pravidla níže.
 - Před sloučením ověřit čitelnost na telefonu, kontrast, stav fokusu, fungování odkazů a náhradní zobrazení bez pohybu.
 
 ## Logo — rozestupy a proporce (4. 12. 2026)
@@ -77,3 +77,9 @@ Orientace je dána umístěním symbolu a názvu, nikoli poměrem stran plátna.
 
 - Vycházet z existujícího `src/index.css`: `--font-heading` a `--font-display` používají Quicksand; `--font-body` a `--font-reading` používají Nunito. Nadpisy typicky Quicksand 700, texty, štítky a formuláře Nunito, se systémovou bezpatkovou zálohou a českou diakritikou. Patkové experimenty (Georgia/Times New Roman) v běžném webovém rozhraní nepoužívat.
 - Důraz v titulku řešit barvou nebo vahou, ne falešnou kurzívou. U nových videí a prezentačních titulků MLŽIDLA.cz používat stejnou dvojici fontů. Před nasazením zkontrolovat zalomení nadpisů a čitelnost na 320 a 390 px. Pravidlo nemění kresbu oficiálních log.
+
+### Video a pohyb na webu
+
+- Kde je video součástí stránky a je v záběru, automaticky ztlumeně. Mimo záběr nebo po skrytí karty zastavit, při návratu neobnovovat zvuk bez kliknutí. Na začátku načítat náhled; v režimu omezeného pohybu nebo při úspoře dat ponechat ruční přehrání. Při ruční pauze samovolně nespouštět znovu.
+- Používat malé ovládání Přehrát/Pauza namísto velké systémové lišty. Pokud má video použitelnou zvukovou stopu, nenápadná volba Zapnout zvuk; u tichých videí žádný nefunkční ovladač zvuku. Zvuk nikdy nevynucovat při vstupu na stránku. Popisy a podstatná sdělení musí zůstat dostupné bez zvuku.
+- Nový společný přehrávač `BrandViewportVideo` je výchozí pro nové redakční bloky; existující komplexní videa neslučovat naslepo a zachovat jejich přístupnost, plakát a ověřené zdroje.

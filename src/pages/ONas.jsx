@@ -4,8 +4,8 @@ import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { setSEO } from '@/lib/seo';
 import './o-nas-r01.css';
 
-const VIDEO = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/0c1a62be4844096ce1b85d1b16f52577_MLZIDLA_O_nas_Od_nerezu_k_jemne_mlze_R01.mp4';
-const POSTER = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/af6c35997f16e165c761ed506fba167a_MLZIDLA_O_nas_Poster_R01.webp';
+const VIDEO = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/88e61f2bafaec4061641bffacc3cf409_MLZIDLA_O_nas_Od_nerezu_k_jemne_mlze_R02.mp4';
+const POSTER = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/779157ad6d47c6dbd3b5f036cb3cb3a7_MLZIDLA_O_nas_Poster_R02.webp';
 const STEPS = [
   ['Poznáme místo', 'Zjistíme, kde se lidé pohybují nebo zastavují, co má mlžení přinést a jaké jsou možnosti připojení.'],
   ['Navrhneme tvar a provoz', 'Vybereme model nebo navrhneme prvek na míru. Podle místa řešíme vodu, kotvení a způsob ovládání.'],

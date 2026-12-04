@@ -1,4 +1,4 @@
-# MLŽIDLA.cz • webové barvy (R01)
+# MLŽIDLA.cz • webové barvy a logo (R02)
 
 Tato specifikace je výchozí pro stránku Partnerství. Další části webu přizpůsobovat po stránkách podle schválených náhledů, nikoli plošnou výměnou stylů.
 
@@ -18,3 +18,10 @@ Tato specifikace je výchozí pro stránku Partnerství. Další části webu p�
 - V referencích používat skutečné realizace. Návrh pro budoucí místo označit jako vizualizaci, nikoli jako dokončenou instalaci.
 - Animace podporuje obsah a nevynucuje přehrávání. Pro video mít statický náhled, tlačítko, ovládání a zobrazení v řádku na mobilu.
 - Před sloučením ověřit čitelnost na telefonu, kontrast, stav fokusu, fungování odkazů a náhradní zobrazení bez pohybu.
+
+## Logo — rozestupy a proporce (4. 12. 2026)
+
+- Pro geometrii webového loga má přednost novější referenční obrázek Radka z 4. 12. 2026 (soubor `16F23D6E-5469-421B-9F2F-48C7AECC1F7A.jpeg`, 1536 × 512 px). Poměr 3:1 patří plátnu obrázku, ne automaticky kresbě loga.
+- Zachovat mírně širší rozestupy podle předlohy, včetně vztahu kapky k nápisu. Symbol a logotyp se vkládají jako jeden dodaný celek; neroztahovat, neořezávat, nepřepisovat fontem, nepřidávat rozpal v CSS ani ručně nevyměřovat z komprimovaného JPEG.
+- Dodaný JPEG bez průhlednosti je kontrolní předloha, ne soubor k nasazení. Pro novou geometrii použít dodaný originál SVG nebo průhledný PNG. Světlý nápis patří na tmavý podklad, antracitový na světlý. Do ověření originálu ponechat stávající funkční soubory.
+- Před nasazením zkontrolovat celý znak a kontrast na mobilu i desktopu. Tato změna se týká webové značky a nenahrazuje schválenou antracitovou přílohu pro obchodní e-maily.

@@ -1,4 +1,4 @@
-# MLŽIDLA.cz • webové barvy a loga (R03)
+# MLŽIDLA.cz • webové barvy a loga (R04)
 
 Tato specifikace je výchozí pro stránku Partnerství. Další části webu přizpůsobovat po stránkách podle schválených náhledů, nikoli plošnou výměnou stylů.
 
@@ -27,6 +27,9 @@ Tato specifikace je výchozí pro stránku Partnerství. Další části webu p�
 - Před nasazením zkontrolovat celý znak a kontrast na mobilu i desktopu. Tato změna se týká webové značky a nenahrazuje schválenou antracitovou přílohu pro obchodní e-maily.
 
 ## HolmTec a společná prezentace značek (4. 12. 2026)
+
+- Evidovat dvě samostatná aktiva: **HolmTec — logo firmy** a **MLŽIDLA — logo produktové značky HolmTec**. Každé má vlastní schválený master a varianty pro podklad. Společný JPG je jen ukázka použití, nikoli třetí logo ani společný master.
+- Při společné prezentaci je pořadí vždy **1. HolmTec (firma), 2. MLŽIDLA (její prezentovaná značka)**. Vedle sebe HolmTec vlevo, pod sebou HolmTec nahoře, stejně i v pořadí čtení. Samostatnou produktovou prezentaci MLŽIDLA toto pravidlo nenutí doplňovat firemním logem.
 
 - Referenční kompozice Radka: `C5E90515-EF38-46DA-AC39-72DBE950AACB.jpg`, 1536 × 1147 px. V horizontální dvojici je HolmTec vlevo, MLŽIDLA vpravo. Zachovat oddělení obou celků a opticky je srovnat; na mobilu zmenšovat celé logo bez deformace nebo použít schválené samostatné rozložení.
 - HolmTec zůstává samostatná značka: červený znak s bílým motivem vedle tmavého slovního loga. U MLŽIDLA zachovat tyrkysovou kapku a schválený slovní logotyp včetně upravených rozestupů. Značky neslučovat, nepřekreslovat, nepřebarvovat a nepřepisovat systémovým písmem.

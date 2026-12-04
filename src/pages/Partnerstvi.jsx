@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { setSEO } from '@/lib/seo';
+import PartnerInquiryForm from '@/components/partnerstviR01/PartnerInquiryForm';
+import { submitPartnerInquiry } from '@/components/partnerstviR01/partnerInquiryAdapter';
 import { PARTNER_MEDIA } from '@/components/partnerstviR01/media';
 import '@/components/partnerstviR01/partner.css';
 
@@ -53,7 +55,13 @@ export default function Partnerstvi() {
 <Link className="ref" to="/reference/6a60d9d9702abda4e28159d3"><img src={PARTNER_MEDIA.zoo} alt="Mlžítko v provozu v Zoo Praha" loading="lazy" width="900" height="500" /><div><strong>Zoo Praha · návštěvnický areál</strong><span aria-hidden="true">↗</span></div></Link>
 <Link className="ref" to="/mlzitka-pro-mesta-obce"><img src={PARTNER_MEDIA.jicin} alt="Mlžítko BENDY v Jičíně" loading="lazy" width="900" height="500" /><div><strong>Jičín · BENDY na náměstí</strong><span aria-hidden="true">↗</span></div></Link></div></section>
 <section><p className="flag">05 / Praktické otázky</p><h2>Než se pustíte do projektu.</h2><details><summary>Stačí vám fotka místa?</summary><p>Ano, na první rozhovor stačí fotka nebo půdorys, místo a způsob využití. Podrobnosti napojení a kotvení upřesníme při návrhu.</p></details><details><summary>Co když už máme vlastní montážní firmu?</summary><p>Rozsah rozdělíme. Vyjasníme stavební připravenost, přívody, způsob kotvení a uvedení do provozu, aby bylo jasné, kdo co zajišťuje.</p></details><details><summary>Jak je to s cenou a partnerskými podmínkami?</summary><p>Cenu, rozsah dodávky a podmínky spolupráce potvrzujeme individuálně podle projektu, počtu kusů, výbavy a rozdělení prací.</p></details><details><summary>Lze mlžit jen tehdy, když místem někdo prochází?</summary><p>Ano, podle zvoleného řešení lze mlžení spouštět pohybem. Vhodné umístění čidla a jeho nastavení navrhneme podle provozu místa.</p></details></section>
-<section className="contact" id="mlz-partner-kontakt"><div><p className="flag">06 / Kontakt</p><h2>Pošlete nám místo a váš záměr.</h2><p>Napište, kde projekt řešíte a v jaké jste fázi. Fotku nebo výkres můžete přiložit do e-mailu.</p></div><div><address><a href="tel:+420774700390">+420 774 700 390</a><a href="mailto:obchod1@holmtec.cz">obchod1@holmtec.cz</a></address><div className="actions"><a className="btn" href={mailHref}>Připravit e-mail o projektu</a><Link className="partner-form-link" to="/poptavka">Otevřít poptávkový formulář</Link></div></div></section>
+<section className="partner-contact-wrap" id="mlz-partner-kontakt" aria-labelledby="mlz-partner-contact-title">
+  <div className="contact partner-contact-intro">
+    <div><p className="flag">06 / Kontakt</p><h2 id="mlz-partner-contact-title">Pošlete nám místo a váš záměr.</h2><p>Napište, kde projekt řešíte a v jaké jste fázi. Fotografie nebo situační výkres nám pomohou doporučit vhodné umístění a další krok.</p></div>
+    <div><address><a href="tel:+420774700390">+420 774 700 390</a><a href={mailHref}>obchod1@holmtec.cz</a></address></div>
+  </div>
+  <PartnerInquiryForm role={requestType} submitInquiry={submitPartnerInquiry}/>
+</section>
 
 </div></div>;
 }

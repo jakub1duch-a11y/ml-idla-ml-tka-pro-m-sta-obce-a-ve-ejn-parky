@@ -1,0 +1,225 @@
+{
+  "name": "WebProductChange",
+  "type": "object",
+  "properties": {
+    "change_no": {
+      "type": "string",
+      "description": "Intern\u00ed \u010d\u00edslo zm\u011bny, nap\u0159. WEB-2026-12-03-001"
+    },
+    "title": {
+      "type": "string",
+      "description": "Kr\u00e1tk\u00fd n\u00e1zev zm\u011bny"
+    },
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "web_update",
+        "product_update",
+        "content_update",
+        "price_update",
+        "seo_update",
+        "media_update",
+        "integration_update",
+        "bugfix"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "description": "Rozsah a c\u00edl zm\u011bny"
+    },
+    "source_page_url": {
+      "type": "string",
+      "description": "Zdrojov\u00fd Page nebo zad\u00e1n\u00ed"
+    },
+    "source_app_id": {
+      "type": "string",
+      "description": "Dot\u010den\u00e1 Base44 aplikace"
+    },
+    "source_repo": {
+      "type": "string",
+      "description": "Dot\u010den\u00fd repozit\u00e1\u0159 nebo projekt"
+    },
+    "entity_type": {
+      "type": "string",
+      "description": "Typ zdrojov\u00e9ho z\u00e1znamu"
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "ID zdrojov\u00e9ho z\u00e1znamu"
+    },
+    "project_no": {
+      "type": "string",
+      "description": "Vazba na projekt nebo BT"
+    },
+    "product_slug": {
+      "type": "string",
+      "description": "Vazba na produkt"
+    },
+    "description": {
+      "type": "string"
+    },
+    "before_value": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "after_value": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "source_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "attachment_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "related_crm_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_page_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "default": "P2"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "triaged",
+        "draft",
+        "in_review",
+        "approved",
+        "in_progress",
+        "preview",
+        "qa",
+        "published",
+        "rejected",
+        "rolled_back"
+      ],
+      "default": "new"
+    },
+    "impact": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_approver": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "auto_sync": {
+      "type": "boolean",
+      "default": false
+    },
+    "sync_targets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sync_status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "pending_connection",
+        "queued",
+        "running",
+        "completed",
+        "partial",
+        "failed"
+      ],
+      "default": "not_started"
+    },
+    "last_synced_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "branch_name": {
+      "type": "string"
+    },
+    "pr_url": {
+      "type": "string"
+    },
+    "preview_url": {
+      "type": "string"
+    },
+    "published_url": {
+      "type": "string"
+    },
+    "rollback_ref": {
+      "type": "string"
+    },
+    "validation_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "change_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_from": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "request_type",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

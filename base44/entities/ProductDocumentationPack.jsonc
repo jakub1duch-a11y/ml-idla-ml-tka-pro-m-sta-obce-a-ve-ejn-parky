@@ -1,0 +1,106 @@
+{
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "product_scope": {
+      "type": "string"
+    },
+    "product_slug": {
+      "type": "string"
+    },
+    "product_name": {
+      "type": "string"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "maintenance_manual",
+        "winterization_manual",
+        "nozzle_replacement_manual",
+        "pipe_blowthrough_manual",
+        "technical_sheet",
+        "handover_sheet",
+        "installation_manual",
+        "supla_app_guide",
+        "service_checklist"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "revision_label": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "draft",
+        "in_review",
+        "approved",
+        "published",
+        "archived"
+      ],
+      "default": "planned"
+    },
+    "public_visibility": {
+      "type": "string",
+      "enum": [
+        "internal_only",
+        "approved_public"
+      ],
+      "default": "internal_only"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "content_outline": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approval_required": {
+      "type": "boolean",
+      "default": true
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "published_url": {
+      "type": "string"
+    },
+    "related_project_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 5000
+    }
+  },
+  "required": [
+    "key",
+    "product_scope",
+    "document_type",
+    "title",
+    "revision_label",
+    "status",
+    "public_visibility",
+    "approval_required"
+  ],
+  "name": "ProductDocumentationPack"
+}

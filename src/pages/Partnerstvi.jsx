@@ -1,3 +1,4 @@
+import BrandViewportVideo from '@/components/media/BrandViewportVideo';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { setSEO } from '@/lib/seo';
@@ -12,13 +13,6 @@ const description = 'Spolupráce s MLŽIDLA.cz pro architekty, města a realiza�
 
 export default function Partnerstvi() {
   const [requestType, setRequestType] = useState('');
-  const [showVideo, setShowVideo] = useState(false);
-  const videoRef = React.useRef(null);
-  useEffect(() => {
-    if (!showVideo || !videoRef.current) return;
-    videoRef.current.focus();
-    videoRef.current.play().catch(() => {});
-  }, [showVideo]);
   useEffect(() => {
     setSEO({ title, description, canonicalPath: '/partnerstvi' });
   }, []);
@@ -32,13 +26,7 @@ export default function Partnerstvi() {
 <section className="partner-film" aria-labelledby="mlz-partner-film-title">
   <div><p className="flag">Krátké představení</p><h2 id="mlz-partner-film-title">Od vlastní výroby k osvěžení na místě.</h2><p className="sub">Ukázky z výroby HolmTec a skutečných realizací v Praze a Jičíně.</p></div>
   <div className="partner-player">
-    {showVideo ? <video ref={videoRef} tabIndex={0} controls playsInline preload="none" poster={PARTNER_MEDIA.poster || PARTNER_MEDIA.zoo} aria-label="Představení spolupráce MLŽIDLA.cz">
-      <source src={PARTNER_MEDIA.video} type="video/mp4" />
-      <a href={PARTNER_MEDIA.video}>Otevřít video MP4</a>
-    </video> : <button type="button" className="partner-play" onClick={()=>setShowVideo(true)}>
-      <img src={PARTNER_MEDIA.poster || PARTNER_MEDIA.zoo} alt="" loading="lazy" />
-      <span>Přehrát krátké video</span>
-    </button>}
+    <BrandViewportVideo src={PARTNER_MEDIA.video} poster={PARTNER_MEDIA.poster || PARTNER_MEDIA.zoo} label="Představení spolupráce MLŽIDLA.cz" loop={false}/>
   </div>
 </section>
 )}

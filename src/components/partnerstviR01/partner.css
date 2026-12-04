@@ -127,4 +127,4 @@
 @media(max-width:620px){.mlz-partner-r01 .partner-fields,.mlz-partner-r01 .partner-summary dl>div{grid-template-columns:1fr}.mlz-partner-r01 .partner-summary dl>div{gap:0}.mlz-partner-r01 .partner-fields{gap:9px}}
 
 .mlz-partner-r01 h3{font-family:var(--partner-heading)}
-@media (max-width:380px){.mlz-partner-r01 .proof{grid-template-columns:1fr}.mlz-partner-r01 .proof>div{border-right:0}}
+@media (max-width:380px){.mlz-partner-r01 .proof{grid-template-columns:1fr}.mlz-partner-r01 .proof div+div{border-left:0;border-top:1px solid var(--line);padding-left:5px}}

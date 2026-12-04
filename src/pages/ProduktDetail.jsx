@@ -6,6 +6,7 @@ import { trackProductView } from '@/lib/ga4';
 import { setSEO, getProductSEO } from '@/lib/seo';
 import { isArchived } from '@/lib/newMedia';
 import PdCompactHero from '@/components/produkt/new/PdCompactHero';
+import Teepee3DScroll from '@/components/produkt/teepee/Teepee3DScroll';
 import PdBendyFullscreenHero from '@/components/produkt/new/PdBendyFullscreenHero';
 import { BENDY60_MASTER, isBendy60HeroEnabled } from '@/lib/bendy60Hero';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
@@ -78,11 +79,13 @@ export default function ProduktDetail() {
       {bendyFullscreen ? <PdBendyFullscreenHero product={product} /> : product.slug === 'mlzna-brana-gate' ? <GateVariantHero product={product} /> : <PdCompactHero product={product} />}
       <PdFamilyNav product={product} />
       <PdSectionNav product={product} />
-      {isCinematicProduct(product) && <ProductMotionSection key={product.slug} product={product} />}
+      {isCinematicProduct(product) && product.slug !== 'teepee' && <ProductMotionSection key={product.slug} product={product} />}
       <PdDescription product={bendyFullscreen ? { ...product, image_url: BENDY60_MASTER, image_alt: 'Ověřený studiový náhled mlžítka BENDY' } : product} />
+      {product.slug === 'teepee' && <Teepee3DScroll product={product} />}
       <div id="parametry" className="scroll-mt-36"><PdSpecs product={product} /></div>
       <AvenueConfigurator product={product} />
       <div id={bendyFullscreen ? undefined : 'galerie'} className="scroll-mt-36"><PdVisualGalleryCompact product={product} /></div>
+      {product.slug === 'teepee' && <ProductMotionSection key={product.slug} product={product} />}
       {!bendyFullscreen && <PdInSpace product={product} />}
       {product.slug === 'mlzna-spirála' && <SpiralEditorialSections product={product} />}
       {['mlzitko-lizatko', 'lolli'].includes(product.slug) && <LizatkoEditorialSections product={product} />}

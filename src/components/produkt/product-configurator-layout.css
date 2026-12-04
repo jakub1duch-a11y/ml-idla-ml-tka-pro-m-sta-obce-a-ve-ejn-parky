@@ -1,0 +1,16 @@
+/* Configurator-local geometry. Product typography resets section horizontal padding,
+   so the calculator's padding lives in a normal inner div, not on the section. */
+.product-operating-inner :is(fieldset,label,input,select){min-inline-size:0;max-inline-size:100%}
+.product-space-actions{display:grid;justify-items:start;gap:.55rem;margin-top:1rem}
+.product-space-actions p{margin:0}
+.product-space-actions a.product-space-rezim{display:inline-flex;align-items:center;gap:.32rem;min-height:44px;color:#dcf7fc;font-weight:700;font-size:.875rem;line-height:1.35;text-decoration:underline;text-underline-offset:.2rem}
+.product-space-actions a.product-space-rezim span{flex:none}
+.product-space-actions a.product-space-quote{display:flex;align-items:center;justify-content:center;gap:.48rem;width:100%;min-height:48px;padding:.65rem .82rem;border-radius:.75rem;color:#0a2535;background:#cff5fc;font-weight:800;line-height:1.35;text-align:center;text-decoration:none}
+.product-space-actions a.product-space-quote:hover{color:#0a2535;background:#ecfcff}
+.product-space-actions a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#provozni-rezimy{scroll-margin-top:calc(var(--site-header-height,72px) + 60px)}
+/* Scope the collision fix to the calculator and configurator in view. Desktop and
+   the rest of the site keep their usual floating contact shortcut. */
+@media(max-width:1023px){
+  body:has([data-product-config-contact-clearance="true"]) .whatsapp-side-trigger:not(:focus-visible){visibility:hidden;pointer-events:none}
+}

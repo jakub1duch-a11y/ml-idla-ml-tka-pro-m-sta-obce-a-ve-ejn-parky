@@ -12,7 +12,7 @@ const STEPS = [
   { kicker: '01 / DESIGN', heading: 'TEEPEE. Prostor pro osvěžení.', body: 'Samostojné mlžítko s charakteristickou trojnohou konstrukcí.', orbit: '30deg 72deg 4.8m', target: '0m 1.15m 0m' },
   { kicker: '02 / KONSTRUKCE', heading: 'Tvar ze všech stran.', body: 'Prohlédněte si prostorové uspořádání konstrukce a jednotlivých ramen.', orbit: '125deg 72deg 4.4m', target: '0m 1.15m 0m' },
   { kicker: '03 / DETAIL', heading: 'Konstrukční detaily.', body: 'Přibližte si ramena a jednotlivé prvky konstrukce. Osazení trysek je nutné ověřit podle výrobního MASTER.', orbit: '205deg 65deg 3.2m', target: '0m 1.75m 0m' },
-  { kicker: '04 / UMÍSTĚNÍ', heading: 'Varianty umístění.', body: 'TEEPEE lze podle podmínek prostoru stabilizovat zatížením nebo kotvením. Konkrétní řešení se určuje projektem.', orbit: '305deg 76deg 3.5m', target: '0m .4m 0m' },
+  { kicker: '04 / UMÍSTĚNÍ', heading: 'Varianty umístění.', body: 'TEEPEE lze podle podmínek prostoru stabilizovat zatížením nebo kotvením. Konkrétní řešení se určuje projektem.', orbit: '305deg 76deg 3.5m', target: '0m 0.4m 0m' },
   { kicker: '05 / VYUŽITÍ', heading: 'Pro veřejný prostor i akce.', body: 'Konstrukci lze začlenit do dočasné osvěžovací zóny. Podmínky přívodu vody a provozu řešíme individuálně.', orbit: '395deg 72deg 4.8m', target: '0m 1.15m 0m' },
 ];
 const lerp = (a,b,t) => a+(b-a)*t;
@@ -20,7 +20,7 @@ const parsePose = p => p.match(/-?\d+(?:\.\d+)?/g).map(Number);
 const poseText = (a,b,t,units) => a.map((v,i)=>`${lerp(v,b[i],t).toFixed(3)}${units[i]}`).join(' ');
 
 export default function Teepee3DScroll({ product }) {
-  const sectionRef=useRef(null), viewerRef=useRef(null), frameRef=useRef(null);
+  const sectionRef=useRef(null), viewerRef=useRef(null);
   const [active,setActive]=useState(0),[manual,setManual]=useState(false),[loaded,setLoaded]=useState(false),[failed,setFailed]=useState(false);
   const [reduced,setReduced]=useState(false),[visible,setVisible]=useState(false);
   const master=validateProductForVisualization(product);

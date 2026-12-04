@@ -1,3 +1,4 @@
+import BrandViewportVideo from '@/components/media/BrandViewportVideo';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Droplets, Filter, Gauge, ArrowRight, ShieldCheck } from 'lucide-react';
@@ -33,10 +34,7 @@ export default function UpravaVody() {
         <div className="mt-7 flex flex-wrap gap-3"><Link to="/kontakt" className="rounded-full bg-white px-7 py-3.5 font-semibold text-slate-900 hover:bg-cyan-100">Poptat úpravu vody <ArrowRight className="ml-2 inline" size={17}/></Link><Link to="/servis-udrzba" className="rounded-full border border-white/30 px-7 py-3.5 font-semibold hover:bg-white/10">Servis a údržba</Link></div>
         </div>
         <figure className="min-w-0 self-center">
-          <video className="block aspect-video w-full rounded-2xl border border-white/15 bg-[#102127] object-contain" controls playsInline muted preload="none" poster="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/337e14525d04a6bdd87c849a7e6d7342_MLZIDLA_Technologie_vody_Poster.webp" aria-label="Od pitné vody přes filtraci k jemné mlze" aria-describedby="water-hero-summary">
-            <source src="https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/cf018848c43e05e240de7d8ae5d8c9b4_MLZIDLA_Technologie_vody_Hero.mp4" type="video/mp4"/>
-            <a href="https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/cf018848c43e05e240de7d8ae5d8c9b4_MLZIDLA_Technologie_vody_Hero.mp4">Otevřít animaci jako video</a>
-          </video>
+          <BrandViewportVideo src="https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/cf018848c43e05e240de7d8ae5d8c9b4_MLZIDLA_Technologie_vody_Hero.mp4" poster="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/337e14525d04a6bdd87c849a7e6d7342_MLZIDLA_Technologie_vody_Poster.webp" label="Od pitné vody přes filtraci k jemné mlze" descriptionId="water-hero-summary"/>
           <figcaption className="mt-3 text-sm text-slate-300" id="water-hero-summary">8 sekund bez zvuku · Pitná voda → filtrace → změkčení podle tvrdosti (volitelné) → jemné mlžení.</figcaption>
         </figure>
       </div>

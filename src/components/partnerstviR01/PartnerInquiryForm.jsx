@@ -32,7 +32,7 @@ function printSummary(rows) {
   doc.documentElement.lang = 'cs';
   doc.title = 'Souhrn zadání · MLŽIDLA.cz';
   const style = doc.createElement('style');
-  style.textContent = '@page{margin:18mm}body{font:14px/1.6 system-ui,sans-serif;color:#172827}h1{font-size:30px;line-height:1.15;margin:8px 0 25px}.tag{font-weight:750;color:#006654}dl{margin:0}dt{font-weight:700;margin:14px 0 2px;break-after:avoid}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #dedede;padding-bottom:8px}';
+  style.textContent = '@page{margin:18mm}body{font:14px/1.6 system-ui,sans-serif;color:#2B3A42}h1{font-size:30px;line-height:1.15;margin:8px 0 25px}.tag{font-weight:750;color:#006C82}dl{margin:0}dt{font-weight:700;margin:14px 0 2px;break-after:avoid}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #dedede;padding-bottom:8px}';
   doc.head.appendChild(style);
   const heading = doc.createElement('h1');
   heading.textContent = 'Souhrn zadání spolupráce';

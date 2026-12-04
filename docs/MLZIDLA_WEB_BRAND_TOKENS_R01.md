@@ -1,4 +1,4 @@
-# MLŽIDLA.cz • webové barvy a loga (R07)
+# MLŽIDLA.cz • webové barvy a loga (R08)
 
 Tato specifikace je výchozí pro stránku Partnerství. Další části webu přizpůsobovat po stránkách podle schválených náhledů, nikoli plošnou výměnou stylů.
 
@@ -63,4 +63,10 @@ Novější archiv `loga_holmtec_mlzidla_png.zip` obsahuje skutečné PNG RGBA. U
 | HolmTec | Vertikální | `holmtec_vertikalni.png` | 881 × 756 px |
 | MLŽIDLA | Vertikální | `mlzidla_vertikalni.png` | 914 × 669 px |
 
-Orientace je dána umístěním symbolu a názvu, nikoli poměrem stran plátna. Neupravovat originály; pro přesné zarovnání v prezentaci kontrolovat skutečnou kresbu, zejména u horizontální MLŽIDLA. Na velmi tmavé ploše ověřit čitelnost tmavého názvu a použít schválenou kontrastní variantu. Tato sada se stínem je určená pro prezentace; nenahrazuje beze schválení plochá loga pro hlavičku webu a obchodní podpisy. Společné pořadí HolmTec → MLŽIDLA.
+Orientace je dána umístěním symbolu a názvu, nikoli poměrem stran plátna. Neupravovat originály; pro přesné zarovnání v prezentaci kontrolovat skutečnou kresbu, zejména u horizontální MLŽIDLA. Na tmavé ploše použít schválenou inverzní verzi, jak je uvedeno níže. Tato sada se stínem je určená pro prezentace; nenahrazuje beze schválení plochá loga pro hlavičku webu a obchodní podpisy. Společné pořadí HolmTec → MLŽIDLA.
+
+### Inverzní verze pro tmavá pozadí (výchozí pravidlo)
+
+- Na tmavých pozadích u obou značek používat schválenou inverzní variantu se světlým nápisem. Tmavá verze nápisu patří na světlé pozadí. Barevný symbol a jeho světlá vnitřní výplň zůstávají v původní podobě; neaplikovat CSS filtr `invert()` ani nepřevracet barvy celého obrázku.
+- Platí pro horizontální i vertikální varianty, na webu, v prezentacích i dokumentech. Pokud pro dané použití není ověřen schválený inverzní soubor, použít schválené logo na světlém podkladu nebo vyžádat správný originál; nepředstírat, že tmavá prezentační sada obsahuje inverzní varianty.
+- V případě společného použití zůstává pořadí HolmTec → MLŽIDLA.

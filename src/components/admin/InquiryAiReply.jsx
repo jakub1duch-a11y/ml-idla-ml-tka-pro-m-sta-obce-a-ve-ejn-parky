@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Bot, Loader2, Send, Sparkles, RefreshCw, Mail } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import PrivateInquiryAttachments from '@/components/partnerstviR01/PrivateInquiryAttachments';
 
 const TONES = [
   { id: 'profesionalni', label: 'Profesionální' },
@@ -71,6 +72,8 @@ export default function InquiryAiReply({ item }) {
   };
 
   return (
+    <>
+      {item.entity === 'Poptavka' && <PrivateInquiryAttachments key={item.id} urls={item.attachment_urls} names={item.attachment_names} />}
     <div className="rounded-xl border border-cyan/20 bg-cyan/[.04] p-4">
       <div className="flex items-center justify-between gap-3 mb-3">
         <p className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cyan">
@@ -141,5 +144,6 @@ export default function InquiryAiReply({ item }) {
         </div>
       )}
     </div>
+    </>
   );
 }

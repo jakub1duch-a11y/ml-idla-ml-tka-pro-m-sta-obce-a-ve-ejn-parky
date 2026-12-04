@@ -63,12 +63,14 @@ export default function PartnerInquiryForm({role = '', submitInquiry = null}) {
   const [file,setFile] = useState(null);
   const [fileError,setFileError] = useState('');
   const [consent,setConsent] = useState(false);
+  const [confirmContact,setConfirmContact] = useState(false);
   const [stage,setStage] = useState('idle');
   const [error,setError] = useState('');
   const [printIssue,setPrintIssue] = useState('');
   const [reference,setReference] = useState('');
   const [review,setReview] = useState(false);
   const sendingRef = useRef(false);
+  const requestId = useRef('');
   const fileInput = useRef(null);
   const summary = useRef(null);
   const canSend = typeof submitInquiry === 'function';
@@ -81,6 +83,7 @@ export default function PartnerInquiryForm({role = '', submitInquiry = null}) {
     partner_role: role,
     request_type: 'standard',
     privacy_contact_consent: consent,
+    contact_confirmed_by_user: confirmContact,
   };
   const rows = [
     ['Stav', sent ? 'Poptávka přijata' : 'Pracovní souhrn, neodesláno'],
@@ -118,11 +121,15 @@ export default function PartnerInquiryForm({role = '', submitInquiry = null}) {
     if (attachmentError || fileError) { setFileError(attachmentError || fileError); return; }
     setError('');
     if (!canSend) { setReview(true); return; }
-    if (!consent) return;
+    if (!consent || !confirmContact) return;
+    if (!requestId.current) {
+      try { requestId.current = crypto.randomUUID(); }
+      catch { setError('Pro bezpečné odeslání otevřete stránku přes HTTPS v současném prohlížeči.'); return; }
+    }
     sendingRef.current = true;
     setStage('sending');
     try {
-      const result = await submitInquiry(payload,file);
+      const result = await submitInquiry(payload,file,requestId.current);
       if (result?.accepted !== true) throw new Error('inquiry_not_confirmed');
       setReference(typeof result.reference === 'string' ? result.reference : '');
       setStage('accepted');
@@ -170,7 +177,9 @@ export default function PartnerInquiryForm({role = '', submitInquiry = null}) {
         {fileError && <p className="partner-form-error" role="alert">{fileError}</p>}
         {file && <div className="partner-file-row"><span>{file.name} ({Math.max(1,Math.round(file.size/1024))} kB)</span><button type="button" className="partner-delete-file" onClick={removeFile} disabled={sending}>Odebrat přílohu</button></div>}
       </div>
-      {canSend && <div className="partner-privacy"><label className="partner-consent"><input type="checkbox" name="privacy_contact_consent" checked={consent} onChange={e=>setConsent(e.target.checked)} required disabled={sending}/><span>Souhlasím se zpracováním kontaktních údajů pro vyřízení poptávky.</span></label><a href="/gdpr">Zásady ochrany osobních údajů</a></div>}
+      {canSend && <div className="partner-privacy">
+        <label className="partner-consent"><input type="checkbox" name="contact_confirmed_by_user" checked={confirmContact} onChange={e=>setConfirmContact(e.target.checked)} required disabled={sending}/><span>Potvrzuji, že zadaný kontaktní e-mail je správný.</span></label>
+        <label className="partner-consent"><input type="checkbox" name="privacy_contact_consent" checked={consent} onChange={e=>setConsent(e.target.checked)} required disabled={sending}/><span>Souhlasím se zpracováním kontaktních údajů pro vyřízení poptávky.</span></label><a href="/gdpr">Zásady ochrany osobních údajů</a></div>}
       {error && <p className="partner-form-error" role="alert">{error}</p>}
       <div className="partner-form-buttons"><button type="submit" className="btn btn-main" disabled={sending}>{sending ? 'Ukládám poptávku…' : canSend ? 'Odeslat poptávku' : 'Zkontrolovat zadání'}</button>
       {canSend && <button type="button" className="btn btn-alt" disabled={sending} onClick={()=>setReview(true)}>Zobrazit souhrn</button>}</div>

@@ -1,4 +1,4 @@
-# MLŽIDLA.cz • webové barvy a loga (R08)
+# MLŽIDLA.cz • webové barvy a loga (R09)
 
 Tato specifikace je výchozí pro stránku Partnerství. Další části webu přizpůsobovat po stránkách podle schválených náhledů, nikoli plošnou výměnou stylů.
 
@@ -70,3 +70,5 @@ Orientace je dána umístěním symbolu a názvu, nikoli poměrem stran plátna.
 - Na tmavých pozadích u obou značek používat schválenou inverzní variantu se světlým nápisem. Tmavá verze nápisu patří na světlé pozadí. Barevný symbol a jeho světlá vnitřní výplň zůstávají v původní podobě; neaplikovat CSS filtr `invert()` ani nepřevracet barvy celého obrázku.
 - Platí pro horizontální i vertikální varianty, na webu, v prezentacích i dokumentech. Pokud pro dané použití není ověřen schválený inverzní soubor, použít schválené logo na světlém podkladu nebo vyžádat správný originál; nepředstírat, že tmavá prezentační sada obsahuje inverzní varianty.
 - V případě společného použití zůstává pořadí HolmTec → MLŽIDLA.
+
+- U stínované prezentační varianty na tmavém pozadí má být za symbolem **jemný světlý, poloprůhledný stín (halo)** místo tmavého. Má jen oddělit symbol od podkladu, bez výrazné záře a bez zásahu do barev ikony či světlé výplně. Na světlé ploše může zůstat původní tmavý stín. Plochému logu efekty nepřidávat; nemá-li stínovaná inverzní varianta schválený soubor, použít dostupné schválené ploché logo nebo světlý podklad.

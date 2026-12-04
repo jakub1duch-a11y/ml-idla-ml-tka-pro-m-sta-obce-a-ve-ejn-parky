@@ -1,4 +1,4 @@
-# MLŽIDLA.cz • webové barvy a logo (R02)
+# MLŽIDLA.cz • webové barvy a loga (R03)
 
 Tato specifikace je výchozí pro stránku Partnerství. Další části webu přizpůsobovat po stránkách podle schválených náhledů, nikoli plošnou výměnou stylů.
 
@@ -25,3 +25,10 @@ Tato specifikace je výchozí pro stránku Partnerství. Další části webu p�
 - Zachovat mírně širší rozestupy podle předlohy, včetně vztahu kapky k nápisu. Symbol a logotyp se vkládají jako jeden dodaný celek; neroztahovat, neořezávat, nepřepisovat fontem, nepřidávat rozpal v CSS ani ručně nevyměřovat z komprimovaného JPEG.
 - Dodaný JPEG bez průhlednosti je kontrolní předloha, ne soubor k nasazení. Pro novou geometrii použít dodaný originál SVG nebo průhledný PNG. Světlý nápis patří na tmavý podklad, antracitový na světlý. Do ověření originálu ponechat stávající funkční soubory.
 - Před nasazením zkontrolovat celý znak a kontrast na mobilu i desktopu. Tato změna se týká webové značky a nenahrazuje schválenou antracitovou přílohu pro obchodní e-maily.
+
+## HolmTec a společná prezentace značek (4. 12. 2026)
+
+- Referenční kompozice Radka: `C5E90515-EF38-46DA-AC39-72DBE950AACB.jpg`, 1536 × 1147 px. V horizontální dvojici je HolmTec vlevo, MLŽIDLA vpravo. Zachovat oddělení obou celků a opticky je srovnat; na mobilu zmenšovat celé logo bez deformace nebo použít schválené samostatné rozložení.
+- HolmTec zůstává samostatná značka: červený znak s bílým motivem vedle tmavého slovního loga. U MLŽIDLA zachovat tyrkysovou kapku a schválený slovní logotyp včetně upravených rozestupů. Značky neslučovat, nepřekreslovat, nepřebarvovat a nepřepisovat systémovým písmem.
+- Dvojici používat pro společnou prezentaci, nikoli povinně všude. Na materiálech čistě HolmTec používat logo HolmTec. Pokud materiál primárně prezentuje MLŽIDLA, hlavní značka je MLŽIDLA; HolmTec je výrobce nebo podpis podle schváleného použití.
+- JPG se světlem, stíny a reliéfem je předloha kompozice, nikoli master. V digitálních výstupech používat ploché schválené originály (SVG/transparentní PNG) a neodvozovat přesné barvy, stíny ani tvary z vizualizace. Dosud schválené soubory v podpisu a nabídkách zůstávají platné.

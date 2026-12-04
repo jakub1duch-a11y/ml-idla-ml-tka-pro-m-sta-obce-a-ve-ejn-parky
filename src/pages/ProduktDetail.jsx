@@ -27,6 +27,7 @@ import PdFamilyNav from '@/components/produkt/new/PdFamilyNav';
 import PdSectionNav from '@/components/produkt/new/PdSectionNav';
 import PdDescription from '@/components/produkt/new/PdDescription';
 import BrandLoadingContent from '@/components/common/BrandLoadingContent';
+import CinematicFooterSection from '@/components/CinematicFooterSection';
 
 export default function ProduktDetail() {
   const { slug } = useParams();
@@ -105,6 +106,21 @@ export default function ProduktDetail() {
       <section className="mx-auto max-w-7xl px-5 py-10"><div className="rounded-3xl border border-cyan-900/15 bg-[#eef8fb] p-7 md:p-10"><h2 className="text-2xl font-semibold">Filtrace a úprava vody pro mlžítko</h2><p className="mt-3 max-w-3xl text-slate-600">Kvalita vstupní vody ovlivňuje zanášení trysek a nároky na údržbu. Podle tvrdosti vody lze doplnit vhodnou filtraci nebo změkčovač.</p><Link to="/uprava-vody" className="mt-5 inline-flex font-semibold text-[#0b4860] underline underline-offset-4">Jak upravovat vodu pro nízkotlaká mlžítka →</Link></div></section>
       <PdClosingCta product={product} />
       <PdProductSuggestions product={product} />
+      {product.slug === 'mlzitko-bendy' && (
+        <section aria-labelledby="bendy-realizace-footer" className="mt-4">
+          <div className="mx-auto max-w-7xl px-5 pb-3 pt-4 sm:px-8 lg:px-10">
+            <h2 id="bendy-realizace-footer" className="text-sm font-semibold text-foreground">Skutečná realizace · BENDY 76 v Jičíně</h2>
+            <p className="mt-1 text-xs text-muted-foreground">Na videu je varianta BENDY 76, nikoli BENDY 60 z úvodní prezentace.</p>
+          </div>
+          <CinematicFooterSection
+            src="https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/beca84027e7c3d846a82a755386166db_bendy-jicin.mp4"
+            poster="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/c11c7e6ad2e899567c6fc9aaa2f531bb_MLZIDLA_Partnerstvi_R01_Poster.webp"
+            height={420}
+            mobileHeight={260}
+            shade={0.28}
+          />
+        </section>
+      )}
     </div>
   );
 }

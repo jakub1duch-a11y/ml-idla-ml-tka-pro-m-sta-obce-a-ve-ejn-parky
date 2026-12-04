@@ -16,3 +16,44 @@
 @keyframes nav-overlay-close{from{opacity:1}to{opacity:0}}
 @media(max-width:1023px){.whatsapp-side-trigger{top:auto;bottom:calc(7.5rem + env(safe-area-inset-bottom));right:12px;transform:none;width:52px;height:52px;padding:0;border-radius:50%;background:#25d366}.whatsapp-side-label{display:none}}
 @media(prefers-reduced-motion:reduce){.mobile-nav-panel,.mobile-nav-overlay,.whatsapp-contact-panel{animation-duration:.01ms!important}.whatsapp-side-trigger{transition:none}}
+
+/* Shared navigation/floating UI: keep dialog priority and mobile actions reachable. */
+.mlz-site-header { font-family: var(--font-body,'Nunito',system-ui,sans-serif); }
+.mlz-site-header:focus-within { transform: translateY(0); }
+.mlz-site-header :is(a,button):focus-visible,
+.mlz-cookie-notice :is(a,button):focus-visible { outline: 2px solid #EAF7FA; outline-offset: 3px; }
+.mlz-cookie-notice { bottom: max(1rem,env(safe-area-inset-bottom)); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
+body:has(.mobile-nav-panel[data-state=open]) :is(.mlz-cookie-notice,.mlz-install-notice,.mlz-home-mobile-actions,.whatsapp-side-trigger,.whatsapp-contact-panel),
+body:has(.mlz-cookie-notice) .mlz-install-notice { visibility: hidden; pointer-events: none; }
+@media(max-width:1023px) {
+  .mlz-home-mobile-actions { padding-bottom: env(safe-area-inset-bottom); }
+  body:has(.mlz-cookie-notice,.mlz-install-notice) :is(.mlz-home-mobile-actions,.whatsapp-side-trigger,.whatsapp-contact-panel),
+  body:has(main :is(input:not([type=checkbox],[type=radio]),select,textarea):focus) :is(.mlz-home-mobile-actions,.whatsapp-side-trigger) { visibility: hidden; pointer-events: none; }
+}
+/* Home-only sizing; reference detail retains its own cinematic layout. */
+.mlz-home-cinematic { min-height: max(410px,60svh); }
+.mlz-home-cinematic .mlz-home-cinematic-inner {
+  height: auto; min-height: max(410px,60svh); justify-content: flex-end; gap: 12px;
+  padding-top: calc(var(--site-header-height,68px) + 24px); padding-bottom: 20px;
+}
+.mlz-home-cinematic h1 { font-family: var(--font-heading,'Quicksand','Nunito',system-ui,sans-serif); }
+.mlz-home-cinematic .mlz-home-cinematic-actions :is(a,button):focus-visible { outline: 2px solid #EAF7FA; outline-offset: 3px; }
+@media(max-width:390px) {
+  .mlz-home-cinematic .mlz-home-cinematic-inner { gap: 8px; padding-top: calc(var(--site-header-height,68px) + 16px); }
+  .mlz-home-cinematic .mlz-home-cinematic-actions { gap: 8px; }
+  .mlz-home-cinematic .mlz-home-cinematic-actions button { padding-inline: 8px; }
+}
+
+/* MRAK is a single collection card; its child disclosure works on desktop and mobile. */
+.mlz-menu-collection { min-width: 0; border: 1px solid #DCE5E9; border-radius: .65rem; background: #EAF7FA; color: #2B3A42; margin-bottom: .35rem; }
+.mlz-menu-collection :is(.mlz-menu-collection-link,summary,.mlz-menu-collection-variants a) { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: .55rem; padding: .36rem .62rem; color: #006C82; font-family: var(--font-body,'Nunito',system-ui,sans-serif); }
+.mlz-menu-collection-link { font-weight: 750; }
+.mlz-menu-collection-details summary { cursor: pointer; list-style: none; font-size: .875rem; border-top: 1px solid #DCE5E9; }
+.mlz-menu-collection-details summary::-webkit-details-marker { display:none; }
+.mlz-menu-collection-details[open] summary svg { transform:rotate(180deg); }
+.mlz-menu-collection-variants { padding: .16rem .38rem .38rem; }
+.mlz-menu-collection-variants a { background: #FFFFFF; border-radius: .35rem; font-size: .875rem; }
+.mlz-menu-collection-variants a[aria-current=page] { font-weight: 750; }
+.mlz-menu-collection-variants li+li { margin-top: .13rem; }
+.mlz-menu-collection :is(a,summary):hover { text-decoration: underline; text-underline-offset: .15em; }
+.mlz-menu-collection :is(a,summary):focus-visible { outline: 2px solid #006C82; outline-offset: -2px; }

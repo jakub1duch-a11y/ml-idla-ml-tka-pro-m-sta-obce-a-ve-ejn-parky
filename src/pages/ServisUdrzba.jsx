@@ -1,7 +1,7 @@
-import EditorialPhotoHero from '@/components/editorial/EditorialPhotoHero';
+import ImageOptimized from '@/components/ImageOptimized';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ClipboardCheck, Droplets, Gauge, Headphones, ShieldCheck, Snowflake, Wrench } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ClipboardCheck, Droplets, Gauge, Headphones, ShieldCheck, Snowflake, Wrench } from 'lucide-react';
 import { setSEO } from '@/lib/seo';
 
 const SERVICE_SCOPE = [
@@ -42,14 +42,26 @@ export default function ServisUdrzba() {
 
   return (
     <main className="min-h-screen bg-white pt-20 text-slate-900">
-      <EditorialPhotoHero eyebrow="Servis a údržba · HolmTec" title="Péče o mlžení v každé sezóně" description="Kontrola trysek, filtrace, provozních parametrů a zazimování. Servisní plán podle konkrétní instalace." image="/media/optimized/6a220ebf9_Reference-mstoPolna03.webp" imageAlt="Mlžítko v městském prostoru" credit="Fotografie z katalogu MLŽIDLA.cz" cta="Poptat servis" href="/kontakt" />
-      <section className="border-b border-slate-200 bg-[#f7f8f6] py-20 lg:py-28">
+      <section className="relative isolate overflow-hidden bg-[#073142] text-white">
+        <div className="absolute inset-0">
+          <ImageOptimized src="/media/optimized/6a220ebf9_Reference-mstoPolna03.webp" alt="Mlžítko v městském prostoru" width="100%" height="100%" sizes="100vw" loading="eager" fetchPriority="high" className="h-full w-full" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#062b39]/95 via-[#062b39]/75 to-[#062b39]/15" aria-hidden="true" />
+        </div>
+        <div className="relative mx-auto flex min-h-[340px] max-w-7xl flex-col justify-center px-5 pb-16 pt-12 sm:min-h-[400px] sm:px-6 lg:min-h-[440px] lg:px-10 lg:py-20">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[.24em] text-cyan-200">Servis a údržba · HolmTec</p>
+          <h1 className="max-w-3xl font-heading text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">Péče o mlžení v každé sezóně</h1>
+          <p className="mt-5 max-w-xl text-base leading-7 text-white/85 sm:text-lg">Kontrola trysek, filtrace, provozních parametrů a zazimování. Servisní plán podle konkrétní instalace.</p>
+          <Link to="/kontakt" className="mt-6 inline-flex min-h-11 w-fit items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Poptat servis<ArrowUpRight size={17} /></Link>
+        </div>
+        <span className="absolute bottom-4 right-5 rounded bg-[#062b39]/75 px-2 py-1 text-[10px] text-white/85">Fotografie z katalogu MLŽIDLA.cz</span>
+      </section>
+      <section className="border-b border-slate-200 bg-[#f7f8f6] py-10 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
           <div className="max-w-4xl">
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-[#0b4860]">Servis · údržba · dokumentace</p>
-            <h1 className="mt-5 font-heading text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl">Aby mlžení fungovalo ve chvíli, kdy ho opravdu potřebujete.</h1>
+            <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">Aby mlžení fungovalo ve chvíli, kdy ho opravdu potřebujete.</h2>
             <p className="mt-7 max-w-3xl text-lg leading-8 text-slate-600">Servis nekončí instalací. Udržujeme mlžné systémy v provozní kondici od jarního spuštění přes kontrolu během sezóny až po bezpečné zazimování. Zásahy evidujeme, takže máte přehled o stavu technologie i doporučených krocích.</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link to="/kontakt" className="btn-metallic-mist inline-flex min-h-12 items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold">Objednat servis <ArrowRight size={16} /></Link>
               <Link to="/smart-ovladani" className="inline-flex min-h-12 items-center justify-center rounded-full border border-slate-300 bg-transparent px-7 py-3.5 text-sm font-semibold text-slate-800 transition hover:border-slate-500">Chytré ovládání</Link>
             </div>

@@ -29,8 +29,9 @@ export default function CinematicReferenceHero({
   const [activeIndex, setActiveIndex] = useState(0);
   const [readyClip, setReadyClip] = useState(null);
   const [muted, setMuted] = useState(true);
+  const [audioByClip, setAudioByClip] = useState({});
   const [playing, setPlaying] = useState(true);
-  const [inViewport, setInViewport] = useState(true);
+  const [inViewport, setInViewport] = useState(() => !homeMode || typeof IntersectionObserver === 'undefined');
   const [unavailable, setUnavailable] = useState(false);
   const hasVideo = clips.length > 0 && !reducedMotion && !unavailable;
   const activeClip = clips[activeIndex] || null;
@@ -47,12 +48,12 @@ export default function CinematicReferenceHero({
     const el = containerRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return undefined;
     const observer = new IntersectionObserver(
-      ([entry]) => setInViewport(entry.isIntersecting),
+      ([entry]) => setInViewport(entry.isIntersecting && (!homeMode || entry.intersectionRatio >= 0.08)),
       { threshold: 0.08 },
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [homeMode]);
 
   // Pause decoding when the hero leaves the viewport or the tab is hidden.
   const [tabVisible, setTabVisible] = useState(true);
@@ -66,13 +67,16 @@ export default function CinematicReferenceHero({
   useEffect(() => {
     if (!hasVideo || !videoRef.current) return undefined;
     const node = videoRef.current;
+    let active = true;
     if (!playing || !inViewport || !tabVisible) {
       node.pause();
     } else {
-      node.play().catch(() => setPlaying(false));
+      node.play().catch((error) => {
+        if (active && error?.name !== 'AbortError') setPlaying(false);
+      });
     }
-    return undefined;
-  }, [activeIndex, hasVideo, playing, inViewport, tabVisible]);
+    return homeMode ? () => { active = false; node.pause(); } : undefined;
+  }, [activeClip, hasVideo, playing, inViewport, tabVisible, homeMode]);
 
   // A clip can be shorter than the default sequence. onEnded advances early;
   // the timeout bounds longer clips, keeping the storytelling rhythm consistent.
@@ -100,7 +104,7 @@ export default function CinematicReferenceHero({
   };
 
   const togglePlayback = () => {
-    if (!hasVideo) return;
+    if (!hasVideo || (homeMode && (!inViewport || !tabVisible))) return;
     if (playing) {
       videoRef.current?.pause();
       setPlaying(false);
@@ -128,7 +132,7 @@ export default function CinematicReferenceHero({
     <section
       ref={containerRef}
       aria-label={homeMode ? 'Úvodní prezentace MLŽIDLA.cz – ZOO Praha' : `Úvod realizace ${project.name}`}
-      className={`relative isolate overflow-hidden bg-[#061f2b] text-white ${homeMode ? "h-[60svh] min-h-[410px] sm:min-h-[440px]" : "h-[100svh] min-h-[620px] max-h-[1050px]"}`}
+      className={`relative isolate overflow-hidden bg-[#061f2b] text-white ${homeMode ? "mlz-home-cinematic" : "h-[100svh] min-h-[620px] max-h-[1050px]"}`}
       data-reference-cinematic-hero
     >
       {/* A photo is the fallback only. A video-first visit should not flash a
@@ -150,7 +154,7 @@ export default function CinematicReferenceHero({
             key={activeClip}
             ref={videoRef}
             src={activeClip}
-            autoPlay
+            autoPlay={!homeMode}
             muted={muted}
             playsInline
             preload="metadata"
@@ -161,7 +165,14 @@ export default function CinematicReferenceHero({
             transition={{ opacity: { duration: DISSOLVE_SECONDS, ease: 'easeInOut' }, scale: { duration: 8, ease: 'linear' } }}
             onPlay={() => { attemptedRef.current.clear(); }}
             onLoadedMetadata={(event) => {
-              if (shouldSkipMicroHeroClip(event.currentTarget.duration)) skipMicroClip(activeClip);
+              const media = event.currentTarget;
+              if (homeMode) {
+                const audio = typeof media.mozHasAudio === 'boolean' ? media.mozHasAudio
+                  : media.audioTracks && typeof media.audioTracks.length === 'number' ? media.audioTracks.length > 0
+                  : null;
+                if (audio !== null) setAudioByClip(previous => ({ ...previous, [activeClip]: audio }));
+              }
+              if (shouldSkipMicroHeroClip(media.duration)) skipMicroClip(activeClip);
             }}
             onLoadedData={(event) => {
               if (!shouldSkipMicroHeroClip(event.currentTarget.duration)) setReadyClip(activeClip);
@@ -187,13 +198,13 @@ export default function CinematicReferenceHero({
         aria-hidden="true"
       />
 
-      <div className={`relative mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-5 sm:px-8 lg:px-10 ${homeMode ? "pb-3 pt-3 sm:pb-5 sm:pt-5" : "pb-7 pt-24 lg:pb-12 lg:pt-32"}`}>
-        <Link
-          to={homeMode ? '/reference/mlzitka-pro-zoo-praha' : '/reference'}
+      <div className={`relative mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-5 sm:px-8 lg:px-10 ${homeMode ? "mlz-home-cinematic-inner" : "pb-7 pt-24 lg:pb-12 lg:pt-32"}`}>
+        {!homeMode && <Link
+          to="/reference"
           className="inline-flex w-fit min-h-11 items-center gap-2 text-sm text-white/85 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
-          {homeMode ? null : <ArrowLeft size={16} aria-hidden="true" />} {homeMode ? 'Prohlédnout realizaci ZOO Praha' : 'Všechny realizace'}
-        </Link>
+          <ArrowLeft size={16} aria-hidden="true" /> Všechny realizace
+        </Link>}
 
         <motion.div style={{ opacity: reducedMotion ? 1 : headlineOpacity, y: reducedMotion ? 0 : headlineRise }} className={homeMode ? "max-w-[900px] pb-2" : "max-w-[900px] pb-8"}>
           <div>
@@ -230,9 +241,9 @@ export default function CinematicReferenceHero({
           </div>
         </motion.div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-4 text-xs sm:text-sm">
+        <div className={`flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-4 text-xs sm:text-sm ${homeMode ? 'mlz-home-cinematic-actions' : ''}`}>
           {homeMode ? <Link to="/reference/mlzitka-pro-zoo-praha" className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat realizaci</Link> : <a href="#reference-story" className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat projekt</a>}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Ovládání videa realizace">
             {hasVideo && (
               <>
                 {clips.length > 1 && (
@@ -253,14 +264,14 @@ export default function CinematicReferenceHero({
                 >
                   {playing ? <Pause size={17} /> : <Play size={17} />}
                 </button>
-                <button
+                {(!homeMode || audioByClip[activeClip] !== false) && <button
                   type="button"
                   onClick={toggleSound}
                   className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/35 bg-black/30 px-4 backdrop-blur-sm"
                 >
                   {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
                   {muted ? 'Zapnout zvuk' : 'Vypnout zvuk'}
-                </button>
+                </button>}
                 {clips.length > 1 && (
                   <button
                     type="button"

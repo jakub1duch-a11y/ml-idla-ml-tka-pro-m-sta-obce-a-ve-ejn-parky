@@ -1,4 +1,4 @@
-# MLŽIDLA.cz • webové barvy a loga (R06)
+# MLŽIDLA.cz • webové barvy a loga (R07)
 
 Tato specifikace je výchozí pro stránku Partnerství. Další části webu přizpůsobovat po stránkách podle schválených náhledů, nikoli plošnou výměnou stylů.
 
@@ -51,3 +51,16 @@ Tato specifikace je výchozí pro stránku Partnerství. Další části webu p�
 | MLŽIDLA | Vertikální | `IMG_7115.jpeg` | 2048 × 2048 px |
 
 V doručených JPEG je šachovnice součást obrazu; soubory nemají průhlednost. Jsou vizuální předlohou s reliéfem, nikoli náhradou plochých schválených digitálních originálů. Pro web žádat původní soubory bez šachovnice (SVG nebo PNG s průhledností), nikoli pouhé přejmenování či konverzi této sady. Loga vždy vést samostatně.
+
+### Ověřená průhledná prezentační sada (4. 12. 2026)
+
+Novější archiv `loga_holmtec_mlzidla_png.zip` obsahuje skutečné PNG RGBA. U všech ověřeny zcela průhledné, poloprůhledné a zcela krycí pixely, zachované měkké stíny a světlé výplně ikon. Čtyři samostatné varianty:
+
+| Značka | Orientace | Soubor | Plátno |
+| --- | --- | --- | --- |
+| HolmTec | Horizontální | `holmtec_horizontalni.png` | 1057 × 645 px |
+| MLŽIDLA | Horizontální | `mlzidla_horizontalni.png` | 600 × 891 px |
+| HolmTec | Vertikální | `holmtec_vertikalni.png` | 881 × 756 px |
+| MLŽIDLA | Vertikální | `mlzidla_vertikalni.png` | 914 × 669 px |
+
+Orientace je dána umístěním symbolu a názvu, nikoli poměrem stran plátna. Neupravovat originály; pro přesné zarovnání v prezentaci kontrolovat skutečnou kresbu, zejména u horizontální MLŽIDLA. Na velmi tmavé ploše ověřit čitelnost tmavého názvu a použít schválenou kontrastní variantu. Tato sada se stínem je určená pro prezentace; nenahrazuje beze schválení plochá loga pro hlavičku webu a obchodní podpisy. Společné pořadí HolmTec → MLŽIDLA.

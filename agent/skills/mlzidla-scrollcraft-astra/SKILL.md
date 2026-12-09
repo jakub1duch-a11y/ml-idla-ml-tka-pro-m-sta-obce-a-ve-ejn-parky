@@ -46,3 +46,10 @@ Technická animace má zobrazit: vodovodní řád → filtr → PEVEKO nebo proj
 
 ## Zdroj metodiky
 Principy vycházejí z Astra/Scrollcraft workflow a jsou rozšířeny pro MLŽIDLA o ochranu produktové věrnosti, výkon, přístupnost, čitelnost, navigační ergonomii, technické animace a obchodní CTA.
+
+## MLŽIDLA · Ověření technických dat před designem a animací
+
+- Pro produktovou animaci, render, vizuál, popisek nebo technické tvrzení používej pouze ověřený konkrétní produkt a revizi ze schváleného technického listu, CAD MASTERu nebo doloženého měření. Zaznamenej zdroj, revizi a jednotku.
+- **Use null when unknown; do not infer.** Neodvozuj z fotografie ani ilustrace počet a směr trysek, rozměry, tlak, průtok, dosah mlhy ani míru ochlazení. V interním návrhu označ údaj „k ověření“; v zákaznickém výstupu neuváděj nedoložené hodnoty a nepoužívej neověřenou geometrii jako produktový MASTER.
+- Dekorativní přechod nebo abstraktní mlha technické vstupy nepotřebují, pokud nic netvrdí o skutečném produktu. Proudění označ jako vizualizaci, nikoli měření. Bez doložených trysek neukazuj ilustrační emisi jako skutečný výstup výrobku.
+- Hodnoty časování animace jsou designové parametry, ne parametry výrobku. FPS a Core Web Vitals uváděj jako naměřené jen s doloženým testem.

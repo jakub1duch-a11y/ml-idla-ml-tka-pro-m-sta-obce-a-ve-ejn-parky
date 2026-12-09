@@ -178,3 +178,10 @@ Pokud některý bod neprojde, návrh ještě není hotový.
 ## Referenční video
 
 Metodika byla rozšířena podle videa YouTube iIhyNCQ7aXE, zejména o interaktivní 3D hero, Spline/Anima workflow, ambientní glow vrstvy, perspektivní gridy, frosted-glass panely, nakloněné ticker vrstvy, CTA systém a Figma-to-code přístup. Tyto principy vždy převáděj do vizuální identity MLŽIDLA V3 místo kopírování cizího stylu.
+
+## MLŽIDLA · Ověření technických dat před designem a animací
+
+- Pro produktovou animaci, render, vizuál, popisek nebo technické tvrzení používej pouze ověřený konkrétní produkt a revizi ze schváleného technického listu, CAD MASTERu nebo doloženého měření. Zaznamenej zdroj, revizi a jednotku.
+- **Use null when unknown; do not infer.** Neodvozuj z fotografie ani ilustrace počet a směr trysek, rozměry, tlak, průtok, dosah mlhy ani míru ochlazení. V interním návrhu označ údaj „k ověření“; v zákaznickém výstupu neuváděj nedoložené hodnoty a nepoužívej neověřenou geometrii jako produktový MASTER.
+- Dekorativní přechod nebo abstraktní mlha technické vstupy nepotřebují, pokud nic netvrdí o skutečném produktu. Proudění označ jako vizualizaci, nikoli měření. Bez doložených trysek neukazuj ilustrační emisi jako skutečný výstup výrobku.
+- Hodnoty časování animace jsou designové parametry, ne parametry výrobku. FPS a Core Web Vitals uváděj jako naměřené jen s doloženým testem.

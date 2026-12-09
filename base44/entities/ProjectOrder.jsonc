@@ -2,6 +2,11 @@
   "name": "ProjectOrder",
   "type": "object",
   "properties": {
+    "portal_reply_claims": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Internal claims: atomically consumed portal response keys"
+    },
     "inquiry_id": {
       "type": "string",
       "description": "Odkaz na zdrojovou popt\u00e1vku"

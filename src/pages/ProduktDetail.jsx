@@ -13,6 +13,7 @@ import PdProductSuggestions from '@/components/produkt/new/PdProductSuggestions'
 import PdVisualGalleryCompact from '@/components/produkt/new/PdVisualGalleryCompact';
 import PdInSpace from '@/components/produkt/new/PdInSpace';
 import PdOstrevSiteComparison from '@/components/produkt/new/PdOstrevSiteComparison';
+import PdNozzleAnatomy from '@/components/produkt/new/PdNozzleAnatomy';
 import ProductMotionSection, { isCinematicProduct } from '@/components/produkt/ProductMotionSection';
 import SpiralEditorialSections from '@/components/produkt/SpiralEditorialSections';
 import LizatkoEditorialSections from '@/components/produkt/LizatkoEditorialSections';
@@ -82,6 +83,7 @@ export default function ProduktDetail() {
       {isCinematicProduct(product) && <ProductMotionSection key={product.slug} product={product} />}
       <PdDescription product={bendyFullscreen ? { ...product, image_url: BENDY60_MASTER, image_alt: 'Ověřený studiový náhled mlžítka BENDY' } : product} />
       <div id="parametry" className="scroll-mt-36"><PdSpecs product={product} /></div>
+      {product.slug === 'ostrev-city' && <PdNozzleAnatomy />}
       <AvenueConfigurator product={product} />
       <div id={bendyFullscreen ? undefined : 'galerie'} className="scroll-mt-36"><PdVisualGalleryCompact product={product} /></div>
       {product.slug === 'ostrev-city' && <PdOstrevSiteComparison key={product.slug} />}

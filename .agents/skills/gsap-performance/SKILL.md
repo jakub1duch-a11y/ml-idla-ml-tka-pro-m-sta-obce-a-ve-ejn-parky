@@ -77,3 +77,9 @@ document.querySelector("#container").addEventListener("mousemove", (e) => {
 - ❌ Set **will-change** or **force3D** on every element “just in case”; use for elements that are actually animating.
 - ❌ Create hundreds of overlapping tweens or ScrollTriggers without testing on low-end devices.
 - ❌ Ignore cleanup; stray tweens and ScrollTriggers keep running and can hurt performance and correctness.
+
+## Projektový doplněk MLŽIDLA.cz
+
+- V Reactu použij existující vzor `gsap.context()` nebo zavedený hook a při odpojení komponenty obnov stav. Podmíněné animace nastav přes `gsap.matchMedia()` a ukonči odpovídající kontext při změně breakpointu.
+- Při `prefers-reduced-motion` zobraz stejný obsah bez připnutí a intenzivního pohybu. Obrázkům a videu rezervuj místo před načtením. Videa, scroll a 3D posuzuj dohromady na skutečném mobilním náhledu.
+- Ověř mobilní šířky 320, 375 a 430 px, desktop, přechod na jinou trasu a návrat, ovládání klávesnicí a pomalé načtení médií. Bez měření neuváděj garantované FPS. Zdroje a přesná geometrie produktu se řídí pravidly repozitáře v `AGENTS.md`.

@@ -10,10 +10,14 @@ Example:
     python utils/package_skill.py skills/public/my-skill ./dist
 """
 
+import argparse
 import fnmatch
 import sys
 import zipfile
 from pathlib import Path
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from scripts.quick_validate import validate_skill
 
 EXCLUDE_DIRS = {"__pycache__", "node_modules"}
@@ -34,7 +38,7 @@ def should_exclude(rel_path: Path) -> bool:
     return any(fnmatch.fnmatch(name, pat) for pat in EXCLUDE_GLOBS)
 
 
-def package_skill(skill_path, output_dir=None):
+def package_skill(skill_path, output_dir=None, *, profile="technical"):
     skill_path = Path(skill_path).resolve()
     if not skill_path.exists():
         print(f"❌ Error: Skill folder not found: {skill_path}")
@@ -49,7 +53,7 @@ def package_skill(skill_path, output_dir=None):
         return None
 
     print("🔍 Validating skill...")
-    valid, message = validate_skill(skill_path)
+    valid, message = validate_skill(skill_path, require_technical_data=profile == "technical")
     if not valid:
         print(f"❌ Validation failed: {message}")
         print("   Please fix the validation errors before packaging.")
@@ -67,8 +71,8 @@ def package_skill(skill_path, output_dir=None):
 
     try:
         with zipfile.ZipFile(skill_filename, 'w', zipfile.ZIP_DEFLATED) as zipf:
-            for file_path in skill_path.rglob('*'):
-                if not file_path.is_file():
+            for file_path in sorted(skill_path.rglob('*')):
+                if not file_path.is_file() or file_path.is_symlink() or file_path.resolve() == skill_filename:
                     continue
                 arcname = file_path.relative_to(skill_path.parent)
                 if should_exclude(arcname):
@@ -86,22 +90,12 @@ def package_skill(skill_path, output_dir=None):
 
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: python utils/package_skill.py <path/to/skill-folder> [output-directory]")
-        print("\nExample:")
-        print("  python utils/package_skill.py skills/public/my-skill")
-        print("  python utils/package_skill.py skills/public/my-skill ./dist")
-        sys.exit(1)
-
-    skill_path = sys.argv[1]
-    output_dir = sys.argv[2] if len(sys.argv) > 2 else None
-
-    print(f"📦 Packaging skill: {skill_path}")
-    if output_dir:
-        print(f"   Output directory: {output_dir}")
-    print()
-
-    result = package_skill(skill_path, output_dir)
+    parser = argparse.ArgumentParser(description="Package a skill folder as a .skill archive.")
+    parser.add_argument("skill_path")
+    parser.add_argument("output_dir", nargs="?")
+    parser.add_argument("--profile", choices=("technical", "general"), default="technical")
+    args = parser.parse_args()
+    result = package_skill(args.skill_path, args.output_dir, profile=args.profile)
     sys.exit(0 if result else 1)
 
 

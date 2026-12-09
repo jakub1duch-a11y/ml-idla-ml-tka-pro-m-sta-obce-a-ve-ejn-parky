@@ -63,3 +63,7 @@ npx skills add base44/skills
 - Při každé změně e-mailové šablony, webové prezentace, Canva nabídky nebo CRM výstupu dodržuj `docs/MLZIDLA_BRAND_OMNICHANNEL_WORKFLOW.md`.
 - Zachovej profesionální HTML fotobloky a ověř jejich čitelnost i celé fotografie na mobilu; respektuj aktuální schválené brand soubory.
 - Po schválené změně koordinuj kontrolované aktualizace navazujících aplikací, bez předstírání automatické synchronizace a bez neověřeného publikování.
+
+## ChatGPT MCP a projektové prostředí Codexu
+
+- Pro připojení a ověření firemních MCP nástrojů, dostupnost projektových dovedností a subagentů použij `docs/MLZIDLA_CHATGPT_MCP_CODEX.md`.

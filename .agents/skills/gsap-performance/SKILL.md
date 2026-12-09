@@ -78,6 +78,13 @@ document.querySelector("#container").addEventListener("mousemove", (e) => {
 - ❌ Create hundreds of overlapping tweens or ScrollTriggers without testing on low-end devices.
 - ❌ Ignore cleanup; stray tweens and ScrollTriggers keep running and can hurt performance and correctness.
 
+## MLŽIDLA · Ověření technických dat před designem a animací
+
+- Pro produktovou animaci, render, vizuál, popisek nebo technické tvrzení používej pouze ověřený konkrétní produkt a revizi ze schváleného technického listu, CAD MASTERu nebo doloženého měření. Zaznamenej zdroj, revizi a jednotku.
+- **Use null when unknown; do not infer.** Neodvozuj z fotografie ani ilustrace počet a směr trysek, rozměry, tlak, průtok, dosah mlhy ani míru ochlazení. V interním návrhu označ údaj „k ověření“; v zákaznickém výstupu neuváděj nedoložené hodnoty a nepoužívej neověřenou geometrii jako produktový MASTER.
+- Dekorativní přechod nebo abstraktní mlha technické vstupy nepotřebují, pokud nic netvrdí o skutečném produktu. Proudění označ jako vizualizaci, nikoli měření. Bez doložených trysek neukazuj ilustrační emisi jako skutečný výstup výrobku.
+- Hodnoty časování animace jsou designové parametry, ne parametry výrobku. FPS a Core Web Vitals uváděj jako naměřené jen s doloženým testem.
+
 ## Projektový doplněk MLŽIDLA.cz
 
 - V Reactu použij existující vzor `gsap.context()` nebo zavedený hook a při odpojení komponenty obnov stav. Podmíněné animace nastav přes `gsap.matchMedia()` a ukonči odpovídající kontext při změně breakpointu.

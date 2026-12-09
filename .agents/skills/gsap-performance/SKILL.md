@@ -84,3 +84,9 @@ document.querySelector("#container").addEventListener("mousemove", (e) => {
 - **Use null when unknown; do not infer.** Neodvozuj z fotografie ani ilustrace počet a směr trysek, rozměry, tlak, průtok, dosah mlhy ani míru ochlazení. V interním návrhu označ údaj „k ověření“; v zákaznickém výstupu neuváděj nedoložené hodnoty a nepoužívej neověřenou geometrii jako produktový MASTER.
 - Dekorativní přechod nebo abstraktní mlha technické vstupy nepotřebují, pokud nic netvrdí o skutečném produktu. Proudění označ jako vizualizaci, nikoli měření. Bez doložených trysek neukazuj ilustrační emisi jako skutečný výstup výrobku.
 - Hodnoty časování animace jsou designové parametry, ne parametry výrobku. FPS a Core Web Vitals uváděj jako naměřené jen s doloženým testem.
+
+## Projektový doplněk MLŽIDLA.cz
+
+- V Reactu použij existující vzor `gsap.context()` nebo zavedený hook a při odpojení komponenty obnov stav. Podmíněné animace nastav přes `gsap.matchMedia()` a ukonči odpovídající kontext při změně breakpointu.
+- Při `prefers-reduced-motion` zobraz stejný obsah bez připnutí a intenzivního pohybu. Obrázkům a videu rezervuj místo před načtením. Videa, scroll a 3D posuzuj dohromady na skutečném mobilním náhledu.
+- Ověř mobilní šířky 320, 375 a 430 px, desktop, přechod na jinou trasu a návrat, ovládání klávesnicí a pomalé načtení médií. Bez měření neuváděj garantované FPS. Zdroje a přesná geometrie produktu se řídí pravidly repozitáře v `AGENTS.md`.

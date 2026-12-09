@@ -12,6 +12,7 @@ import GateVariantHero from '@/components/produkt/new/GateVariantHero';
 import PdProductSuggestions from '@/components/produkt/new/PdProductSuggestions';
 import PdVisualGalleryCompact from '@/components/produkt/new/PdVisualGalleryCompact';
 import PdInSpace from '@/components/produkt/new/PdInSpace';
+import PdOstrevSiteComparison from '@/components/produkt/new/PdOstrevSiteComparison';
 import ProductMotionSection, { isCinematicProduct } from '@/components/produkt/ProductMotionSection';
 import SpiralEditorialSections from '@/components/produkt/SpiralEditorialSections';
 import LizatkoEditorialSections from '@/components/produkt/LizatkoEditorialSections';
@@ -83,6 +84,7 @@ export default function ProduktDetail() {
       <div id="parametry" className="scroll-mt-36"><PdSpecs product={product} /></div>
       <AvenueConfigurator product={product} />
       <div id={bendyFullscreen ? undefined : 'galerie'} className="scroll-mt-36"><PdVisualGalleryCompact product={product} /></div>
+      {product.slug === 'ostrev-city' && <PdOstrevSiteComparison key={product.slug} />}
       {!bendyFullscreen && <PdInSpace product={product} />}
       {product.slug === 'mlzna-spirála' && <SpiralEditorialSections product={product} />}
       {['mlzitko-lizatko', 'lolli'].includes(product.slug) && <LizatkoEditorialSections product={product} />}

@@ -9,26 +9,6 @@
         "operations": [],
         "description": null
       },
-      "BlogComment": {
-        "operations": [],
-        "description": null
-      },
-      "BlogPostView": {
-        "operations": [],
-        "description": null
-      },
-      "BrandProfile": {
-        "operations": [],
-        "description": null
-      },
-      "BrandSystemVersion": {
-        "operations": [],
-        "description": null
-      },
-      "CRMProfile": {
-        "operations": [],
-        "description": null
-      },
       "CallSignal": {
         "operations": [],
         "description": null
@@ -37,10 +17,6 @@
         "operations": [
           "read"
         ],
-        "description": null
-      },
-      "CustomPage": {
-        "operations": [],
         "description": null
       },
       "DatabricksConfig": {

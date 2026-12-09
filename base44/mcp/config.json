@@ -3,48 +3,13 @@
   "login_path": "/admin-login",
   "consent_path": null,
   "tools": {
-    "excluded_agents": [
-      "marketing_content_agent",
-      "nabidkovy_super_agent",
-      "produktovy_optimalizator",
-      "produktovy_poradce",
-      "supla_control",
-      "thumbnail_director"
-    ],
+    "excluded_agents": [],
     "entity_overrides": {
-      "AIProviderConfig": {
-        "operations": [],
-        "description": null
-      },
       "ARSession": {
         "operations": [],
         "description": null
       },
-      "AdminTask": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
-      "AdminTaskComment": {
-        "operations": [],
-        "description": null
-      },
-      "AgentSkill": {
-        "operations": [],
-        "description": null
-      },
-      "B2BLead": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
       "BlogComment": {
-        "operations": [],
-        "description": null
-      },
-      "BlogPost": {
         "operations": [],
         "description": null
       },
@@ -74,16 +39,6 @@
         ],
         "description": null
       },
-      "CrmActivity": {
-        "operations": [],
-        "description": null
-      },
-      "CrmContact": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
       "CustomPage": {
         "operations": [],
         "description": null
@@ -100,43 +55,11 @@
         "operations": [],
         "description": null
       },
-      "EmailMessage": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
-      "HomepageHero": {
-        "operations": [],
-        "description": null
-      },
       "InstagramPost": {
         "operations": [],
         "description": null
       },
-      "LinkedInProspect": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
       "MarketingDataSnapshot": {
-        "operations": [],
-        "description": null
-      },
-      "MarketingPost": {
-        "operations": [],
-        "description": null
-      },
-      "MediaFile": {
-        "operations": [],
-        "description": null
-      },
-      "MeetingNote": {
-        "operations": [],
-        "description": null
-      },
-      "MisterControlPreference": {
         "operations": [],
         "description": null
       },
@@ -144,76 +67,8 @@
         "operations": [],
         "description": null
       },
-      "MisterDocument": {
-        "operations": [],
-        "description": null
-      },
-      "MisterTelemetry": {
-        "operations": [],
-        "description": null
-      },
-      "NewsletterCampaign": {
-        "operations": [],
-        "description": null
-      },
-      "NewsletterLead": {
-        "operations": [],
-        "description": null
-      },
       "NoopTemp": {
         "operations": [],
-        "description": null
-      },
-      "NotificationLog": {
-        "operations": [],
-        "description": null
-      },
-      "NozzleCalculation": {
-        "operations": [],
-        "description": null
-      },
-      "OfferAgentRun": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
-      "OfferAsset": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
-      "OfferLearningFeedback": {
-        "operations": [],
-        "description": null
-      },
-      "OfferMessage": {
-        "operations": [],
-        "description": null
-      },
-      "OfferPortalAction": {
-        "operations": [],
-        "description": null
-      },
-      "OfferStandard": {
-        "operations": [],
-        "description": null
-      },
-      "OfferVariant": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
-      "PartnerApplication": {
-        "operations": [],
-        "description": null
-      },
-      "Poptavka": {
-        "operations": [
-          "read"
-        ],
         "description": null
       },
       "PortalAccount": {
@@ -228,113 +83,7 @@
         "operations": [],
         "description": null
       },
-      "Product": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
-      "ProductCategory": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
-      "ProductOfferProfile": {
-        "operations": [],
-        "description": null
-      },
-      "ProductionOrder": {
-        "operations": [],
-        "description": null
-      },
-      "ProjectExtraCharge": {
-        "operations": [],
-        "description": null
-      },
-      "ProjectOrder": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
-      "ProjectPayment": {
-        "operations": [],
-        "description": null
-      },
-      "PublicWorkSummary": {
-        "operations": [],
-        "description": null
-      },
-      "PushSubscription": {
-        "operations": [],
-        "description": null
-      },
-      "Realizace": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
-      "Review": {
-        "operations": [],
-        "description": null
-      },
-      "SalesSheetVariant": {
-        "operations": [],
-        "description": null
-      },
-      "ScrollcraftSkillMeta": {
-        "operations": [],
-        "description": null
-      },
-      "ScrollcraftSkillMeta2": {
-        "operations": [],
-        "description": null
-      },
-      "SmartControlProfile": {
-        "operations": [],
-        "description": null
-      },
-      "SuperAgentAction": {
-        "operations": [],
-        "description": null
-      },
-      "SuperAgentDashboardConfig": {
-        "operations": [],
-        "description": null
-      },
-      "SuperAgentIntegration": {
-        "operations": [],
-        "description": null
-      },
-      "SuperAgentProfile": {
-        "operations": [],
-        "description": null
-      },
-      "SuperAgentQuickAction": {
-        "operations": [],
-        "description": null
-      },
-      "SuperAgentSession": {
-        "operations": [],
-        "description": null
-      },
-      "SyncRun": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
-      "TeamMessage": {
-        "operations": [],
-        "description": null
-      },
       "ThumbnailProject": {
-        "operations": [],
-        "description": null
-      },
-      "Tmp": {
         "operations": [],
         "description": null
       },
@@ -342,26 +91,10 @@
         "operations": [],
         "description": null
       },
-      "VisualizationAsset": {
-        "operations": [],
-        "description": null
-      },
-      "VisualizerLead": {
-        "operations": [],
-        "description": null
-      },
       "WebAdvisorLead": {
         "operations": [
           "read"
         ],
-        "description": null
-      },
-      "WorkBriefing": {
-        "operations": [],
-        "description": null
-      },
-      "WorkLog": {
-        "operations": [],
         "description": null
       },
       "_noop": {
@@ -397,10 +130,6 @@
         "description": null
       },
       "dummy5": {
-        "operations": [],
-        "description": null
-      },
-      "dummy6": {
         "operations": [],
         "description": null
       },

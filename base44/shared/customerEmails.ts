@@ -19,24 +19,12 @@ const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, (
 const SIGNATURE_TEXT = `S pozdravem,
 
 Ing. Radek Meduna
-MLŽIDLA.cz by HolmTec
-${CONTACT_PHONE}
-${CONTACT_EMAIL}
-${INFO_EMAIL}
-${SITE_URL}`;
+Technická řešení na míru vašim projektům
+meduna@holmtec.cz · +420 774 700 390
+https://www.holmtec.cz/ · https://www.mlzidla.cz/
+HolmTec, s.r.o. | Horní Staré Město 698 | 541 02 Trutnov | Czech Republic`;
 
-const FOOTER_HTML = `<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-top:30px;border-top:1px solid #dfe7e7">
-<tr><td style="padding:22px 0 4px">
-<div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#0e7584;margin-bottom:7px">Projektový kontakt</div>
-<div style="font-size:18px;font-weight:700;color:#17343d">Ing. Radek Meduna</div>
-<div style="margin-top:8px;font-size:13px;line-height:1.8;color:#60777d">
-<a href="tel:${CONTACT_PHONE.replace(/\s/g,'')}" style="color:#17343d;text-decoration:none">${CONTACT_PHONE}</a> ·
-<a href="mailto:${CONTACT_EMAIL}" style="color:#0e7584;text-decoration:none">${CONTACT_EMAIL}</a><br>
-<a href="${SITE_URL}" style="color:#0e7584;text-decoration:none">mlzidla.cz</a> ·
-<a href="${SUPPORT_URL}" style="color:#0e7584;text-decoration:none">Podpora</a> ·
-<a href="${KATALOG_URL}" style="color:#0e7584;text-decoration:none">Katalog</a>
-</div>
-</td></tr></table>`;
+const FOOTER_HTML = `<div style="border-top:1px solid #dfe7e7;margin-top:24px;padding-top:16px;font:14px/1.5 Arial,sans-serif;color:#17343d"><strong>Ing. Radek Meduna</strong><br><a href="https://www.holmtec.cz/"><img src="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/97263e9cb01e2eb24aedd6b898024598_holmtec-signature.png" width="112" alt="HolmTec" style="height:auto;vertical-align:middle"></a> &nbsp; <a href="https://www.mlzidla.cz/"><img src="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/0da731bc2c0eb0c000758739a0e216ae_mlzidla-signature.png" width="108" alt="MLŽIDLA" style="height:auto;vertical-align:middle"></a><br>Technická řešení na míru vašim projektům · 21 years<br><a href="mailto:meduna@holmtec.cz">meduna@holmtec.cz</a> · <a href="tel:+420774700390">+420 774 700 390</a><br><a href="https://www.holmtec.cz/">www.holmtec.cz</a> / <a href="https://www.mlzidla.cz/">www.mlzidla.cz</a><br><small>HolmTec, s.r.o. | Horní Staré Město 698 | 541 02 Trutnov | Czech Republic</small></div>`;
 
 const COMPANY_BAR = `<tr><td align="center" style="background:#f8faf9;border-top:1px solid #e2e9e9;padding:20px 26px">
 <div style="font-size:12px;color:#526a70;font-weight:700">MLŽIDLA® / HolmTec s.r.o.</div>

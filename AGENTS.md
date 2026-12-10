@@ -67,3 +67,7 @@ npx skills add base44/skills
 ## ChatGPT MCP a projektové prostředí Codexu
 
 - Pro připojení a ověření firemních MCP nástrojů, dostupnost projektových dovedností a subagentů použij `docs/MLZIDLA_CHATGPT_MCP_CODEX.md`.
+
+## Úhrady a předání zakázky
+
+Při avízu úhrady, archivaci faktury, přípravě předávacího protokolu a následné zpětné vazbě postupuj podle [Úhrady a předání zakázky BT](agent/skills/bt-uhrady-a-predani/SKILL.md). Ověření připsání platby zajišťuje účtárna. Zákaznická potvrzení a žádosti o hodnocení připravuj jako koncepty.

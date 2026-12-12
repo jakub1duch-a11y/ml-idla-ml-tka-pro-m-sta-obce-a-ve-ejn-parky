@@ -67,6 +67,7 @@ export default function Kontakt() {
         message:msg + attachmentMessage(uploaded),
         service_type:form.request_type || 'contact',status:'new',
       });
+      if (!created?.id) throw new Error('inquiry_unconfirmed');
       // Tracking must never turn an already-created inquiry into a form error.
       try { trackInquirySubmitted(form.request_type || 'kontakt',form.product_interest,created?.id || ''); } catch {}
       navigate('/dekujeme?zdroj=kontakt');
@@ -97,7 +98,7 @@ export default function Kontakt() {
               <label>Jméno a příjmení <span aria-hidden="true">*</span><input name="name" autoComplete="name" value={form.name} onChange={set('name')} required disabled={sending}/></label>
               <label>E-mail <span aria-hidden="true">*</span><input name="email" type="email" autoComplete="email" value={form.email} onChange={set('email')} required disabled={sending}/></label>
               <label>Telefon <span aria-hidden="true">*</span><input name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} required disabled={sending}/></label>
-              <label>Firma nebo organizace<input name="company" autoComplete="organization" value={form.company} onChange={set('company')} disabled={sending}/></label>
+              <label>Firma nebo organizace (nepovinné)<input name="company" autoComplete="organization" value={form.company} onChange={set('company')} disabled={sending}/></label>
               <label>Čeho se dotaz týká?
                 <select name="request_type" value={form.request_type} onChange={set('request_type')} disabled={sending}>
                   <option value="">Obecný dotaz / ještě nevím</option>
@@ -113,7 +114,7 @@ export default function Kontakt() {
               <input name="qty" value={form.qty} onChange={set('qty')} disabled={sending} placeholder="Např. 2 mlžítka a 1 brána"/>
             </label>}
             <label>Co chcete řešit? <span aria-hidden="true">*</span>
-              <textarea name="message" rows={4} value={form.message} onChange={set('message')} required disabled={sending} placeholder="Např. osvěžení na náměstí, přibližné rozměry a kde je přívod vody."/>
+              <textarea name="message" rows={4} value={form.message} onChange={set('message')} required disabled={sending} placeholder="Stačí místo a krátký popis. Např. Hledáme mlžítko ke vstupu na koupaliště."/>
             </label>
             <InquiryAttachments attachments={attachments} disabled={sending}/>
             {sendError && <p role="alert" className="mlz-contact-error">{sendError}</p>}

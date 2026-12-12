@@ -127,7 +127,8 @@ export default function Poptavka() {
           console.warn('AR session status update skipped', sessionError);
         }
       }
-      trackInquirySubmitted('poptavka', form.produkt, created?.id || '');
+      if (!created?.id) throw new Error('inquiry_unconfirmed');
+      try { trackInquirySubmitted('poptavka', form.produkt, created?.id || ''); } catch { /* Analytics must not block confirmation. */ }
       navigate('/dekujeme?zdroj=poptavka');
     } catch (submitError) {
       console.error('Inquiry submit failed', submitError);
@@ -170,12 +171,12 @@ export default function Poptavka() {
                   <input required autoComplete="name" value={form.jmeno} onChange={change('jmeno')} placeholder="Jan Novák" className={input} />
                 </label>
                 <label className="font-mono text-xs uppercase tracking-wider text-slate-500">E-mail *
-                  <input required autoComplete="email" type="email" value={form.email} onChange={change('email')} placeholder="jan@firma.cz" className={input} />
+                  <input required autoComplete="email" type="email" autoComplete="email" value={form.email} onChange={change('email')} placeholder="jan@firma.cz" className={input} />
                 </label>
-                <label className="font-mono text-xs uppercase tracking-wider text-slate-500">Telefon
-                  <input autoComplete="tel" value={form.telefon} onChange={change('telefon')} placeholder="+420 000 000 000" className={input} />
+                <label className="font-mono text-xs uppercase tracking-wider text-slate-500">Telefon (nepovinné)
+                  <input type="tel" autoComplete="tel" value={form.telefon} onChange={change('telefon')} placeholder="+420 000 000 000" className={input} />
                 </label>
-                <label className="font-mono text-xs uppercase tracking-wider text-slate-500">Firma / organizace
+                <label className="font-mono text-xs uppercase tracking-wider text-slate-500">Firma / organizace (nepovinné)
                   <input autoComplete="organization" value={form.firma} onChange={change('firma')} placeholder="Název organizace" className={input} />
                 </label>
               </div>
@@ -190,7 +191,7 @@ export default function Poptavka() {
                 </div>
               )}
               <label className="mt-7 block font-mono text-xs uppercase tracking-wider text-slate-500">Jaký prostor řešíte? *
-                <textarea required value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Město, místo instalace, přibližné rozměry, způsob využití a případně odkaz na fotografie prostoru…" className={`${input} resize-none`} />
+                <textarea required value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Např. Chceme ochladit část náměstí v Trutnově. S výběrem mlžítka potřebujeme poradit." className={`${input} resize-none`} />
               </label>
 
               <InquiryAttachments attachments={attachments} disabled={sending}/>
@@ -205,7 +206,7 @@ export default function Poptavka() {
                 </label>
               </div>
 
-              {error && <p className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">{error}</p>}
+              {error && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">{error}</p>}
               <button disabled={sending} className="btn-inquiry-pulse mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground disabled:opacity-60">
                 {sending ? <><Loader size={17} className="animate-spin" /> Odesílám…</> : <>Získat návrh a cenu <ArrowRight size={16} /></>}
               </button>

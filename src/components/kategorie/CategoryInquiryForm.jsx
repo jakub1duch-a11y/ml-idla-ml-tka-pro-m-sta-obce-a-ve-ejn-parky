@@ -1,6 +1,8 @@
+import ReviewForm from '@/components/forms/ReviewForm';
+import {intake} from '@/components/forms/webIntake';
 import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
-import { base44 } from '@/api/base44Client';
+
 import { Loader, CheckCircle, ArrowRight } from 'lucide-react';
 import { trackContactFormSubmit, trackFunnelStep } from '@/lib/ga4';
 
@@ -14,7 +16,7 @@ export default function CategoryInquiryForm({ category, projectScope = 'urban', 
     setStatus('sending');
     try {
       const uploaded = await uploadInquiryAttachments(attachments.files);
-      const created = await base44.entities.ContactInquiry.create({
+      const created = await intake('category', { ...uploaded,
         name: form.name,
         email: form.email, phone: form.phone.trim(),
         project_scope: projectScope,
@@ -46,7 +48,7 @@ export default function CategoryInquiryForm({ category, projectScope = 'urban', 
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left" aria-label={`Poptávka — ${category}`}>
+    <ReviewForm onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left" aria-label={`Poptávka — ${category}`}>
       <input required autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
       placeholder="Jméno a příjmení" className="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white" />
       <input required type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -66,6 +68,6 @@ export default function CategoryInquiryForm({ category, projectScope = 'urban', 
         {status === 'sending' ? <Loader size={16} className="animate-spin" /> : <>Získat návrh a cenu <ArrowRight size={15} className="opacity-100 text-[hsl(var(--background))]" /></>}
       </button>
       <p className="sm:col-span-2 text-[11px] leading-relaxed text-[hsl(var(--card-foreground))]">Odesláním získáme podklady pro první technické doporučení. Nejde o závaznou objednávku.</p>
-    </form>);
+    </ReviewForm>);
 
 }

@@ -1,4 +1,5 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { validAddress, syncWeb } from '../../shared/webIntake.mjs';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 
 const clean = (value: unknown, max: number) => String(value || '').trim().slice(0, max);
 const emailValue = (value: unknown) => clean(value, 254).toLowerCase();
@@ -13,17 +14,26 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
-    const jmeno = clean(body.jmeno, 160);
+    const source = clean(body.source, 32);
+    const contact = ['contact','category','cooperation','documents','rental','smart'].includes(source);
+    if (source && !contact && !['project','product','home','partner','international'].includes(source)) {
+      return Response.json({error:'invalid_source'},{status:400});
+    }
+    const web_id = clean(body.web_id, 64);
+    if (source && !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(web_id)) {
+      return Response.json({error:'invalid_key'},{status:400});
+    }
+    const jmeno = clean(contact ? body.name : body.jmeno, 160);
     const email = emailValue(body.email);
-    const zprava = clean(body.zprava, 6000);
+    const zprava = clean(contact ? body.message : body.zprava, 12000);
     const useGoogleContact = body.use_google_contact === true;
     const privacyConsent = body.privacy_contact_consent === true;
     const contactConfirmed = body.contact_confirmed_by_user === true;
 
-    if (!jmeno || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !zprava) {
+    if (!jmeno || !validAddress(email) || !zprava) {
       return Response.json({ error: 'invalid_inquiry' }, { status: 400 });
     }
-    if (!privacyConsent || !contactConfirmed) {
+    if ((!source || ['project','product','partner'].includes(source)) && (!privacyConsent || !contactConfirmed)) {
       return Response.json({ error: 'contact_confirmation_required' }, { status: 400 });
     }
 
@@ -33,12 +43,37 @@ Deno.serve(async (req) => {
     }
 
     const confirmedAt = new Date().toISOString();
+    const entity = contact ? 'ContactInquiry' : 'Poptavka';
+    const records = base44.asServiceRole.entities[entity];
+    const accepted = (id: string) => Response.json({ok:true,inquiry:{id}}, {headers:{'Cache-Control':'no-store'}});
+    if (source) {
+      const existing = await records.filter({web_id},'-created_date',1);
+      if (existing.length) {
+        if(existing[0].email!==email) return Response.json({error:'key_conflict'},{status:409});
+        return accepted(existing[0].id);
+      }
+    }
+    const names = body.attachment_names ?? [];
+    const urls = body.attachment_urls ?? [];
+    if (!Array.isArray(names)||!Array.isArray(urls)||names.length>3||names.length!==urls.length||
+        names.some(n=>typeof n!=='string'||n.length>300)||urls.some(u=>typeof u!=='string'||!u.startsWith('https://')||u.length>3000)) {
+      return Response.json({error:'invalid_files'},{status:400});
+    }
+    const activity=await records.filter({email},'-created_date',4);
+    const recent=activity.filter(r=>Date.now()-Date.parse(r.created_date)<3600000);
+    if(recent.length>=4)return Response.json({error:'too_many_requests'},{status:429});
+    const meta = source ? {web_id,web_source:source} : {};
     const safeExtra: Record<string, unknown> = {};
     for (const field of allowedFields) {
       if (body[field] !== undefined) safeExtra[field] = body[field];
     }
 
-    const created = await base44.asServiceRole.entities.Poptavka.create({
+    const created = await records.create(contact ? {
+      ...meta, name:jmeno, email, phone:clean(body.phone,50), message:zprava, status:'new',
+      description:clean(body.description,1000), service_type:clean(body.service_type || source,160),
+      ...(body.project_scope ? {project_scope:body.project_scope} : {})
+    } : {
+      ...meta,
       ...safeExtra,
       jmeno,
       email,
@@ -50,44 +85,17 @@ Deno.serve(async (req) => {
       google_contact_email: useGoogleContact ? emailValue(user.email) : '',
       google_contact_name: useGoogleContact ? clean(user.full_name || user.name || user.display_name, 160) : '',
       google_profile_image_url: useGoogleContact ? clean(user.profile_image_url || user.profile_picture || user.avatar_url || user.picture, 1000) : '',
-      contact_confirmed_by_user: true,
-      contact_confirmed_at: confirmedAt,
-      privacy_contact_consent: true,
-      privacy_contact_consent_at: confirmedAt,
+      ...(contactConfirmed ? {contact_confirmed_by_user:true,contact_confirmed_at:confirmedAt}:{}),
+      ...(privacyConsent ? {privacy_contact_consent:true,privacy_contact_consent_at:confirmedAt}:{}),
     });
-
-    // Owner explicitly approved internal notifications after persistence (2026-12-03).
-    // No recipient is accepted from a public request; never notify the customer automatically.
-    const escape = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] || c));
-    const id = encodeURIComponent(String(created.id));
-    const detailUrl = `https://mlzidla.cz/admin?tab=poptavky&inquiry=${id}`;
-    const printUrl = detailUrl + '&print=1';
-    const rows = [
-      ['ID poptávky', created.id], ['Datum evidence', confirmedAt], ['Jméno', jmeno], ['E-mail', email],
-      ['Telefon', body.telefon], ['Firma / organizace', body.firma], ['Produkt', body.produkt], ['Počet', body.quantity],
-      ['Lokalita', body.installation_location], ['Typ požadavku', body.request_type], ['Zdroj', body.service_type],
-      ['Zadání a konfigurace', zprava], ['Přílohy', Array.isArray(body.attachment_names) ? body.attachment_names.join(', ') : ''],
-    ];
-    const html = `<html lang="cs"><body style="font-family:Arial,sans-serif;background:#f1f7f8;margin:0;padding:24px;color:#0d2f4f"><div style="max-width:720px;margin:auto;background:white;border-top:5px solid #23b6c8;padding:26px"><img src="https://mlzidla.cz/brand/mlzidla-2026-petrol.png" width="190" alt="MLŽIDLA.cz by HolmTec"><p style="font-size:12px;color:#087a9b">INTERNÍ · OBCHODNÍ EVIDENCE</p><h1 style="font-size:24px">Nová poptávka z webu MLŽIDLA.cz</h1><table style="width:100%;border-collapse:collapse;font-size:13px">${rows.map(([k,v])=>`<tr><th style="text-align:left;background:#edf6f8;padding:10px;border-bottom:1px solid #dce8ed;vertical-align:top">${escape(k)}</th><td style="padding:10px;border-bottom:1px solid #dce8ed;white-space:pre-wrap">${escape(v || 'Neuvedeno')}</td></tr>`).join('')}</table><p style="margin-top:24px"><a style="color:#087a9b;font-weight:bold" href="${detailUrl}">Otevřít kartu poptávky</a> · <a style="color:#087a9b" href="${printUrl}">Tisk / uložit PDF A4</a></p><p><a href="https://mlzidla.cz/admin?tab=chatgpt">ChatGPT / obchodní nástroje v administraci</a> · <a href="https://chatgpt.com/">ChatGPT</a></p><p style="font-size:12px;color:#60777d">HolmTec s.r.o. · interní zpráva. Podklady jsou dostupné v autorizované administraci.</p></div></body></html>`;
-    let notified = false;
+    if(!created?.id) throw Error('missing_id');
     try {
-      await base44.asServiceRole.integrations.Core.SendEmail({to:'meduna@holmtec.cz',subject:'Nová poptávka z webu MLŽIDLA.cz',body:html,from_name:'MLŽIDLA.cz poptávky'});
-      notified = true;
-    } catch (notificationError) {
-      // A notification failure must not invalidate an already stored inquiry.
-      console.error('Internal inquiry notification failed', created.id, notificationError);
+      await syncWeb(base44,{...created,attachment_names:names},entity,source||'project',true);
+    } catch {
+      console.warn('web-intake-reconcile',created.id);
     }
-
-    return Response.json({ ok: true, inquiry: created, internal_notification_sent: notified }, {
-      headers: {
-        'Cache-Control': 'no-store',
-        'Pragma': 'no-cache',
-        'X-Content-Type-Options': 'nosniff',
-        'Referrer-Policy': 'no-referrer',
-      },
-    });
-  } catch (error) {
-    console.error('submitPoptavka failed', error);
-    return Response.json({ error: error?.message || 'inquiry_failed' }, { status: 500 });
+    return accepted(created.id);
+  } catch {
+    return Response.json({error:'inquiry_failed'},{status:500});
   }
 });

@@ -2,6 +2,8 @@
   "name": "ContactInquiry",
   "type": "object",
   "properties": {
+    "web_id": {"type":"string","description":"Opakované odeslání stejného formuláře"},
+    "web_source": {"type":"string"},
     "name": {
       "type": "string",
       "description": "Contact name"

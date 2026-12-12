@@ -1,7 +1,8 @@
+import {intake} from '@/components/forms/webIntake';
 import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+
 import { getLocalizedUi } from '@/lib/localized-ui';
 import { trackInquirySubmitted } from '@/lib/ga4';
 
@@ -26,7 +27,7 @@ export default function LocalizedInquiryForm({ locale, routeKey, sourcePath }) {
     setError('');
     try {
       const uploaded = await uploadInquiryAttachments(attachments.files);
-      const created = await base44.entities.Poptavka.create({
+      const created = await intake('international', {
         ...uploaded,
         jmeno: form.name.trim(),
         email: form.email.trim(),

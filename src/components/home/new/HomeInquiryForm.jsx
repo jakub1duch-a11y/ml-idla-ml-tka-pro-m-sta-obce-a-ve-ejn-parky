@@ -1,7 +1,9 @@
+import ReviewForm from '@/components/forms/ReviewForm';
+import {intake} from '@/components/forms/webIntake';
 import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { base44 } from '@/api/base44Client';
+
 import { trackFunnelStep } from '@/lib/ga4';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 
@@ -28,7 +30,7 @@ export default function HomeInquiryForm() {
     setError('');
     try {
       const uploaded = await uploadInquiryAttachments(attachments.files);
-      await base44.entities.Poptavka.create({
+      await intake('home', {
         ...uploaded,
         jmeno: form.jmeno,
         email: form.email,
@@ -67,7 +69,7 @@ export default function HomeInquiryForm() {
         <h2 className="mt-4 font-heading text-3xl leading-tight text-[#0D2F4F] lg:text-4xl">
           Popište prostor a my připravíme návrh.
         </h2>
-        <form onSubmit={submit} className="mt-10 space-y-5">
+        <ReviewForm onSubmit={submit} className="mt-10 space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wide text-[#0D2F4F]/60">Jméno *</label>
@@ -77,9 +79,9 @@ export default function HomeInquiryForm() {
               
             </div>
             <div>
-              <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wide text-[#0D2F4F]/60">E-mail nebo telefon *</label>
+              <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wide text-[#0D2F4F]/60">E-mail *</label>
               <input
-                required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
+                required type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className="w-full border border-[#EAF5FB] bg-white px-4 py-3 text-sm text-[#0D2F4F] outline-none focus:border-[#0B5EA8]" />
               
             </div>
@@ -115,7 +117,7 @@ export default function HomeInquiryForm() {
             {sending ? <Loader2 size={16} className="animate-spin" /> : null}
             Odeslat poptávku
           </button>
-        </form>
+        </ReviewForm>
       </div>
     </section>);
 

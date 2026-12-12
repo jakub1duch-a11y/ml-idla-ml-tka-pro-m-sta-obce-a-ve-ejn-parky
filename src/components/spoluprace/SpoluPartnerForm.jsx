@@ -1,7 +1,9 @@
+import ReviewForm from '@/components/forms/ReviewForm';
+import {intake} from '@/components/forms/webIntake';
 import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { ArrowRight, Check, Loader, Mail, Phone } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+
 
 const TYPES = [
   { value: 'architekt', label: 'Architekt / projektant' },
@@ -24,7 +26,7 @@ export default function SpoluPartnerForm() {
     const typeLabel = TYPES.find((t) => t.value === form.partner_type)?.label;
     try {
     const uploaded = await uploadInquiryAttachments(attachments.files);
-    await base44.entities.ContactInquiry.create({
+    await intake('cooperation', { ...uploaded,
       name: form.name,
       email: form.email, phone: form.phone.trim(),
       service_type: `partnerstvi-${form.partner_type}`,
@@ -59,7 +61,7 @@ export default function SpoluPartnerForm() {
           </div>
         </div>
 
-        <form onSubmit={submit} data-reveal className="space-y-4 rounded-2xl border border-white/10 bg-white/5 p-6">
+        <ReviewForm onSubmit={submit} data-reveal className="space-y-4 rounded-2xl border border-white/10 bg-white/5 p-6">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1.5 block font-mono text-[10px] uppercase tracking-widest text-white/40">Jméno a firma *</span>
@@ -95,7 +97,7 @@ export default function SpoluPartnerForm() {
             {state === 'sending' ? <><Loader size={15} className="animate-spin" /> Odesílám…</> : <>Odeslat a získat podmínky <ArrowRight size={15} /></>}
           </button>
           <p className="text-[11px] font-light text-white/35">Odesláním souhlasíte se zpracováním údajů pro účely vyřízení poptávky.</p>
-        </form>
+        </ReviewForm>
       </div>
     </section>
   );

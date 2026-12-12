@@ -1,3 +1,4 @@
+import ReviewForm from '@/components/forms/ReviewForm';
 import InquiryAttachments from '@/components/forms/InquiryAttachments';
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -19,7 +20,7 @@ export default function DocumentRequestForm({ initialValues }) {
     </div>
   );
   return (
-    <form onSubmit={submit} aria-busy={sending} className="rounded-lg border border-border bg-card p-6 sm:p-9">
+    <ReviewForm onSubmit={submit} aria-busy={sending} className="rounded-lg border border-border bg-card p-6 sm:p-9">
       <fieldset disabled={sending}>
         <legend className="sr-only">Žádost o technické podklady</legend>
         <DocumentRequestFields values={values} onChange={change} />
@@ -35,6 +36,6 @@ export default function DocumentRequestForm({ initialValues }) {
         </button>
       </fieldset>
       <p className="mt-4 text-xs text-muted-foreground">Tato žádost není objednávkou ani žádostí o cenovou nabídku.</p>
-    </form>
+    </ReviewForm>
   );
 }

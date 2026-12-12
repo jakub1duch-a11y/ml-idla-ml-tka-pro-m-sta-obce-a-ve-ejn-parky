@@ -1,3 +1,5 @@
+import ReviewForm from '@/components/forms/ReviewForm';
+import {intake} from '@/components/forms/webIntake';
 import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Loader, Mail, MapPin, Phone } from 'lucide-react';
@@ -99,7 +101,7 @@ export default function Poptavka() {
     setError('');
     try {
       const uploaded = await uploadInquiryAttachments(attachments.files);
-      const response = await base44.functions.invoke('submitPoptavka', {
+      const created = await intake('project', {
         ...uploaded,
         ...form,
         ...(assembly ? { quantity: Math.min(100, Math.max(1, Number(assembly.pocet) || 1)), installation_location: assembly.lokalita.slice(0, 200), request_type: 'standard' } : {}),
@@ -117,7 +119,7 @@ export default function Poptavka() {
           arSession ? `AR session: ${arSession}` : '',
         ].filter(Boolean).join('\n\n'),
       });
-      const created = response?.data?.inquiry || response?.inquiry;
+
       if (arSession) {
         try {
           const matches = await base44.entities.ARSession.filter({ session_key: arSession });
@@ -162,7 +164,7 @@ export default function Poptavka() {
 
           <div>
             <InquiryTrust />
-            <form onSubmit={submit} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 lg:p-10">
+            <ReviewForm onSubmit={submit} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 lg:p-10">
 
 
               <div id="contact-fields" className="grid gap-x-7 gap-y-6 sm:grid-cols-2">
@@ -210,7 +212,7 @@ export default function Poptavka() {
                 {sending ? <><Loader size={17} className="animate-spin" /> Odesílám…</> : <>Získat návrh a cenu <ArrowRight size={16} /></>}
               </button>
               <p className="mt-5 text-xs text-slate-400">Bezplatná konzultace. Bez závazků. Kontaktní údaje můžete před odesláním upravit.</p>
-            </form>
+            </ReviewForm>
           </div>
         </div>
       </section>

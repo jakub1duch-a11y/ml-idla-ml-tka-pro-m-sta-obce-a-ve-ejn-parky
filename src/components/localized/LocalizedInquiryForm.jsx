@@ -35,7 +35,7 @@ export default function LocalizedInquiryForm({ locale, routeKey, sourcePath }) {
         firma: form.company.trim(),
         produkt: `International web · ${routeKey}`,
         zprava: `[${locale.toUpperCase()} international web]\nSource: ${sourcePath}\n\n${form.message.trim()}\n\nPrivacy acknowledgement: yes`,
-        status: 'nova',
+        privacy_contact_consent:form.consent, status: 'nova',
       });
       trackInquirySubmitted(`international:${locale}`, routeKey, created?.id || '');
       setSent(true);

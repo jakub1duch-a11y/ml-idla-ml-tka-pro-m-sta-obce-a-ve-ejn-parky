@@ -62,3 +62,18 @@ export async function syncWeb(client,x,entity,source,allowReceipt){
   if(!result.sheet||!result.internal||!result.customer)console.warn('web-intake-reconcile',x.id,result);
   return result;
 }
+
+// Reserve a browser retry key atomically before creating a record. If the
+// registry is unreachable, keep accepting leads and reconcile by web_id.
+export async function reserveWeb(client,key){
+  const token=await tokenFor(client,'googlesheets');
+  const res=await fetch('https://sheets.googleapis.com/v4/spreadsheets/'+book+':batchUpdate',{
+    method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
+    signal:AbortSignal.timeout(6000),
+    body:JSON.stringify({requests:[{addNamedRange:{namedRange:{name:'WEB_'+key.replaceAll('-',''),
+      range:{sheetId:tab,startColumnIndex:9,endColumnIndex:10,startRowIndex:0,endRowIndex:1}}}}]})
+  });
+  if(res.ok)return true;
+  if(res.status===400 && /already exists|already been used|duplicate/i.test(await res.text()))return false;
+  throw Error('Registry unavailable');
+}

@@ -9,7 +9,8 @@ export default function ReviewForm({onSubmit,children,...props}){
     if(lock.current)return;
     const fields=Array.from(event.currentTarget.elements).filter(x=>['INPUT','TEXTAREA','SELECT'].includes(x.tagName)&&
       !['checkbox','radio','hidden','file','password'].includes(x.type)&&x.value);
-    setValues(fields.map(x=>x.selectedOptions?.[0]?.textContent||x.value));
+    const files=Array.from(event.currentTarget.querySelectorAll('[data-review-file]'),node=>node.textContent);
+    setValues([...fields.map(x=>x.selectedOptions?.[0]?.textContent||x.value),'Přílohy ('+files.length+'): '+(files.join(', ')||'žádné')]);
     dialog.current.showModal();
   }
   async function confirm(e){

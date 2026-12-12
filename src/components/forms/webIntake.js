@@ -5,7 +5,7 @@ const pending=new Map();
 export async function intake(source,data){
   const payload={...data,source};
   // Ignore regenerated upload URLs, retain the file names and metadata for a retry.
-  const key=JSON.stringify({...payload,attachment_urls:undefined,message:data.message?.split('\n\nPřílohy:\n')[0]});
+  const key=JSON.stringify({...payload,attachment_urls:undefined,message:typeof data.message==='string'?data.message.split('\n\nPřílohy:\n')[0]:''});
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));
   const signature=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
   if(pending.has(signature))return pending.get(signature);

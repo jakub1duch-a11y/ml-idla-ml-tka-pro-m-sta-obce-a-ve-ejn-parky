@@ -1,6 +1,6 @@
 import ReviewForm from '@/components/forms/ReviewForm';
 import {intake} from '@/components/forms/webIntake';
-import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -19,7 +19,7 @@ const SPACE_TYPES = [
 
 export default function HomeInquiryForm() {
   const attachments = useInquiryAttachments();
-  const [form, setForm] = useState({ jmeno: '', email: '', telefon: '', typ_prostoru: '', zprava: '' });
+  const [form, setForm] = useState({ jmeno: '', email: '', telefon: '', typ_prostoru: '', tema: 'Návrh řešení', zprava: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
@@ -35,8 +35,11 @@ export default function HomeInquiryForm() {
         jmeno: form.jmeno,
         email: form.email,
         telefon: form.telefon,
-        service_type: form.typ_prostoru,
-        zprava: form.zprava
+        service_type: form.tema,
+        produkt: form.tema,
+        privacy_contact_consent:true,
+        installation_location:form.place || '',
+        zprava: [form.typ_prostoru,form.place,form.zprava].filter(Boolean).join(' · ')
       });
       trackFunnelStep('home', 'inquiry_submit', 'Homepage form');
       setSent(true);
@@ -70,6 +73,11 @@ export default function HomeInquiryForm() {
           Popište prostor a my připravíme návrh.
         </h2>
         <ReviewForm onSubmit={submit} className="mt-10 space-y-5">
+          <label className="block text-sm">Co potřebujete?
+            <select className="mt-2 block w-full rounded-xl border p-3" value={form.tema} onChange={e=>setForm({...form,tema:e.target.value})}>
+              {['Návrh řešení','Konkrétní produkt','Pronájem','Chytré řízení','Servis','Spolupráce','Rychlý dotaz'].map(t=><option key={t}>{t}</option>)}
+            </select>
+          </label>
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wide text-[#0D2F4F]/60">Jméno *</label>
@@ -88,13 +96,11 @@ export default function HomeInquiryForm() {
           </div>
           <div>
             <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wide text-[#0D2F4F]/60">Typ prostoru</label>
-            
-
-
-
-
-
-            
+            <select aria-label="Typ prostoru" className="block w-full rounded-xl border p-3" value={form.typ_prostoru} onChange={e=>setForm({...form,typ_prostoru:e.target.value})}>
+              <option value="">Zatím nevím</option>
+              {SPACE_TYPES.map(t=><option key={t}>{t}</option>)}
+            </select>
+            <input aria-label="Místo realizace" placeholder="Obec nebo místo realizace" value={form.place||''} onChange={e=>setForm({...form,place:e.target.value})} className="mt-3 block w-full rounded-xl border p-3"/>
           </div>
           <div>
             <label className="mb-1.5 block font-mono text-[10px] uppercase tracking-wide text-[#0D2F4F]/60">Zpráva *</label>
@@ -105,6 +111,7 @@ export default function HomeInquiryForm() {
               className="w-full border border-[#EAF5FB] bg-white px-4 py-3 text-sm text-[#0D2F4F] outline-none focus:border-[#0B5EA8]" />
             
           </div>
+          <InquiryAttachments attachments={attachments} disabled={sending}/>
           <label className="flex items-start gap-2.5 text-xs text-[#0D2F4F]/55">
             <input type="checkbox" required className="mt-0.5 accent-[#0B5EA8]" />
             <span>Souhlasím se zpracováním osobních údajů dle GDPR pro účely odpovědi na tuto poptávku.</span>
@@ -115,7 +122,7 @@ export default function HomeInquiryForm() {
             className="inline-flex items-center gap-2 bg-[#0B5EA8] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#094d8a] disabled:opacity-50">
             
             {sending ? <Loader2 size={16} className="animate-spin" /> : null}
-            Odeslat poptávku
+            Zkontrolovat poptávku
           </button>
         </ReviewForm>
       </div>

@@ -1,4 +1,4 @@
-import { validAddress, syncWeb } from '../../shared/webIntake.mjs';
+import { validAddress, syncWeb, reserveWeb } from '../../shared/webIntake.mjs';
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 
 const clean = (value: unknown, max: number) => String(value || '').trim().slice(0, max);
@@ -56,12 +56,16 @@ Deno.serve(async (req) => {
     const names = body.attachment_names ?? [];
     const urls = body.attachment_urls ?? [];
     if (!Array.isArray(names)||!Array.isArray(urls)||names.length>3||names.length!==urls.length||
-        names.some(n=>typeof n!=='string'||n.length>300)||urls.some(u=>typeof u!=='string'||!u.startsWith('https://')||u.length>3000)) {
+        names.some((n:unknown)=>typeof n!=='string'||n.length>300)||urls.some((u:unknown)=>typeof u!=='string'||!u.startsWith('https://')||u.length>3000)) {
       return Response.json({error:'invalid_files'},{status:400});
     }
     const activity=await records.filter({email},'-created_date',4);
-    const recent=activity.filter(r=>Date.now()-Date.parse(r.created_date)<3600000);
+    const recent=activity.filter((r:{created_date:string})=>Date.now()-Date.parse(r.created_date)<3600000);
     if(recent.length>=4)return Response.json({error:'too_many_requests'},{status:429});
+    if(source){
+      const available=await reserveWeb(base44,web_id).catch(()=>true);
+      if(!available)return Response.json({error:'already_processing'},{status:409});
+    }
     const meta = source ? {web_id,web_source:source} : {};
     const safeExtra: Record<string, unknown> = {};
     for (const field of allowedFields) {

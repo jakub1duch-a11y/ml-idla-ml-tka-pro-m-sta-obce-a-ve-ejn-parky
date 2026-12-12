@@ -1,0 +1,125 @@
+{
+  "type": "object",
+  "properties": {
+    "project_order_id": {
+      "type": "string"
+    },
+    "inquiry_id": {
+      "type": "string"
+    },
+    "project_no": {
+      "type": "string"
+    },
+    "handoff_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "ready_for_review",
+        "sent_to_production",
+        "in_production",
+        "blocked",
+        "completed"
+      ],
+      "default": "draft"
+    },
+    "production_agent_key": {
+      "type": "string"
+    },
+    "source_revision_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "locked_product_data": {
+      "type": "object"
+    },
+    "drawing_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "step_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "manufacturing_packet_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "deliverables_checklist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "qa_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blocking_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approval_required": {
+      "type": "boolean",
+      "default": true
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 6000
+    }
+  },
+  "required": [
+    "project_order_id",
+    "project_no",
+    "handoff_status",
+    "production_agent_key",
+    "approval_required"
+  ],
+  "name": "ProductionHandoff",
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

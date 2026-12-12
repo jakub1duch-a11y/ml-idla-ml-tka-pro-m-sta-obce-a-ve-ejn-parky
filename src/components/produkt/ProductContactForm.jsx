@@ -48,7 +48,9 @@ export default function ProductContactForm({ productName, product }) {
       });
       const created = response?.data?.inquiry || response?.inquiry;
 
-      trackContactFormSubmit('produkt_zjednodusena', productName, created?.id || '');
+      if (!created?.id) throw new Error('inquiry_unconfirmed');
+
+      try { trackContactFormSubmit('produkt_zjednodusena', productName, created?.id || ''); } catch { /* Analytics must not block confirmation. */ }
       setSent(true);
     } catch (submitError) {
       console.error('Product inquiry failed', submitError);
@@ -78,10 +80,10 @@ export default function ProductContactForm({ productName, product }) {
 
 
       <div id="product-contact-fields" className="grid gap-3 sm:grid-cols-2">
-        <label className="text-[11px] font-semibold text-slate-600">Jméno *<input required value={form.name} onChange={(e) => setForm((v) => ({ ...v, name: e.target.value }))} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm outline-none transition focus:border-cyan-500" placeholder="Jméno a příjmení" /></label>
-        <label className="text-[11px] font-semibold text-slate-600">E-mail *<input required type="email" value={form.email} onChange={(e) => setForm((v) => ({ ...v, email: e.target.value }))} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm outline-none transition focus:border-cyan-500" placeholder="jmeno@firma.cz" /></label>
-        <label className="text-[11px] font-semibold text-slate-600 sm:col-span-2">Telefon<input value={form.phone} onChange={(e) => setForm((v) => ({ ...v, phone: e.target.value }))} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm outline-none transition focus:border-cyan-500" placeholder="+420 000 000 000" /></label>
-        <label className="text-[11px] font-semibold text-slate-600 sm:col-span-2">Krátce o projektu<textarea rows={3} value={form.message} onChange={(e) => setForm((v) => ({ ...v, message: e.target.value }))} className="mt-1.5 w-full resize-none rounded-xl border border-slate-200 px-3.5 py-3 text-sm outline-none transition focus:border-cyan-500" placeholder="Např. náměstí, park, zahrada, počet prvků nebo termín…" /></label>
+        <label className="text-[11px] font-semibold text-slate-600">Jméno *<input required autoComplete="name" value={form.name} onChange={(e) => setForm((v) => ({ ...v, name: e.target.value }))} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm outline-none transition focus:border-cyan-500" placeholder="Jméno a příjmení" /></label>
+        <label className="text-[11px] font-semibold text-slate-600">E-mail *<input required type="email" autoComplete="email" value={form.email} onChange={(e) => setForm((v) => ({ ...v, email: e.target.value }))} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm outline-none transition focus:border-cyan-500" placeholder="jmeno@firma.cz" /></label>
+        <label className="text-[11px] font-semibold text-slate-600 sm:col-span-2">Telefon<input type="tel" autoComplete="tel" value={form.phone} onChange={(e) => setForm((v) => ({ ...v, phone: e.target.value }))} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm outline-none transition focus:border-cyan-500" placeholder="+420 000 000 000" /></label>
+        <label className="text-[11px] font-semibold text-slate-600 sm:col-span-2">Krátce o projektu (nepovinné)<textarea rows={3} value={form.message} onChange={(e) => setForm((v) => ({ ...v, message: e.target.value }))} className="mt-1.5 w-full resize-none rounded-xl border border-slate-200 px-3.5 py-3 text-sm outline-none transition focus:border-cyan-500" placeholder="Např. náměstí, park, zahrada, počet prvků nebo termín…" /></label>
       </div>
 
       <InquiryAttachments attachments={attachments} disabled={sending}/>
@@ -90,7 +92,7 @@ export default function ProductContactForm({ productName, product }) {
         <label className="flex items-start gap-2.5 text-[11px] leading-relaxed text-slate-500"><input required type="checkbox" checked={form.contactConfirmed} onChange={(e) => setForm((v) => ({ ...v, contactConfirmed: e.target.checked }))} className="mt-0.5 h-4 w-4 rounded border-slate-300"/><span>Potvrzuji, že uvedené kontaktní údaje jsou správné.</span></label>
         <label className="flex items-start gap-2.5 text-[11px] leading-relaxed text-slate-500"><input required type="checkbox" checked={form.gdpr} onChange={(e) => setForm((v) => ({ ...v, gdpr: e.target.checked }))} className="mt-0.5 h-4 w-4 rounded border-slate-300"/><span>Souhlasím, aby MLŽIDLA.cz použila uvedené kontaktní údaje pro zpracování poptávky, přípravu návrhu a zaslání nabídky.</span></label>
       </div>
-      {error && <p className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">{error}</p>}
 
       <button type="submit" disabled={sending} className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#86d7f4] px-5 text-sm font-bold text-[#073747] transition hover:bg-[#6ccbed] disabled:opacity-60">
         {sending ? <><Loader size={16} className="animate-spin"/> Odesílám…</> : <>Odeslat poptávku <ArrowRight size={15}/></>}

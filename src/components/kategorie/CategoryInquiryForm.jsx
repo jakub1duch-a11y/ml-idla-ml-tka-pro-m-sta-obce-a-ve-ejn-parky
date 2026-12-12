@@ -27,8 +27,9 @@ export default function CategoryInquiryForm({ category, projectScope = 'urban', 
         message: `[${category}] ${form.message}` + attachmentMessage(uploaded),
         status: 'new'
       });
-      trackContactFormSubmit(`kategorie:${projectScope}`, category, created?.id || '');
-      trackFunnelStep(analyticsSegment, 'lead_submit', category);
+      if (!created?.id) throw new Error('inquiry_unconfirmed');
+      try { trackContactFormSubmit(`kategorie:${projectScope}`, category, created?.id || ''); } catch { /* Analytics must not block confirmation. */ }
+      try { trackFunnelStep(analyticsSegment, 'lead_submit', category); } catch { /* Analytics must not block confirmation. */ }
       setStatus('sent');
     } catch (_) {
       setStatus('error');
@@ -47,19 +48,19 @@ export default function CategoryInquiryForm({ category, projectScope = 'urban', 
 
   return (
     <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left" aria-label={`Poptávka — ${category}`}>
-      <input required autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
-      placeholder="Jméno a příjmení" className="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white" />
-      <input required type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
-      placeholder="Pracovní e-mail" className="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white" />
-      <input value={form.organization} onChange={(e) => setForm({ ...form, organization: e.target.value })}
+      <input required autoComplete="name" aria-label="Jméno a příjmení *" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
+      placeholder="Jméno a příjmení *" className="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white" />
+      <input required type="email" autoComplete="email" aria-label="E-mail *" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}
+      placeholder="E-mail *" className="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white" />
+      <input autoComplete="organization" aria-label="Organizace" value={form.organization} onChange={(e) => setForm({ ...form, organization: e.target.value })}
       placeholder="Město / obec / firma / ateliér" className="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white" />
-      <input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })}
+      <input aria-label="Lokalita projektu" value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })}
       placeholder="Lokalita projektu" className="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white" />
-      <input type="tel" autoComplete="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })}
+      <input type="tel" autoComplete="tel" aria-label="Telefon *" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })}
       required placeholder="Telefon *" className="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white sm:col-span-2" />
-      <textarea required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
-      placeholder="Co řešíte? Stačí typ prostoru, přibližná plocha a fáze projektu." rows={3} className="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white sm:col-span-2 resize-none" />
-      {status === 'error' ? <p className="sm:col-span-2 text-sm text-red-700">Poptávku se nepodařilo odeslat. Zkuste to prosím znovu nebo nás kontaktujte telefonicky.</p> : null}
+      <textarea required aria-label="Popis projektu *" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })}
+      placeholder="Co řešíte? * Stačí místo a krátký popis." rows={3} className="px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900 bg-white sm:col-span-2 resize-none" />
+      {status === 'error' ? <p role="alert" className="sm:col-span-2 text-sm text-red-700">Poptávku se nepodařilo odeslat. Zkuste to prosím znovu nebo nás kontaktujte telefonicky.</p> : null}
       <InquiryAttachments attachments={attachments} disabled={status === 'sending'}/>
           <button type="submit" disabled={status === 'sending'}
       className="btn-inquiry-pulse sm:col-span-2 justify-center rounded-full bg-primary px-8 py-4 text-sm font-bold text-primary-foreground disabled:opacity-60">

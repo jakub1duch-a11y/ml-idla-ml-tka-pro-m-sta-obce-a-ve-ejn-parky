@@ -1,3 +1,4 @@
+import {partnerIntake} from '@/components/forms/webIntake';
 import React, { useEffect, useRef, useState } from 'react';
 
 const inputBase = { jmeno: '', email: '', firma: '', installation_location: '', zprava: '' };
@@ -58,7 +59,7 @@ function printSummary(rows) {
  * Never report accepted based on a client preview or an opaque transport response.
  * No storage or network calls are made here except via the configured adapter.
  */
-export default function PartnerInquiryForm({role = '', submitInquiry = null}) {
+export default function PartnerInquiryForm({role = '', submitInquiry = partnerIntake}) {
   const [values,setValues] = useState(inputBase);
   const [file,setFile] = useState(null);
   const [fileError,setFileError] = useState('');

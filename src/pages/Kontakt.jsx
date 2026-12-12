@@ -1,8 +1,10 @@
+import ReviewForm from '@/components/forms/ReviewForm';
+import {intake} from '@/components/forms/webIntake';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import InquiryAttachments, { attachmentMessage, uploadInquiryAttachments, useInquiryAttachments } from '@/components/forms/InquiryAttachments';
-import { base44 } from '@/api/base44Client';
+
 import { trackInquirySubmitted } from '@/lib/ga4';
 import { GOOGLE_MAPS_URL, SEO_PAGES, setSEO } from '@/lib/seo';
 import '@/components/kontaktR01/kontakt.css';
@@ -62,7 +64,7 @@ export default function Kontakt() {
         form.phone ? `[Tel: ${form.phone}]` : '',
         form.message,
       ].filter(Boolean).join(' ');
-      const created = await base44.entities.ContactInquiry.create({
+      const created = await intake('contact', { ...uploaded,
         name:form.name, email:form.email, phone:form.phone.trim(),
         message:msg + attachmentMessage(uploaded),
         service_type:form.request_type || 'contact',status:'new',
@@ -92,7 +94,7 @@ export default function Kontakt() {
         <section className="mlz-contact-panel" aria-labelledby="mlz-contact-form-title">
           <h2 id="mlz-contact-form-title">Popište svůj projekt</h2>
           <p>Stačí kde, pro koho a co chcete osvěžit. Pokud už máte vybraný produkt, připište ho.</p>
-          <form onSubmit={handleSubmit} aria-labelledby="mlz-contact-form-title" aria-busy={sending}>
+          <ReviewForm onSubmit={handleSubmit} aria-labelledby="mlz-contact-form-title" aria-busy={sending}>
             <div className="mlz-contact-fields">
               <label>Jméno a příjmení <span aria-hidden="true">*</span><input name="name" autoComplete="name" value={form.name} onChange={set('name')} required disabled={sending}/></label>
               <label>E-mail <span aria-hidden="true">*</span><input name="email" type="email" autoComplete="email" value={form.email} onChange={set('email')} required disabled={sending}/></label>
@@ -119,7 +121,7 @@ export default function Kontakt() {
             {sendError && <p role="alert" className="mlz-contact-error">{sendError}</p>}
             <button type="submit" className="mlz-contact-submit" disabled={sending}>{sending ? 'Odesílám poptávku…' : 'Odeslat poptávku'}</button>
             <p className="mlz-contact-form-note">* Povinné údaje. <Link to="/gdpr">Jak nakládáme s osobními údaji</Link></p>
-          </form>
+          </ReviewForm>
         </section>
 
         <aside className="mlz-contact-location" aria-labelledby="mlz-contact-address-title">

@@ -1,6 +1,8 @@
 {
   "name": "Poptavka",
   "properties": {
+    "web_id": {"type":"string","description":"Opakované odeslání stejného formuláře"},
+    "web_source": {"type":"string"},
     "attachment_names": {
       "description": "N\u00e1zvy p\u0159\u00edloh dodan\u00fdch z\u00e1kazn\u00edkem",
       "items": {

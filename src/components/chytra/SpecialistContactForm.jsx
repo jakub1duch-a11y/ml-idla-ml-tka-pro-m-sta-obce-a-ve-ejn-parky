@@ -1,7 +1,9 @@
+import ReviewForm from '@/components/forms/ReviewForm';
+import {intake} from '@/components/forms/webIntake';
 import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { ArrowRight, Loader } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+
 import { trackContactFormSubmit, trackQuickInquiryClick } from '@/lib/ga4';
 
 export default function SpecialistContactForm() {
@@ -21,9 +23,9 @@ export default function SpecialistContactForm() {
     setSending(true);
     try {
       const uploaded = await uploadInquiryAttachments(attachments.files);
-      const created = await base44.entities.ContactInquiry.create({
+      const created = await intake('smart', { ...uploaded,
         name: form.name || 'Neuvedeno',
-        email: form.email || 'neuvedeno@mlzidla.cz', phone: form.phone.trim(),
+        email: form.email, phone: form.phone.trim(),
         message: `[Smart systém — poptávka kontaktu] Telefon: ${form.phone || 'neuvedeno'}` + attachmentMessage(uploaded)
       });
       trackQuickInquiryClick('Smart systém — specialista', 'smart_savings_form');
@@ -43,7 +45,7 @@ export default function SpecialistContactForm() {
 
 
   return (
-    <form onSubmit={submit} className="space-y-4">
+    <ReviewForm onSubmit={submit} className="space-y-4">
       <input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
         placeholder="Jméno nebo firma"
         className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 transition-colors" />
@@ -51,8 +53,8 @@ export default function SpecialistContactForm() {
         <input required type="tel" autoComplete="tel" value={form.phone} onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
           placeholder="Telefon *"
           className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 transition-colors" />
-        <input value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-          placeholder="Email"
+        <input required type="email" autoComplete="email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+          placeholder="E-mail *"
           className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-slate-900 transition-colors" />
       </div>
       <p className="text-xs text-slate-400">Telefonní kontakt je povinný.</p>
@@ -62,6 +64,6 @@ export default function SpecialistContactForm() {
         className="w-full py-4 bg-slate-900 text-white text-sm font-bold rounded-full hover:bg-slate-800 transition-all disabled:opacity-60 flex items-center justify-center gap-2">
         {sending ? <Loader size={16} className="animate-spin" /> : <>Zanechte nám kontakt <ArrowRight size={16} /></>}
       </button>
-    </form>);
+    </ReviewForm>);
 
 }

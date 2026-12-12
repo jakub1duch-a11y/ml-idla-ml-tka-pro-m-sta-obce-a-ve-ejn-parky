@@ -1,6 +1,7 @@
+import {intake} from '@/components/forms/webIntake';
 import { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
 import { useRef, useState } from 'react';
-import { base44 } from '@/api/base44Client';
+
 
 export default function useDocumentRequest(initialValues) {
   const attachments = useInquiryAttachments();
@@ -31,7 +32,7 @@ export default function useDocumentRequest(initialValues) {
     setError('');
     try {
       const uploaded = await uploadInquiryAttachments(attachments.files);
-      const record = await base44.entities.ContactInquiry.create({
+      const record = await intake('documents', { ...uploaded,
         name: values.name.trim(), email: values.email.trim().toLowerCase(), phone: phone,
         service_type: 'technical_documents', status: 'new',
         message: ['ŽÁDOST O TECHNICKÉ PODKLADY', `Podklady: ${values.document.trim()}`,

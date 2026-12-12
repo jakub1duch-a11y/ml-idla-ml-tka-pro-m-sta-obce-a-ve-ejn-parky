@@ -1,8 +1,10 @@
+import ReviewForm from '@/components/forms/ReviewForm';
+import {intake} from '@/components/forms/webIntake';
 import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Loader, Paperclip, Trash2, UploadCloud } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+
 import { trackContactFormSubmit } from '@/lib/ga4';
 import GoogleContactBox from '@/components/forms/GoogleContactBox';
 
@@ -29,7 +31,7 @@ export default function ProductContactForm({ productName, product }) {
     try {
       const uploaded = await uploadInquiryAttachments(attachments.files);
 
-      const response = await base44.functions.invoke('submitPoptavka', {
+      const created = await intake('product', {
         jmeno: form.name,
         email: form.email,
         telefon: form.phone,
@@ -46,7 +48,7 @@ export default function ProductContactForm({ productName, product }) {
         ...uploaded,
         requested_visualization: uploaded.photo_count > 0
       });
-      const created = response?.data?.inquiry || response?.inquiry;
+
 
       trackContactFormSubmit('produkt_zjednodusena', productName, created?.id || '');
       setSent(true);
@@ -68,7 +70,7 @@ export default function ProductContactForm({ productName, product }) {
   );
 
   return (
-    <form id="produkt-poptavka" onSubmit={submit} className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-[0_16px_45px_rgba(15,23,42,.06)] sm:p-6">
+    <ReviewForm id="produkt-poptavka" onSubmit={submit} className="rounded-[24px] border border-slate-200 bg-white p-5 shadow-[0_16px_45px_rgba(15,23,42,.06)] sm:p-6">
       <div className="mb-5">
         <p className="font-mono text-[9px] uppercase tracking-[.18em] text-cyan-700">Nezávazná poptávka</p>
         <h3 className="mt-2 font-heading text-2xl font-semibold tracking-tight text-slate-950">Chci návrh a cenovou nabídku</h3>
@@ -95,6 +97,6 @@ export default function ProductContactForm({ productName, product }) {
       <button type="submit" disabled={sending} className="mt-5 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#86d7f4] px-5 text-sm font-bold text-[#073747] transition hover:bg-[#6ccbed] disabled:opacity-60">
         {sending ? <><Loader size={16} className="animate-spin"/> Odesílám…</> : <>Odeslat poptávku <ArrowRight size={15}/></>}
       </button>
-    </form>
+    </ReviewForm>
   );
 }

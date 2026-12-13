@@ -50,7 +50,7 @@ export default function ProductContactForm({ productName, product }) {
       });
 
 
-      trackContactFormSubmit('produkt_zjednodusena', productName, created?.id || '');
+      try { trackContactFormSubmit('produkt_zjednodusena', productName, created?.id || ''); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
       setSent(true);
     } catch (submitError) {
       console.error('Product inquiry failed', submitError);

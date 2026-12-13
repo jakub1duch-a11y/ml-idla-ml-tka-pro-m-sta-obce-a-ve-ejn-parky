@@ -1,5 +1,5 @@
 import {intake} from '@/components/forms/webIntake';
-import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { CheckCircle2, Loader2, Send } from 'lucide-react';
 
@@ -37,7 +37,7 @@ export default function LocalizedInquiryForm({ locale, routeKey, sourcePath }) {
         zprava: `[${locale.toUpperCase()} international web]\nSource: ${sourcePath}\n\n${form.message.trim()}\n\nPrivacy acknowledgement: yes`,
         privacy_contact_consent:form.consent, status: 'nova',
       });
-      trackInquirySubmitted(`international:${locale}`, routeKey, created?.id || '');
+      try { trackInquirySubmitted(`international:${locale}`, routeKey, created?.id || ''); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
       setSent(true);
     } catch (_error) {
       setError(copy.error);

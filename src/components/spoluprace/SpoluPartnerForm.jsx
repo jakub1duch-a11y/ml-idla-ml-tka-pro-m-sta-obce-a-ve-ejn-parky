@@ -1,6 +1,6 @@
 import ReviewForm from '@/components/forms/ReviewForm';
 import {intake} from '@/components/forms/webIntake';
-import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { ArrowRight, Check, Loader, Mail, Phone } from 'lucide-react';
 
@@ -30,7 +30,7 @@ export default function SpoluPartnerForm() {
       name: form.name,
       email: form.email, phone: form.phone.trim(),
       service_type: `partnerstvi-${form.partner_type}`,
-      message: `Zájem o partnerskou spolupráci (${typeLabel}).\n\n${form.message}` + attachmentMessage(uploaded),
+      message: `Zájem o partnerskou spolupráci (${typeLabel}).\n\n${form.message}`,
     });
     setState('done');
     } catch { setState('error'); }

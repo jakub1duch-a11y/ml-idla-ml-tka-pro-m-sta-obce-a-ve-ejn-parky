@@ -1,6 +1,6 @@
 import ReviewForm from '@/components/forms/ReviewForm';
 import {intake} from '@/components/forms/webIntake';
-import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { ArrowRight, Loader } from 'lucide-react';
 
@@ -26,10 +26,10 @@ export default function SpecialistContactForm() {
       const created = await intake('smart', { ...uploaded,
         name: form.name || 'Neuvedeno',
         email: form.email, phone: form.phone.trim(),
-        message: `[Smart systém — poptávka kontaktu] Telefon: ${form.phone || 'neuvedeno'}` + attachmentMessage(uploaded)
+        message: `[Smart systém — poptávka kontaktu] Telefon: ${form.phone || 'neuvedeno'}`
       });
-      trackQuickInquiryClick('Smart systém — specialista', 'smart_savings_form');
-      trackContactFormSubmit('smart-specialista', 'Smart systém', created?.id || '');
+      try { trackQuickInquiryClick('Smart systém — specialista', 'smart_savings_form'); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
+      try { trackContactFormSubmit('smart-specialista', 'Smart systém', created?.id || ''); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
       setSent(true);
     } catch (_) {
       setError('Kontakt se nepodařilo odeslat. Zkuste to prosím znovu.');

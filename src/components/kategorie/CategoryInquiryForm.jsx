@@ -1,6 +1,6 @@
 import ReviewForm from '@/components/forms/ReviewForm';
 import {intake} from '@/components/forms/webIntake';
-import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
+import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 
 import { Loader, CheckCircle, ArrowRight } from 'lucide-react';
@@ -19,18 +19,18 @@ export default function CategoryInquiryForm({ category, projectScope = 'urban', 
       const created = await intake('category', { ...uploaded,
         name: form.name,
         email: form.email, phone: form.phone.trim(),
-        project_scope: projectScope,
+        firma:form.organization, installation_location:form.location, project_scope: projectScope,
         service_type: `segment:${category}`,
         description: [
         form.organization ? `Organizace: ${form.organization}` : '',
         form.location ? `Lokalita: ${form.location}` : '',
         form.phone ? `Telefon: ${form.phone}` : ''].
         filter(Boolean).join(' | '),
-        message: `[${category}] ${form.message}` + attachmentMessage(uploaded),
+        message: `[${category}] ${form.message}`,
         status: 'new'
       });
-      trackContactFormSubmit(`kategorie:${projectScope}`, category, created?.id || '');
-      trackFunnelStep(analyticsSegment, 'lead_submit', category);
+      try { trackContactFormSubmit(`kategorie:${projectScope}`, category, created?.id || ''); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
+      try { trackFunnelStep(analyticsSegment, 'lead_submit', category); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
       setStatus('sent');
     } catch (_) {
       setStatus('error');

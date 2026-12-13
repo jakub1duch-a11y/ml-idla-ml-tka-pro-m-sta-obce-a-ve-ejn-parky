@@ -3,7 +3,7 @@ import {intake} from '@/components/forms/webIntake';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
-import InquiryAttachments, { attachmentMessage, uploadInquiryAttachments, useInquiryAttachments } from '@/components/forms/InquiryAttachments';
+import InquiryAttachments, { uploadInquiryAttachments, useInquiryAttachments } from '@/components/forms/InquiryAttachments';
 
 import { trackInquirySubmitted } from '@/lib/ga4';
 import { GOOGLE_MAPS_URL, SEO_PAGES, setSEO } from '@/lib/seo';
@@ -66,7 +66,7 @@ export default function Kontakt() {
       ].filter(Boolean).join(' ');
       const created = await intake('contact', { ...uploaded,
         name:form.name, email:form.email, phone:form.phone.trim(),
-        message:msg + attachmentMessage(uploaded),
+        firma:form.company, produkt:form.product_interest, message:msg,
         service_type:form.request_type || 'contact',status:'new',
       });
       // Tracking must never turn an already-created inquiry into a form error.

@@ -10,7 +10,9 @@ const allowedFields = [
   'quantity', 'attachment_urls', 'attachment_names', 'photo_count', 'requested_visualization',
 ];
 
+const inFlight = new Set<string>();
 Deno.serve(async (req) => {
+  let held = '';
   try {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
@@ -22,6 +24,11 @@ Deno.serve(async (req) => {
     const web_id = clean(body.web_id, 64);
     if (source && !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(web_id)) {
       return Response.json({error:'invalid_key'},{status:400});
+    }
+    if (source) {
+      if (inFlight.has(web_id)) return Response.json({error:'already_processing'},{status:409});
+      inFlight.add(web_id);
+      held = web_id;
     }
     const jmeno = clean(contact ? body.name : body.jmeno, 160);
     const email = emailValue(body.email);
@@ -49,7 +56,7 @@ Deno.serve(async (req) => {
     if (source) {
       const existing = await records.filter({web_id},'-created_date',1);
       if (existing.length) {
-        if(existing[0].email!==email) return Response.json({error:'key_conflict'},{status:409});
+        if(existing[0].email!==email || existing[0].web_source!==source) return Response.json({error:'key_conflict'},{status:409});
         return accepted(existing[0].id);
       }
     }
@@ -62,18 +69,24 @@ Deno.serve(async (req) => {
     const activity=await records.filter({email},'-created_date',4);
     const recent=activity.filter((r:{created_date:string})=>Date.now()-Date.parse(r.created_date)<3600000);
     if(recent.length>=4)return Response.json({error:'too_many_requests'},{status:429});
+    let reservation;
     if(source){
-      const available=await reserveWeb(base44,web_id).catch(()=>true);
-      if(!available)return Response.json({error:'already_processing'},{status:409});
+      const available=await reserveWeb(base44,web_id).catch(()=>undefined);
+      reservation=available;
+      if(available===null)return Response.json({error:'already_processing'},{status:409});
     }
-    const meta = source ? {web_id,web_source:source} : {};
+    const meta = {web_sync_state:'pending',web_source:source||'project',...(source?{web_id}:{})};
     const safeExtra: Record<string, unknown> = {};
     for (const field of allowedFields) {
       if (body[field] !== undefined) safeExtra[field] = body[field];
     }
 
-    const created = await records.create(contact ? {
-      ...meta, name:jmeno, email, phone:clean(body.phone,50), message:zprava, status:'new',
+    let created;
+    try {
+      created = await records.create(contact ? {
+      ...meta, attachment_names:names, attachment_urls:urls,
+      firma:clean(body.firma,200), produkt:clean(body.produkt,200), installation_location:clean(body.installation_location,200),
+      name:jmeno, email, phone:clean(body.phone,50), message:zprava, status:'new',
       description:clean(body.description,1000), service_type:clean(body.service_type || source,160),
       ...(body.project_scope ? {project_scope:body.project_scope} : {})
     } : {
@@ -92,7 +105,16 @@ Deno.serve(async (req) => {
       ...(contactConfirmed ? {contact_confirmed_by_user:true,contact_confirmed_at:confirmedAt}:{}),
       ...(privacyConsent ? {privacy_contact_consent:true,privacy_contact_consent_at:confirmedAt}:{}),
     });
-    if(!created?.id) throw Error('missing_id');
+      if(!created?.id) throw Error('missing_id');
+    } catch (error) {
+      // The write may have succeeded even if its acknowledgement was lost.
+      if(source){
+        const [stored]=await records.filter({web_id},'-created_date',1);
+        if(stored?.email===email && stored.web_source===source) return accepted(stored.id);
+        if(!stored) await reservation?.release().catch(()=>console.warn('web-reservation-review'));
+      }
+      throw error;
+    }
     try {
       await syncWeb(base44,{...created,attachment_names:names},entity,source||'project',true);
     } catch {
@@ -101,5 +123,7 @@ Deno.serve(async (req) => {
     return accepted(created.id);
   } catch {
     return Response.json({error:'inquiry_failed'},{status:500});
+  } finally {
+    if(held) inFlight.delete(held);
   }
 });

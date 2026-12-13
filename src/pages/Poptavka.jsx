@@ -129,7 +129,7 @@ export default function Poptavka() {
           console.warn('AR session status update skipped', sessionError);
         }
       }
-      trackInquirySubmitted('poptavka', form.produkt, created?.id || '');
+      try { trackInquirySubmitted('poptavka', form.produkt, created?.id || ''); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
       navigate('/dekujeme?zdroj=poptavka');
     } catch (submitError) {
       console.error('Inquiry submit failed', submitError);

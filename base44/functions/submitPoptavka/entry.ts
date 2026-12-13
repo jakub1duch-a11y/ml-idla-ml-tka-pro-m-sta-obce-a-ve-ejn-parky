@@ -16,6 +16,9 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
+    if (body?.operation==='intake_version') {
+      return Response.json({intake_version:2},{headers:{'Cache-Control':'no-store'}});
+    }
     const source = clean(body.source, 32);
     const contact = ['contact','category','cooperation','documents','rental','smart'].includes(source);
     if (source && !contact && !['project','product','home','partner','international'].includes(source)) {

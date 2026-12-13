@@ -3,6 +3,38 @@ import {uploadInquiryAttachments} from './InquiryAttachments';
 
 const pending=new Map();
 const recent=new Map();
+// Render and Base44 release separately. A version probe contains no customer data.
+// Only the specific v1 validation response permits the original form's storage
+// route. A timeout or any ambiguous POST result must never cause a second write.
+async function usePreviousRoute(source){
+  if (['project','product','partner'].includes(source)) return false;
+  try {
+    const probe=await base44.functions.invoke('submitPoptavka',{operation:'intake_version'});
+    if ((probe?.data??probe)?.intake_version===2) return false;
+    throw Error('Verzi formuláře nelze ověřit.');
+  } catch (e) {
+    const status=e?.response?.status??e?.status;
+    const code=e?.response?.data?.error??e?.data?.error;
+    if (status===400 && code==='invalid_inquiry') return true;
+    throw e;
+  }
+}
+async function previousRoute(source,x,key){
+  const tag='[Web '+source+' / '+key+']';
+  if (['home','international'].includes(source)){
+    return base44.entities.Poptavka.create({
+      jmeno:x.jmeno,email:x.email,telefon:x.telefon,firma:x.firma,produkt:x.produkt,
+      service_type:x.service_type,installation_location:x.installation_location,
+      privacy_contact_consent:x.privacy_contact_consent,attachment_names:x.attachment_names,
+      attachment_urls:x.attachment_urls,photo_count:x.photo_count,zprava:x.zprava+'\n'+tag
+    });
+  }
+  const files=(x.attachment_names||[]).map((name,i)=>name+' · '+x.attachment_urls[i]);
+  return base44.entities.ContactInquiry.create({
+    name:x.name,email:x.email,phone:x.phone,project_scope:x.project_scope,service_type:x.service_type||source,
+    description:x.description,message:[x.message,...files,tag].join('\n'),status:'new'
+  });
+}
 export async function intake(source,data){
   const {attachment_hashes, ...fields}=data;
   const payload={...fields,source};
@@ -21,11 +53,21 @@ export async function intake(source,data){
       if(cached?.id && now-cached.at<1800000)id=cached.id;
       else sessionStorage.setItem(storageKey,JSON.stringify({id,at:Date.now()}));
     }catch{ /* Private browsing can block storage. */ }
-    recent.set(signature,{id,at:now});
+    const prior=recent.get(signature);
+    if(prior?.accepted) return prior.accepted;
+    const entry={id,at:prior?.at??now};
+    recent.set(signature,entry);
+    if(await usePreviousRoute(source)){
+      const saved=await previousRoute(source,payload,id);
+      if(!saved?.id)throw Error('Uložení nebylo potvrzeno.');
+      entry.accepted={id:saved.id};
+      return entry.accepted;
+    }
     const response=await base44.functions.invoke('submitPoptavka',{...payload,web_id:id});
     const result=response?.data??response;
     if(!result?.ok||!result.inquiry?.id)throw Error('Uložení nebylo potvrzeno.');
-    return result.inquiry;
+    entry.accepted={id:result.inquiry.id};
+    return entry.accepted;
   })();
   pending.set(signature,op);
   try{return await op}finally{pending.delete(signature)}

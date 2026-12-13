@@ -38,6 +38,7 @@ import Reference from '@/pages/Reference';
 import ReferenceDetail from '@/pages/ReferenceDetail';
 import Blog from '@/pages/Blog';
 import BlogDetail from '@/pages/BlogDetail';
+import MlhaVeVetru from '@/pages/MlhaVeVetru';
 import ZazimovaniMlzitekClanek from '@/pages/ZazimovaniMlzitekClanek';
 import Poptavka from '@/pages/Poptavka';
 import ZadostOPodklady from '@/pages/ZadostOPodklady';
@@ -181,6 +182,7 @@ const AuthenticatedApp = () => {
         <Route path="/reference/:id" element={<ReferenceDetail />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/zazimovani-mlzitek" element={<ZazimovaniMlzitekClanek />} />
+        <Route path="/blog/mlha-ve-vetru" element={<MlhaVeVetru />} />
         <Route path="/blog/:slug" element={<BlogDetail />} />
         <Route path="/poptavka" element={<Poptavka />} />
         <Route path="/zadost-o-podklady" element={<ZadostOPodklady />} />

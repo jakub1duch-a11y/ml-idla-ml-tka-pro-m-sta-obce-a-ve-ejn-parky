@@ -2,6 +2,17 @@
   "name": "ContactInquiry",
   "type": "object",
   "properties": {
+    "web_id": {"type":"string","description":"Opakované odeslání stejného formuláře"},
+    "web_sync_state": {"type":"string","enum":["pending","synced","review"]},
+    "web_internal_draft": {"type":"string"},
+    "web_customer_draft": {"type":"string"},
+    "web_synced_at": {"type":"string","format":"date-time"},
+    "attachment_names": {"type":"array","items":{"type":"string"}},
+    "attachment_urls": {"type":"array","items":{"type":"string"}},
+    "firma": {"type":"string"},
+    "produkt": {"type":"string"},
+    "installation_location": {"type":"string"},
+    "web_source": {"type":"string"},
     "name": {
       "type": "string",
       "description": "Contact name"

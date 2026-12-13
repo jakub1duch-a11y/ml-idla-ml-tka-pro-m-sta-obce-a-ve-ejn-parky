@@ -1,6 +1,7 @@
-import { useInquiryAttachments, uploadInquiryAttachments, attachmentMessage } from '@/components/forms/InquiryAttachments';
+import {intake} from '@/components/forms/webIntake';
+import { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import { useRef, useState } from 'react';
-import { base44 } from '@/api/base44Client';
+
 
 export default function useDocumentRequest(initialValues) {
   const attachments = useInquiryAttachments();
@@ -31,15 +32,15 @@ export default function useDocumentRequest(initialValues) {
     setError('');
     try {
       const uploaded = await uploadInquiryAttachments(attachments.files);
-      const record = await base44.entities.ContactInquiry.create({
+      const record = await intake('documents', { ...uploaded,
         name: values.name.trim(), email: values.email.trim().toLowerCase(), phone: phone,
-        service_type: 'technical_documents', status: 'new',
+        firma:values.company.trim(), produkt:values.product.trim(), service_type: 'technical_documents', status: 'new',
         message: ['ŽÁDOST O TECHNICKÉ PODKLADY', `Podklady: ${values.document.trim()}`,
           values.product.trim() && `Produkt: ${values.product.trim()}`,
           values.company.trim() && `Firma / organizace: ${values.company.trim()}`,
           values.details.trim() && `Účel / projekt: ${values.details.trim()}`,
-          `Souhlas se zpracováním kontaktních údajů pro vyřízení žádosti: ${new Date().toISOString()}`,
-        ].filter(Boolean).join('\n\n') + attachmentMessage(uploaded),
+          `Souhlas se zpracováním kontaktních údajů pro vyřízení žádosti: ano`,
+        ].filter(Boolean).join('\n\n'),
       });
       if (!record?.id) throw new Error('Žádost nebyla potvrzena.');
       setSent(true);

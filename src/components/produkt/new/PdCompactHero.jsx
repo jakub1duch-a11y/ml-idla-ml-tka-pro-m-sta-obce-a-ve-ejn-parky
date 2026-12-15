@@ -53,7 +53,7 @@ export default function PdCompactHero({ product }) {
   const intro = cleanText(product.short_description || product.description || '');
 
   return (
-    <section id="prehled" className="scroll-mt-28 bg-[#F7FBFD] !px-0">
+    <section id="prehled" className="darwin-product-overview scroll-mt-28 bg-[#F7FBFD] !px-0">
       <div className="mx-auto grid max-w-[1500px] gap-5 px-4 pb-8 pt-4 sm:gap-7 sm:px-8 sm:pt-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-stretch lg:px-12 lg:pb-14 lg:pt-12 xl:px-20">
         <div className="order-2 min-w-0 flex flex-col justify-center lg:order-1">
           <div className="flex flex-wrap items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[.17em] text-[#0B8EC5]">
@@ -72,7 +72,7 @@ export default function PdCompactHero({ product }) {
 
 
           
-          <div className="mt-6 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:flex-wrap [&>a]:px-3 sm:[&>a]:px-5">
+          <div className="darwin-product-actions mt-6 grid grid-cols-2 gap-2 sm:mt-7 sm:flex sm:flex-wrap [&>a]:px-3 sm:[&>a]:px-5">
             <Link
               to={`/poptavka?produkt=${encodeURIComponent(product.slug)}${quoteVariant}`}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#07131D] px-5 py-3 text-sm font-bold text-white transition-transform duration-200 motion-safe:hover:-translate-y-0.5 hover:bg-[#153863] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B8EC5]">
@@ -88,7 +88,7 @@ export default function PdCompactHero({ product }) {
           </div>
         </div>
 
-        <div className="relative order-1 min-w-0 aspect-[4/3] lg:order-2 lg:aspect-auto lg:min-h-[520px] overflow-hidden rounded-[2rem] border border-[#D8E8ED] bg-[radial-gradient(circle_at_70%_18%,#FFFFFF_0%,#EDF8FA_44%,#DCEFF3_100%)]">
+        <div className="darwin-product-media relative order-1 min-w-0 aspect-[4/3] lg:order-2 lg:aspect-auto lg:min-h-[520px] overflow-hidden rounded-[2rem] border border-[#D8E8ED] bg-[radial-gradient(circle_at_70%_18%,#FFFFFF_0%,#EDF8FA_44%,#DCEFF3_100%)]">
           {image ?
           <img
             src={image}

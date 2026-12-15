@@ -84,6 +84,17 @@ export default function ProduktDetail() {
       <PdDescription product={bendyFullscreen ? { ...product, image_url: BENDY60_MASTER, image_alt: 'Ověřený studiový náhled mlžítka BENDY' } : product} />
       <div id="parametry" className="scroll-mt-36"><PdSpecs product={product} /></div>
       {product.slug === 'ostrev-city' && <PdNozzleAnatomy />}
+      {product.slug === 'mlzitko-steblo' && (
+        <section className="mx-auto max-w-7xl px-5 py-8 lg:px-10">
+          <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[#e7f6f7] p-6 md:p-9">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight text-[#0b293b]">Kam vítr odnese mlhu ze STÉBLA?</h2>
+              <p className="mt-2 text-slate-700">Otočte vítr, porovnejte jedno až tři mlžítka a přehrajte si cyklus mlžení.</p>
+            </div>
+            <a className="rounded-full bg-[#006878] px-6 py-3 font-semibold text-white" href="/aplikace/mlha-ve-vetru.html">Spustit simulátor</a>
+          </div>
+        </section>
+      )}
       <AvenueConfigurator product={product} />
       <div id={bendyFullscreen ? undefined : 'galerie'} className="scroll-mt-36"><PdVisualGalleryCompact product={product} /></div>
       {product.slug === 'ostrev-city' && <PdOstrevSiteComparison key={product.slug} />}

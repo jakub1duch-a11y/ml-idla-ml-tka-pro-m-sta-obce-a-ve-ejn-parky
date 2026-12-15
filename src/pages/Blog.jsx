@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Clock3, Eye, Loader, PlayCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Eye, Loader, PlayCircle, Sparkles } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { mistGuides, guideImage } from '@/lib/mistGuides';
 import { setSEO } from '@/lib/seo';
 import LeadMagnetPopup from '@/components/blog/LeadMagnetPopup';
 import BlogVideoShowcase from '@/components/blog/BlogVideoShowcase';
@@ -10,6 +11,8 @@ import YouTubeChannelVideos from '@/components/blog/YouTubeChannelVideos';
 import BlogMagazinePortals from '@/components/blog/BlogMagazinePortals';
 import BlogVisualInspiration from '@/components/blog/BlogVisualInspiration';
 import BlogSocialSection from '@/components/blog/BlogSocialSection';
+
+const normalize = text => String(text || '').toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 const CATEGORY_LABELS = {
   inspirace: 'Inspirace',
@@ -88,6 +91,13 @@ export default function Blog() {
   const [searchParams, setSearchParams] = useSearchParams();
   const category = searchParams.get('sekce') || 'all';
   const topic = searchParams.get('tema') || 'all';
+  const [search, setSearch] = useState('');
+  const [guideCategory, setGuideCategory] = useState('Vše');
+  const term = normalize(search.trim());
+  const guides = mistGuides.filter(guide =>
+    (guideCategory === 'Vše' || guide.cat === guideCategory) &&
+    normalize([guide.title,guide.lead,guide.cat,...guide.parts.flat()].join(' ')).includes(term)
+  );
   const [posts, setPosts] = useState([]);
   const [viewCounts, setViewCounts] = useState({});
   const [visuals, setVisuals] = useState([]);
@@ -120,15 +130,15 @@ export default function Blog() {
         configuration: 'návrhová inspirace',
         environment: 'MLŽIDLA®',
       })));
-    }).finally(() => setLoading(false));
+    }).catch(() => setPosts([])).finally(() => setLoading(false));
   }, []);
 
   const visible = useMemo(() => posts.filter((post) => {
     const categoryOk = category === 'all' || post.category === category || (category === 'videa' && (post.related_links || []).some((item) => /^Video realizace/i.test(item?.label || '')));
-    return categoryOk && matchesTopic(post, topic);
-  }), [posts, category, topic]);
+    return categoryOk && matchesTopic(post, topic) && normalize([post.title,post.perex,post.content,post.tags].join(' ')).includes(term);
+  }), [posts, category, topic, term]);
 
-  const latest = posts[0];
+
   const featured = visible[0];
   const rest = visible.slice(1);
 
@@ -141,57 +151,41 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-[#FCFDFD] pt-[68px]">
-      <section className="border-b border-slate-200 bg-[#F4F7F8]">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-7 lg:grid-cols-[.72fr_1.28fr] lg:px-10 lg:py-14">
-          <div className="flex flex-col justify-between">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[.22em] text-[#0B6B7A]">MLŽIDLA® BLOG A NOVINKY</p>
-              <h1 className="mt-4 max-w-2xl font-heading text-5xl leading-[.95] tracking-[-.05em] text-[#081827] sm:text-6xl lg:text-7xl">Mlžítka, vodní mlha a ochlazování měst</h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-slate-500">Novinky ze světa mlžítek, skutečné realizace, návrhová inspirace a praktické články pro města, architekty, sportoviště, školy i veřejný prostor.</p>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-2">
-              <Link to="/blog?sekce=realizace" className="rounded-full bg-[#071A2F] px-5 py-3 text-xs font-semibold text-white">Realizované projekty</Link>
-              <Link to="/blog?sekce=videa" className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3 text-xs font-semibold text-slate-700"><PlayCircle size={14}/> Video a inspirace</Link>
-            </div>
+      <section className="mx-auto max-w-7xl px-5 pb-8 pt-10 sm:px-7 lg:px-10 lg:pt-14">
+        <h1 className="font-heading text-4xl font-bold tracking-[-.045em] text-[#112f3b] sm:text-6xl">Blog o mlžení</h1>
+        <p className="mt-3 text-base leading-7 text-slate-600">Vyzkoušejte si postupy z článků přímo v simulátoru nebo prozkoumejte realizace a novinky.</p>
+        <div className="my-6 flex flex-wrap items-center justify-between gap-4">
+          <input type="search" aria-label="Hledat v článcích" value={search} onChange={event => setSearch(event.target.value)} placeholder="Hledat v článcích" className="min-h-12 w-full max-w-sm rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 focus:ring-2 focus:ring-cyan-600" />
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Témata interaktivních článků">
+            {['Vše','Umístění','Řízení','Provoz'].map(label => (
+              <button type="button" key={label} aria-pressed={guideCategory === label} onClick={() => setGuideCategory(label)} className={`min-h-11 rounded-full border px-4 text-sm font-semibold ${guideCategory === label ? 'border-[#112f3b] bg-[#112f3b] text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-cyan-600'}`}>{label}</button>
+            ))}
           </div>
-
-          {latest && (
-            <Link to={`/blog/${latest.slug || latest.id}`} className="group relative min-h-[410px] overflow-hidden rounded-[30px] bg-[#071A2F] text-white lg:min-h-[520px]">
-              {latest.image_url && <img src={latest.image_url} alt={latest.image_alt || latest.title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]"/>}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#04131f]/95 via-[#071A2F]/24 to-black/5"/>
-              <div className="relative flex min-h-[410px] flex-col justify-between p-6 sm:p-8 lg:min-h-[520px]">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full border border-white/20 bg-black/15 px-3 py-1.5 font-mono text-[9px] uppercase tracking-[.16em] backdrop-blur">Nové na blogu</span>
-                  {latest.published_date && <span className="inline-flex items-center gap-1.5 text-xs text-white/65"><Clock3 size={12}/>{formatDate(latest.published_date)}</span>}
-                </div>
-                <div className="max-w-3xl">
-                  <p className="font-mono text-[10px] uppercase tracking-[.16em] text-cyan-200">{CATEGORY_LABELS[latest.category] || latest.category}</p>
-                  <h2 className="mt-3 font-heading text-3xl leading-[1.03] tracking-[-.035em] sm:text-4xl lg:text-5xl">{latest.title}</h2>
-                  <p className="mt-4 max-w-2xl text-sm leading-6 text-white/68 sm:text-base">{latest.perex}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold">Číst příběh <ArrowRight size={15}/></span>
-                </div>
-              </div>
-            </Link>
-          )}
         </div>
+        <div className="mb-7 flex flex-wrap gap-3">
+          <a className="rounded-full bg-[#00798b] px-5 py-3 text-sm font-bold text-white" href="/aplikace/mlha-ve-vetru.html">Mlha ve větru</a>
+          <a className="rounded-full border border-[#00798b] px-5 py-3 text-sm font-bold text-[#006878]" href="/aplikace/mlha-ve-vetru.html#cyklus">Chytré mlžení</a>
+          <a className="px-3 py-3 text-sm font-semibold text-slate-700 underline underline-offset-4" href="#novinky">Realizace a novinky</a>
+        </div>
+        <h2 className="sr-only">Interaktivní články o mlžení</h2>
+        <div className="grid gap-x-6 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
+          {guides.map(guide => (
+            <Link to={'/blog/'+guide.slug} key={guide.slug} className="group block">
+              <div className="aspect-[8/5] overflow-hidden rounded-[18px]"><img src={guideImage(guide)} alt={guide.alt} loading="lazy" className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"/></div>
+              <p className="mb-2 mt-4 text-sm font-semibold text-[#006878]">{guide.cat} · {guide.image === 'jicin' ? 'Jičín' : guide.real ? 'Fotografie' : 'Vizualizace'}</p>
+              <h3 className="text-xl font-bold leading-tight tracking-tight text-[#112f3b] group-hover:text-[#00798b]">{guide.title}</h3>
+              <p className="mt-2 leading-6 text-slate-600">{guide.lead}</p>
+            </Link>
+          ))}
+        </div>
+        {!guides.length && <p role="status" className="text-slate-700">Žádný interaktivní článek neodpovídá výběru. <button className="underline" onClick={() => {setSearch(''); setGuideCategory('Vše');}}>Zrušit filtry</button></p>}
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 pt-10 sm:px-7 lg:px-10">
-        <Link to="/blog/mlha-ve-vetru" className="group grid overflow-hidden rounded-[28px] bg-[#0A2B3D] text-white sm:grid-cols-[1fr_.8fr]">
-          <div className="self-center p-7 md:p-12">
-            <p className="text-xs uppercase tracking-widest text-cyan-200">Interaktivní ukázka · STÉBLO</p>
-            <h2 className="my-4 text-3xl font-semibold leading-tight md:text-4xl">Kam vítr odnese vodní mlhu?</h2>
-            <p className="mb-5 text-slate-200">Změňte počasí a porovnejte pohled shora s pohledem ve 3D.</p>
-            <span className="font-semibold group-hover:underline">Přečíst článek a vyzkoušet animaci →</span>
-          </div>
-          <img className="h-full max-h-80 w-full object-cover" src="/aplikace/mlha-jicin.webp" alt="Vodní mlha na náměstí v Jičíně" loading="lazy" />
-        </Link>
-      </section>
-      <section className="mx-auto max-w-7xl px-5 py-10 sm:px-7 lg:px-10"><Link to="/blog/zazimovani-mlzitek" className="group grid overflow-hidden rounded-[28px] border border-cyan-100 bg-[#EAF5F7] md:grid-cols-[.9fr_1.1fr]"><div className="flex flex-col justify-center p-7 sm:p-10"><span className="text-xs font-bold uppercase tracking-[.18em] text-cyan-800">Aktuálně · servis a údržba</span><h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-[#0A1628] sm:text-4xl">Zazimování mlžítek: připravte své mlžítko na zimu</h2><p className="mt-4 leading-7 text-slate-600">Jak bezpečně vypustit vodu, profouknout rozvody a ochránit technologii před mrazem. Odborný servis nebo vlastní údržba podle manuálu.</p><span className="mt-6 inline-flex items-center gap-2 font-semibold text-cyan-800">Přečíst článek <ArrowRight size={17}/></span></div><img className="h-full max-h-[450px] w-full object-cover object-top" src="/assets/images/zazimovani-nahled.webp" alt="Obloukové nerezové mlžítko v podzimní zahradě"/></Link></section>
+      {!term && <section className="mx-auto max-w-7xl px-5 py-10 sm:px-7 lg:px-10"><Link to="/blog/zazimovani-mlzitek" className="group grid overflow-hidden rounded-[28px] border border-cyan-100 bg-[#EAF5F7] md:grid-cols-[.9fr_1.1fr]"><div className="flex flex-col justify-center p-7 sm:p-10"><span className="text-xs font-bold uppercase tracking-[.18em] text-cyan-800">Aktuálně · servis a údržba</span><h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-[#0A1628] sm:text-4xl">Zazimování mlžítek: připravte své mlžítko na zimu</h2><p className="mt-4 leading-7 text-slate-600">Jak bezpečně vypustit vodu, profouknout rozvody a ochránit technologii před mrazem. Odborný servis nebo vlastní údržba podle manuálu.</p><span className="mt-6 inline-flex items-center gap-2 font-semibold text-cyan-800">Přečíst článek <ArrowRight size={17}/></span></div><img className="h-full max-h-[450px] w-full object-cover object-top" src="/assets/images/zazimovani-nahled.webp" alt="Obloukové nerezové mlžítko v podzimní zahradě"/></Link></section>}
 
-      <BlogMagazinePortals />
+      {!term && <BlogMagazinePortals />}
 
-      <section className="sticky top-[68px] z-30 border-y border-slate-200 bg-white/92 backdrop-blur-xl">
+      <section id="novinky" className="sticky top-[68px] scroll-mt-24 z-30 border-y border-slate-200 bg-white/92 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-3 sm:px-7 lg:flex-row lg:items-center lg:justify-between lg:px-10">
           <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {CATEGORY_FILTERS.map(([value, label]) => (
@@ -206,7 +200,7 @@ export default function Blog() {
         </div>
       </section>
 
-      {category === 'videa' ? (
+      {category === 'videa' && !term ? (
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-7 lg:px-10"><YouTubeChannelVideos /><BlogVideoShowcase /></div>
       ) : loading ? (
         <div className="flex justify-center py-24"><Loader size={26} className="animate-spin text-slate-300"/></div>
@@ -234,9 +228,9 @@ export default function Blog() {
         </section>
       )}
 
-      <BlogVisualInspiration items={visuals} />
+      {!term && <BlogVisualInspiration items={visuals} />}
 
-      {category !== 'videa' && (
+      {!term && category !== 'videa' && (
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-7 lg:px-10">
           <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-[#0B6B7A]">Video a inspirace</p><h2 className="mt-2 font-heading text-3xl tracking-[-.035em] text-[#0A1628] sm:text-4xl">Mlžítka v pohybu.</h2></div>

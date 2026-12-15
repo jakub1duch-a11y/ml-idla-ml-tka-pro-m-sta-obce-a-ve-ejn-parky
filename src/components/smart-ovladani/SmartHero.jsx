@@ -1,5 +1,4 @@
 import React, { useRef } from 'react';
-import { Link } from 'react-router-dom';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowRight,
@@ -74,12 +73,12 @@ export default function SmartHero() {
               </p>
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link
-                  to="/poptavka?produkt=Automatizace%20SUPLA%20ml%C5%BE%C3%ADtek"
+                <a
+                  href="/aplikace/mlha-ve-vetru.html#cyklus"
                   className="product-sweep inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-[#7AE1EF] px-6 py-4 text-sm font-extrabold uppercase tracking-[.04em] text-[#07131D] shadow-[0_22px_60px_rgba(122,225,239,.22)] transition hover:-translate-y-0.5 hover:bg-white"
                 >
-                  Navrhnout automatizaci <ArrowRight size={17} />
-                </Link>
+                  Nastavit chytré mlžení <ArrowRight size={17} />
+                </a>
                 <a
                   href="#smart-automatizace"
                   className="product-sweep inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl border border-white/14 bg-white/[.055] px-6 py-4 text-sm font-bold text-white backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#7AE1EF]/50"

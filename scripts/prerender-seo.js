@@ -21,6 +21,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mistGuides, guideSEO } from '../src/lib/mistGuides.js';
 import { SEO_PAGES } from '../src/lib/seo.js';
 import { REFERENCE_ROUTE_PAGES } from '../src/lib/reference-route-meta.js';
 import { LOCALIZED_SEO_PAGES } from '../src/lib/localized-content.js';
@@ -118,13 +119,19 @@ function renderPage(page) {
     '/zakazkova-mlzitka': '<main aria-label="Zakázková mlžítka"><h1>Zakázková mlžítka a mlžné sochy na míru</h1><p>Zakázková mlžítka MLŽIDLA vznikají podle požadavků konkrétního místa. Navrhujeme nerezové mlžítko, mlžnou sochu nebo sestavu mlžítek pro města, parky, školy, zahrady a architektonické instalace.</p><h2>Návrh mlžítka na míru</h2><p>Z fotografie, skici nebo půdorysu připravíme návrh tvaru a umístění. Před výrobou ověřujeme geometrii, materiál, kotvení, vodní připojení a možnosti údržby.</p><p><a href="/poptavka">Poptat zakázkové mlžítko</a></p></main>',
     '/pronajem': '<main aria-label="Pronájem mlžítek GO"><h1>Pronájem mobilních mlžítek MLŽIDLA GO</h1><p>Mobilní mlžítka a mlžné brány GO lze poptat pro festivaly, firemní akce, sportovní události a letní programy. Pronájem mlžítka zahrnuje návrh vhodného počtu a rozmístění podle místa, termínu a provozních podmínek.</p><h2>Mlžítko na akci: co připravit</h2><p>Pro pronájem mlžítek potřebujeme znát datum akce, místo instalace, předpokládaný počet návštěvníků a dostupnost vody. Podle konkrétního prostoru posoudíme stabilitu mobilní sestavy, vedení hadic a technické zajištění.</p><p><a href="/poptavka">Poptat pronájem mlžítek</a></p></main>',
   }[page.canonicalPath];
+  const guide = mistGuides.find(item => '/blog/' + item.slug === page.canonicalPath);
+  if (guide) {
+    const sections = guide.parts.map(([title, body]) => `<h2>${escapeAttr(title)}</h2><p>${escapeAttr(body)}</p>`).join('');
+    const content = `<article><h1>${escapeAttr(guide.title)}</h1><p>${escapeAttr(guide.lead)}</p>${sections}<a href="/aplikace/mlha-ve-vetru.html?ukazka=${guide.slug}#${guide.link}">${escapeAttr(guide.button)}</a></article>`;
+    html = html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+  }
   if (staticContent) html = html.replace('<div id="root"></div>', `<div id="root">${staticContent}</div>`);
 
   return html;
 }
 
 let count = 0;
-const pagesToRender = [...Object.values(SEO_PAGES), ...LOCALIZED_SEO_PAGES, ...REFERENCE_ROUTE_PAGES, ...productPages.filter(page => /^\/produkt\/[\p{L}\p{N}-]+$/u.test(page.canonicalPath))];
+const pagesToRender = [...Object.values(SEO_PAGES), ...mistGuides.map(guideSEO), ...LOCALIZED_SEO_PAGES, ...REFERENCE_ROUTE_PAGES, ...productPages.filter(page => /^\/produkt\/[\p{L}\p{N}-]+$/u.test(page.canonicalPath))];
 for (const page of pagesToRender) {
   if (!page.canonicalPath) continue;
 

@@ -39,6 +39,7 @@ import ReferenceDetail from '@/pages/ReferenceDetail';
 import Blog from '@/pages/Blog';
 import BlogDetail from '@/pages/BlogDetail';
 import MlhaVeVetru from '@/pages/MlhaVeVetru';
+import { mistGuides } from '@/lib/mistGuides';
 import ZazimovaniMlzitekClanek from '@/pages/ZazimovaniMlzitekClanek';
 import Poptavka from '@/pages/Poptavka';
 import ZadostOPodklady from '@/pages/ZadostOPodklady';
@@ -182,7 +183,9 @@ const AuthenticatedApp = () => {
         <Route path="/reference/:id" element={<ReferenceDetail />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/zazimovani-mlzitek" element={<ZazimovaniMlzitekClanek />} />
-        <Route path="/blog/mlha-ve-vetru" element={<MlhaVeVetru />} />
+        {mistGuides.map(guide => (
+          <Route key={guide.slug} path={`/blog/${guide.slug}`} element={<MlhaVeVetru guide={guide} />} />
+        ))}
         <Route path="/blog/:slug" element={<BlogDetail />} />
         <Route path="/poptavka" element={<Poptavka />} />
         <Route path="/zadost-o-podklady" element={<ZadostOPodklady />} />

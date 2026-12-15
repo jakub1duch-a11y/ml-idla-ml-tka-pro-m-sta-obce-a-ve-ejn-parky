@@ -5,6 +5,8 @@
 
 import { LOCALE_CONFIG, ROUTE_MAP, getLanguageAlternates, getRouteKeyFromPath } from './i18n.js';
 
+import { JOURNEY_SEO } from './editorialJourney.js';
+
 const SITE_NAME = 'MLŽIDLA.cz';
 const BASE_URL = 'https://mlzidla.cz';
 const DEFAULT_IMAGE = '/media/optimized/84af07a7b_0d4b710a-7605-463b-835a-71e89991f12d.webp';
@@ -497,6 +499,7 @@ export function getReferenceSEO(project) {
 // ─── Per-page SEO presets ────────────────────────────────────────────────────
 
 export const SEO_PAGES = {
+  ...JOURNEY_SEO,
   home: {
     title: 'Česká výroba mlžítek pro města, obce a parky',
     description: 'Česká výroba nerezových mlžítek a mlžných prvků HolmTec. Mlžné brány, mlhoviště a ochlazování měst, obcí, škol i sportovišť. Návrh a servis.',

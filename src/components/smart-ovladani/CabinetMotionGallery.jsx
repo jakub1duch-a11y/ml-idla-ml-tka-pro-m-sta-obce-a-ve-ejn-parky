@@ -1,17 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import useMotionPlayback from '@/components/motion/useMotionPlayback';
 import MotionHeading from '@/components/motion/MotionHeading';
 import { motion } from 'framer-motion';
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const details = [
   { file: 'mlzidla-filter-focus', title: 'Filtrace na vstupu', description: 'Detail filtru a připojení vody.', alt: 'Výřez vodního filtru s modrou hlavou a průhlednou nádobou.' },
   { file: 'mlzidla-valves-zones', title: 'Samostatné zóny', description: 'Přehledné ovládání jednotlivých větví.', alt: 'Dvojice ventilů s postupným zvýrazněním první a druhé zóny.' },
-  { file: 'mlzidla-controller-status', title: 'Chytré řízení', description: 'Řídicí modul s indikací stavu.', alt: 'Řídicí modul MLŽIDLA se světelnou indikací.' },
+  { file: 'mlzidla-controller-status', title: 'Řídicí jednotka HolmTec', description: 'Řídicí modul vyhodnocuje provozní režim; vzdálené funkce závisí na výbavě.', alt: 'Řídicí modul MLŽIDLA se světelnou indikací.' },
 ];
 
 export default function CabinetMotionGallery() {
   const { ref, reduced: reduceMotion, paused, setPaused, playing } = useMotionPlayback();
+  const [step, setStep] = useState(0);
+  const detail = details[step];
   const extension = playing ? '.gif' : '-poster.webp';
   const source = name => `/media/smart/${name}${extension}`;
 
@@ -60,22 +62,18 @@ export default function CabinetMotionGallery() {
             )}
           </div>
         </div>
-        <div className="mt-7 grid gap-5 sm:grid-cols-3">
-          {details.map((detail, index) => (
-            <figure key={detail.file} className="group relative min-w-0 overflow-hidden rounded-3xl bg-[#f2fafb] px-4 pb-5 pt-2 shadow-[0_12px_28px_rgba(8,47,63,.05)]">
-              <div className="pointer-events-none absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#073142]/88 px-2.5 py-1 font-mono text-[8px] font-bold uppercase tracking-[.14em] text-white shadow-sm">
-                <motion.span animate={playing ? { opacity: [0.4, 1, 0.4] } : false} transition={{ duration: 4.5, delay: index * 0.12, repeat: Infinity }} className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
-                Detail výbavy
-              </div>
-              {playing && <motion.div aria-hidden="true" initial={{ x: '-145%' }} animate={{ x: '180%' }} transition={{ duration: 3.6, delay: 1.1 + index * 0.25, repeat: Infinity, repeatDelay: 2.4 }} className="pointer-events-none absolute inset-y-0 z-[1] w-1/4 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent" />}
-              <img src={source(detail.file)} width="360" height="360" alt={detail.alt} className="relative mx-auto aspect-square h-auto w-full max-w-[280px] object-contain transition duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async" />
-              <figcaption className="relative mt-1 text-center">
-                <span className="block text-sm font-bold text-[#082f3f]">{detail.title}</span>
-                <span className="mt-1 block text-xs leading-5 text-slate-600">{detail.description}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <section className="mt-10 border-t border-slate-200 pt-8" aria-labelledby="cabinet-guide-title">
+          <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-widest text-cyan-800">MLŽIDLA Visual Guide</p><h3 id="cabinet-guide-title" className="mt-2 font-heading text-2xl font-semibold text-[#082f3f] sm:text-3xl">Poznejte jednotlivé části technologie.</h3></div><p className="text-sm font-semibold tabular-nums text-slate-600">0{step+1} / 0{details.length}</p></div>
+          <div className="mt-5 grid items-center gap-6 rounded-xl bg-[#f2fafb] p-4 sm:p-6 lg:grid-cols-2" onKeyDown={e=>{if(e.key==='ArrowLeft'){e.preventDefault();setStep(s=>Math.max(0,s-1));}if(e.key==='ArrowRight'){e.preventDefault();setStep(s=>Math.min(details.length-1,s+1));}}}>
+            <figure className="min-w-0"><img key={detail.file} src={source(detail.file)} width="360" height="360" alt={detail.alt} className="mx-auto aspect-square h-auto w-full max-w-[360px] object-contain" loading="lazy" decoding="async"/><figcaption className="mt-2 text-center text-xs text-slate-600">Ilustrační detail sestavy, nikoli montážní návod.</figcaption></figure>
+            <div className="min-w-0"><div aria-live="polite"><p className="text-xs font-semibold text-cyan-800">Detail 0{step+1}</p><h4 className="mt-2 text-2xl font-semibold text-[#082f3f]">{detail.title}</h4><p className="mt-3 leading-7 text-slate-700">{detail.description}</p></div>
+              <div role="group" aria-label="Vybrat detail technologie" className="mt-6 flex flex-wrap gap-2">{details.map((d,i)=><button type="button" key={d.file} aria-pressed={i===step} onClick={()=>setStep(i)} className={'min-h-11 rounded-full border border-cyan-900/30 px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-800 '+(i===step?'bg-[#073142] text-white':'bg-white text-[#073142]')}>{d.title}</button>)}</div>
+              <div className="mt-5 flex items-center justify-between gap-3"><button type="button" disabled={step===0} onClick={()=>setStep(s=>Math.max(0,s-1))} className="inline-flex min-h-11 items-center gap-1 rounded-full border border-slate-300 px-3 text-sm font-semibold text-[#073142] disabled:opacity-40"><ChevronLeft size={17} aria-hidden="true"/> Předchozí</button><button type="button" disabled={step===details.length-1} onClick={()=>setStep(s=>Math.min(details.length-1,s+1))} className="inline-flex min-h-11 items-center gap-1 rounded-full bg-[#073142] px-4 text-sm font-semibold text-white disabled:opacity-40">Další <ChevronRight size={17} aria-hidden="true"/></button></div>
+            </div>
+          </div>
+          <p className="mt-4 text-sm text-slate-600">Přepínání je ruční, animace lze pozastavit ovladačem nahoře. Přesné technické podklady a servisní pokyny se řídí konkrétní sestavou.</p>
+          <a href="/ke-stazeni" className="mt-3 inline-flex min-h-11 items-center font-semibold text-cyan-900 underline underline-offset-4">Technické listy a návody MLŽIDLA</a>
+        </section>
       </div>
     </div>
   );

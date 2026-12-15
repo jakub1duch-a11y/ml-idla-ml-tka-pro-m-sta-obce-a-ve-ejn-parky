@@ -28,6 +28,7 @@ import AvenueConfigurator from '@/components/produkt/avenue/AvenueConfigurator';
 import PdFamilyNav from '@/components/produkt/new/PdFamilyNav';
 import PdSectionNav from '@/components/produkt/new/PdSectionNav';
 import PdDescription from '@/components/produkt/new/PdDescription';
+import '@/styles/darwin-editorial-2027.css';
 import BrandLoadingContent from '@/components/common/BrandLoadingContent';
 
 export default function ProduktDetail() {
@@ -76,7 +77,7 @@ export default function ProduktDetail() {
   const bendyFullscreen = isBendy60HeroEnabled(product);
 
   return (
-    <div className={`product-detail-page min-h-screen bg-background text-foreground pt-[var(--site-header-height)]${bendyFullscreen ? ' product-detail-page--bendy' : ''}`}>
+    <div className={`product-detail-page darwin-product min-h-screen bg-background text-foreground pt-[var(--site-header-height)]${bendyFullscreen ? ' product-detail-page--bendy' : ''}`}>
       {bendyFullscreen ? <PdBendyFullscreenHero product={product} /> : product.slug === 'mlzna-brana-gate' ? <GateVariantHero product={product} /> : <PdCompactHero product={product} />}
       <PdFamilyNav product={product} />
       <PdSectionNav product={product} />

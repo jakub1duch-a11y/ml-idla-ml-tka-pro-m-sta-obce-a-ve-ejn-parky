@@ -45,7 +45,7 @@ function HomeIntro() {
   );
 }
 
-function HomeProjectStudio() {
+export function HomeProjectStudio() {
   const [selected, setSelected] = React.useState(0);
   const model = collections[selected];
   return <section className="darwin-project-studio" id="projektove-studio" aria-labelledby="darwin-studio-title">

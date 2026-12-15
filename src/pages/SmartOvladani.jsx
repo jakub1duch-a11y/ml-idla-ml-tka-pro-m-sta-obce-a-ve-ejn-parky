@@ -33,8 +33,8 @@ export default function SmartOvladani() {
 
   useEffect(() => {
     setSEO({
-      title: 'SMART SUPLA – intervalové mlžení a automatizace | MLŽIDLA.cz',
-      description: 'Chytré řízení nízkotlakých mlžítek: model intervalového mlžení, mobilní aplikace SUPLA, senzory, provozní scénáře, návody a možnosti API integrace.',
+      title: 'Řízení mlžítek HolmTec – intervaly a SMART SUPLA | MLŽIDLA.cz',
+      description: 'Vlastní řídicí technologie MLŽIDLA od HolmTec. Intervalové mlžení, řídicí jednotka, vodní technologie, volitelná integrace SUPLA, návody a možnosti vzdálené správy.',
       keywords: 'smart cooling, chytré městské ochlazování, smart city mlžítka, automatizace mlžení, chytré senzory mlžítka, řízení mlžného systému, PEVEKO ventil',
       canonicalPath: '/smart-ovladani',
       jsonLd: {
@@ -66,6 +66,7 @@ export default function SmartOvladani() {
     <div className="architecture-site smart-control-page min-h-screen bg-[#f5fafc]">
       <div id="smart-prehled" className="scroll-mt-28"><SmartHero /></div>
       <SmartControlCabinetSection />
+      <section className="border-y border-slate-200 bg-white py-12 sm:py-16" aria-labelledby="smart-holmtec-title"><div className="mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:px-10"><div><p className="text-xs font-semibold uppercase tracking-widest text-[#007e8d]">Technické zázemí HolmTec</p><h2 id="smart-holmtec-title" className="mt-4 font-heading text-3xl font-semibold tracking-tight text-[#123b45] sm:text-4xl">Od návrhu k ověření funkce.</h2><p className="mt-4 max-w-xl leading-7 text-slate-700">Výrobní a zkušební zázemí HolmTec propojuje konstrukci nerezových mlžítek s návrhem a sestavením jejich řídicí technologie. Konkrétní řešení a funkční zkoušky vycházejí z dokumentace daného projektu.</p><a href="/o-nas#vyroba" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-[#006c82] underline underline-offset-4">Poznat výrobní zázemí</a></div><a href="/o-nas#vyroba" className="group block overflow-hidden rounded-xl border border-slate-200"><img src="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/779157ad6d47c6dbd3b5f036cb3cb3a7_MLZIDLA_O_nas_Poster_R02.webp" alt="Náhled firemního filmu Od nerezu k jemné mlze" className="aspect-video w-full object-cover" loading="lazy" decoding="async"/><span className="block p-3 text-sm font-semibold text-[#123b45]">Od nerezu k jemné mlze · firemní film</span></a></div></section>
       <div className="sticky top-16 z-30 mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-5xl rounded-[20px] border border-slate-200/80 bg-white/90 p-1.5 shadow-lg shadow-slate-900/5 backdrop-blur-xl">
           <nav className="flex flex-wrap gap-1" aria-label="Navigace automatizace">

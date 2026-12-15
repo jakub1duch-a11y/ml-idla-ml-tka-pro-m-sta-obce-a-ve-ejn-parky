@@ -225,10 +225,6 @@ const AuthenticatedApp = () => {
         <Route path="/katalog" element={<Navigate to="/katalog-mlzitek" replace />} />
         <Route path="/smart-ovladani" element={<SmartOvladani />} />
         <Route path="/chytre-reseni-pro-prostor" element={<ChytreReseniProProstor />} />
-        <Route path="/ppc/mlzitka-pro-mesta-obce" element={<PpcLanding variant="mesta" />} />
-        <Route path="/ppc/mlzitka-namesti-parky" element={<PpcLanding variant="parky" />} />
-        <Route path="/ppc/chytra-mlzitka" element={<PpcLanding variant="smart" />} />
-        <Route path="/ppc/chytry-ventil-automatizace" element={<PpcLanding variant="ventil" />} />
         <Route path="/udrzitelnost" element={<Udrzitelnost />} />
         <Route path="/partnerstvi" element={<Partnerstvi />} />
         <Route path="/spoluprace" element={<RedesignSpoluprace />} />

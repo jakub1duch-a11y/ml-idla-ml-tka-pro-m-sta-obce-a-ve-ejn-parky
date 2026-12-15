@@ -3,6 +3,7 @@ import { setSEO, SEO_PAGES } from '@/lib/seo';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ArrowRight, Wrench, Droplets, Package, Phone, Mail, MessageCircle, Sparkles, ShieldCheck } from 'lucide-react';
+import '@/styles/darwin-editorial-2027.css';
 import ReviewsSection from '@/components/reviews/ReviewsSection';
 import PolnaCaseStudy from '@/components/reviews/PolnaCaseStudy';
 
@@ -109,6 +110,8 @@ function FaqItem({ item, isOpen, onToggle }) {
   return (
     <div className={`border rounded-xl overflow-hidden transition-colors ${isOpen ? 'bg-white border-slate-300' : 'bg-slate-50 border-slate-200 hover:bg-slate-100/60'}`}>
       <button
+        type="button"
+        aria-expanded={isOpen}
         onClick={onToggle}
         className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left">
         
@@ -159,11 +162,11 @@ export default function Podpora() {
   };
 
   return (
-    <div className="support-page min-h-screen bg-white pt-28">
+    <div className="support-page darwin-support min-h-screen bg-white">
 
       {/* Header */}
       <div className="max-w-7xl mx-auto px-6 lg:px-10 pb-16">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="grid gap-8 rounded-[2rem] border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-cyan-50/50 p-7 shadow-sm lg:grid-cols-[1.3fr_.7fr] lg:p-10">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="darwin-support-hero grid gap-8 rounded-[2rem] border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-cyan-50/50 p-7 shadow-sm lg:grid-cols-[1.3fr_.7fr] lg:p-10">
           <div>
             <p className="text-xs font-mono tracking-widest uppercase text-cyan-700 mb-4">Podpora MLŽIDLA.cz</p>
             <h1 className="font-heading font-light text-4xl lg:text-6xl text-slate-900 tracking-tight mb-4" style={{ letterSpacing: '-0.03em' }}>
@@ -180,7 +183,7 @@ export default function Podpora() {
           </div>
         </motion.div>
 
-        {/* Category anchors */}
+        <nav className="darwin-resource-list" aria-label="Témata podpory">{FAQ_SECTIONS.map(section => <a key={section.id} href={'#'+section.id}>{section.title} <ArrowRight size={17} aria-hidden="true"/></a>)}<Link to="/blog/zazimovani-mlzitek">Zazimování mlžítek <ArrowRight size={17} aria-hidden="true"/></Link><Link to="/kontakt">Kontaktovat technickou podporu <ArrowRight size={17} aria-hidden="true"/></Link></nav>
 
       </div>
 
@@ -191,6 +194,7 @@ export default function Podpora() {
         <motion.section
           key={section.id}
           id={section.id}
+          className="darwin-support-topic"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -232,11 +236,11 @@ export default function Podpora() {
           <div className="grid gap-8 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
             <div>
               <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[.18em] text-cyan-300"><MessageCircle size={14} /> WhatsApp Business podpora</p>
-              <h2 className="mt-4 max-w-2xl font-heading text-3xl font-light tracking-tight lg:text-4xl">Rychlá pomoc k mlžítku přímo ve WhatsAppu.</h2>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70">Připravili jsme podporu pro otázky k instalaci, údržbě, tryskám, filtraci, zimování a chytrému ovládání. Při obchodních nebo technických rozhodnutích odpověď vždy ověří náš tým.</p>
+              <h2 className="mt-4 max-w-2xl font-heading text-3xl font-light tracking-tight lg:text-4xl">Dotaz k mlžítku přes WhatsApp.</h2>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70">Napište nám, s čím potřebujete poradit. Připravte název modelu a popis problému; technické řešení posoudíme podle dokumentace konkrétní instalace.</p>
               <div className="mt-6 flex flex-wrap gap-3 text-xs text-white/75">
-                <span className="flex items-center gap-2"><Sparkles size={14} className="text-cyan-300" /> AI orientace v problému</span>
-                <span className="flex items-center gap-2"><ShieldCheck size={14} className="text-cyan-300" /> předání člověku</span>
+                <span className="flex items-center gap-2"><Sparkles size={14} className="text-cyan-300" /> Popis problému</span>
+                <span className="flex items-center gap-2"><ShieldCheck size={14} className="text-cyan-300" /> technické posouzení</span>
               </div>
               <a href="https://wa.me/420774700390?text=Dobr%C3%BD%20den%2C%20pot%C5%99ebuji%20poradit%20s%20ml%C5%BE%C3%ADtkem." target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-200">Otevřít WhatsApp Business <ArrowRight size={15} /></a>
             </div>
@@ -270,10 +274,10 @@ export default function Podpora() {
             </div>
           </div>
           <Link
-            to="/poptavka"
+            to="/kontakt"
             className="btn-metallic-mist shrink-0 px-7 py-3.5 text-sm font-bold whitespace-nowrap">
             
-            Nezávazná poptávka <ArrowRight size={15} />
+            Kontaktovat podporu <ArrowRight size={15} />
           </Link>
         </motion.div>
       </div>

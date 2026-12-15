@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { setSEO } from '@/lib/seo';
 import './o-nas-r01.css';
+import '@/styles/darwin-editorial-2027.css';
 
 const VIDEO = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/88e61f2bafaec4061641bffacc3cf409_MLZIDLA_O_nas_Od_nerezu_k_jemne_mlze_R02.mp4';
 const POSTER = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/779157ad6d47c6dbd3b5f036cb3cb3a7_MLZIDLA_O_nas_Poster_R02.webp';
@@ -29,7 +30,7 @@ export default function ONas() {
       robots: 'index, follow',
     });
   }, []);
-  return <main id="main-content" className="about-r01">
+  return <main id="main-content" className="about-r01 darwin-about">
     <section className="about-r01-wrap about-r01-hero" aria-labelledby="about-r01-title">
       <div>
         <p className="about-r01-kicker">HOLMTEC · VÝROBCE ZNAČKY MLŽIDLA.CZ</p>
@@ -59,8 +60,9 @@ export default function ONas() {
       </div>
       <Link className="about-r01-link about-r01-all" to="/reference">Všechny realizace <ArrowRight size={16} aria-hidden="true"/></Link>
     </section>
+    <section className="about-r01-wrap about-r01-section" aria-labelledby="about-care-title"><p className="about-r01-kicker">04 / PÉČE O VÁŠ PROJEKT</p><h2 id="about-care-title">Jsme tu i po realizaci.</h2><div className="darwin-resource-list"><Link to="/ke-stazeni">Technické podklady a manuály <ArrowRight size={18}/></Link><Link to="/servis-udrzba">Servis a sezónní údržba <ArrowRight size={18}/></Link><Link to="/blog">Novinky z výroby a inspirace <ArrowRight size={18}/></Link></div></section>
     <section className="about-r01-wrap about-r01-section about-r01-final" aria-labelledby="about-r01-cta">
-      <div><p className="about-r01-kicker">04 / MÁTE MÍSTO PRO MLŽÍTKO?</p><h2 id="about-r01-cta">Pošlete nám fotku nebo plánek.</h2><p>Pro první návrh stačí místo a představa, koho má mlžení osvěžit.</p><div className="about-r01-actions"><Link className="about-r01-btn" to="/poptavka">Probrat projekt <ArrowRight size={17} aria-hidden="true"/></Link><Link className="about-r01-link" to="/kontakt">Kontakt a adresa</Link></div></div>
+      <div><p className="about-r01-kicker">05 / MÁTE MÍSTO PRO MLŽÍTKO?</p><h2 id="about-r01-cta">Pošlete nám fotku nebo plánek.</h2><p>Pro první návrh stačí místo a představa, koho má mlžení osvěžit.</p><div className="about-r01-actions"><Link className="about-r01-btn" to="/poptavka">Probrat projekt <ArrowRight size={17} aria-hidden="true"/></Link><Link className="about-r01-link" to="/kontakt">Kontakt a adresa</Link></div></div>
       <address><strong>HolmTec s.r.o.</strong><br/>Horní Staré Město 698<br/>541 02 Trutnov</address>
     </section>
   </main>;

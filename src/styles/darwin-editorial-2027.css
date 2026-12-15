@@ -79,3 +79,47 @@
 @keyframes dwStudioReveal{from{opacity:.6;transform:scale(.99)}to{opacity:1;transform:none}}
 @media(max-width:850px){.darwin-studio-head,.darwin-studio-grid{grid-template-columns:minmax(0,1fr);gap:24px}.darwin-studio-visual{aspect-ratio:4/3}.darwin-studio-head>p{max-width:55ch}.darwin-studio-panel h3{font-size:clamp(2.2rem,9vw,4rem)}}
 @media(prefers-reduced-motion:reduce){.darwin-studio-visual img{animation:none}}
+
+/* R04 — public editorial, support, company and footer system */
+.darwin-footer-intro,.darwin-home-journal{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:clamp(24px,5vw,84px);align-items:end}
+.darwin-footer-intro{padding-block:12px clamp(36px,6vw,80px);margin-bottom:clamp(32px,5vw,64px);border-bottom:1px solid #45616a}
+.darwin-footer-intro h2,.darwin-home-journal h2{font-size:clamp(2.4rem,5.8vw,5.4rem);font-weight:650;letter-spacing:-.055em;line-height:1.04;margin:14px 0 18px;text-wrap:balance;color:#f5fbfb}
+.darwin-footer-intro p:not(.darwin-studio-label),.darwin-home-journal p:not(.darwin-studio-label){max-width:60ch;color:#c3d8dd;line-height:1.6}
+.darwin-home-journal{background:#071f29;color:white;padding:clamp(36px,7vw,100px) clamp(20px,7vw,110px)}
+.darwin-journal-links a,.darwin-resource-list a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:14px 0;border-bottom:1px solid #729099;font-weight:650;text-decoration:none}
+.darwin-journal-links a{color:white}
+.darwin-resource-list{display:grid;gap:0;margin-top:24px}
+.darwin-resource-list a{border-color:#cddde0;color:#123b45}
+.darwin-resource-list svg{flex-shrink:0}
+.darwin-about{--about-ink:#123b45;--about-dark:#006c82;padding-top:0}
+.darwin-about .about-r01-hero{padding-block:clamp(30px,6vw,90px)}
+.darwin-about .about-r01-btn{border-radius:999px;padding-inline:20px}
+.darwin-about .about-r01-two article{border:0;border-top:1px solid #cddde0;border-radius:0;padding:24px 0}
+.darwin-about-technology{background:#eef6f5}
+.darwin-tech-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#cddde0;border:1px solid #cddde0;margin-block:28px}
+.darwin-tech-flow>div{background:white;min-width:0;padding:20px 14px;display:grid;gap:12px;align-content:start}
+.darwin-tech-flow span{font-size:12px;color:#007e8d}
+.darwin-tech-flow strong{font-size:clamp(14px,1.7vw,19px);overflow-wrap:anywhere}
+.darwin-tech-note{padding:16px;border-left:3px solid #007e8d;background:#eef6f5;margin-top:20px}
+.darwin-support{padding-top:clamp(24px,4vw,60px)}
+.darwin-support .darwin-support-hero{background:#eef6f5;border:0;border-radius:8px;box-shadow:none}
+.darwin-support h1{font-weight:650;line-height:1.05}
+.darwin-support-topic{scroll-margin-top:calc(var(--site-header-height,68px) + 32px)}
+.darwin-journal-page .darwin-journal-hero{background:#071f29;color:white}
+.darwin-journal-hero h1{color:#f5fbfb;font-weight:650;font-size:clamp(3rem,7vw,6.6rem)}
+.darwin-journal-hero p{color:#d5e5e9}
+.darwin-journal-search{max-width:80rem;margin:auto;padding:20px clamp(20px,4vw,40px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.darwin-journal-search input{min-width:0;flex:1 1 220px;border:1px solid #b7cdd0;border-radius:999px;padding:12px 18px;font-size:16px}
+.darwin-journal-search button{min-height:44px;text-decoration:underline;text-underline-offset:3px}
+:is(.darwin-footer,.darwin-home-journal,.darwin-support,.darwin-journal-page) :is(a,button,input):focus-visible{outline:2px solid #00a9b5;outline-offset:3px}
+@media(max-width:850px){.darwin-footer-intro,.darwin-home-journal{grid-template-columns:minmax(0,1fr);gap:24px}.darwin-tech-flow{grid-template-columns:1fr}.darwin-tech-flow>div{grid-template-columns:32px 1fr;align-items:center}.darwin-journal-filters{position:relative;top:0}}
+@media(prefers-reduced-motion:reduce){:is(.darwin-footer,.darwin-about,.darwin-support,.darwin-journal-page) *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* R05 — restrained cinematic opening */
+.darwin-home .mlz-home-cinematic{min-height:clamp(590px,calc(100svh - var(--site-header-height,68px)),1000px)}
+.darwin-home .mlz-home-cinematic-inner{min-height:inherit;justify-content:flex-end;gap:clamp(24px,4vw,52px);padding-top:clamp(40px,7vw,110px);padding-bottom:28px}
+.darwin-home .darwin-cinematic-title{max-width:15ch;font-size:clamp(3rem,7vw,7.2rem);line-height:.98;text-wrap:balance}
+.darwin-home .darwin-hero-cta{border-radius:999px;min-height:48px;padding-inline:24px}
+.darwin-home .darwin-hero-cta:not(.darwin-hero-cta--outline){background:#5edbe0;color:#071f29}
+.darwin-home .darwin-hero-cta--outline{background:#071f2955;color:white}
+.darwin-home .mlz-home-cinematic-actions button{min-height:44px}
+@media(max-width:600px){.darwin-home .mlz-home-cinematic{min-height:calc(100svh - var(--site-header-height,68px))}.darwin-home .mlz-home-cinematic-inner{padding-inline:20px;gap:22px;padding-bottom:24px}.darwin-home .darwin-cinematic-title{font-size:clamp(2.8rem,11vw,4.4rem)}.darwin-home .mlz-home-cinematic-actions{gap:8px}.darwin-home .mlz-home-cinematic-actions button{padding-inline:10px}}

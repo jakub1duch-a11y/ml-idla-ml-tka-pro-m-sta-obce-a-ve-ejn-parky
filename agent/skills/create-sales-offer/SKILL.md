@@ -32,3 +32,7 @@ Before using images or generating visualizations, read `docs/MLZIDLA_VERIFIED_PR
 
 ## Language
 Write customer-facing content in natural professional Czech unless the inquiry requires another language.
+
+## Úhrady a předání zakázky
+
+Při avízu úhrady, archivaci faktury, přípravě předávacího protokolu a následné zpětné vazbě postupuj podle [Úhrady a předání zakázky BT](../bt-uhrady-a-predani/SKILL.md). Ověření připsání platby zajišťuje účtárna. Zákaznická potvrzení a žádosti o hodnocení připravuj jako koncepty.

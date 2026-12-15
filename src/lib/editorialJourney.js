@@ -14,7 +14,7 @@ export const JOURNEY_LINKS = {
   downloads:{path:'/ke-stazeni',kicker:'Projektanti',title:'Technické podklady',text:'Dostupné dokumenty podle konkrétního modelu.',cta:'Otevřít podklady'},
 };
 export function journeyFor(path){
-  if(path==='/') return ['plan','mist','guides'];
+  if(path==='/') return []; // The active homepage has its own prominent entry section.
   if(/^\/(produkt|produkt2)\//.test(path)) return ['plan','controls','guides'];
   if(/^\/(reference|blog)(\/|$)/.test(path)) return ['catalog','plan','mist'];
   if(/^\/(kategorie\/|mlzitka-pro-mesta-obce|mestske-mlzitka|zahradni-mlzitka|zakazkova-mlzitka|rezidencni-mlzeni|katalog-mlzitek|kolekce\/|mlzne-brany|mlhoviste)/.test(path)) return ['plan','references','controls'];

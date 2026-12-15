@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { setSEO } from '@/lib/seo';
+import ClaberIntervalDemo from '@/components/smart-ovladani/ClaberIntervalDemo';
 import ControlOptions from '@/components/smart-ovladani/ControlOptions';
 import SuplaIntervalStudio from '@/components/smart-ovladani/SuplaIntervalStudio';
 import SmartHero from '@/components/smart-ovladani/SmartHero';
@@ -93,6 +94,7 @@ export default function SmartOvladani() {
       <div id="smart-automatizace" className="scroll-mt-32"><SmartAutomationFlow /></div>
       <SmartBenefits />
       <ControlOptions />
+      <ClaberIntervalDemo />
       <SuplaIntervalStudio />
       <SmartAppConsumptionSection />
       <div id="smart-senzory" className="scroll-mt-32"><SmartSensorsSection /></div>

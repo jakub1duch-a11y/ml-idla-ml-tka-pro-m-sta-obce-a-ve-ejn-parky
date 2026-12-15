@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Clock3, Eye, Loader, PlayCircle, Sparkles } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { setSEO } from '@/lib/seo';
+import '@/styles/darwin-editorial-2027.css';
 import LeadMagnetPopup from '@/components/blog/LeadMagnetPopup';
 import BlogVideoShowcase from '@/components/blog/BlogVideoShowcase';
 import YouTubeChannelVideos from '@/components/blog/YouTubeChannelVideos';
@@ -92,6 +93,8 @@ export default function Blog() {
   const [viewCounts, setViewCounts] = useState({});
   const [visuals, setVisuals] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     setSEO({
@@ -120,13 +123,15 @@ export default function Blog() {
         configuration: 'návrhová inspirace',
         environment: 'MLŽIDLA®',
       })));
-    }).finally(() => setLoading(false));
+    }).catch(() => setLoadError(true)).finally(() => setLoading(false));
   }, []);
 
   const visible = useMemo(() => posts.filter((post) => {
     const categoryOk = category === 'all' || post.category === category || (category === 'videa' && (post.related_links || []).some((item) => /^Video realizace/i.test(item?.label || '')));
-    return categoryOk && matchesTopic(post, topic);
-  }), [posts, category, topic]);
+    const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const searchOk = !query.trim() || normalize([post.title, post.perex, ...(post.tags || [])].join(' ')).includes(normalize(query.trim()));
+    return categoryOk && matchesTopic(post, topic) && searchOk;
+  }), [posts, category, topic, query]);
 
   const latest = posts[0];
   const featured = visible[0];
@@ -140,13 +145,13 @@ export default function Blog() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFDFD] pt-[68px]">
-      <section className="border-b border-slate-200 bg-[#F4F7F8]">
+    <div className="darwin-journal-page min-h-screen bg-[#FCFDFD]">
+      <section className="darwin-journal-hero border-b border-slate-200 bg-[#F4F7F8]">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-7 lg:grid-cols-[.72fr_1.28fr] lg:px-10 lg:py-14">
           <div className="flex flex-col justify-between">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[.22em] text-[#0B6B7A]">MLŽIDLA® BLOG A NOVINKY</p>
-              <h1 className="mt-4 max-w-2xl font-heading text-5xl leading-[.95] tracking-[-.05em] text-[#081827] sm:text-6xl lg:text-7xl">Mlžítka, vodní mlha a ochlazování měst</h1>
+              <p className="font-mono text-[10px] uppercase tracking-[.22em] text-[#0B6B7A]">MAGAZÍN MLŽIDLA</p>
+              <h1 className="mt-4 max-w-2xl font-heading text-5xl leading-[.95] tracking-[-.05em] text-[#081827] sm:text-6xl lg:text-7xl">Novinky a<br />inspirace.</h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-slate-500">Novinky ze světa mlžítek, skutečné realizace, návrhová inspirace a praktické články pro města, architekty, sportoviště, školy i veřejný prostor.</p>
             </div>
             <div className="mt-8 flex flex-wrap gap-2">
@@ -178,25 +183,26 @@ export default function Blog() {
 
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-7 lg:px-10"><Link to="/blog/zazimovani-mlzitek" className="group grid overflow-hidden rounded-[28px] border border-cyan-100 bg-[#EAF5F7] md:grid-cols-[.9fr_1.1fr]"><div className="flex flex-col justify-center p-7 sm:p-10"><span className="text-xs font-bold uppercase tracking-[.18em] text-cyan-800">Aktuálně · servis a údržba</span><h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-[#0A1628] sm:text-4xl">Zazimování mlžítek: připravte své mlžítko na zimu</h2><p className="mt-4 leading-7 text-slate-600">Jak bezpečně vypustit vodu, profouknout rozvody a ochránit technologii před mrazem. Odborný servis nebo vlastní údržba podle manuálu.</p><span className="mt-6 inline-flex items-center gap-2 font-semibold text-cyan-800">Přečíst článek <ArrowRight size={17}/></span></div><img className="h-full max-h-[450px] w-full object-cover object-top" src="/assets/images/zazimovani-nahled.webp" alt="Obloukové nerezové mlžítko v podzimní zahradě"/></Link></section>
 
-      <BlogMagazinePortals />
-
-      <section className="sticky top-[68px] z-30 border-y border-slate-200 bg-white/92 backdrop-blur-xl">
+      <section className="darwin-journal-filters sticky top-[var(--site-header-height,68px)] z-30 border-y border-slate-200 bg-white/92 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-3 sm:px-7 lg:flex-row lg:items-center lg:justify-between lg:px-10">
           <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {CATEGORY_FILTERS.map(([value, label]) => (
-              <button key={value} onClick={() => updateFilter('sekce', value)} className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${category === value ? 'bg-[#071A2F] text-white' : 'border border-slate-200 bg-white text-slate-500 hover:border-cyan-300 hover:text-[#0B6B7A]'}`}>{label}</button>
+              <button key={value} type="button" aria-pressed={category === value} onClick={() => updateFilter('sekce', value)} className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${category === value ? 'bg-[#071A2F] text-white' : 'border border-slate-200 bg-white text-slate-500 hover:border-cyan-300 hover:text-[#0B6B7A]'}`}>{label}</button>
             ))}
           </div>
           <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {TOPIC_FILTERS.map(([value, label]) => (
-              <button key={value} onClick={() => updateFilter('tema', value)} className={`shrink-0 rounded-full px-3.5 py-2 font-mono text-[9px] uppercase tracking-[.1em] transition ${topic === value ? 'bg-cyan-50 text-[#0B6B7A] ring-1 ring-cyan-200' : 'text-slate-400 hover:text-slate-700'}`}>{label}</button>
+              <button key={value} type="button" aria-pressed={topic === value} onClick={() => updateFilter('tema', value)} className={`shrink-0 rounded-full px-3.5 py-2 font-mono text-[9px] uppercase tracking-[.1em] transition ${topic === value ? 'bg-cyan-50 text-[#0B6B7A] ring-1 ring-cyan-200' : 'text-slate-400 hover:text-slate-700'}`}>{label}</button>
             ))}
           </div>
         </div>
       </section>
 
+      {category !== 'videa' && <div className="darwin-journal-search"><label htmlFor="journal-search">Hledat v magazínu</label><input id="journal-search" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Např. realizace, údržba, STÉBLO…"/><button type="button" onClick={() => {setQuery(''); setSearchParams({}, {replace:true});}}>Zrušit filtry</button></div>}
       {category === 'videa' ? (
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-7 lg:px-10"><YouTubeChannelVideos /><BlogVideoShowcase /></div>
+      ) : loadError ? (
+        <p role="status" className="mx-auto max-w-7xl px-6 py-16">Články se nepodařilo načíst. Obnovte stránku nebo přejděte na <Link className="underline" to="/reference">realizace</Link>.</p>
       ) : loading ? (
         <div className="flex justify-center py-24"><Loader size={26} className="animate-spin text-slate-300"/></div>
       ) : (
@@ -236,6 +242,8 @@ export default function Blog() {
         </section>
       )}
 
+      <BlogMagazinePortals />
+      <section className="darwin-home-journal" aria-label="Další informace"><div><p className="darwin-studio-label">Od inspirace k projektu</p><h2>Najděte vhodné mlžítko.</h2><p>Prohlédněte si modely a technické podklady.</p></div><div className="darwin-journal-links"><Link to="/katalog-mlzitek">Produktový katalog →</Link><Link to="/podpora">Centrum podpory →</Link><Link to="/reference">Skutečné realizace →</Link></div></section>
       <BlogSocialSection />
       <LeadMagnetPopup />
     </div>

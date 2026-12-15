@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Droplets, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Droplets, SlidersHorizontal } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { getLine } from '@/lib/productFamilies';
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
@@ -79,12 +79,9 @@ export default function PdCompactHero({ product }) {
               
               Návrh a cena <ArrowRight size={15} />
             </Link>
-            <Link
-              to={`/ai-vizualizace?produkt=${encodeURIComponent(product.name)}&slug=${encodeURIComponent(product.slug)}${quoteVariant}`}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-[#CBE4EE] bg-white px-5 py-3 text-sm font-bold text-[#07131D] transition-transform duration-200 motion-safe:hover:-translate-y-0.5 hover:border-[#7CCBD8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B8EC5]">
-              
-              Vizualizovat v prostoru <ExternalLink size={14} />
-            </Link>
+            <a href="#konfigurator-aleje" className="darwin-config-primary inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 text-sm font-bold">
+              Vybrat provedení <SlidersHorizontal size={16} aria-hidden="true" />
+            </a>
             <a href="#galerie" className="darwin-gallery-link inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 text-sm font-bold">Galerie <ArrowRight size={15} aria-hidden="true" /></a>
           </div>
         </div>

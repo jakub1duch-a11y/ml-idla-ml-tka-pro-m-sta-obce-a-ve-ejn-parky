@@ -30,3 +30,24 @@
 .darwin-landing .darwin-usecases .darwin-case{border:0;border-top:1px solid var(--dw-line);border-radius:0;background:transparent;box-shadow:none;padding:20px 4px}
 @media(max-width:700px){.darwin-home .ml-home26-product-grid{grid-template-columns:1fr}.darwin-home .ml-home26-proof-grid>div{border-right:0;border-bottom:1px solid var(--dw-line);min-height:0;padding:20px 0}.darwin-home .ml-home26-proof-grid>div:last-child{border-bottom:0}.darwin-home .darwin-hero-actions{gap:8px;margin-top:16px}.darwin-home .darwin-hero-cta{flex:1 1 140px;padding-inline:12px}.darwin-landing .darwin-landing-content{min-height:0;padding-top:calc(var(--site-header-height,68px) + 38px);padding-bottom:44px}.darwin-landing .darwin-landing-actions>a{flex:1 1 100%;justify-content:center}.darwin-product .darwin-product-actions>a{flex:1 1 145px}}
 @media(prefers-reduced-motion:reduce){.darwin-home *,.darwin-product *,.darwin-landing *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* R02 — immersive product gallery, based on STÉBLO, KRUH and TEEPEE references. */
+.darwin-product .darwin-product-cinematic{background:#071f29;color:#f5fbfb}
+.darwin-product .darwin-product-stage{gap:clamp(24px,4vw,70px);align-items:center}
+.darwin-product .darwin-product-cinematic h1{color:#5edbe0;font-size:clamp(2.6rem,6.6vw,6.5rem);font-weight:750;line-height:.98;letter-spacing:-.055em}
+.darwin-product .darwin-product-kicker{color:#d8e9eb;letter-spacing:.08em;font-size:12px}
+.darwin-product .darwin-product-kicker>a{color:#ecf9f9;background:transparent;border-color:#58747e}
+.darwin-product .darwin-product-kicker>a:hover{background:#183a46}
+.darwin-product .darwin-product-intro{color:#d5e5e9;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.6}
+.darwin-product .darwin-product-cinematic .darwin-product-media{background:#12333d;border:0;border-radius:20px;isolation:isolate}
+.darwin-product .darwin-product-media:after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,#071f29b3);pointer-events:none;z-index:1}
+.darwin-product .darwin-product-cinematic .darwin-product-actions>a{border-radius:100px}
+.darwin-product .darwin-product-actions>a:first-child{background:#5edbe0;color:#071f29;border:1px solid #5edbe0}
+.darwin-product .darwin-product-actions>a:not(:first-child){color:#f5fbfb;background:transparent;border:1px solid #729099}
+.darwin-product .darwin-product-actions>a:hover{filter:brightness(.93)}
+.darwin-product .darwin-view-controls{z-index:2;max-width:calc(100% - 24px);width:max-content;padding:5px;border:1px solid #7d969e;background:#112c37ed;border-radius:999px;gap:4px;box-shadow:none}
+.darwin-product .darwin-view-button{flex:none;min-height:44px;padding:8px 14px;white-space:nowrap;color:#f5fbfb;font-size:14px;font-weight:600;background:transparent;border-radius:999px}
+.darwin-product .darwin-view-button[aria-pressed=true]{background:#fff;color:#071f29}
+.darwin-product .darwin-view-button:focus-visible,.darwin-product .darwin-product-cinematic a:focus-visible{outline:2px solid #5edbe0;outline-offset:3px}
+@media(max-width:1023px){.darwin-product .darwin-product-stage{padding:0;gap:0;max-width:none}.darwin-product .darwin-product-cinematic .darwin-product-media{border-radius:0;aspect-ratio:1/1;min-height:260px}.darwin-product .darwin-product-copy{padding:20px clamp(20px,5.5vw,48px) 36px}.darwin-product .darwin-product-cinematic h1{font-size:clamp(2.6rem,12vw,5.6rem)}.darwin-product .darwin-view-controls{left:12px;right:auto;bottom:14px}.darwin-product .darwin-product-actions{gap:8px}}
+@media(max-width:380px){.darwin-product .darwin-view-button{padding-inline:11px;font-size:13px}.darwin-product .darwin-product-actions>a{flex-basis:100%}}

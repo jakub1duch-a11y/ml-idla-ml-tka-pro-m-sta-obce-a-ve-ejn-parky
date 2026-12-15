@@ -7,6 +7,7 @@ import { ArrowRight, Building2, Factory, School, Trees, Wifi, Waves, Check, Drop
 import { MotionConfig } from 'framer-motion';
 import { setSEO } from '@/lib/seo';
 import '@/styles/home-2026-redesign.css';
+import '@/styles/darwin-editorial-2027.css';
 
 const ProductPhotoGallery = lazy(() => import('@/components/home/new/ProductPhotoGallery'));
 const ReferencesStrip = lazy(() => import('@/components/home/new/ReferencesStrip'));
@@ -91,7 +92,7 @@ export default function Home2026() {
     });
   }, []);
 
-  return <div className="ml-home26"><MotionConfig reducedMotion="user">
+  return <div className="ml-home26 darwin-home"><MotionConfig reducedMotion="user">
     <HomeZooPrahaHero />
     <HomeIntro />
     <Suspense fallback={null}><MistSceneSelector /></Suspense>

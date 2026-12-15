@@ -11,7 +11,7 @@ const POSTER = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/
 const STEPS = [
   ['Poznáme místo', 'Zjistíme, kde se lidé pohybují nebo zastavují, co má mlžení přinést a jaké jsou možnosti připojení.'],
   ['Navrhneme tvar a provoz', 'Vybereme model nebo navrhneme prvek na míru. Podle místa řešíme vodu, kotvení a způsob ovládání.'],
-  ['Vyrobíme v Trutnově', 'Nerezové trubky ohýbáme, svařujeme a dokončujeme v dílně HolmTec.'],
+  ['Vyrobíme v Trutnově', 'Nerezové trubky ohýbáme, svařujeme a dokončujeme v dílně HolmTec. Technické řešení prověřujeme podle dokumentace a požadavků konkrétního projektu.'],
   ['Domluvíme uvedení do provozu', 'Podle projektu se domluvíme na montáži, nastavení, údržbě a zazimování.'],
 ];
 
@@ -32,7 +32,7 @@ export default function ONas() {
     });
   }, []);
   return <main id="main-content" className="about-r01 darwin-about">
-    <section className="about-r01-wrap about-r01-hero" aria-labelledby="about-r01-title">
+    <section id="vyroba" className="about-r01-wrap about-r01-hero scroll-mt-28" aria-labelledby="about-r01-title">
       <div>
         <p className="about-r01-kicker">HOLMTEC · VÝROBCE ZNAČKY MLŽIDLA.CZ</p>
         <h1 id="about-r01-title">Od nerezu<br/> <em>k jemné mlze.</em></h1>
@@ -71,7 +71,7 @@ export default function ONas() {
         ['Odborná montáž','Montáž a připojení odbornou realizační firmou podle schválené dokumentace.'],
         ['Předání a provoz','Ověření funkce, provozní nastavení a předání pokynů pro údržbu a zazimování.'],
       ].map(([title,desc],i)=><li key={title}><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{desc}</p></li>)}</ol>
-      <div className="about-r01-two"><article><h3>Kotvení podle místa</h3><p>Skrytá zemní patka, přírubové nebo mobilní provedení podle modelu a posouzení stability. Konkrétní řešení určuje technická dokumentace.</p></article><article><h3>Ruční i chytré řízení</h3><p>Jednoduché ovládání nebo automatizace SUPLA podle požadovaného režimu. Dostupné funkce závisí na vybrané sestavě.</p></article></div>
+      <div className="about-r01-two"><article><h3>Kotvení podle místa</h3><p>Skrytá zemní patka, přírubové nebo mobilní provedení podle modelu a posouzení stability. Konkrétní řešení určuje technická dokumentace.</p></article><article><h3>Ruční i chytré řízení</h3><p>Jednoduché intervalové řízení nebo vlastní řídicí technologie HolmTec s volitelnou integrací SUPLA pro vzdálenou správu. Dostupné funkce závisí na vybrané sestavě.</p></article></div>
       <p className="darwin-tech-note">Mlžítka jsou prvky pro osvěžení prostoru, nikoli certifikované herní prvky podle ČSN EN 1176. Přesné parametry a podmínky instalace potvrdíme u konkrétního projektu.</p>
       <div className="darwin-resource-list"><Link to="/ke-stazeni">Technické listy a příprava staveniště <ArrowRight size={18}/></Link><Link to="/smart-ovladani">Ovládání a automatizace <ArrowRight size={18}/></Link><Link to="/servis-udrzba">Provoz, údržba a zazimování <ArrowRight size={18}/></Link></div>
     </section>

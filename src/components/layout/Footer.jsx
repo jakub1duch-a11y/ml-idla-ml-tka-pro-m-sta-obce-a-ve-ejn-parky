@@ -13,6 +13,8 @@ const sections = [
     ['Katalog mlžítek', '/katalog-mlzitek'],
   ] },
   { title: 'Řešení', links: [
+    ['Plánování projektu', '/planovani-projektu'],
+    ['Mlha ve větru', '/mlha-ve-vetru'],
     ['Automatizace', '/smart-ovladani'],
     ['Jak funguje mlžení', '/jak-to-funguje'],
     ['Kalkulačka spotřeby', '/kalkulacka'],
@@ -26,6 +28,7 @@ const sections = [
     ['Video a inspirace', '/blog?sekce=videa'],
   ] },
   { title: 'Podpora a firma', links: [
+    ['Obrazové průvodce', '/obrazove-navody'],
     ['Ke stažení', '/ke-stazeni'],
     ['Servis a údržba', '/servis-udrzba'],
     ['Centrum podpory a FAQ', '/podpora'],

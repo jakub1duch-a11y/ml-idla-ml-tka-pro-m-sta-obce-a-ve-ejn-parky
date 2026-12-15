@@ -2,6 +2,10 @@
   "name": "OfferMessage",
   "type": "object",
   "properties": {
+    "portal_submission_key": {
+      "type": "string",
+      "description": "Internal idempotency key for customer portal replies"
+    },
     "project_order_id": {
       "type": "string",
       "description": "ID nab\u00eddky / projektu"
@@ -33,6 +37,8 @@
       "enum": [
         "question",
         "solution_change",
+        "order_request",
+        "cancellation_request",
         "technical",
         "delivery",
         "other"

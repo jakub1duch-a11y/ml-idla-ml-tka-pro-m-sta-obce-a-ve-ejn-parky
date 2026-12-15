@@ -9,6 +9,7 @@ import '@/styles/reference-motion.css';
 import '@/styles/home-clean-layout.css';
 
 // Sekce pod hero se načítají až po prvním vykreslení → rychlejší první zobrazení.
+const HomeProjectStudio = lazy(() => import('@/pages/Home2026').then(m => ({ default: m.HomeProjectStudio })));
 const HomeOverview = lazy(() => import('@/components/home/new/HomeEditorialSections').then(m => ({ default: m.HomeOverview })));
 const HomeTechnology = lazy(() => import('@/components/home/new/HomeEditorialSections').then(m => ({ default: m.HomeTechnology })));
 const HomeHolmTec = lazy(() => import('@/components/home/new/HomeEditorialSections').then(m => ({ default: m.HomeHolmTec })));
@@ -28,11 +29,12 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="home-atmosphere home-clean">
+    <div className="home-atmosphere home-clean darwin-home">
       <MotionConfig reducedMotion="user">
         <HomeGsapMotion />
         <HomeZooPrahaHero />
         <Suspense fallback={<div className="min-h-[60vh] bg-[#07131D]" />}>
+          <HomeProjectStudio />
           <HomeOverview />
           <ProductPhotoGallery />
           <HomeTechnology />
@@ -40,6 +42,10 @@ export default function Home() {
           <HomeHolmTec />
           <HomeInquiryForm />
           <HomeFaqTeaser />
+          <section className="darwin-home-journal" aria-labelledby="home-journal-title">
+            <div><p className="darwin-studio-label">Magazín MLŽIDLA</p><h2 id="home-journal-title">Novinky a inspirace</h2><p>Skutečné realizace, nové modely, technologie a praktické informace pro váš projekt.</p></div>
+            <div className="darwin-journal-links"><a href="/blog">Číst magazín →</a><a href="/blog?sekce=realizace">Příběhy realizací →</a><a href="/blog?sekce=inspirace">Inspirace pro váš prostor →</a></div>
+          </section>
         </Suspense>
         <MobileStickyBar />
       </MotionConfig>

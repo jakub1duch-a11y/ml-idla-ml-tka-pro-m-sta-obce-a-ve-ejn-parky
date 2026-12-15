@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { setSEO } from '@/lib/seo';
+import SuplaIntervalStudio from '@/components/smart-ovladani/SuplaIntervalStudio';
 import SmartHero from '@/components/smart-ovladani/SmartHero';
 import SmartBenefits from '@/components/smart-ovladani/SmartBenefits';
 import SmartAppConsumptionSection from '@/components/smart-ovladani/SmartAppConsumptionSection';
@@ -30,8 +31,8 @@ export default function SmartOvladani() {
 
   useEffect(() => {
     setSEO({
-      title: 'Automatizace MLŽIDLA® — chytré řízení městského ochlazování | mlzidla.cz',
-      description: 'Automatizace MLŽIDLA® propojuje designová mlžítka, chytré ventily, senzory, provozní scénáře a data. Řízené ochlazování pro města, parky, náměstí a sportoviště.',
+      title: 'SMART SUPLA – intervalové mlžení a automatizace | MLŽIDLA.cz',
+      description: 'Chytré řízení nízkotlakých mlžítek: model intervalového mlžení, mobilní aplikace SUPLA, senzory, provozní scénáře, návody a možnosti API integrace.',
       keywords: 'smart cooling, chytré městské ochlazování, smart city mlžítka, automatizace mlžení, chytré senzory mlžítka, řízení mlžného systému, PEVEKO ventil',
       canonicalPath: '/smart-ovladani',
       jsonLd: {
@@ -65,8 +66,8 @@ export default function SmartOvladani() {
       <SmartControlCabinetSection />
       <div className="sticky top-16 z-30 mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-5xl rounded-[20px] border border-slate-200/80 bg-white/90 p-1.5 shadow-lg shadow-slate-900/5 backdrop-blur-xl">
-          <nav className="flex gap-1" aria-label="Navigace automatizace">
-            {[['prehled','Přehled'],['automatizace','Automatizace'],['senzory','Senzory'],['varianty','Varianty']].map(([id,label]) => (
+          <nav className="flex flex-wrap gap-1" aria-label="Navigace automatizace">
+            {[['prehled','Přehled'],['automatizace','Automatizace'],['intervaly','Intervaly'],['senzory','Senzory'],['varianty','Varianty'],['api','API']].map(([id,label]) => (
               <button type="button" key={id} aria-pressed={mobileSection === id} onClick={() => jumpTo(id)}
                 className={`min-h-11 flex-1 rounded-[14px] px-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 sm:px-3 sm:text-xs ${mobileSection === id ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}`}>
                 {label}
@@ -90,11 +91,12 @@ export default function SmartOvladani() {
       <SmartCoolingCityUseCases />
       <div id="smart-automatizace" className="scroll-mt-32"><SmartAutomationFlow /></div>
       <SmartBenefits />
+      <SuplaIntervalStudio />
       <SmartAppConsumptionSection />
       <div id="smart-senzory" className="scroll-mt-32"><SmartSensorsSection /></div>
       <SmartValveMediaSection />
       <div id="smart-varianty" className="scroll-mt-32"><SmartOfferSection /></div>
-      <section className="bg-primary py-20 lg:py-24"><div className="mx-auto max-w-7xl px-6 lg:px-10"><p className="font-mono text-[11px] uppercase tracking-[.18em] text-accent">Kalkulačka provozu</p><h2 className="mt-4 max-w-3xl font-heading text-3xl leading-[1.08] tracking-[-.02em] text-primary-foreground sm:text-4xl lg:text-5xl">Spočítejte orientační spotřebu vody.</h2><p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/70 sm:text-lg">Spočítejte orientační provoz vody podle počtu trysek M2 a osmihodinového nepřetržitého provozu. Kalkulace ukáže rozpětí spotřeby a modelovou cenu; automatizace umožňuje upravit skutečnou dobu mlžení.</p><div className="mt-10"><MlzeniKalkulator /></div></div></section>
+      <section className="bg-primary py-20 lg:py-24"><div className="mx-auto max-w-7xl px-6 lg:px-10"><p className="font-mono text-[11px] uppercase tracking-[.18em] text-accent">Kalkulačka provozu</p><h2 className="mt-4 max-w-3xl font-heading text-3xl leading-[1.08] tracking-[-.02em] text-primary-foreground sm:text-4xl lg:text-5xl">Spočítejte orientační spotřebu vody.</h2><p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/70 sm:text-lg">Porovnejte modelovou spotřebu podle ověřených parametrů konkrétního produktu a doby provozu. Výsledek závisí na tlaku, typu trysek a zvoleném režimu.</p><div className="mt-10"><MlzeniKalkulator /></div></div></section>
       <ContextLinks eyebrow="Související obsah" title="Automatizace je jedna část celého řešení." items={[
         { path: '/jak-to-funguje', kicker: 'Princip', title: 'Jak mlžítka fungují', text: 'Technický princip mlžení, napojení a provozní souvislosti.' },
         { path: '/mestske-mlzitka', kicker: 'Produkty', title: 'Městská mlžítka', text: 'Vyberte konkrétní systém, který lze doplnit o automatizaci.' },

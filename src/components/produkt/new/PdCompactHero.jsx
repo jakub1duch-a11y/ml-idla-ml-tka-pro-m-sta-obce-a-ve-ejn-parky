@@ -53,19 +53,19 @@ export default function PdCompactHero({ product }) {
   const intro = cleanText(product.short_description || product.description || '');
 
   return (
-    <section id="prehled" className="darwin-product-overview scroll-mt-28 bg-[#F7FBFD] !px-0">
-      <div className="mx-auto grid max-w-[1500px] gap-5 px-4 pb-8 pt-4 sm:gap-7 sm:px-8 sm:pt-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-stretch lg:px-12 lg:pb-14 lg:pt-12 xl:px-20">
-        <div className="order-2 min-w-0 flex flex-col justify-center lg:order-1">
-          <div className="flex flex-wrap items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[.17em] text-[#0B8EC5]">
+    <section id="prehled" className="darwin-product-overview darwin-product-cinematic scroll-mt-28 bg-[#F7FBFD] !px-0">
+      <div className="darwin-product-stage mx-auto grid max-w-[1500px] gap-5 px-4 pb-8 pt-4 sm:gap-7 sm:px-8 sm:pt-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-stretch lg:px-12 lg:pb-14 lg:pt-12 xl:px-20">
+        <div className="darwin-product-copy order-2 min-w-0 flex flex-col justify-center lg:order-1">
+          <div className="darwin-product-kicker flex flex-wrap items-center gap-2 font-mono text-[9px] font-bold uppercase tracking-[.17em] text-[#0B8EC5]">
             <Link to="/katalog-mlzitek" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#B8D9E8] bg-white px-3 text-xs font-bold tracking-normal text-[#0B5EA8] hover:bg-[#E7F8FC]"><ArrowLeft size={15} aria-hidden="true" /> Zpět do katalogu</Link>
-            <span>{line.key === 'mrak' ? 'Mlžítko Mrak' : product.name}</span>
+            <span>{line.key === 'mrak' ? 'Mlžítko MRAK' : 'Produkt MLŽIDLA'}</span>
           </div>
 
           <h1 className="mt-3 max-w-[680px] font-heading break-words text-[clamp(2rem,9vw,5rem)] sm:mt-4 sm:max-w-[680px] font-black leading-[1.02] tracking-[-.06em] text-[#07131D]">
             {product.name}
           </h1>
 
-          <p className="mt-3 max-w-xl text-sm leading-6 text-[#5A6B78] sm:mt-5 sm:text-base sm:leading-7">
+          <p className="darwin-product-intro mt-3 max-w-xl text-sm leading-6 text-[#5A6B78] sm:mt-5 sm:text-base sm:leading-7">
             {intro || 'Designové mlžítko pro konkrétní prostor. Přesné provedení a technické parametry se řídí ověřenými daty produktu.'}
           </p>
 
@@ -85,6 +85,7 @@ export default function PdCompactHero({ product }) {
               
               Vizualizovat v prostoru <ExternalLink size={14} />
             </Link>
+            <a href="#galerie" className="darwin-gallery-link inline-flex min-h-12 items-center justify-center gap-2 px-5 py-3 text-sm font-bold">Galerie <ArrowRight size={15} aria-hidden="true" /></a>
           </div>
         </div>
 
@@ -111,13 +112,13 @@ export default function PdCompactHero({ product }) {
           }
 
           {imageCandidates.length > 1 && (
-            <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 overflow-x-auto rounded-2xl border border-white/65 bg-white/90 p-2 shadow-[0_8px_30px_rgba(10,35,66,.08)] backdrop-blur-xl sm:bottom-5 sm:left-5 sm:right-auto">
+            <div className="darwin-view-controls absolute bottom-3 left-3 right-3 flex items-center gap-2 overflow-x-auto rounded-2xl border border-white/65 bg-white/90 p-2 shadow-[0_8px_30px_rgba(10,35,66,.08)] backdrop-blur-xl sm:bottom-5 sm:left-5 sm:right-auto">
               {imageCandidates.slice(0, 5).map((candidate, index) => (
                 <button key={candidate} type="button" onClick={() => setImageIndex(index)}
                   aria-label={`Zobrazit produktový snímek ${index + 1}`}
                   aria-pressed={imageIndex === index}
-                  className={`h-12 w-14 shrink-0 overflow-hidden rounded-lg border-2 bg-[#ECF7FA] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007EA3] ${imageIndex === index ? 'border-[#0B8EC5]' : 'border-transparent hover:border-[#A3D9E7]'}`}>
-                  <img src={candidate} srcSet={responsiveProductSrcSet(candidate)} sizes="56px" width={56} height={48} alt="" className="h-full w-full object-contain" loading="lazy" decoding="async" />
+                  className="darwin-view-button">
+                  Pohled {index + 1}
                 </button>
               ))}
             </div>

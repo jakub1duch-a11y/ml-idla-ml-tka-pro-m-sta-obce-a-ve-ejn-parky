@@ -19,6 +19,8 @@ const INTERNATIONAL_MOBILE_COPY = {
 const PRIMARY_LINKS = [
   { label: 'Produkty', sub: 'Kompletní katalog MLŽIDLA®', path: '/katalog-mlzitek', icon: Grid2X2 },
   { label: 'Pro města a obce', sub: 'Návrh, výroba a podklady pro veřejný prostor', path: '/mlzitka-pro-mesta-obce', icon: Building2 },
+  { label: 'Plánování projektu', sub: 'Připravte zadání pro poptávku', path: '/planovani-projektu', icon: Calculator },
+  { label: 'Obrazové průvodce', sub: 'Technologie a péče o mlžítka', path: '/obrazove-navody', icon: LifeBuoy },
   { label: 'Realizace', sub: 'Hotové projekty a reference', path: '/reference', icon: Images },
   { label: 'Blog a novinky', sub: 'Novinky, realizace, inspirace a video', path: '/blog', icon: Newspaper },
   { label: 'Podpora', sub: 'FAQ, servis a technické informace', path: '/podpora', icon: LifeBuoy },
@@ -26,6 +28,7 @@ const PRIMARY_LINKS = [
 
 
 const TECHNOLOGY_CHILDREN = [
+  { label: 'Mlha ve větru', sub: 'Interaktivní model počasí', path: '/mlha-ve-vetru', icon: Droplets },
   { label: 'Princip technologie', sub: 'Jak funguje mlžení a evaporace', path: '/jak-to-funguje', icon: Cpu },
   { label: 'Vodní mlha', sub: 'Princip, použití a návrh systému', path: '/vodni-mlha', icon: Droplets },
   { label: 'Smart řízení', sub: 'Automatizace a provozní scénáře', path: '/smart-ovladani', icon: Wifi },

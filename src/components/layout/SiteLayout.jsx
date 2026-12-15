@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import ContextLinks from '@/components/common/ContextLinks';
+import { journeyFor, JOURNEY_LINKS } from '@/lib/editorialJourney';
 import Header from './Header';
 import Footer from './Footer';
 import LocalizedFooter from './LocalizedFooter';
@@ -65,6 +67,7 @@ export default function SiteLayout() {
       <main className="flex-1 site-footer-page-cover">
         <ScrollMotionController />
         <Outlet />
+        {locale === 'cs' && journeyFor(location.pathname).length > 0 && <ContextLinks eyebrow="Pokračujte v projektu" title="Vše, co potřebujete k dalšímu kroku." items={journeyFor(location.pathname).map(key=>JOURNEY_LINKS[key])}/>}
       </main>
       {revealEnabled && <div ref={spacerRef} className="site-footer-reveal-spacer" style={{ height: footerHeight }} aria-hidden="true" />}
       <div ref={footerRef}

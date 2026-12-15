@@ -5,6 +5,9 @@ import MotionHeading from '@/components/MotionHeading';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, Factory, School, Trees, Wifi, Waves, Check, Droplets, Wrench, Clock3, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
+import ContextLinks from '@/components/common/ContextLinks';
+import HomeGsapMotion from '@/components/home/new/HomeGsapMotion';
+import { JOURNEY_LINKS } from '@/lib/editorialJourney';
 import { setSEO } from '@/lib/seo';
 import '@/styles/home-2026-redesign.css';
 import '@/styles/darwin-editorial-2027.css';
@@ -49,12 +52,12 @@ export function HomeProjectStudio() {
   const [selected, setSelected] = React.useState(0);
   const model = collections[selected];
   return <section className="darwin-project-studio" id="projektove-studio" aria-labelledby="darwin-studio-title">
-    <div className="darwin-studio-head">
+    <div className="darwin-studio-head" data-home-reveal data-no-scroll-motion>
       <div><p className="darwin-studio-label">01 / Projektové studio</p><h2 id="darwin-studio-title">Vyberte tvar.<br />Navrhněte prostor.</h2></div>
       <p>Začněte výběrem modelu. V jeho detailu upřesníte sestavu, podmínky místa a požadovaný režim mlžení.</p>
     </div>
     <div className="darwin-studio-grid">
-      <figure className="darwin-studio-visual"><img key={model.image} src={model.image} alt={model.name + ' — produktový náhled'} loading="lazy" decoding="async" /><figcaption>Produktový náhled · provedení dle konkrétního projektu</figcaption></figure>
+      <figure className="darwin-studio-visual" data-no-scroll-motion><img key={model.image} src={model.image} alt={model.name + ' — produktový náhled'} loading="lazy" decoding="async" /><figcaption>Produktový náhled · provedení dle konkrétního projektu</figcaption></figure>
       <div className="darwin-studio-panel">
         <p className="darwin-studio-label">Model / {model.index}</p>
         <div className="darwin-studio-choices" role="group" aria-label="Vybrat model">
@@ -97,7 +100,7 @@ function HomeSpaces() {
 
 function HomeSmart() {
   return <section className="ml-home26-smart" id="ml-home26-smart" aria-labelledby="ml-home26-smart-title"><div className="ml-home26-container ml-home26-smart-grid">
-    <div><p className="ml-home26-eyebrow ml-home26-eyebrow-light">INTELIGENTNÍ AUTOMATIZACE</p><MotionHeading id="ml-home26-smart-title" className="ml-home26-heading">Design je vidět.<br /><span>Technologie pracuje v pozadí.</span></MotionHeading><p>Provoz mlžítka může řídit časový režim, teplota či další zvolené podmínky. Systém SUPLA umožňuje chytré ovládání podle konkrétních komponent a možností instalace.</p><Link className="ml-home26-btn ml-home26-btn-primary" to="/smart-ovladani">Poznat chytré řízení <ArrowRight size={18} aria-hidden="true" /></Link></div>
+    <div><p className="ml-home26-eyebrow ml-home26-eyebrow-light">INTELIGENTNÍ AUTOMATIZACE</p><MotionHeading id="ml-home26-smart-title" className="ml-home26-heading">Design je vidět.<br /><span>Technologie pracuje v pozadí.</span></MotionHeading><p>Od jednoduchých časových intervalů po vlastní řídicí technologii HolmTec. SUPLA může podle výbavy doplnit vzdálenou správu a mobilní ovládání.</p><Link className="ml-home26-btn ml-home26-btn-primary" to="/smart-ovladani">Poznat chytré řízení <ArrowRight size={18} aria-hidden="true" /></Link></div>
     <div className="ml-home26-smart-panel" aria-label="Princip chytrého řízení mlžení"><span className="ml-home26-smart-panel-kicker">JAK TO FUNGUJE</span><div className="ml-home26-smart-track"><span><Droplets size={26} aria-hidden="true" /> Přívod vody</span><i>→</i><span><ShieldCheck size={26} aria-hidden="true" /> Filtrace a ventil</span><i>→</i><span><Waves size={26} aria-hidden="true" /> Jemná mlha</span></div><div className="ml-home26-smart-feature"><Clock3 size={19} aria-hidden="true" /><span>Časový režim</span><Check size={17} aria-hidden="true" /></div><div className="ml-home26-smart-feature"><Wifi size={19} aria-hidden="true" /><span>Vzdálené ovládání*</span><Check size={17} aria-hidden="true" /></div><div className="ml-home26-smart-feature"><MapPin size={19} aria-hidden="true" /><span>Konfigurace pro konkrétní místo</span><Check size={17} aria-hidden="true" /></div><small>* Dostupné funkce závisí na zvolených zařízeních, připojení a konfiguraci.</small></div>
   </div></section>;
 }
@@ -117,10 +120,12 @@ export default function Home2026() {
   }, []);
 
   return <div className="ml-home26 darwin-home"><MotionConfig reducedMotion="user">
+    <HomeGsapMotion />
     <HomeZooPrahaHero />
     <HomeProjectStudio />
     <HomeIntro />
     <Suspense fallback={null}><MistSceneSelector /></Suspense>
+    <ContextLinks eyebrow="Interaktivní studio" title="Představte si mlhu ve svém prostoru." items={[JOURNEY_LINKS.plan,JOURNEY_LINKS.mist,JOURNEY_LINKS.guides]}/>
     <HomeCollections />
     <HomeSpaces />
     <Suspense fallback={<div className="ml-home26-loading" aria-hidden="true" />}><ProductPhotoGallery /></Suspense>
@@ -128,6 +133,7 @@ export default function Home2026() {
     <Suspense fallback={null}><ReferencesStrip /><HomeHolmTec /></Suspense>
     <HomeFinalCTA />
     <HomeFaqTeaser />
+    <section className="darwin-home-journal"><div><p className="darwin-studio-label">Magazín MLŽIDLA</p><h2>Novinky a inspirace</h2><p>Realizace, produkty, vlastní technologie a péče o mlžítka.</p></div><div className="darwin-journal-links"><Link to="/blog">Číst magazín →</Link><Link to="/reference">Skutečné realizace →</Link><Link to="/blog?sekce=videa">Videa a inspirace →</Link></div></section>
     <Suspense fallback={null}><HomeInquiryForm /><MobileStickyBar /></Suspense>
   </MotionConfig></div>;
 }

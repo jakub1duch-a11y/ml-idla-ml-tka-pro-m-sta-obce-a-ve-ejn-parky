@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; form-action 'none'">
+<link rel="icon" href="/brand/mlzidla-2026-petrol.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mlha ve větru | MLŽIDLA.cz</title>
+<meta name="description" content="Vyzkoušejte si, kam vítr unáší vodní mlhu. Navrhněte sestavu mlžítek STÉBLO a nastavte intervaly chytrého mlžení pro město, park nebo komerční areál.">
+<meta name="robots" content="noindex,follow"><link rel="stylesheet" href="/aplikace/r11/style.css"><link rel="preload" href="/aplikace/r11/park.webp" as="image">
+</head><body>
+<header><div class="wrap bar">
+<a class="brand" href="/" title="Zpět na web MLŽIDLA.cz"><img src="/brand/mlzidla-2026-petrol.png" alt="MLŽIDLA.cz"></a>
+<nav><a href="#vitr">Mlha ve větru</a><a href="#cyklus">Chytré mlžení</a><a href="/blog">Blog</a></nav>
+<button class="primary" data-quote><i data-i="mail"></i>Poptat nabídku</button>
+</div></header>
+<main class="wrap">
+<section id="sim">
+<div class="intro"><div><h1 id="heading">Mlha ve větru</h1><p id="subtitle">Změňte rychlost a směr větru. Sledujte, kam se mlha přesune.</p></div>
+<div class="tools"><button id="reset" title="Obnovit výchozí nastavení" aria-label="Obnovit výchozí nastavení"><i data-i="reset"></i></button><button id="help"><i data-i="help"></i>Návod</button></div></div>
+<div class="layout">
+<div class="sticky">
+<div id="stage">
+<canvas id="scene" role="img" aria-label="Animace mlhy"></canvas>
+<div class="stageTop row">
+<div class="glass switch" id="views"><button data-view="0" aria-pressed="true">V prostoru</button><button data-view="1">Půdorys</button><button data-view="2">3D</button></div>
+<div class="row"><button id="soundToggle" class="glass round" aria-label="Hudba" title="Hudba reagující na vítr" aria-pressed="false"><i data-i="mute"></i><span id="soundName" class="sr"></span></button>
+<button id="expand" class="glass round" aria-label="Zvětšit scénu" title="Zvětšit scénu"><i data-i="expand"></i></button></div></div>
+<div id="audioControls" class="glass" hidden><label>Hlasitost<input type="range" id="soundVolume" value="28" aria-label="Hlasitost hudby"></label></div><div class="sr" id="soundStatus" role="status"></div>
+<div class="stageBottom row"><div class="row hud"><span class="dial"><i data-i="pointer" id="bearing"></i></span><div><b id="readSpeed"></b><small id="readDir"></small></div></div>
+<div id="orbit" class="glass" hidden><button aria-label="Otočit doleva" id="turnL"><i data-i="reset"></i></button><button aria-label="Otočit doprava" id="turnR"><i data-i="reset"></i></button></div>
+<div class="row"><span id="phase"></span><button id="play" class="glass round"><i data-i="pause"></i></button></div></div>
+</div>
+<div class="timeline" id="timeline" hidden>
+<div class="row between"><b id="clock"></b><button id="rate" title="Změnit rychlost přehrávání"></button></div>
+<input type="range" id="seek" min="0" value="0" aria-label="Pozice v cyklu">
+<div class="between row"><small id="onText"></small><small id="offText"></small></div></div>
+<div class="caption row between"><span id="product"></span><button id="explain"><i data-i="info"></i>Jak číst ukázku</button></div>
+</div>
+<aside>
+<section id="wind">
+<div class="row between"><h2>Vítr a počasí</h2><button class="link" id="shuffle"><i data-i="shuffle"></i>Náhodně</button></div>
+<div class="block"><label for="speed">Rychlost větru <output id="speedOut"></output></label><input id="speed" type="range" min="0" max="8" step=".1" value="1.8"><div class="row between ticks"><small>Bezvětří</small><small>4 m/s</small><small>8 m/s</small></div></div>
+<div class="block direction"><div><h3>Kam vítr fouká</h3><b id="toward"></b><p>Otočte šipku nebo klepněte na světovou stranu.</p></div><div id="compass" role="group" aria-label="Směr proudění"><i data-i="pointer" id="hand"></i></div></div>
+<div class="block">
+<h3>Počasí</h3><div class="seg" id="weather"><button data-w="0"><i data-i="sun"></i>Slunce</button><button data-w="1"><i data-i="cloud"></i>Dusno</button><button data-w="2"><i data-i="wind"></i>Nárazy</button></div>
+<details><summary id="weatherInfo"></summary><label>Teplota vzduchu <output id="tempOut"></output><input type="range" id="temp" min="15" max="45" value="32"></label><label>Vlhkost vzduchu <output id="rhOut"></output><input type="range" id="rh" min="15" max="95" value="40"></label>
+<label class="check"><input type="checkbox" id="counter">Přidat protisměrný proud</label></details>
+</div>
+<a class="primary fill" href="#cyklus"><i data-i="timer"></i>Nastavit chytré mlžení</a>
+</section>
+<section id="smart" hidden>
+<div class="seg tabs"><a href="#cyklus">Cyklus</a><a href="#sestava">Sestava</a></div>
+<div id="cycle">
+<div class="block"><label for="on">Doba mlžení <output id="onOut"></output></label><input type="range" id="on" min="1" max="15" value="5">
+<label for="off">Délka pauzy <output id="offOut"></output></label><input type="range" id="off" min="1" max="20" value="2"></div>
+<div class="block"><h3>Denní provoz</h3><div class="row hours"><label>Od<select id="from"></select></label><label>Do<select id="to"></select></label></div>
+<p class="muted" id="hours"></p>
+<label class="check"><input type="checkbox" id="sensor">Spouštět podle teploty</label>
+<div id="thresholdBox" hidden><label for="threshold">Mlžit od <output id="thresholdOut"></output></label><input id="threshold" type="range" min="18" max="38" value="25"><p id="sensorInfo"></p></div></div>
+<div id="est"></div>
+<a href="#sestava" class="primary fill">Vybrat sestavu</a>
+</div>
+<div id="assembly" hidden>
+<div class="block"><label>Typ prostoru<select id="place"><option>Náměstí a pěší zóna</option><option>Park a veřejná zahrada</option><option>Sportoviště a koupaliště</option><option>Hotel a komerční areál</option><option>Školní areál</option></select></label>
+<p id="advice"></p>
+<h3>Počet mlžítek STÉBLO 42</h3><div class="seg" id="counts"><button data-n="1">1 ks</button><button data-n="2">2 ks</button><button data-n="3">3 ks</button></div>
+<p id="nozzles"></p></div>
+<div class="block">
+<label>Řízení SMART SUPLA<select id="level"><option>START</option><option>STANDARD</option><option selected>PROFI</option><option>Nechat si poradit</option></select></label>
+<label>Umístění technologie<select id="location"><option>Potřebuji doporučit</option><option>Technická místnost</option><option>Venkovní šachta</option></select></label>
+<label>Přívod vody<select id="water"><option>Tlak a průtok neznám</option><option>Vodovod je k dispozici</option><option>Prověřit posílení tlaku</option><option>Přívod se projektuje</option></select></label>
+<details><summary>Další požadavky</summary>
+<label class="check"><input type="checkbox" id="motion">Reakce na pohyb lidí</label>
+<label class="check"><input type="checkbox" id="filter">Posouzení filtrace vody</label>
+<label class="check"><input type="checkbox" id="flow">Měření spotřeby vody</label>
+</details><p>Rozsah výbavy a vhodnost zvolené varianty ověří technik.</p>
+</div><button class="primary fill" data-quote>Požádat o cenovou nabídku</button>
+</div></section>
+</aside></div>
+</section>
+<section id="journal">
+<div class="intro"><div><h2 id="blogTitle">Z praxe</h2><p id="blogSub">Vyzkoušejte si postupy z článků přímo v simulátoru.</p></div><a class="link" href="/blog" id="more">Všechny články</a></div>
+<div id="cards">
+<a href="/blog/mlha-ve-vetru" class="card"><div><img loading="lazy" src="/aplikace/r11/129.webp" alt="STÉBLO u cesty a lavičky"></div><small>Umístění · Vizualizace</small><h3>Kam vítr odnese vodní mlhu?</h3><p>Jak zachovat suchou cestu kolem lavičky.</p></a>
+<a href="/blog/intervaly-mlzeni" class="card"><div><img loading="lazy" src="/aplikace/r11/231.webp" alt="Rozptyl kapek z trysky"></div><small>Řízení · Vizualizace</small><h3>Pět minut mlžení, dvě minuty pauzy</h3><p>Kolik času za den skutečně poteče voda?</p></a>
+<a href="/blog/alej-nebo-jeden-prvek" class="card"><div><img loading="lazy" src="/aplikace/r11/224.webp" alt="Mlžítka podél promenády"></div><small>Umístění · Vizualizace</small><h3>Jedno mlžítko, nebo celá alej?</h3><p>Porovnejte sestavy s různým počtem prvků.</p></a>
+</div></section>
+</main>
+<footer><div class="wrap row between"><a href="/">Zpět na MLŽIDLA.cz</a><a href="/blog/mlha-ve-vetru">Zpět na článek</a><span>HolmTec &nbsp; / &nbsp; MLŽIDLA.cz</span></div></footer>
+<dialog id="modal" aria-labelledby="modalName"><div class="row between"><h2 id="modalName"></h2><button id="close" aria-label="Zavřít"><i data-i="close"></i></button></div><div id="body"></div></dialog>
+<script src="/aplikace/r11/model.js"></script><script src="/aplikace/r11/scene.js"></script><script src="/aplikace/r11/main.js"></script>
+</body></html>

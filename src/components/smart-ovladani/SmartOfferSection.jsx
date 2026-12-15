@@ -51,9 +51,9 @@ export default function SmartOfferSection() {
     <section id="varianty" data-no-scroll-motion aria-labelledby="smart-variants-title" className="scroll-mt-32 bg-[#edf5f7] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[.15em] text-[#08758b]">Automatizace / 3 varianty</p>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[.15em] text-[#08758b]">Řízení MLŽIDLA / přehled funkcí</p>
           <h2 id="smart-variants-title" className="mt-3 font-heading text-3xl leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">Vyberte způsob řízení mlžení.</h2>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">Od časového programu po vzdálenou správu. Mlžítko může fungovat i bez automatizace.</p>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">Od časového programu po vzdálenou správu. Přehled představuje funkční úrovně, konkrétní označení a výbavu sestavy potvrzuje nabídka. Mlžítko může fungovat i bez chytré automatizace.</p>
         </div>
 
         <div className="mt-7 grid items-stretch gap-4 md:grid-cols-3 lg:mt-10 lg:gap-5">
@@ -61,7 +61,7 @@ export default function SmartOfferSection() {
             <article key={p.name} aria-labelledby={`smart-package-${i}`} className={`flex min-w-0 flex-col rounded-[22px] border p-5 lg:p-7 ${p.featured ? 'border-[#0d4159] bg-[#0c2638] text-white shadow-lg shadow-cyan-950/10' : 'border-slate-200 bg-white text-slate-950'}`}>
               <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
                 <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${p.featured ? 'bg-white/10 text-[#8be8ee]' : 'bg-[#e8f6f8] text-[#086b81]'}`}><p.icon size={23} strokeWidth={1.7} aria-hidden="true" /></span>
-                {p.featured && <span className="rounded-full bg-[#8be8ee] px-3 py-1.5 text-xs font-bold text-[#0c2638]">Doporučeno pro města</span>}
+                {p.featured && <span className="rounded-full bg-[#8be8ee] px-3 py-1.5 text-xs font-bold text-[#0c2638]">Podle projektu</span>}
                 {!p.featured && <span aria-hidden="true" className="font-mono text-xs text-slate-500">0{i + 1} / 03</span>}
               </div>
               <h3 id={`smart-package-${i}`} className="mt-4 font-heading text-2xl font-bold leading-tight tracking-tight">{p.name}</h3>
@@ -72,7 +72,7 @@ export default function SmartOfferSection() {
               </ul>
               <div className="mt-auto pt-5">
                 <p className={`text-sm leading-6 ${p.featured ? 'text-slate-100' : 'text-slate-600'}`}><strong className="font-semibold">Vhodné pro:</strong> {p.use}</p>
-                <Link to={`/poptavka?produkt=${encodeURIComponent(`SUPLA ${p.name}`)}`} className={`mt-4 flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${p.featured ? 'bg-[#8be8ee] text-[#0c2638] hover:bg-[#b5f4f7] focus-visible:outline-[#8be8ee]' : 'border border-slate-300 text-slate-950 hover:bg-slate-50 focus-visible:outline-cyan-700'}`}>
+                <Link to={`/poptavka?produkt=${encodeURIComponent(`Řízení MLŽIDLA ${p.name}`)}`} className={`mt-4 flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-4 py-3 text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${p.featured ? 'bg-[#8be8ee] text-[#0c2638] hover:bg-[#b5f4f7] focus-visible:outline-[#8be8ee]' : 'border border-slate-300 text-slate-950 hover:bg-slate-50 focus-visible:outline-cyan-700'}`}>
                   Navrhnout {p.name} <ArrowRight size={17} className="shrink-0" aria-hidden="true" />
                 </Link>
               </div>

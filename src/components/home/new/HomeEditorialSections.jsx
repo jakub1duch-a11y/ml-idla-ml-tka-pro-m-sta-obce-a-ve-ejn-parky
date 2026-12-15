@@ -105,9 +105,9 @@ export function HomeHolmTec() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#087EAA]">Za značkou Mlžidla.cz</p>
             <MotionHeading id="home-holmtec-title" className="mt-4 font-heading text-3xl font-bold tracking-[-.04em] sm:text-4xl">Design s technickým zázemím HolmTec.</MotionHeading>
-            <p className="mt-6 max-w-xl text-base leading-8 text-[#526B7D]">Naše zkušenosti se zpracováním nerezových trubek promítáme do návrhu a výroby mlžítek. Od prvního nápadu přes konstrukční řešení až po instalaci a údržbu.</p>
+            <p className="mt-6 max-w-xl text-base leading-8 text-[#526B7D]">Za tvarem mlžítek stojí přesná výroba HolmTec. V Trutnově propojujeme konstrukci, zpracování nerezu, vlastní řídicí technologii a funkční ověřování podle projektu.</p>
             <div className="mt-7 flex flex-wrap gap-5">
-              <Link to="/ke-stazeni" className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A6795] hover:underline"><ShieldCheck size={18} /> Technické podklady <ArrowRight size={16} /></Link>
+              <Link to="/o-nas#vyroba" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0A6795] hover:underline"><ShieldCheck size={18} /> Od návrhu k výrobě <ArrowRight size={16} /></Link>
               <a href="https://holmtec.cz/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-[#0A6795] hover:underline">Více o HolmTec <ArrowRight size={16} /></a>
             </div>
           </div>

@@ -137,7 +137,7 @@ export default function CinematicReferenceHero({
     >
       {/* A photo is the fallback only. A video-first visit should not flash a
           mismatched still photo before the actual opening scene is decoded. */}
-      {project.image_url && (!hasVideo || (!playing && readyClip !== activeClip)) && (
+      {project.image_url && (!hasVideo || readyClip !== activeClip) && (
         <img
           src={project.image_url}
           alt=""
@@ -223,7 +223,7 @@ export default function CinematicReferenceHero({
           </motion.div>
           <CinematicTextReveal
             text={title || project.name}
-            className={`font-heading font-bold leading-[1.06] tracking-tight drop-shadow-lg ${homeMode ? "text-3xl sm:text-5xl lg:text-6xl" : "text-4xl sm:text-6xl lg:text-[4.75rem]"}`}
+            className={`font-heading font-bold leading-[1.06] tracking-tight drop-shadow-lg ${homeMode ? "darwin-cinematic-title text-3xl sm:text-5xl lg:text-6xl" : "text-4xl sm:text-6xl lg:text-[4.75rem]"}`}
           />
           <motion.p
             className={`max-w-2xl leading-relaxed text-white/85 ${homeMode ? "mt-3 text-sm sm:text-base" : "mt-6 text-base sm:text-lg"}`}
@@ -233,6 +233,7 @@ export default function CinematicReferenceHero({
           >
             {description}
           </motion.p>
+          {homeMode && <div className="darwin-hero-actions"><Link className="darwin-hero-cta" to="/katalog-mlzitek">Objevit mlžítka <span aria-hidden="true">↗</span></Link><Link className="darwin-hero-cta darwin-hero-cta--outline" to="/poptavka">Navrhnout projekt <span aria-hidden="true">↗</span></Link></div>}
           {isTechnicalVisual && (
             <span className="mt-4 inline-flex bg-black/55 px-4 py-2 text-xs">
               Technický podklad · nejde o fotografii realizace

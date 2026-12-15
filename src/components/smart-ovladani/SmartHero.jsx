@@ -62,20 +62,20 @@ export default function SmartHero() {
             >
               <div className="inline-flex items-center gap-3 rounded-full border border-white/12 bg-white/[.055] px-4 py-2 backdrop-blur-md">
                 <span className="h-2 w-2 rounded-full bg-[#7AE1EF] shadow-[0_0_18px_rgba(122,225,239,.8)]" />
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[.22em] text-white/62">AUTOMATIZACE / SUPLA</span>
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[.22em] text-white/62">MLŽIDLA / TECHNOLOGIE HOLMTEC</span>
               </div>
 
               <h1 className="mt-7 max-w-[700px] font-heading text-[clamp(3.1rem,6.1vw,6.5rem)] font-black leading-[.9] tracking-[-.065em]">
-                Nastavte pravidla. Systém poběží sám.
+                Inteligentní řízení vodní mlhy.
               </h1>
 
               <p className="mt-7 max-w-xl text-base leading-8 text-white/62 sm:text-lg">
-                Automatizace propojuje mlžítko, ventil, provozní scénáře a dostupné senzory. Výsledkem je přehlednější správa a automatický provoz podle skutečné konfigurace instalace.
+                Vlastní systém řízení mlžítek navrhovaný společností HolmTec. Řídicí jednotka propojuje vodní technologii, provozní pravidla a volitelné senzory. SUPLA je platforma pro podporované funkce mobilního ovládání a vzdálené správy.
               </p>
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
-                  to="/poptavka?produkt=Automatizace%20SUPLA%20ml%C5%BE%C3%ADtek"
+                  to="/poptavka?produkt=Automatizace%20MLZIDLA"
                   className="product-sweep inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-[#7AE1EF] px-6 py-4 text-sm font-extrabold uppercase tracking-[.04em] text-[#07131D] shadow-[0_22px_60px_rgba(122,225,239,.22)] transition hover:-translate-y-0.5 hover:bg-white"
                 >
                   Navrhnout automatizaci <ArrowRight size={17} />
@@ -84,7 +84,7 @@ export default function SmartHero() {
                   href="#smart-automatizace"
                   className="product-sweep inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl border border-white/14 bg-white/[.055] px-6 py-4 text-sm font-bold text-white backdrop-blur-xl transition hover:-translate-y-0.5 hover:border-[#7AE1EF]/50"
                 >
-                  Jak funguje automatizace <ArrowRight size={16} />
+                  Poznat technologii <ArrowRight size={16} />
                 </a>
               </div>
 
@@ -123,7 +123,7 @@ export default function SmartHero() {
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_52%_46%,rgba(122,225,239,.13),transparent_46%)]" />
               <div className="absolute inset-x-5 bottom-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {[
-                  { icon: Wifi, label: 'Připojení', value: 'SUPLA / Wi‑Fi' },
+                  { icon: Wifi, label: 'Vzdálená správa', value: 'SUPLA dle výbavy' },
                   { icon: Droplets, label: 'Zóna', value: 'Provozní stav' },
                   { icon: Gauge, label: 'Data', value: 'Dle konfigurace' },
                 ].map(({ icon: Icon, label, value }, index) => (

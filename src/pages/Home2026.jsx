@@ -7,6 +7,7 @@ import { ArrowRight, Building2, Factory, School, Trees, Wifi, Waves, Check, Drop
 import { MotionConfig } from 'framer-motion';
 import { setSEO } from '@/lib/seo';
 import '@/styles/home-2026-redesign.css';
+import '@/styles/darwin-editorial-2027.css';
 
 const ProductPhotoGallery = lazy(() => import('@/components/home/new/ProductPhotoGallery'));
 const ReferencesStrip = lazy(() => import('@/components/home/new/ReferencesStrip'));
@@ -42,6 +43,30 @@ function HomeIntro() {
       </div>
     </section>
   );
+}
+
+export function HomeProjectStudio() {
+  const [selected, setSelected] = React.useState(0);
+  const model = collections[selected];
+  return <section className="darwin-project-studio" id="projektove-studio" aria-labelledby="darwin-studio-title">
+    <div className="darwin-studio-head">
+      <div><p className="darwin-studio-label">01 / Projektové studio</p><h2 id="darwin-studio-title">Vyberte tvar.<br />Navrhněte prostor.</h2></div>
+      <p>Začněte výběrem modelu. V jeho detailu upřesníte sestavu, podmínky místa a požadovaný režim mlžení.</p>
+    </div>
+    <div className="darwin-studio-grid">
+      <figure className="darwin-studio-visual"><img key={model.image} src={model.image} alt={model.name + ' — produktový náhled'} loading="lazy" decoding="async" /><figcaption>Produktový náhled · provedení dle konkrétního projektu</figcaption></figure>
+      <div className="darwin-studio-panel">
+        <p className="darwin-studio-label">Model / {model.index}</p>
+        <div className="darwin-studio-choices" role="group" aria-label="Vybrat model">
+          {collections.map((item, index) => <button key={item.path} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>{item.name}</button>)}
+        </div>
+        <div aria-live="polite"><h3>{model.name}</h3><p>{model.description}</p></div>
+        <ol className="darwin-studio-steps"><li>Model a provedení</li><li>Počet prvků a umístění</li><li>Provoz a spotřeba</li><li>Poptávka projektu</li></ol>
+        <Link className="darwin-studio-primary" to={model.path}>Otevřít produkt a konfiguraci <ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link className="darwin-studio-secondary" to="/kalkulacka">Kalkulátor provozních nákladů <ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
+    </div>
+  </section>;
 }
 
 function HomeCollections() {
@@ -91,8 +116,9 @@ export default function Home2026() {
     });
   }, []);
 
-  return <div className="ml-home26"><MotionConfig reducedMotion="user">
+  return <div className="ml-home26 darwin-home"><MotionConfig reducedMotion="user">
     <HomeZooPrahaHero />
+    <HomeProjectStudio />
     <HomeIntro />
     <Suspense fallback={null}><MistSceneSelector /></Suspense>
     <HomeCollections />

@@ -21,9 +21,9 @@ export default function SmartControlCabinetSection() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(120deg,transparent_0_48%,rgba(60,160,180,.10)_48.2%,transparent_48.8%),linear-gradient(32deg,transparent_0_70%,rgba(122,225,239,.10)_70.2%,transparent_70.7%)] [background-size:620px_620px,760px_760px]" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[1fr_1fr] lg:gap-14 lg:px-10">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[.2em] text-cyan-800">SUPLA / chytré řízení MLŽIDLA</p>
-          <h2 id="smart-cabinet-title" className="mt-4 max-w-xl font-heading text-3xl font-semibold leading-tight tracking-[-.035em] text-[#082f3f] sm:text-4xl lg:text-5xl">Ovládání po ruce.<br />Voda v přehledu.</h2>
-          <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">Zapněte nebo vypněte mlžení, upravte režim a prohlédněte si přehled vody. Ukázka vás provede ovládáním v mobilu a výbavou, která stojí za chytrým mlžením.</p>
+          <p className="font-mono text-[11px] uppercase tracking-[.2em] text-cyan-800">Řídicí technologie MLŽIDLA / HolmTec</p>
+          <h2 id="smart-cabinet-title" className="mt-4 max-w-xl font-heading text-3xl font-semibold leading-tight tracking-[-.035em] text-[#082f3f] sm:text-4xl lg:text-5xl">Vlastní řídicí systém.<br />Ovládání po ruce.</h2>
+          <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">HolmTec navrhuje a sestavuje řídicí technologii podle konkrétního projektu. Řídicí jednotka, vodní technologie a provozní logika tvoří celek. U vybavených sestav umožňuje SUPLA vzdálenou správu.</p>
           <div className="mt-7 grid gap-3 sm:grid-cols-2">
             {features.map(({ icon: Icon, title, text }) => (
               <div key={title} className="rounded-2xl bg-white/90 p-4 shadow-[0_8px_30px_rgba(8,47,63,.04)]">
@@ -33,7 +33,7 @@ export default function SmartControlCabinetSection() {
               </div>
             ))}
           </div>
-          <p className="mt-5 max-w-lg text-xs leading-5 text-slate-500">Vizualizace ovládání SUPLA s ukázkovými daty. Měření spotřeby a průtoku závisí na připojeném snímači a konfiguraci; vzhled aplikace se může lišit.</p>
+          <p className="mt-5 max-w-lg text-xs leading-5 text-slate-500">Ilustrační vizualizace mobilního ovládání s ukázkovými daty, nikoli živá telemetrie. Měření spotřeby a průtoku závisí na připojeném snímači a konfiguraci; vzhled aplikace se může lišit.</p>
         </div>
 
         <div className="min-w-0">
@@ -42,7 +42,7 @@ export default function SmartControlCabinetSection() {
             <div className="pointer-events-none absolute inset-x-5 top-5 z-10 flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-[#073142]/90 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[.16em] text-white shadow-lg backdrop-blur-xl">
                 <motion.span animate={playing ? { opacity: [0.5, 1, 0.5], scale: [0.85, 1.18, 0.85] } : false} transition={{ duration: 1.6, repeat: Infinity }} className="h-1.5 w-1.5 rounded-full bg-[#7AE1EF] shadow-[0_0_12px_rgba(122,225,239,.95)]" />
-                Živá ukázka
+                Ilustrační animace
               </span>
               <span className="rounded-full bg-white/80 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[.14em] text-[#073142] shadow-sm backdrop-blur">{playing ? 'Přehrávání' : 'Náhled'}</span>
             </div>

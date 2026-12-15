@@ -61,6 +61,7 @@ import AdminLogin from '@/pages/admin/AdminLogin';
 import AdminLogout from '@/pages/admin/AdminLogout';
 import AdminForgotPassword from '@/pages/admin/AdminForgotPassword';
 
+import { ProjectPlanning, MistLab, VisualGuides } from '@/pages/EditorialJourney';
 import Technologie from '@/pages/Technologie';
 import Vyhody from '@/pages/Vyhody';
 import KeStazeni from '@/pages/KeStazeni';
@@ -134,6 +135,9 @@ const AuthenticatedApp = () => {
         <Route path="/kolekce/:collection" element={<CollectionDetail />} />
         <Route path="/brand-identity" element={<BrandIdentity />} />
         <Route path="/jak-to-funguje" element={<Technologie />} />
+        <Route path="/planovani-projektu" element={<ProjectPlanning />} />
+        <Route path="/mlha-ve-vetru" element={<MistLab />} />
+        <Route path="/obrazove-navody" element={<VisualGuides />} />
         <Route path="/mlhoviste" element={<Mlhoviste />} />
         <Route path="/mlziste" element={<Navigate to="/mlhoviste" replace />} />
         <Route path="/vodni-mlha" element={<VodniMlha />} />

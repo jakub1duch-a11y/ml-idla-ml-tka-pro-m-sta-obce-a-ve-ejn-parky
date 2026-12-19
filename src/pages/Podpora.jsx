@@ -45,17 +45,8 @@ const FAQ_SECTIONS = [
   {
     q: 'Lze mlžítka přemístit na jiné místo?',
     a: 'Ano. Produkty s přírubovým uchycením lze demontovat a přemístit relativně snadno. Zemní patky jsou trvalejší instalací, ale i ty lze s odbornou pomocí přemístit. Kontaktujte nás pro posouzení konkrétního případu.'
-  },
-{
-  id: 'rizeni',
-  icon: Droplets,
-  title: 'Řízení mlžení',
-  navTitle: 'Intervaly a chytré ovládání',
-  items: [
-    { q: 'Musí mlžítko běžet nepřetržitě?', a: 'Nemusí. U sestavy s časovým řízením lze střídat mlžení a pauzu. Vhodné nastavení závisí na místě, počtu trysek a požadovaném způsobu provozu.' },
-    { q: 'Co mám uvést do rychlé poptávky?', a: 'Popište místo a co od mlžení čekáte. Pokud už víte, jaký máte přívod vody nebo kde má mlžítko stát, připište to. Konkrétní model můžete vybrat až společně s námi.' },
-  ],
-}]
+  }
+  ]
 
 },
 {
@@ -117,6 +108,16 @@ const FAQ_SECTIONS = [
     a: 'Samotné nízkotlaké mlžítko nevyžaduje elektrický příkon čerpadla. Elektřina je potřeba pouze pro zvolené ovládání, například Wi‑Fi ventil SUPLA nebo TUYA a případné doplňkové prvky. Díky tomu zůstává provoz technicky jednoduchý a energeticky úsporný.'
   }]
 
+},
+{
+  id: 'rizeni',
+  icon: Droplets,
+  title: 'Řízení mlžení',
+  navTitle: 'Intervaly a chytré ovládání',
+  items: [
+    { q: 'Musí mlžítko běžet nepřetržitě?', a: 'Nemusí. U sestavy s časovým řízením lze střídat mlžení a pauzu. Vhodné nastavení závisí na místě, počtu trysek a požadovaném způsobu provozu.' },
+    { q: 'Co mám uvést do rychlé poptávky?', a: 'Popište místo a co od mlžení čekáte. Pokud už víte, jaký máte přívod vody nebo kde má mlžítko stát, připište to. Konkrétní model můžete vybrat až společně s námi.' },
+  ],
 }];
 
 

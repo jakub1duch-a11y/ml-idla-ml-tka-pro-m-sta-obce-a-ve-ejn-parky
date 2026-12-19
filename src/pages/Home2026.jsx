@@ -36,7 +36,7 @@ const BrandViewportVideo = lazy(() => import('@/components/media/BrandViewportVi
 
 function HomeProductionFilm() {
   return (
-    <section className="darwin-home-journal" aria-labelledby="home-production-film">
+    <section className="darwin-home-journal darwin-home-film" aria-labelledby="home-production-film">
       <div>
         <p className="darwin-studio-label">Z dílny HolmTec · skutečné záběry</p>
         <h2 id="home-production-film">Od nerezu k jemné mlze.</h2>

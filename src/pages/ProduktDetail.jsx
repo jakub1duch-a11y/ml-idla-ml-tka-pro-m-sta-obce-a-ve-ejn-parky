@@ -9,6 +9,7 @@ import PdCompactHero from '@/components/produkt/new/PdCompactHero';
 import PdKruhHero from '@/components/produkt/new/PdKruhHero';
 import PdKruhModelGallery from '@/components/produkt/new/PdKruhModelGallery';
 import PdKruhRotate from '@/components/produkt/new/PdKruhRotate';
+import PdKruhMistDemo from '@/components/produkt/new/PdKruhMistDemo';
 import PdBendyFullscreenHero from '@/components/produkt/new/PdBendyFullscreenHero';
 import { BENDY60_MASTER, isBendy60HeroEnabled } from '@/lib/bendy60Hero';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
@@ -87,6 +88,7 @@ export default function ProduktDetail() {
         <>
           <div id="parametry" className="scroll-mt-36"><PdSpecs product={{ ...product, water_consumption: '6,4–17,7 l/h na trysku M2 · počet trysek podle provedení' }} /></div>
           <PdKruhRotate />
+          <PdKruhMistDemo />
           <PdKruhModelGallery product={product} />
         </>
       )}

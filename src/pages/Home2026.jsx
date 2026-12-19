@@ -11,7 +11,6 @@ import '@/styles/darwin-editorial-2027.css';
 
 const ReferencesStrip = lazy(() => import('@/components/home/new/ReferencesStrip'));
 const HomeInquiryForm = lazy(() => import('@/components/home/new/HomeInquiryForm'));
-const MobileStickyBar = lazy(() => import('@/components/home/new/MobileStickyBar'));
 
 const MEDIA = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
 const collections = [
@@ -99,6 +98,6 @@ export default function Home2026() {
       text="Časté dotazy, servis, zazimování a podklady ke stažení."
       links={[['/podpora', 'Centrum podpory'], ['/servis-udrzba', 'Servis a údržba'], ['/ke-stazeni', 'Ke stažení']]}
     />
-    <Suspense fallback={null}><HomeInquiryForm /><MobileStickyBar /></Suspense>
+    <Suspense fallback={null}><HomeInquiryForm /></Suspense>
   </MotionConfig></div>;
 }

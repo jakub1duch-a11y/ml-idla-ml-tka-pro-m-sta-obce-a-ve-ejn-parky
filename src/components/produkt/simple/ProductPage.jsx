@@ -1,45 +1,29 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useReducedMotion } from 'framer-motion';
 import ProductSceneHero from '@/components/produkt/simple/ProductSceneHero';
 import ProductPhotoViewer from '@/components/produkt/simple/ProductPhotoViewer';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
 import AvenueConfigurator from '@/components/produkt/avenue/AvenueConfigurator';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
-import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
-import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 import PdSpecs from '@/components/produkt/new/PdSpecs';
 import PdFaq from '@/components/produkt/new/PdFaq';
 import { getProductPageMedia } from '@/lib/productPageMedia';
 
-// Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, konfigurace a jedna cesta k poptávce.
+// Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, podrobná konfigurace a jedna cesta k poptávce.
 export default function ProductPage({ product }) {
+  const reduced = useReducedMotion();
   const isGate = product.slug === 'mlzna-brana-gate';
-  const variants = !isGate && Array.isArray(product.variants) ? product.variants.map((item) => item.name).filter(Boolean) : [];
-  const [quantity, setQuantity] = useState(1);
-  const [control, setControl] = useState('Ruční');
-  const [variant, setVariant] = useState(variants.length > 1 ? variants[0] : '');
-  const [inquiryOpen, setInquiryOpen] = useState(false);
   const { scene, photos } = getProductPageMedia(product);
-  const openInquiry = () => setInquiryOpen(true);
+  const toConfigurator = () => document.getElementById('konfigurator-aleje')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       {isGate
         ? <div className="pt-[var(--site-header-height)]"><GateVariantHero product={product} /></div>
-        : <ProductSceneHero product={product} image={scene} onInquiry={openInquiry} />}
+        : <ProductSceneHero product={product} image={scene} onInquiry={toConfigurator} />}
       <KruhModelStrip product={product} />
       {!isGate && <ProductPhotoViewer name={product.name} photos={photos} />}
-      <KruhConfigurator
-        product={product}
-        quantity={quantity}
-        onQuantity={setQuantity}
-        control={control}
-        onControl={setControl}
-        variants={variants.length > 1 ? variants : []}
-        variant={variant}
-        onVariant={setVariant}
-        onInquiry={openInquiry}
-      />
       <AvenueConfigurator product={product} />
 
       {product.water_consumption && (
@@ -60,8 +44,6 @@ export default function ProductPage({ product }) {
         <div id="parametry" className="scroll-mt-28"><PdSpecs product={product} /></div>
         <PdFaq product={product} />
       </div>
-
-      <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product} quantity={quantity} control={control} variant={variant} />
     </div>
   );
 }

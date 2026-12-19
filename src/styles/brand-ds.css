@@ -138,6 +138,22 @@
 .ds-card-product p { font-size: 13.5px; color: var(--brand-muted-foreground); margin: 0 0 16px; }
 .ds-card-product .cta { display: inline-block; margin-top: auto; font-size: 13px; font-weight: var(--brand-font-weight-semibold); color: var(--brand-on-primary); background: var(--brand-primary); padding: 9px 16px; border-radius: var(--brand-radius-sm); }
 
+/* Karta Benefit z design systému. */
+.ds-card-benefit {
+  height: 100%;
+  font-family: var(--brand-font-body);
+  background: var(--brand-muted);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius-md);
+  padding: 22px;
+  transition: border-color .2s;
+}
+.ds-card-benefit:hover { border-color: var(--brand-primary); }
+.ds-card-benefit .ico { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: var(--brand-primary); }
+.ds-card-benefit .code { font-family: var(--brand-font-body); font-size: 11px; letter-spacing: .1em; color: var(--brand-muted-foreground); margin-top: 14px; }
+.ds-card-benefit h3 { font-family: var(--brand-font-heading); font-weight: var(--brand-font-weight-semibold); font-size: 16px; color: var(--brand-text); margin: 6px 0 6px; }
+.ds-card-benefit p { font-size: 13px; color: var(--brand-muted-foreground); margin: 0; line-height: 1.5; }
+
 .ds-badge-primary,
 .ds-badge-secondary,
 .ds-badge-accent {

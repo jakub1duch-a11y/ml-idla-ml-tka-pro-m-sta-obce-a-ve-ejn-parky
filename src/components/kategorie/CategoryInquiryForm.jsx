@@ -65,7 +65,7 @@ export default function CategoryInquiryForm({ category, projectScope = 'urban', 
       <InquiryAttachments attachments={attachments} disabled={status === 'sending'}/>
           <button type="submit" disabled={status === 'sending'}
       className="btn-inquiry-pulse sm:col-span-2 justify-center rounded-full bg-primary px-8 py-4 text-sm font-bold text-primary-foreground disabled:opacity-60">
-        {status === 'sending' ? <Loader size={16} className="animate-spin" /> : <>Získat návrh a cenu <ArrowRight size={15} className="opacity-100 text-[hsl(var(--background))]" /></>}
+        {status === 'sending' ? <Loader size={16} className="animate-spin" /> : <>Získat návrh a cenu <ArrowRight size={15} aria-hidden="true" /></>}
       </button>
       <p className="sm:col-span-2 text-[11px] leading-relaxed text-[hsl(var(--card-foreground))]">Odesláním získáme podklady pro první technické doporučení. Nejde o závaznou objednávku.</p>
     </ReviewForm>);

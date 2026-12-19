@@ -134,9 +134,13 @@ export default function Poptavka() {
     } catch (submitError) {
       console.error('Inquiry submit failed', submitError);
       const code = submitError?.response?.data?.error || submitError?.data?.error || submitError?.message || '';
-      setError(code === 'google_login_required'
-        ? 'Přihlášení přes Google vypršelo. Přihlaste se prosím znovu, nebo pokračujte ručním vyplněním.'
-        : 'Poptávku se nepodařilo uložit. Zkontrolujte kontaktní údaje a zkuste to znovu.');
+      const messages = {
+        google_login_required: 'Přihlášení přes Google vypršelo. Přihlaste se prosím znovu, nebo pokračujte ručním vyplněním.',
+        contact_confirmation_required: 'Potvrďte prosím správnost kontaktních údajů a souhlas se zpracováním.',
+        invalid_files: 'Přílohy se nepodařilo přiložit. Odeberte je a nahrajte znovu (max. 3 soubory do 12 MB).',
+        too_many_requests: 'Z tohoto e-mailu přišlo v krátké době více poptávek. Zkuste to prosím za hodinu, nebo nám zavolejte.',
+      };
+      setError(messages[code] || 'Poptávku se nepodařilo uložit. Zkontrolujte kontaktní údaje a zkuste to znovu.');
     } finally {
       setSending(false);
     }
@@ -174,8 +178,8 @@ export default function Poptavka() {
                 <label className="font-mono text-xs uppercase tracking-wider text-slate-500">E-mail *
                   <input required autoComplete="email" type="email" value={form.email} onChange={change('email')} placeholder="jan@firma.cz" className={input} />
                 </label>
-                <label className="font-mono text-xs uppercase tracking-wider text-slate-500">Telefon
-                  <input autoComplete="tel" value={form.telefon} onChange={change('telefon')} placeholder="+420 000 000 000" className={input} />
+                <label className="font-mono text-xs uppercase tracking-wider text-slate-500">Telefon *
+                  <input required type="tel" autoComplete="tel" value={form.telefon} onChange={change('telefon')} placeholder="+420 000 000 000" className={input} />
                 </label>
                 <label className="font-mono text-xs uppercase tracking-wider text-slate-500">Firma / organizace
                   <input autoComplete="organization" value={form.firma} onChange={change('firma')} placeholder="Název organizace" className={input} />

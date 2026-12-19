@@ -17,6 +17,8 @@ export default function ReviewForm({ onSubmit, children, ...props }) {
     event.preventDefault();
     if (lock.current || dialog.current.open) return;
     const form = event.currentTarget;
+    // Validate first, so an incomplete form never opens the review step and silently closes it.
+    if (!form.reportValidity()) return;
     const fields = Array.from(form.elements).filter(x =>
       ['INPUT','TEXTAREA','SELECT'].includes(x.tagName) &&
       !['checkbox','hidden','file','password','submit','button'].includes(x.type) &&

@@ -7,8 +7,11 @@ const supported = f => /\.(avif|gif|heic|heif|jpe?g|png|webp|pdf)$/i.test(f.name
 export function useInquiryAttachments() {
   const [files, setFiles] = useState([]);
   const [error,setError] = useState('');
+  // The live list keeps rapid consecutive adds (drop + picker) from overwriting each other.
+  const filesRef = useRef([]);
+  const commit = next => {filesRef.current = next;setFiles(next);};
   const add = incoming => {
-    const next = [...files];
+    const next = [...filesRef.current];
     const skipped = [];
     for (const f of Array.from(incoming)) {
       if (!supported(f) || next.length >= MAX ||
@@ -16,10 +19,10 @@ export function useInquiryAttachments() {
         skipped.push(f.name);
       } else next.push(f);
     }
-    setFiles(next);
+    commit(next);
     setError(skipped.length ? 'Nepřidáno: '+skipped.join(', ')+'. Vyberte nejvýše 3 různé fotografie nebo PDF do 12 MB na soubor.' : '');
   };
-  return {files,error,add,remove: index => {setError('');setFiles(current=>current.filter((_,i)=>i!==index))}};
+  return {files,error,add,remove: index => {setError('');commit(filesRef.current.filter((_,i)=>i!==index));}};
 }
 export async function uploadInquiryAttachments(files) {
   if (files.length > MAX || files.some(f=>!supported(f))) throw Error('Zkontrolujte formát a velikost příloh.');

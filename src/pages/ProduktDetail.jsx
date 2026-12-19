@@ -6,6 +6,7 @@ import { trackProductView } from '@/lib/ga4';
 import { setSEO, getProductSEO } from '@/lib/seo';
 import { isArchived } from '@/lib/newMedia';
 import PdCompactHero from '@/components/produkt/new/PdCompactHero';
+import PdKruhHero from '@/components/produkt/new/PdKruhHero';
 import PdBendyFullscreenHero from '@/components/produkt/new/PdBendyFullscreenHero';
 import { BENDY60_MASTER, isBendy60HeroEnabled } from '@/lib/bendy60Hero';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
@@ -78,7 +79,7 @@ export default function ProduktDetail() {
 
   return (
     <div className={`product-detail-page darwin-product min-h-screen bg-background text-foreground pt-[var(--site-header-height)]${bendyFullscreen ? ' product-detail-page--bendy' : ''}`}>
-      {bendyFullscreen ? <PdBendyFullscreenHero product={product} /> : product.slug === 'mlzna-brana-gate' ? <GateVariantHero product={product} /> : <PdCompactHero product={product} />}
+      {bendyFullscreen ? <PdBendyFullscreenHero product={product} /> : product.slug === 'mlzitko-kruh' ? <PdKruhHero product={product} /> : product.slug === 'mlzna-brana-gate' ? <GateVariantHero product={product} /> : <PdCompactHero product={product} />}
       <PdFamilyNav product={product} />
       <PdSectionNav product={product} />
       {isCinematicProduct(product) && <ProductMotionSection key={product.slug} product={product} />}

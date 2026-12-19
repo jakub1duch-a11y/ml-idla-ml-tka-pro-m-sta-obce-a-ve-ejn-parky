@@ -133,6 +133,10 @@
 .darwin-home-start a>svg{color:#76dadd;flex-shrink:0}
 .darwin-home-start strong,.darwin-home-start small{display:block}
 .darwin-home-start small{margin-top:4px;color:#c3d8dd;line-height:1.35}
+.darwin-home-film{align-items:center}
+.darwin-home-film figure{margin:0}
+.darwin-home-film .darwin-studio-secondary{margin-top:16px}
+@media(min-width:851px){.darwin-home-film{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}}
 .darwin-home #ml-home26-spaces,.darwin-home #projektove-studio{scroll-margin-top:calc(var(--site-header-height,68px) + 16px)}
 @media(max-width:850px){.darwin-home-start ul{grid-template-columns:1fr}.darwin-home-start a{min-height:68px}}
 

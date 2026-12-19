@@ -24,15 +24,37 @@ async function post(url,token,data){
 function encode(text){
   return btoa(Array.from(new TextEncoder().encode(text),n=>String.fromCharCode(n)).join(''));
 }
-async function draft(token,to,subject,content){
-  if(!validAddress(to)) throw Error('Invalid recipient');
-  const raw=['From: MLZIDLA.cz <'+BUSINESS_EMAIL+'>','To: '+to,'Subject: =?UTF-8?B?'+encode(subject)+'?=',
+export function buildInternalNotice(x,entity,source){
+  const sheetUrl='https://docs.google.com/spreadsheets/d/'+book+'/edit#gid='+tab;
+  const adminUrl='https://mlzidla.cz/admin?tab=poptavky&inquiry='+encodeURIComponent(x.id)+'&print=1';
+  const date=new Date(x.created_date || Date.now()).toLocaleString('cs-CZ',{timeZone:'Europe/Prague'});
+  return {
+    subject:'MLŽIDLA.cz | Přijatá webová poptávka | '+x.id,
+    text:[
+      'NOVÁ WEBOVÁ POPTÁVKA · INTERNÍ AVÍZO', '',
+      'Přijato: '+date,'Zdroj: '+source,'ID: '+entity+':'+x.id,'BT: přiřadí evidence po kontrole duplicity.',
+      'Jméno: '+(x.jmeno||x.name||'neuvedeno'),'Firma: '+(x.firma||x.company||'neuvedeno'),
+      'E-mail: '+(x.email||'neuvedeno'),'Telefon: '+(x.telefon||x.phone||'neuvedeno'),
+      'Produkt: '+(x.produkt||x.product||'neuvedeno'),'Lokalita: '+(x.installation_location||x.location||'neuvedeno'),
+      '', 'Zadání:', x.zprava||x.message||'neuvedeno',x.description||'',
+      'Přílohy: '+(x.attachment_names?.join(', ')||'žádné'), '',
+      'Otevřít a vytisknout A4 (vyžaduje přihlášení): '+adminUrl,'Evidence přijatých webových poptávek: '+sheetUrl
+    ].join('\n')
+  };
+}
+async function sendInternalNotice(client,x,entity,source){
+  const token=await tokenFor(client,'gmail');
+  const notice=buildInternalNotice(x,entity,source);
+  const marker=(entity+'-'+x.id).replace(/[^a-zA-Z0-9._-]/g,'').slice(0,100);
+  const mime=['From: MLZIDLA.cz <'+BUSINESS_EMAIL+'>','To: '+BUSINESS_EMAIL,
+    'Message-ID: <web-intake-'+marker+'@mlzidla.cz>',
+    'Subject: =?UTF-8?B?'+encode(notice.subject)+'?=',
     'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',
-    encode(content).match(/.{1,76}/g).join('\r\n')].join('\r\n');
-  const saved=await post('https://gmail.googleapis.com/gmail/v1/users/me/drafts',token,
-    {message:{raw:encode(raw).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')}});
-  if(!saved.id) throw Error('Missing draft ID');
-  return saved.id;
+    encode(notice.text).match(/.{1,76}/g).join('\r\n')].join('\r\n');
+  const sent=await post('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',token,
+    {raw:encode(mime).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')});
+  if(!sent.id) throw Error('Missing internal message ID');
+  return sent.id;
 }
 const sheets='https://sheets.googleapis.com/v4/spreadsheets/'+book;
 const marker=name=>({addNamedRange:{namedRange:{name,range:{
@@ -66,7 +88,9 @@ export async function reserveWeb(client,key){
 export async function registerWeb(client,x,entity){
   const token=await tokenFor(client,'googlesheets');
   const status=id=>id?'Koncept':'Ověřit';
-  const row=sheetRow(x,entity,x.web_source,status(x.web_internal_draft),status(x.web_customer_draft));
+  const row=sheetRow(x,entity,x.web_source,
+    x.web_internal_message_id?'Odesláno interně':status(x.web_internal_draft),
+    x.web_customer_draft?'Koncept':'Bez automatické odpovědi');
   const values=row.map(stringValue=>({userEnteredValue:{stringValue}}));
   try{
     await batch(token,[marker('MLZ_'+entity+'_'+x.id),
@@ -83,21 +107,23 @@ export async function registerWeb(client,x,entity){
   });
 }
 
-export async function syncWeb(client,x,entity,source,allowReceipt){
-  const gmail=tokenFor(client,'gmail');
-  const sheetUrl='https://docs.google.com/spreadsheets/d/'+book+'/edit#gid='+tab;
-  const [internal,customer]=await Promise.allSettled([
-    gmail.then(token=>draft(token,BUSINESS_EMAIL,'MLŽIDLA.cz | Nová poptávka | '+x.id,
-      ['Interní avízo · '+source,'ID '+x.id,x.jmeno||x.name,x.email,x.telefon||x.phone,x.produkt,x.installation_location,
-       x.zprava||x.message,x.description,'Přílohy: '+(x.attachment_names?.join(', ')||'žádné'),sheetUrl].filter(Boolean).join('\n'))),
-    allowReceipt?gmail.then(token=>draft(token,x.email,'MLŽIDLA.cz | Potvrzení přijetí dotazu',
-      'Dobrý den,\n\nděkujeme za zprávu. Váš dotaz jsme přijali pod číslem '+x.id+'. Pokud chcete něco doplnit, odpovězte prosím na tento e-mail.\n\nTým MLŽIDLA.cz · HolmTec\nhttps://mlzidla.cz')):null
-  ]);
-  const ids={web_internal_draft:internal.value||'',web_customer_draft:customer.value||''};
+// Called only after the new inquiry is saved. The Sheets repair job calls
+// registerWeb, not syncWeb, so an uncertain Gmail result is not retried.
+export async function syncWeb(client,x,entity,source,_allowReceipt){
   const records=client.asServiceRole.entities[entity];
-  await records.update(x.id,ids);
+  let internalId=x.web_internal_message_id||'';
+  if(!internalId){
+    try{
+      internalId=await sendInternalNotice(client,x,entity,source);
+    }catch{
+      console.warn('web-intake-check-internal-mail',entity,x.id);
+    }
+    if(internalId) await records.update(x.id,{web_internal_message_id:internalId}).catch(()=>{
+      console.warn('web-intake-check-internal-mail-marker',entity,x.id);
+    });
+  }
   try{
-    await registerWeb(client,{...x,...ids,web_source:source},entity);
+    await registerWeb(client,{...x,web_internal_message_id:internalId,web_source:source},entity);
   }catch{
     await records.update(x.id,{web_sync_state:'review'});
     console.warn('web-intake-reconcile',entity,x.id);

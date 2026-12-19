@@ -212,7 +212,7 @@ export default function Poptavka() {
               </div>
 
               {error && <p className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">{error}</p>}
-              <button disabled={sending} className="btn-inquiry-pulse mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold text-primary-foreground disabled:opacity-60">
+              <button disabled={sending} className="ds-btn-primary mt-7 inline-flex items-center gap-2 disabled:opacity-60">
                 {sending ? <><Loader size={17} className="animate-spin" /> Odesílám…</> : <>Získat návrh a cenu <ArrowRight size={16} /></>}
               </button>
               <p className="mt-5 text-xs text-slate-400">Bezplatná konzultace. Bez závazků. Kontaktní údaje můžete před odesláním upravit.</p>

@@ -1,0 +1,81 @@
+import React, { useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { CircleCheck, Maximize, Pause, Play } from 'lucide-react';
+import { responsiveProductSrcSet } from '@/lib/responsiveProductMedia';
+import KruhMistCanvas from '@/components/produkt/kruh/KruhMistCanvas';
+
+// Polohy trysek odečtené z parkové vizualizace KRUHU (podíl šířky a výšky snímku 1024 × 558).
+const NOZZLES = [[0.215, 0.2], [0.265, 0.15], [0.318, 0.115], [0.37, 0.11], [0.42, 0.13], [0.469, 0.18], [0.142, 0.44], [0.137, 0.54], [0.577, 0.42]];
+const TARGET = [0.357, 0.5];
+const FIT = { aspect: 1024 / 558, x: 0.22, y: 0.5 };
+
+const roundButton = 'flex h-11 w-11 items-center justify-center rounded-full border border-secondary-foreground/35 bg-secondary/40 text-secondary-foreground backdrop-blur transition-colors hover:bg-secondary/70';
+
+export default function KruhHero({ product, image, onInquiry }) {
+  const stageRef = useRef(null);
+  const reduced = useReducedMotion();
+  const [running, setRunning] = useState(true);
+  const features = ['Nízkotlaké trysky M2', 'Nerezová ocel', product.micron_size || '50–100 µm'];
+
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) document.exitFullscreen?.();
+    else stageRef.current?.requestFullscreen?.();
+  };
+
+  return (
+    <section id="prehled" className="bg-secondary pt-[76px] text-secondary-foreground xl:pt-[88px]">
+      <div ref={stageRef} className="relative aspect-[9/10] w-full overflow-hidden bg-secondary sm:aspect-[16/10] lg:aspect-[16/8]">
+        <img
+          src={image}
+          srcSet={responsiveProductSrcSet(image)}
+          sizes="100vw"
+          width={1024}
+          height={558}
+          alt={`${product.name}: návrhová vizualizace mlžné brány v parku`}
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: '22% 50%' }}
+        />
+        {!reduced && <KruhMistCanvas running={running} nozzles={NOZZLES} target={TARGET} fit={FIT} />}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-secondary to-transparent" />
+
+        <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 px-5 pb-4 sm:px-8">
+          <span className="text-sm text-secondary-foreground/90">Vizualizace</span>
+          {!reduced && (
+            <button type="button" onClick={() => setRunning((value) => !value)} aria-pressed={!running} aria-label={running ? 'Pozastavit mlhu' : 'Spustit mlhu'} className={roundButton}>
+              {running ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+            </button>
+          )}
+          <button type="button" onClick={toggleFullscreen} aria-label="Zobrazit na celou obrazovku" className={`${roundButton} ml-auto`}>
+            <Maximize size={16} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-5xl px-5 pb-10 pt-5 sm:px-8 lg:px-10">
+        <p className="flex items-center gap-3 text-sm font-semibold uppercase text-secondary-foreground">
+          <span className="h-0.5 w-8 bg-accent" aria-hidden="true" /> Mlžná brána
+        </p>
+        <h1 className="mt-2 text-[clamp(3.4rem,17vw,6rem)] font-bold text-secondary-foreground">{product.name}</h1>
+        <p className="mt-3 max-w-xl text-lg text-secondary-foreground/85">Průchod jemnou vodní mlhou pro parky, promenády a vstupy do areálů.</p>
+
+        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+          {features.map((feature) => (
+            <li key={feature} className="flex items-center gap-2 text-sm text-secondary-foreground/90">
+              <CircleCheck size={18} className="text-accent" aria-hidden="true" /> {feature}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-7 flex flex-wrap gap-3">
+          <button type="button" onClick={onInquiry} className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 text-base font-bold text-accent-foreground transition hover:brightness-110">
+            Připravit poptávku
+          </button>
+          <a href="#parametry" className="inline-flex min-h-12 items-center justify-center rounded-full border border-secondary-foreground/35 px-7 text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary-foreground/10">
+            Technické údaje
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

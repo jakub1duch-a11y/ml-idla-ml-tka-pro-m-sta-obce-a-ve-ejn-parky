@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Building2, Trees, Waves, Palette, Tent, Factory, Flower2, Sparkles, Baby, HelpCircle, ShieldCheck, Wrench, Download, Calculator, PlayCircle, LogIn, UserPlus, Droplets, Cpu, Wifi, TrainFront, Landmark, Hotel, Menu, X } from 'lucide-react';
+import { ChevronDown, Building2, Trees, Waves, Palette, Tent, Factory, Flower2, Sparkles, Baby, HelpCircle, ShieldCheck, Wrench, Download, Calculator, PlayCircle, LogIn, UserPlus, Droplets, Cpu, Wifi, TrainFront, Landmark, Hotel, Equal, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '@/components/layout/Logo';
 import MobileMenu from '@/components/layout/MobileMenu';
@@ -76,7 +76,7 @@ export default function Header() {
   const location = useLocation();
   const locale = getLocaleFromPath(location.pathname);
   const productDetail = location.pathname.startsWith('/produkt/');
-  const lightHeader = location.pathname === '/produkt/mlzitko-kruh';
+  const lightHeader = true;
   const referenceDetail = location.pathname.startsWith('/reference/');
   const internationalCopy = INTERNATIONAL_NAV[locale];
   const homePath = ROUTE_MAP.home[locale];
@@ -136,11 +136,11 @@ export default function Header() {
 
 
 
-      <header ref={headerRef} className={`mlz-site-header fixed left-0 right-0 top-0 z-50 border-b border-white/10 text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none bg-[#000000]/[0.9] ${lightHeader ? 'mlz-site-header--light' : ''} ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-full'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
-        <div className="mlz-header-bar mx-auto flex h-[var(--site-header-height)] max-w-[1560px] items-center justify-between gap-3 px-4 xl:px-6 lg:gap-4">
+      <header ref={headerRef} className={`mlz-site-header fixed left-3 right-3 top-3 z-50 mx-auto max-w-[1560px] rounded-[2rem] border text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none ${lightHeader ? 'mlz-site-header--light' : ''} ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-[160%]'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
+        <div className="mlz-header-bar mx-auto flex h-[60px] max-w-[1560px] xl:h-[68px] items-center justify-between gap-3 px-4 xl:px-6 lg:gap-4">
 
           {/* Logo */}
-          <Link to={homePath} className="flex min-w-0 shrink-0 items-center gap-2.5 opacity-100">
+          <Link to={homePath} className="flex min-w-0 items-center gap-2.5">
             <Logo size="sm" variant="header" tone={lightHeader ? 'light' : 'dark'} />
           </Link>
 
@@ -235,12 +235,8 @@ export default function Header() {
 
           {/* CTA right + mobile toggle */}
           <div className="flex items-center gap-2 lg:gap-3 ml-auto">
-            <div className="hidden xl:flex items-center gap-2 rounded-none">
-              <LanguageSwitcher />
-              <Link to={inquiryPath}
-              className="mlz-header-cta inline-flex min-h-11 items-center justify-center rounded-full bg-[#08B5B7] px-5 py-2.5 text-sm font-bold text-[#052B3E] shadow-sm transition-colors hover:bg-[#55D6D4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55D6D4]">{locale === 'cs' ? 'Poptat řešení' : internationalCopy.quote}
-              </Link>
-            </div>
+            <div className="hidden xl:flex items-center gap-2"><LanguageSwitcher /></div>
+            <Link to={inquiryPath} className="mlz-header-cta inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-bold transition-opacity hover:opacity-90 sm:px-5">{locale === 'cs' ? 'Poptat mlžítko' : internationalCopy.quote}</Link>
             
             <motion.button
               type="button"
@@ -255,7 +251,7 @@ export default function Header() {
               transition={{ duration: 0.12, ease: 'easeOut' }}
               className="group relative xl:hidden flex h-11 w-11 items-center justify-center rounded-full text-white outline-none transition-colors duration-300 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-cyan-200/70">
               
-              {mobileOpen ? <X size={24} strokeWidth={1.8} aria-hidden="true" /> : <Menu size={24} strokeWidth={1.8} aria-hidden="true" />}
+              {mobileOpen ? <X size={24} strokeWidth={1.8} aria-hidden="true" /> : <Equal size={26} strokeWidth={1.8} aria-hidden="true" />}
               
             </motion.button>
           </div>

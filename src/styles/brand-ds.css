@@ -1,0 +1,133 @@
+/* Tlačítka a štítky z design systému značky, přenesené 1:1 včetně stavů. */
+.ds-btn-primary,
+.ds-btn-primary-dark {
+  font-family: var(--brand-font-heading);
+  font-weight: var(--brand-font-weight-semibold);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: var(--brand-secondary);
+  background: var(--brand-accent);
+  border: none;
+  border-radius: var(--brand-radius-sm);
+  padding: 14px 26px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s ease, transform .1s ease;
+}
+.ds-btn-primary:hover { background: var(--brand-primary); color: var(--brand-on-primary); }
+.ds-btn-primary-dark:hover { background: var(--brand-on-primary); }
+.ds-btn-primary:active,
+.ds-btn-primary-dark:active { transform: translateY(1px); }
+
+.ds-btn-secondary {
+  font-family: var(--brand-font-heading);
+  font-weight: var(--brand-font-weight-semibold);
+  letter-spacing: 0.01em;
+  font-size: 14px;
+  color: var(--brand-on-primary);
+  background: var(--brand-secondary);
+  border: none;
+  border-radius: var(--brand-radius-sm);
+  padding: 14px 26px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s ease, transform .1s ease;
+}
+.ds-btn-secondary:hover { background: var(--brand-cyan-dark); }
+.ds-btn-secondary:active { transform: translateY(1px); }
+
+.ds-btn-outline {
+  font-family: var(--brand-font-heading);
+  font-weight: var(--brand-font-weight-semibold);
+  letter-spacing: 0.01em;
+  font-size: 14px;
+  color: var(--brand-text);
+  background: transparent;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius-sm);
+  padding: 13px 25px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+}
+.ds-btn-outline:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
+.ds-btn-outline:active { transform: translateY(1px); }
+
+.ds-link {
+  font-family: var(--brand-font-body);
+  font-weight: var(--brand-font-weight-medium);
+  font-size: 14px;
+  color: var(--brand-text);
+  background: transparent;
+  border: none;
+  padding: 12px 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+.ds-link:hover { color: var(--brand-primary); }
+.ds-link:active { opacity: .7; }
+
+.ds-link-accent {
+  font-family: var(--brand-font-body);
+  font-weight: var(--brand-font-weight-semibold);
+  font-size: 14px;
+  color: var(--brand-primary);
+  background: transparent;
+  border: none;
+  padding: 12px 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: letter-spacing .2s ease, color .2s ease;
+}
+.ds-link-accent:hover { color: var(--brand-cyan-dark); letter-spacing: 0.02em; }
+.ds-link-accent:active { opacity: .7; }
+
+.ds-btn-destructive {
+  font-family: var(--brand-font-heading);
+  font-weight: var(--brand-font-weight-semibold);
+  letter-spacing: 0.01em;
+  font-size: 14px;
+  color: var(--brand-on-primary);
+  background: var(--brand-destructive);
+  border: none;
+  border-radius: var(--brand-radius-sm);
+  padding: 14px 26px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter .2s ease, transform .1s ease;
+}
+.ds-btn-destructive:hover { filter: brightness(1.1); }
+.ds-btn-destructive:active { transform: translateY(1px); }
+
+.ds-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-primary);
+  background: transparent;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius-sm);
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  transition: border-color .2s ease, color .2s ease;
+}
+.ds-btn-icon:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
+.ds-btn-icon:active { transform: translateY(1px); }
+
+.ds-badge-primary,
+.ds-badge-secondary,
+.ds-badge-accent {
+  display: inline-flex;
+  font-family: var(--brand-font-heading);
+  font-weight: var(--brand-font-weight-semibold);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  border-radius: var(--brand-radius-sm);
+  white-space: nowrap;
+}
+.ds-badge-primary { color: var(--brand-on-primary); background: var(--brand-secondary); padding: 5px 12px; }
+.ds-badge-secondary { color: var(--brand-text); background: var(--brand-muted); border: 1px solid var(--brand-border); padding: 4px 11px; }
+.ds-badge-accent { color: var(--brand-primary); background: transparent; border: 1px solid var(--brand-primary); padding: 4px 11px; }

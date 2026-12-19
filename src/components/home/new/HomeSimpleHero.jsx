@@ -41,7 +41,7 @@ export default function HomeSimpleHero() {
         </h1>
         <Link
           to="/poptavka"
-          className="mt-8 inline-flex min-h-14 items-center gap-2 rounded-full bg-accent px-8 text-base font-bold text-accent-foreground transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="ds-btn-primary-dark mt-8 inline-flex items-center gap-2"
         >
           Rychlá poptávka <ArrowRight size={18} aria-hidden="true" />
         </Link>

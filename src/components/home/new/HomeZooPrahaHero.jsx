@@ -23,7 +23,7 @@ export default function HomeZooPrahaHero() {
         <p className="text-xs font-semibold uppercase tracking-[.2em] text-cyan-200">MLŽIDLA® / BY HOLMTEC</p>
         <h1 className="mt-5 max-w-3xl font-heading text-4xl sm:text-6xl">Ochlazení, které má tvar.</h1>
         <p className="mt-4 max-w-xl text-white/85">Nerezová mlžítka a mlžné sochy pro města, parky, školy i zahrady.</p>
-        <div className="darwin-hero-actions"><Link className="darwin-hero-cta" to="/katalog-mlzitek">Objevit mlžítka</Link><Link className="darwin-hero-cta darwin-hero-cta--outline" to="/poptavka">Navrhnout projekt</Link></div>
+        <div className="darwin-hero-actions"><Link className="darwin-hero-cta" to="/poptavka">Rychlá poptávka <span aria-hidden="true">↗</span></Link><Link className="darwin-hero-cta darwin-hero-cta--outline" to="/katalog-mlzitek">Prohlédnout katalog</Link></div>
       </div>
     </section>;
   }

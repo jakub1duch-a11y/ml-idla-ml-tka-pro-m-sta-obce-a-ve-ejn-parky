@@ -1,23 +1,19 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Maximize2, Moon, Pause, Play, Sun } from 'lucide-react';
+import { ArrowRight, Check, Maximize2 } from 'lucide-react';
 import { responsiveProductSrcSet } from '@/lib/responsiveProductMedia';
 
 // Reference layout for mist gates: full-bleed photo with overlay controls,
 // followed by a dark product panel (kicker, name, claim, feature checks, CTA).
 export default function PdKruhHero({ product }) {
-  const [mode, setMode] = useState('den');
-  const [paused, setPaused] = useState(false);
   const stageRef = useRef(null);
 
   const gallery = (Array.isArray(product.gallery_urls) ? product.gallery_urls : [])
     .filter((url) => typeof url === 'string' && url.length > 0);
-  const dayImage = product.image_url || gallery[0] || '';
-  const eveningImage = gallery[1] || dayImage;
-  const image = mode === 'vec' ? eveningImage : dayImage;
+  // Široký záběr brány v prostoru má přednost před studiovým snímkem.
+  const image = gallery.find((url) => /cirsle|circle/i.test(url)) || product.image_url || gallery[0] || '';
 
-  const nozzles = String(product.water_consumption || '').split('·')[0].trim();
-  const features = [nozzles || 'Nízkotlaké trysky M2', 'Nerezová ocel', product.micron_size || '50–100 µm'];
+  const features = ['Nízkotlaké trysky M2', 'Nerezová ocel', product.micron_size || '50–100 µm'];
 
   const goFullscreen = () => {
     const node = stageRef.current;
@@ -40,9 +36,9 @@ export default function PdKruhHero({ product }) {
               sizes="100vw"
               width={1600}
               height={1200}
-              alt={product.image_alt || `${product.name} — mlžítko v prostoru`}
+              alt={`${product.name} — návrhová vizualizace mlžné brány v parku`}
               fetchPriority="high"
-              className={`absolute inset-0 h-full w-full object-cover transition-[filter,opacity] duration-700 ${mode === 'vec' ? 'brightness-[.62] saturate-[1.05]' : ''} ${paused ? 'opacity-95' : ''}`}
+              className="absolute inset-0 h-full w-full object-cover"
             />
           ) : (
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_60%_35%,#16404A_0%,#0B1A20_70%)]" />
@@ -50,48 +46,16 @@ export default function PdKruhHero({ product }) {
 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#0B1A20] via-[#0B1A20]/70 to-transparent" />
 
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 px-5 pb-5 sm:px-8 sm:pb-7">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[.2em] text-white/75">Vizualizace</span>
-              <button
-                type="button"
-                onClick={() => setPaused((value) => !value)}
-                aria-label={paused ? 'Přehrát vizualizaci' : 'Pozastavit vizualizaci'}
-                aria-pressed={paused}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur transition hover:bg-black/50"
-              >
-                {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-              </button>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1 rounded-full bg-white/15 p-1 backdrop-blur" role="group" aria-label="Denní nebo večerní vizualizace">
-                <button
-                  type="button"
-                  onClick={() => setMode('den')}
-                  aria-pressed={mode === 'den'}
-                  className={`flex min-h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${mode === 'den' ? 'bg-white text-[#0B1A20]' : 'text-white/80 hover:text-white'}`}
-                >
-                  <Sun size={13} aria-hidden="true" /> Den
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMode('vec')}
-                  aria-pressed={mode === 'vec'}
-                  className={`flex min-h-8 items-center gap-1.5 rounded-full px-3 text-xs font-semibold transition ${mode === 'vec' ? 'bg-white text-[#0B1A20]' : 'text-white/80 hover:text-white'}`}
-                >
-                  <Moon size={13} aria-hidden="true" /> Večer
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={goFullscreen}
-                aria-label="Zobrazit na celou obrazovku"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur transition hover:bg-black/50"
-              >
-                <Maximize2 size={14} aria-hidden="true" />
-              </button>
-            </div>
+          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 px-5 pb-5 sm:px-8 sm:pb-7">
+            <span className="rounded-full bg-black/35 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[.2em] text-white/85 backdrop-blur">Návrhová vizualizace</span>
+            <button
+              type="button"
+              onClick={goFullscreen}
+              aria-label="Zobrazit na celou obrazovku"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur transition hover:bg-black/50"
+            >
+              <Maximize2 size={14} aria-hidden="true" />
+            </button>
           </div>
         </div>
 
@@ -151,7 +115,7 @@ export default function PdKruhHero({ product }) {
           Kolik vody spotřebuje {product.name}?
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-6 text-white/70">
-          Orientační výpočet pro {nozzles || '12 trysek M2'} při průtoku 6,4 až 17,7 l/h na trysku. Skutečná spotřeba závisí na tlaku vody a nastavení provozu.
+          Orientačně 6,4 až 17,7 l/h na jednu trysku M2. Počet trysek potvrdíme podle technického listu konkrétního provedení; skutečná spotřeba závisí na tlaku vody a nastavení provozu.
         </p>
       </div>
     </section>

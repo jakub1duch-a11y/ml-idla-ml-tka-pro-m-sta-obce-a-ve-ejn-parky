@@ -15,7 +15,7 @@ const SEQUENCE_MS = 9000;
 const DISSOLVE_SECONDS = 0.7;
 
 export default function CinematicReferenceHero({
-  project, videos = [], description, isTechnicalVisual = false, title, badge, homeMode = false,
+  project, videos = [], description, isTechnicalVisual = false, title, badge, homeMode = false, homeScenes,
 }) {
   const reducedMotion = useReducedMotion();
   const containerRef = useRef(null);
@@ -35,6 +35,8 @@ export default function CinematicReferenceHero({
   const [unavailable, setUnavailable] = useState(false);
   const hasVideo = clips.length > 0 && !reducedMotion && !unavailable;
   const activeClip = clips[activeIndex] || null;
+  const shownHomeScene = homeMode ? homeScenes?.[hasVideo ? (readyClip || activeClip) : clips[0]] : null;
+  const visibleBadge = shownHomeScene?.label || badge;
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -131,7 +133,7 @@ export default function CinematicReferenceHero({
   return (
     <section
       ref={containerRef}
-      aria-label={homeMode ? 'Úvodní prezentace MLŽIDLA.cz – ZOO Praha' : `Úvod realizace ${project.name}`}
+      aria-label={homeMode ? 'Úvodní prezentace MLŽIDLA.cz – skutečné realizace' : `Úvod realizace ${project.name}`}
       className={`relative isolate overflow-hidden bg-[#061f2b] text-white ${homeMode ? "mlz-home-cinematic" : "h-[100svh] min-h-[620px] max-h-[1050px]"}`}
       data-reference-cinematic-hero
     >
@@ -143,6 +145,7 @@ export default function CinematicReferenceHero({
           alt=""
           aria-hidden="true"
           fetchPriority="high"
+          style={homeMode ? { objectPosition: homeScenes?.[clips[0]]?.position } : undefined}
           className={`absolute inset-0 h-full w-full ${isTechnicalVisual ? 'object-contain' : 'object-cover'}`}
         />
       )}
@@ -184,6 +187,7 @@ export default function CinematicReferenceHero({
               else if (clips.length > 1) nextScene();
               else setUnavailable(true);
             }}
+            style={homeMode ? { objectPosition: homeScenes?.[activeClip]?.position } : undefined}
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             aria-hidden="true"
           />
@@ -215,9 +219,9 @@ export default function CinematicReferenceHero({
             <p className="text-[11px] font-semibold uppercase tracking-[.23em] text-cyan-200 sm:text-xs">
               {homeMode ? 'MLŽIDLA® / REALIZACE / BY HOLMTEC' : 'MLŽIDLA® / REFERENCE / BY HOLMTEC'}
             </p>
-            {badge && (
+            {visibleBadge && (
               <span className="rounded-full border border-white/35 bg-white/15 px-3 py-1 text-xs font-semibold text-white">
-                {badge}
+                {visibleBadge}
               </span>
             )}
           </motion.div>
@@ -243,7 +247,7 @@ export default function CinematicReferenceHero({
         </motion.div>
 
         <div className={`flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-4 text-xs sm:text-sm ${homeMode ? 'mlz-home-cinematic-actions' : ''}`}>
-          {homeMode ? <Link to="/reference/mlzitka-pro-zoo-praha" className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat realizaci</Link> : <a href="#reference-story" className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat projekt</a>}
+          {homeMode ? <Link to={shownHomeScene?.href || "/reference/mlzitka-pro-zoo-praha"} className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat realizaci</Link> : <a href="#reference-story" className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat projekt</a>}
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Ovládání videa realizace">
             {hasVideo && (
               <>

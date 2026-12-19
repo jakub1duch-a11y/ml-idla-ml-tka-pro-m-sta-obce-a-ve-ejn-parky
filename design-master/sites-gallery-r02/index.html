@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KRUH – mlžná brána | MLŽIDLA.cz</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Prohlédněte si mlžítka, brány a sochy od HolmTec. Porovnejte provedení, prohlédněte si realizace a připravte podklady pro nabídku.">
+<link rel="preload" href="inter1.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="catalog.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="motion.css">
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="shape.js"></script>
+<script defer src="motion.js"></script>
+</head>
+<body>
+<header>
+ <a href="#uvod" aria-label="MLŽIDLA – úvod"><img src="mlzidla.png" alt="Mlžidla" width="125" height="42"></a>
+ <nav id="nav" aria-label="Hlavní navigace">
+ <button data-all>Produkty <i data-i="down"></i></button>
+ <a href="#galerie">Galerie</a><button data-spec>Technické údaje</button>
+ <a href="#film">Výroba</a><a href="#realizace">Realizace</a><a href="#kontakt">Kontakt</a>
+ </nav>
+ <button class="pill dark" data-ask>Poptat mlžítko</button>
+ <button id="menu" class="round" aria-expanded="false" aria-label="Nabídka" aria-controls="nav"><i data-i="menu"></i></button>
+</header>
+<main>
+<section id="uvod">
+ <div id="ambience" aria-hidden="true"></div>
+ <div id="landscape"><div id="camera"><img id="scene" alt="" fetchpriority="high"><canvas id="mist" aria-hidden="true"></canvas></div></div>
+ <div class="wrap hero">
+ <div class="copy">
+ <h1><span id="sort"></span><strong id="name"></strong></h1>
+ <p id="lead"></p>
+ <div id="facts"></div>
+ <div class="act"><a href="#galerie" class="pill aqua"><i data-i="sliders"></i>Vybrat provedení</a>
+ <button class="round" id="see"><i data-i="photos"></i> Galerie</button></div>
+ </div>
+ <button data-film class="trailer" aria-label="Přehrát video Jak vzniká MRAK, 15 sekund">
+   <span class="reel"><video id="preview" poster="mist.webp" muted playsinline loop preload="none" aria-hidden="true"></video><i data-i="play"></i></span>
+   <span>Jak vzniká MRAK<small>HolmTec &nbsp; / &nbsp; 0:15</small></span>
+ </button>
+ <div class="imageTools"><button id="motion" class="round" aria-label="Pozastavit animace" title="Pozastavit animace" hidden></button><span id="caption"></span><div id="scenes"></div><button id="expand" class="round" aria-label="Zvětšit obrázek"><i data-i="expand"></i></button></div>
+ </div>
+</section>
+<section class="products" aria-labelledby="range"><div class="wrap">
+ <div class="line"><h2 id="range">Vybrané modely</h2><button data-all class="under"><i data-i="grid"></i>Všechny produkty <span>27</span></button></div>
+ <div id="rail"></div>
+</div></section>
+<section class="wrap split" id="galerie">
+ <div class="photoCol">
+ <div class="viewer">
+ <div id="thumbs"></div><div id="frame"><div id="media"></div>
+ <div id="orbit" hidden><canvas id="ring" aria-label="Prostorová skica oblouku KRUH bez detailů osazení"></canvas>
+ <label for="angle">Otočení <output id="degrees" for="angle">0°</output></label>
+ <input id="angle" aria-label="Otočit skicu brány" type="range" min="-78" max="78" value="0"></div>
+ <button id="shape" class="round" hidden>3D skica</button><button id="zoom" class="round" aria-label="Otevřít celou galerii"><i data-i="expand"></i></button></div></div>
+ <div class="photoDesc"><span id="legend" aria-live="polite"></span><div class="moves"><button class="round" data-step="-1" aria-label="Předchozí snímek"><i data-i="left"></i></button><button class="round" data-step="1" aria-label="Další snímek"><i data-i="right"></i></button></div></div>
+ </div>
+ <div class="config">
+ <div class="meta">Konfigurace mlžítka</div><h2 id="model"></h2>
+ <p id="about"></p>
+ <div id="variants"></div>
+ <fieldset><legend id="amount">Počet kusů</legend><div class="row"><div id="counter"><button id="minus" aria-label="Odebrat kus">−</button><output id="quantity">1</output><button id="plus" aria-label="Přidat kus">+</button></div><button class="under" data-spec><i data-i="list"></i>Technické údaje</button></div></fieldset>
+ <fieldset><legend>Ovládání</legend><div class="options" id="control"></div><p id="controlNote"></p></fieldset>
+ <div class="bottom"><button class="pill aqua" data-ask>Připravit poptávku</button><span>Cena na vyžádání</span></div>
+ </div>
+</section>
+<section class="water"><div class="wrap split">
+ <div><div class="meta">Provoz a spotřeba</div><h2>Kolik vody spotřebuje <span id="waterName"></span>?</h2>
+ <p id="method"></p>
+ <button class="under" data-spec><i data-i="list"></i>Parametry sestavy</button></div>
+ <div id="estimate"><div class="row"><label for="hours">Doba provozu za den</label><b id="hval"></b></div>
+ <input type="range" min="1" max="24" value="8" id="hours">
+ <div id="flow" aria-live="polite"></div><small>Intervalový příklad počítá s 5 minutami mlžení a 2 minutami pauzy. Cyklus začíná mlžením.</small></div>
+</div></section>
+<section id="film" aria-labelledby="filmTitle">
+ <div class="cinema">
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="wrap production">
+   <div class="story">
+    <div class="meta">Z dílny HolmTec</div>
+    <h2 id="filmTitle">Jak vzniká <span>MRAK</span></h2>
+    <div class="chapters" aria-label="Kapitoly filmu">
+     <button data-chapter="0" aria-current="true">Svařování nerezu</button>
+     <button data-chapter="1">Hotový tvar</button>
+     <button data-chapter="2">Mlžení v detailu</button>
+    </div>
+    <button class="pill aqua" data-film><i data-i="play"></i>Celé video · 0:15</button>
+   </div>
+   <div class="screen">
+    <video id="scrub" poster="svar.webp" preload="none" muted playsinline aria-hidden="true"></video>
+    <div class="timeline" aria-hidden="true"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="wrap cases" id="realizace"><div class="line"><h2>Mlžítka v praxi</h2><a href="https://mlzidla.cz/reference" class="under">Všechny realizace</a></div>
+<div id="refs"></div></section>
+</main>
+<footer id="kontakt"><div class="wrap"><a href="https://mlzidla.cz/"><img src="mlzidla.png" alt="Mlžidla.cz" width="132"></a><a href="https://holmtec.cz/"><img src="holmtec.png" alt="HolmTec" width="116"></a><a href="https://mlzidla.cz/kontakt">Kontakt na výrobce</a><button data-ask class="pill dark">Poptat mlžítko</button></div></footer>
+<dialog id="movie" aria-label="Jak vzniká MRAK">
+<button class="round close" aria-label="Zavřít video"><i data-i="x"></i></button>
+<video id="fullFilm" controls playsinline preload="none" poster="svar.webp" aria-label="Výroba mlžítka MRAK v dílně HolmTec a ukázka mlžení" src="mrak.mp4"></video>
+</dialog>
+<dialog id="catalog" aria-label="Katalog mlžítek"><div class="modalHeading"><h2>Produkty</h2><button class="round close" aria-label="Zavřít"><i data-i="x"></i></button></div>
+<div class="toolbar"><input id="search" type="search" placeholder="Hledat model" aria-label="Hledat model"><div class="options" id="filters"></div></div><div id="grid"></div></dialog>
+<dialog id="light" aria-label="Galerie"><button class="round close" aria-label="Zavřít galerii"><i data-i="x"></i></button><div id="large"></div>
+<div class="lightTools"><button class="round" data-step="-1" aria-label="Předchozí"><i data-i="left"></i></button><span id="largeLegend" aria-live="polite"></span><button class="round" data-step="1" aria-label="Další"><i data-i="right"></i></button></div></dialog>
+<dialog id="spec" aria-label="Technické údaje"><div class="modalHeading"><h2>Technické údaje</h2><button class="round close" aria-label="Zavřít"><i data-i="x"></i></button></div><div id="specs"></div><button data-ask class="pill dark">Připravit poptávku</button></dialog>
+<dialog id="ask" aria-label="Připravit poptávku"><div class="modalHeading"><h2>Vaše poptávka</h2><button class="round close" aria-label="Zavřít"><i data-i="x"></i></button></div>
+<div id="summary"></div>
+<label>Místo instalace<input id="place" type="text" placeholder="Např. městský park v Trutnově"></label>
+<label>Poznámka k projektu<textarea id="message" rows="3" placeholder="Přívod vody, typ povrchu, plánovaný termín…"></textarea></label>
+<p>V tomto náhledu si můžete uložit zadání pro nabídku. Nic se neodesílá.</p>
+<div class="act"><button id="save" class="pill dark">Stáhnout zadání</button><button id="clip" class="under">Kopírovat text</button></div><div role="status" id="status"></div>
+</dialog>
+</body></html>

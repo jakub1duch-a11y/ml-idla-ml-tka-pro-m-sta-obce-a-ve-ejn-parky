@@ -1,12 +1,34 @@
 {
   "name": "Poptavka",
   "properties": {
-    "web_id": {"type":"string","description":"Opakované odeslání stejného formuláře"},
-    "web_sync_state": {"type":"string","enum":["pending","synced","review"]},
-    "web_internal_draft": {"type":"string"},
-    "web_customer_draft": {"type":"string"},
-    "web_synced_at": {"type":"string","format":"date-time"},
-    "web_source": {"type":"string"},
+    "web_id": {
+      "type": "string",
+      "description": "Opakovan\u00e9 odesl\u00e1n\u00ed stejn\u00e9ho formul\u00e1\u0159e"
+    },
+    "web_sync_state": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "synced",
+        "review"
+      ]
+    },
+    "web_internal_draft": {
+      "type": "string"
+    },
+    "web_internal_message_id": {
+      "type": "string"
+    },
+    "web_customer_draft": {
+      "type": "string"
+    },
+    "web_synced_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "web_source": {
+      "type": "string"
+    },
     "attachment_names": {
       "description": "N\u00e1zvy p\u0159\u00edloh dodan\u00fdch z\u00e1kazn\u00edkem",
       "items": {

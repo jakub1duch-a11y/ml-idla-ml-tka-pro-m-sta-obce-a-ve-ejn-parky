@@ -103,20 +103,20 @@ export default function useSketchScene({ sketch, wrapRef, glRef, mistRef, angle,
           const dt = Math.min((now - last) / 1000 || 0, 0.05);
           last = now;
           if (live.current.mist) {
-            spawn += dt * 16;
+            spawn += dt * 28;
             while (spawn >= 1) {
               spawn -= 1;
               nozzles.forEach(({ p, d }) => {
                 origin.set(...p).applyMatrix4(inner.matrixWorld);
                 dir.set(...d).transformDirection(inner.matrixWorld);
                 const speed = scale * (1.1 + Math.random() * 0.5);
-                particles.push({ x: origin.x, y: origin.y, z: origin.z, vx: (dir.x + jitter()) * speed, vy: (dir.y + jitter()) * speed, vz: (dir.z + jitter()) * speed, age: 0, life: 2.4 * (0.75 + Math.random() * 0.5) });
+                particles.push({ x: origin.x, y: origin.y, z: origin.z, vx: (dir.x + jitter()) * speed, vy: (dir.y + jitter()) * speed, vz: (dir.z + jitter()) * speed, age: 0, life: 3 * (0.75 + Math.random() * 0.5) });
               });
             }
           }
           // Kapky rychle přebírají rychlost okolního vzduchu: vítr zleva doprava a pomalé klesání.
           const windSpeed = live.current.wind * scale;
-          const follow = Math.min(1, 2.2 * dt);
+          const follow = Math.min(1, 1.4 * dt);
           ctx.clearRect(0, 0, width, height);
           particles = particles.filter((p) => {
             p.age += dt;
@@ -129,8 +129,8 @@ export default function useSketchScene({ sketch, wrapRef, glRef, mistRef, angle,
             p.z += p.vz * dt;
             const k = p.age / p.life;
             point.set(p.x, p.y, p.z).project(camera);
-            const px = (0.05 + 0.55 * k) * scale * height / VIEW_HEIGHT;
-            ctx.globalAlpha = 0.22 * Math.min(1, k * 8) * (1 - k) ** 1.4;
+            const px = (0.04 + 0.42 * k) * scale * height / VIEW_HEIGHT;
+            ctx.globalAlpha = 0.15 * Math.min(1, k * 8) * (1 - k) ** 1.4;
             ctx.drawImage(sprite, (point.x + 1) / 2 * width - px / 2, (1 - point.y) / 2 * height - px / 2, px, px);
             return true;
           });

@@ -215,7 +215,7 @@ const AuthenticatedApp = () => {
         <Route path="/kategorie/:categorySlug" element={<UseCaseCategory />} />
         <Route path="/gdpr" element={<Gdpr />} />
         <Route path="/gate70" element={<Navigate to="/produkt/mlzna-brana-gate" replace />} />
-        <Route path="/faq" element={<Navigate to="/podpora" replace />} />
+        <Route path="/faq" element={<Navigate to="/podpora#caste-dotazy" replace />} />
         <Route path="/technologie" element={<Navigate to="/jak-to-funguje" replace />} />
         <Route path="/vyhody" element={<Vyhody />} />
         <Route path="/ke-stazeni" element={<KeStazeni />} />

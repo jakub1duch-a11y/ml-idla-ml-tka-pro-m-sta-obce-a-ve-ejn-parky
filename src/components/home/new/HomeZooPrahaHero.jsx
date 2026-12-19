@@ -1,18 +1,21 @@
 import React from 'react';
 import CinematicReferenceHero from '@/components/CinematicReferenceHero';
-import { MRAK_1414_MEDIA, ZOO_REFERENCE_MEDIA } from '@/lib/reference-media-r02';
+import { MRAK_1414_MEDIA } from '@/lib/reference-media-r02';
 
+const kids = {
+  // 10–17 s from the original public MLŽIDLA.cz recording in ZooKidsVideoSection.
+  scene: { src: '/media/reference-videos/r02/zoo-deti-hero.mp4', poster: '/media/reference-stills/r02/zoo-deti-hero.webp' },
+  label: 'Děti a vodní mlha · Zoo Praha',
+  href: '/reference/mlzitka-pro-zoo-praha',
+  position: '50% 63%',
+};
 const scenes = [
+  kids,
   { scene: MRAK_1414_MEDIA.find(item => item.src?.endsWith('/mrak-1414-celek.mp4')), label: 'MRAK 1414 · zahrada', href: '/reference/mlzitko-mrak-soukroma-zahrada', position: '50% 55%' },
-  ...['zoo-detail', 'zoo-prostor', 'zoo-mrak'].map(slug => ({
-    scene: ZOO_REFERENCE_MEDIA.find(item => item.src.endsWith(`/${slug}.mp4`)),
-    label: 'Zoo Praha · mlžné sochy',
-    href: '/reference/mlzitka-pro-zoo-praha',
-  })),
 ].filter(item => item.scene);
 const videos = scenes.map(item => item.scene.src);
 const homeScenes = Object.fromEntries(scenes.map(({ scene, ...details }) => [scene.src, details]));
-const project = { name: 'Realizace MLŽIDLA.cz', image_url: scenes[0]?.scene.poster };
+const project = { name: 'Realizace MLŽIDLA.cz', image_url: kids.scene.poster };
 
 export default function HomeZooPrahaHero() {
   return <CinematicReferenceHero

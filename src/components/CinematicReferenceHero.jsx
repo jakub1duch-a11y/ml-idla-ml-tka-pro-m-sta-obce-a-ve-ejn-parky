@@ -233,7 +233,7 @@ export default function CinematicReferenceHero({
           >
             {description}
           </motion.p>
-          {homeMode && <div className="darwin-hero-actions"><Link className="darwin-hero-cta" to="/katalog-mlzitek">Objevit mlžítka <span aria-hidden="true">↗</span></Link><Link className="darwin-hero-cta darwin-hero-cta--outline" to="/poptavka">Navrhnout projekt <span aria-hidden="true">↗</span></Link></div>}
+          {homeMode && <div className="darwin-hero-actions"><Link className="darwin-hero-cta" to="/poptavka">Rychlá poptávka <span aria-hidden="true">↗</span></Link><Link className="darwin-hero-cta darwin-hero-cta--outline" to="/katalog-mlzitek">Prohlédnout katalog</Link></div>}
           {isTechnicalVisual && (
             <span className="mt-4 inline-flex bg-black/55 px-4 py-2 text-xs">
               Technický podklad · nejde o fotografii realizace

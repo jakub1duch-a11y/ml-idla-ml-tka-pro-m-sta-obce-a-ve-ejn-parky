@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { setSEO } from '@/lib/seo';
+import ClaberIntervalDemo from '@/components/smart-ovladani/ClaberIntervalDemo';
+import ControlOptions from '@/components/smart-ovladani/ControlOptions';
+import SuplaIntervalStudio from '@/components/smart-ovladani/SuplaIntervalStudio';
 import SmartHero from '@/components/smart-ovladani/SmartHero';
 import SmartBenefits from '@/components/smart-ovladani/SmartBenefits';
 import SmartAppConsumptionSection from '@/components/smart-ovladani/SmartAppConsumptionSection';
@@ -30,8 +33,8 @@ export default function SmartOvladani() {
 
   useEffect(() => {
     setSEO({
-      title: 'Automatizace MLŽIDLA® — chytré řízení městského ochlazování | mlzidla.cz',
-      description: 'Automatizace MLŽIDLA® propojuje designová mlžítka, chytré ventily, senzory, provozní scénáře a data. Řízené ochlazování pro města, parky, náměstí a sportoviště.',
+      title: 'Řízení mlžítek HolmTec – intervaly a SMART SUPLA | MLŽIDLA.cz',
+      description: 'Vlastní řídicí technologie MLŽIDLA od HolmTec. Intervalové mlžení, řídicí jednotka, vodní technologie, volitelná integrace SUPLA, návody a možnosti vzdálené správy.',
       keywords: 'smart cooling, chytré městské ochlazování, smart city mlžítka, automatizace mlžení, chytré senzory mlžítka, řízení mlžného systému, PEVEKO ventil',
       canonicalPath: '/smart-ovladani',
       jsonLd: {
@@ -65,8 +68,8 @@ export default function SmartOvladani() {
       <SmartControlCabinetSection />
       <div className="sticky top-16 z-30 mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-5xl rounded-[20px] border border-slate-200/80 bg-white/90 p-1.5 shadow-lg shadow-slate-900/5 backdrop-blur-xl">
-          <nav className="flex gap-1" aria-label="Navigace automatizace">
-            {[['prehled','Přehled'],['automatizace','Automatizace'],['senzory','Senzory'],['varianty','Varianty']].map(([id,label]) => (
+          <nav className="flex flex-wrap gap-1" aria-label="Navigace automatizace">
+            {[['prehled','Přehled'],['automatizace','Automatizace'],['moznosti','Možnosti řízení'],['intervaly','Intervaly'],['senzory','Senzory'],['varianty','Varianty'],['api','API']].map(([id,label]) => (
               <button type="button" key={id} aria-pressed={mobileSection === id} onClick={() => jumpTo(id)}
                 className={`min-h-11 flex-1 rounded-[14px] px-2 text-[11px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 sm:px-3 sm:text-xs ${mobileSection === id ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}`}>
                 {label}
@@ -90,6 +93,9 @@ export default function SmartOvladani() {
       <SmartCoolingCityUseCases />
       <div id="smart-automatizace" className="scroll-mt-32"><SmartAutomationFlow /></div>
       <SmartBenefits />
+      <ControlOptions />
+      <ClaberIntervalDemo />
+      <SuplaIntervalStudio />
       <SmartAppConsumptionSection />
       <div id="smart-senzory" className="scroll-mt-32"><SmartSensorsSection /></div>
       <SmartValveMediaSection />

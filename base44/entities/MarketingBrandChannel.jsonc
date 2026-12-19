@@ -1,0 +1,110 @@
+{
+  "name": "MarketingBrandChannel",
+  "type": "object",
+  "properties": {
+    "brand_key": {
+      "type": "string"
+    },
+    "brand_name": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "facebook",
+        "instagram"
+      ]
+    },
+    "channel_label": {
+      "type": "string"
+    },
+    "account_identifier": {
+      "type": "string"
+    },
+    "website_url": {
+      "type": "string"
+    },
+    "connection_status": {
+      "type": "string",
+      "enum": [
+        "pending_connection",
+        "connected",
+        "paused"
+      ],
+      "default": "pending_connection"
+    },
+    "brand_system_key": {
+      "type": "string"
+    },
+    "tone": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string"
+    },
+    "content_pillars": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approved_ctas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prohibited_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approval_required": {
+      "type": "boolean",
+      "default": true
+    },
+    "analytics_source": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 4000
+    }
+  },
+  "required": [
+    "brand_key",
+    "brand_name",
+    "platform",
+    "channel_label",
+    "connection_status",
+    "approval_required",
+    "active"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

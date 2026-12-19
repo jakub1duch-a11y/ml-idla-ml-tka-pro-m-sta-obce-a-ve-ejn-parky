@@ -6,7 +6,7 @@ const recent=new Map();
 // Render and Base44 release separately. A version probe contains no customer data.
 // Only the specific v1 validation response permits the original form's storage
 // route. A timeout or any ambiguous POST result must never cause a second write.
-async function usePreviousRoute(source){
+async function needsPreviousRoute(source){
   if (['project','product','partner'].includes(source)) return false;
   try {
     const probe=await base44.functions.invoke('submitPoptavka',{operation:'intake_version'});
@@ -57,7 +57,7 @@ export async function intake(source,data){
     if(prior?.accepted) return prior.accepted;
     const entry={id,at:prior?.at??now};
     recent.set(signature,entry);
-    if(await usePreviousRoute(source)){
+    if(await needsPreviousRoute(source)){
       const saved=await previousRoute(source,payload,id);
       if(!saved?.id)throw Error('Uložení nebylo potvrzeno.');
       entry.accepted={id:saved.id};

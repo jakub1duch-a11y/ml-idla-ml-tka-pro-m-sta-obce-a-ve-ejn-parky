@@ -11,7 +11,7 @@ export default function SmartAppConsumptionSection() {
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[.2em] text-cyan-300">SUPLA · vzdálené řízení</p>
           <h2 className="mt-4 max-w-xl font-heading text-4xl leading-[1.02] tracking-[-.035em] sm:text-5xl">Ovládání i přehled provozu v telefonu.</h2>
-          <p className="mt-5 max-w-xl text-base leading-7 text-white/68 sm:text-lg">Zapnutí a vypnutí na dálku, provozní scénáře a přehled spotřeby vody v jednom rozhraní. Zobrazené hodnoty jsou ilustrační; dostupná data se řídí konkrétní konfigurací systému.</p>
+          <p className="mt-5 max-w-xl text-base leading-7 text-white/68 sm:text-lg">Vzdálená správa podporovaných funkcí v aplikaci SUPLA. Následující dvě makety jsou ilustrační návrhy rozhraní MLŽIDLA, nikoli snímky originální aplikace SUPLA ani živá telemetrie.</p>
           <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {[[Wifi,'Vzdálené ovládání'],[Timer,'Časové scénáře'],[BarChart3,'Přehled provozu']].map(([Icon,label]) => (
               <div key={label} className="rounded-2xl border border-white/10 bg-white/[.055] p-4 backdrop-blur">

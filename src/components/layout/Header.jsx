@@ -38,6 +38,7 @@ const USAGE_LINKS = [
 
 
 const TECHNOLOGY_LINKS = [
+  { icon: Droplets, label: 'Mlha ve větru', sub: 'Interaktivní model počasí a proudění', path: '/mlha-ve-vetru' },
   { icon: Cpu, label: 'Princip technologie', sub: 'Jak funguje mlžení a evaporace', path: '/jak-to-funguje' },
   { icon: Droplets, label: 'Vodní mlha', sub: 'Princip, použití a návrh systému', path: '/vodni-mlha' },
   { icon: Wifi, label: 'Automatizace', sub: 'Smart řízení a provozní scénáře', path: '/smart-ovladani' },
@@ -52,6 +53,8 @@ const INTERNATIONAL_NAV = {
 };
 
 const INFO_LINKS = [
+{ icon: Calculator, label: 'Plánování projektu', path: '/planovani-projektu' },
+{ icon: PlayCircle, label: 'Obrazové průvodce', path: '/obrazove-navody' },
 { icon: Building2, label: 'O společnosti', path: '/o-nas' },
 { icon: Calculator, label: 'Kalkulačka provozních nákladů', path: '/kalkulacka' },
 { icon: HelpCircle, label: 'Nejčastější dotazy', path: '/podpora' },

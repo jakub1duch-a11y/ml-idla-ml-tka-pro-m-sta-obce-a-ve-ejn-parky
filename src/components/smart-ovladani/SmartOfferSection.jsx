@@ -51,9 +51,9 @@ export default function SmartOfferSection() {
     <section id="varianty" data-no-scroll-motion aria-labelledby="smart-variants-title" className="scroll-mt-32 bg-[#edf5f7] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[.15em] text-[#08758b]">Automatizace / 3 varianty</p>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[.15em] text-[#08758b]">Řízení MLŽIDLA / přehled funkcí</p>
           <h2 id="smart-variants-title" className="mt-3 font-heading text-3xl leading-tight tracking-tight text-slate-950 sm:text-4xl lg:text-5xl">Vyberte způsob řízení mlžení.</h2>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">Od časového programu po vzdálenou správu. Mlžítko může fungovat i bez automatizace.</p>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">Od časového programu po vzdálenou správu. Přehled představuje funkční úrovně, konkrétní označení a výbavu sestavy potvrzuje nabídka. Mlžítko může fungovat i bez chytré automatizace.</p>
         </div>
 
         <div className="mt-7 grid items-stretch gap-4 md:grid-cols-3 lg:mt-10 lg:gap-5">

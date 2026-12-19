@@ -1,0 +1,154 @@
+{
+  "name": "OfferSendGate",
+  "type": "object",
+  "properties": {
+    "project_order_id": {
+      "type": "string"
+    },
+    "inquiry_id": {
+      "type": "string"
+    },
+    "project_no": {
+      "type": "string"
+    },
+    "quote_group": {
+      "type": "string"
+    },
+    "trigger_source": {
+      "type": "string",
+      "enum": [
+        "command",
+        "button",
+        "workflow"
+      ],
+      "default": "button"
+    },
+    "main_document_url": {
+      "type": "string"
+    },
+    "package_page_url": {
+      "type": "string"
+    },
+    "media_index_url": {
+      "type": "string"
+    },
+    "document_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "media_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "print_choice": {
+      "type": "string",
+      "enum": [
+        "pending_user_choice",
+        "print_main_document",
+        "skip_print"
+      ],
+      "default": "pending_user_choice"
+    },
+    "folder_visibility": {
+      "type": "string",
+      "enum": [
+        "shown",
+        "hidden"
+      ],
+      "default": "shown"
+    },
+    "preview_confirmed": {
+      "type": "boolean",
+      "default": false
+    },
+    "package_checklist": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gate_status": {
+      "type": "string",
+      "enum": [
+        "pending_user_choice",
+        "ready_to_send",
+        "sent",
+        "blocked",
+        "cancelled"
+      ],
+      "default": "pending_user_choice"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sent_by": {
+      "type": "string"
+    },
+    "handed_to_agent_key": {
+      "type": "string"
+    },
+    "watcher_key": {
+      "type": "string"
+    },
+    "handoff_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "handed_off",
+        "acknowledged"
+      ],
+      "default": "pending"
+    },
+    "logging_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approval_required": {
+      "type": "boolean",
+      "default": true
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 5000
+    }
+  },
+  "required": [
+    "project_order_id",
+    "project_no",
+    "trigger_source",
+    "print_choice",
+    "gate_status",
+    "approval_required"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

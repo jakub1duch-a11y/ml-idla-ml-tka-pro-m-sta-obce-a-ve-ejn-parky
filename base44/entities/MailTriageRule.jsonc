@@ -1,0 +1,99 @@
+{
+  "name": "MailTriageRule",
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "company_workflow": {
+      "type": "string",
+      "enum": [
+        "mlzidla",
+        "holmtec",
+        "shared"
+      ],
+      "default": "shared"
+    },
+    "message_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "trigger_terms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "route_to_agent_key": {
+      "type": "string"
+    },
+    "route_to_human": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "default": "normal"
+    },
+    "action": {
+      "type": "string"
+    },
+    "requires_human": {
+      "type": "boolean",
+      "default": true
+    },
+    "auto_label": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 3000
+    }
+  },
+  "required": [
+    "key",
+    "name",
+    "active",
+    "company_workflow",
+    "route_to_agent_key",
+    "priority",
+    "action",
+    "requires_human"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

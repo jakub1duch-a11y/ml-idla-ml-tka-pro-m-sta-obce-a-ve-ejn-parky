@@ -137,7 +137,7 @@ export default function CinematicReferenceHero({
     >
       {/* A photo is the fallback only. A video-first visit should not flash a
           mismatched still photo before the actual opening scene is decoded. */}
-      {project.image_url && (!hasVideo || (!playing && readyClip !== activeClip)) && (
+      {project.image_url && (!hasVideo || (homeMode ? readyClip === null : !playing && readyClip !== activeClip)) && (
         <img
           src={project.image_url}
           alt=""

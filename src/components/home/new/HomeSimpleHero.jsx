@@ -33,7 +33,7 @@ export default function HomeSimpleHero() {
         preload="metadata"
         aria-hidden="true"
       />
-      <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-secondary via-secondary/70 to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-secondary via-secondary/75 to-secondary/10" aria-hidden="true" />
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-40 sm:px-8 sm:pb-16 lg:px-10 lg:pb-20">
         <p className="font-mono text-[11px] uppercase tracking-[.2em] text-secondary-foreground/75">Skutečná realizace · mlžná brána GATE</p>
         <h1 id="home-hero-title" className="mt-4 max-w-3xl font-heading font-bold text-secondary-foreground">

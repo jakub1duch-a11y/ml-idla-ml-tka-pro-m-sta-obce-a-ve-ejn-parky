@@ -23,7 +23,7 @@ export default function KruhHero({ product, image, onInquiry }) {
   };
 
   return (
-    <section id="prehled" className="bg-secondary pt-[76px] text-secondary-foreground xl:pt-[88px]">
+    <section id="prehled" className="bg-secondary text-secondary-foreground">
       <div ref={stageRef} className="relative aspect-[9/10] w-full overflow-hidden bg-secondary sm:aspect-[16/10] lg:aspect-[16/8]">
         <img
           src={image}
@@ -56,7 +56,7 @@ export default function KruhHero({ product, image, onInquiry }) {
         <p className="flex items-center gap-3 text-sm font-semibold uppercase text-secondary-foreground">
           <span className="h-0.5 w-8 bg-accent" aria-hidden="true" /> Mlžná brána
         </p>
-        <h1 className="mt-2 text-[clamp(3.4rem,17vw,6rem)] font-bold text-secondary-foreground">{product.name}</h1>
+        <h1 className="mt-2 font-bold text-secondary-foreground" style={{ fontSize: 'clamp(3.4rem, 17vw, 6rem)' }}>{product.name}</h1>
         <p className="mt-3 max-w-xl text-lg text-secondary-foreground/85">Průchod jemnou vodní mlhou pro parky, promenády a vstupy do areálů.</p>
 
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">

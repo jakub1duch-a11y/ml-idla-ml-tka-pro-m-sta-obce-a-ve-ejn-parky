@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import KruhHero from '@/components/produkt/kruh/KruhHero';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
-import KruhViewer from '@/components/produkt/kruh/KruhViewer';
+import ProductViewer from '@/components/produkt/viewer/ProductViewer';
 import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
 import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
@@ -23,7 +23,7 @@ export default function KruhPage({ product }) {
     <div className="min-h-screen bg-background text-foreground">
       <KruhHero product={product} image={scene} onInquiry={openInquiry} />
       <KruhModelStrip product={product} />
-      <KruhViewer name={product.name} photos={gallery.filter((url) => url !== scene)} />
+      <ProductViewer slug={product.slug} name={product.name} photos={gallery.filter((url) => url !== scene)} />
       <KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity} control={control} onControl={setControl} onInquiry={openInquiry} />
 
       <section className="bg-secondary px-5 py-12 text-secondary-foreground sm:px-8 lg:px-10">

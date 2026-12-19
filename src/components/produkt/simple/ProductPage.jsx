@@ -1,7 +1,7 @@
 import React from 'react';
 import { useReducedMotion } from 'framer-motion';
 import ProductSceneHero from '@/components/produkt/simple/ProductSceneHero';
-import ProductPhotoViewer from '@/components/produkt/simple/ProductPhotoViewer';
+import ProductViewer from '@/components/produkt/viewer/ProductViewer';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
 import AvenueConfigurator from '@/components/produkt/avenue/AvenueConfigurator';
@@ -23,7 +23,7 @@ export default function ProductPage({ product }) {
         ? <div className="pt-[var(--site-header-height)]"><GateVariantHero product={product} /></div>
         : <ProductSceneHero product={product} image={scene} onInquiry={toConfigurator} />}
       <KruhModelStrip product={product} />
-      {!isGate && <ProductPhotoViewer name={product.name} photos={photos} />}
+      {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} />}
       <AvenueConfigurator product={product} />
 
       {product.water_consumption && (

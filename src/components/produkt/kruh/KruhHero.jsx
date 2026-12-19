@@ -9,7 +9,7 @@ const NOZZLES = [[0.215, 0.2], [0.265, 0.15], [0.318, 0.115], [0.37, 0.11], [0.4
 const TARGET = [0.357, 0.5];
 const FIT = { aspect: 1024 / 558, x: 0.22, y: 0.5 };
 
-const roundButton = 'flex h-11 w-11 items-center justify-center rounded-full border border-secondary-foreground/35 bg-secondary/40 text-secondary-foreground backdrop-blur transition-colors hover:bg-secondary/70';
+const roundButton = 'flex h-11 w-11 items-center justify-center border border-secondary-foreground/35 bg-secondary/40 text-secondary-foreground backdrop-blur transition-colors hover:bg-secondary/70';
 
 export default function KruhHero({ product, image, onInquiry }) {
   const stageRef = useRef(null);
@@ -68,10 +68,10 @@ export default function KruhHero({ product, image, onInquiry }) {
         </ul>
 
         <div className="mt-7 flex flex-wrap gap-3">
-          <button type="button" onClick={onInquiry} className="inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-7 text-base font-bold text-accent-foreground transition hover:brightness-110">
+          <button type="button" onClick={onInquiry} className="ds-btn-primary-dark">
             Připravit poptávku
           </button>
-          <a href="#parametry" className="inline-flex min-h-12 items-center justify-center rounded-full border border-secondary-foreground/35 px-7 text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary-foreground/10">
+          <a href="#parametry" className="inline-flex min-h-12 items-center justify-center border border-secondary-foreground/35 px-7 text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary-foreground/10">
             Technické údaje
           </a>
         </div>

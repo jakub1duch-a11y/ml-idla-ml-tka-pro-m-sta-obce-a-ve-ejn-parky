@@ -870,8 +870,7 @@ html.lenis { scroll-behavior: auto; }
 }
 .mlz-site-header--light .mlz-header-bar a.mlz-header-cta,
 .mlz-site-header--light .mlz-header-bar a.mlz-header-cta:hover {
-  color: hsl(var(--secondary-foreground));
-  background-color: hsl(var(--secondary));
+  color: var(--brand-on-primary);
 }
 .mlz-site-header--light .mlz-header-bar .mlz-lang-panel a,
 .mlz-site-header--light .mlz-header-bar .mlz-lang-panel a:hover {

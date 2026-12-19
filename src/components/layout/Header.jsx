@@ -136,7 +136,7 @@ export default function Header() {
 
 
 
-      <header ref={headerRef} className={`mlz-site-header fixed left-3 right-3 top-3 z-50 mx-auto max-w-[1560px] rounded-[2rem] border text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none ${lightHeader ? 'mlz-site-header--light' : ''} ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-[160%]'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
+      <header ref={headerRef} className={`mlz-site-header fixed left-3 right-3 top-3 z-50 mx-auto max-w-[1560px] rounded-[10px] border text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none ${lightHeader ? 'mlz-site-header--light' : ''} ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-[160%]'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
         <div className="mlz-header-bar mx-auto flex h-[60px] max-w-[1560px] xl:h-[68px] items-center justify-between gap-3 px-4 xl:px-6 lg:gap-4">
 
           {/* Logo */}
@@ -236,7 +236,7 @@ export default function Header() {
           {/* CTA right + mobile toggle */}
           <div className="flex items-center gap-2 lg:gap-3 ml-auto">
             <div className="hidden xl:flex items-center gap-2"><LanguageSwitcher /></div>
-            <Link to={inquiryPath} className="mlz-header-cta inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full px-4 text-sm font-bold transition-opacity hover:opacity-90 sm:px-5">{locale === 'cs' ? 'Poptat mlžítko' : internationalCopy.quote}</Link>
+            <Link to={inquiryPath} className="mlz-header-cta ds-btn-secondary inline-flex shrink-0 items-center justify-center max-sm:px-4">{locale === 'cs' ? 'Poptat mlžítko' : internationalCopy.quote}</Link>
             
             <motion.button
               type="button"

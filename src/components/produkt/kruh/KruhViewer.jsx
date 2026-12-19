@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize } from 'lucide-react';
 
 const DEG = Math.PI / 180;
-const arrow = 'flex h-11 w-11 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-foreground';
+const arrow = 'flex h-11 w-11 items-center justify-center border border-border bg-card text-foreground transition-colors hover:border-foreground';
 
 // Náhled výrobku: orientační 3D skica (bez trysek, bez automatického otáčení) nebo snímky.
 // three.js se načte až ve chvíli, kdy se sekce blíží do obrazu.
@@ -106,17 +106,17 @@ export default function KruhViewer({ name, photos }) {
   return (
     <section id="tvar" className="scroll-mt-28 bg-card px-5 py-10 sm:px-8 lg:px-10">
       <div className="mx-auto max-w-5xl">
-        <div ref={cardRef} className="relative overflow-hidden rounded-[2rem] border border-border bg-muted">
+        <div ref={cardRef} className="relative overflow-hidden border border-border bg-muted">
           {photos.length > 0 && (
             <button
               type="button"
               onClick={() => setMode(is3d ? 'photo' : '3d')}
-              className={`absolute left-4 top-4 z-10 inline-flex min-h-11 items-center rounded-full px-5 text-sm font-bold ${is3d ? 'bg-secondary text-secondary-foreground' : 'bg-card text-foreground'}`}
+              className={`absolute left-4 top-4 z-10 inline-flex min-h-11 items-center px-5 text-sm font-bold ${is3d ? 'bg-secondary text-secondary-foreground' : 'bg-card text-foreground'}`}
             >
               {is3d ? 'Fotografie' : '3D skica'}
             </button>
           )}
-          <button type="button" onClick={toggleFullscreen} aria-label="Zobrazit na celou obrazovku" className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-card text-foreground">
+          <button type="button" onClick={toggleFullscreen} aria-label="Zobrazit na celou obrazovku" className="absolute right-4 top-4 z-10 flex h-11 w-11 items-center justify-center bg-card text-foreground">
             <Maximize size={16} aria-hidden="true" />
           </button>
 

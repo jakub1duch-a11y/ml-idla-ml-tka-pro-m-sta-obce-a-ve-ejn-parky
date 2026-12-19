@@ -30,12 +30,12 @@ export default function KruhModelStrip({ product }) {
                 <Link
                   to={`/produkt/${model.slug}`}
                   aria-current={current ? 'page' : undefined}
-                  className={`relative block aspect-square overflow-hidden rounded-2xl border-[3px] bg-card ${current ? 'border-accent' : 'border-transparent'}`}
+                  className={`relative block aspect-square overflow-hidden border-[3px] bg-card ${current ? 'border-accent' : 'border-transparent'}`}
                 >
                   <img src={model.hero_background_url || model.image_url} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                   <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-secondary/85 to-transparent" aria-hidden="true" />
                   {current && (
-                    <span className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                    <span className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center bg-accent text-accent-foreground">
                       <Check size={16} aria-hidden="true" />
                     </span>
                   )}

@@ -7,12 +7,10 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { trackInquirySubmitted } from '@/lib/ga4';
 import { setSEO } from '@/lib/seo';
-import InquiryHero from '@/components/premium/InquiryHero';
-import InquiryTrust from '@/components/premium/InquiryTrust';
 import GoogleContactBox from '@/components/forms/GoogleContactBox';
 
 const baseProducts = ['Návrh projektu', 'Městská mlžítka', 'Zahradní mlžítka', 'Zakázkové řešení', 'Chytré řízení', 'Ještě nevím'];
-const input = 'mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-950 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none focus:ring-4 focus:ring-cyan-100';
+const input = 'mt-2 w-full border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none';
 
 export default function Poptavka() {
   const navigate = useNavigate();
@@ -148,16 +146,11 @@ export default function Poptavka() {
 
   return (
     <div className="bg-background">
-      <InquiryHero />
-      <section className="mx-auto max-w-7xl px-6 pt-10 lg:px-8" aria-labelledby="poptavka-mlzitka">
-        <h2 id="poptavka-mlzitka" className="font-heading text-2xl text-slate-950 mb-3">Poptávka městského mlžítka, mlhoviště nebo mlžné brány</h2>
-        <p className="max-w-4xl text-slate-600 leading-relaxed">Připravíme nezávazný návrh nerezového mlžítka pro města a obce, parky, školy, veřejná prostranství i soukromé zahrady. Poptat můžete samostatné zahradní mlžítko, sestavu mlžítek, mlhoviště nebo průchozí mlžnou bránu. Uveďte místo instalace, přibližné rozměry a dostupnost vody; podle potřeby navrhneme také řízení provozu a požadavky na instalaci. Technické provedení a cenu potvrdíme podle konkrétního zadání.</p>
-      </section>
-      <section className="mx-auto max-w-7xl px-6 py-14 lg:px-8 lg:py-20">
+      <section className="mx-auto max-w-7xl px-6 pb-14 pt-32 lg:px-8 lg:pb-20 lg:pt-36">
         <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
           <aside>
             <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-700">Bezplatná konzultace · bez závazků</p>
-            <h2 className="font-heading text-4xl text-slate-950">Nechte si posoudit prostor.</h2>
+            <h1 className="font-heading text-4xl font-bold text-foreground">Nechte si posoudit prostor.</h1>
             <p className="mt-5 leading-relaxed text-slate-600">Stačí několik informací, ideálně město, přibližná velikost prostoru a fotografie. Doporučíme vhodný typ řešení, orientační rozpočet a jasný další krok.</p>
             <div className="mt-10 space-y-5 text-sm text-slate-700">
               <a href="tel:+420774700390" className="flex items-center gap-3"><Phone size={17} className="text-teal-700" />+420 774 700 390</a>
@@ -167,8 +160,7 @@ export default function Poptavka() {
           </aside>
 
           <div>
-            <InquiryTrust />
-            <ReviewForm onSubmit={submit} className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 lg:p-10">
+            <ReviewForm onSubmit={submit} className="border border-border bg-card p-6 lg:p-10">
 
 
               <div id="contact-fields" className="grid gap-x-7 gap-y-6 sm:grid-cols-2">

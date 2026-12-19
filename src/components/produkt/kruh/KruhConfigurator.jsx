@@ -8,7 +8,7 @@ export const CONTROLS = [
   { label: 'Poradit s výběrem', note: 'Vhodné ovládání doporučíme podle místa a provozu.' },
 ];
 
-const stepButton = 'flex h-11 w-11 items-center justify-center rounded-full text-foreground disabled:text-muted-foreground/50';
+const stepButton = 'flex h-11 w-11 items-center justify-center text-foreground disabled:text-muted-foreground/50';
 
 export default function KruhConfigurator({ product, quantity, onQuantity, control, onControl, onInquiry }) {
   const note = CONTROLS.find((item) => item.label === control)?.note;
@@ -25,7 +25,7 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-border pt-6">
           <div>
             <p id="kruh-pocet" className="text-base font-bold text-foreground">Počet sestav</p>
-            <div role="group" aria-labelledby="kruh-pocet" className="mt-3 inline-flex items-center rounded-full border border-border">
+            <div role="group" aria-labelledby="kruh-pocet" className="mt-3 inline-flex items-center border border-border">
               <button type="button" onClick={() => onQuantity(quantity - 1)} disabled={quantity <= 1} aria-label="Ubrat sestavu" className={stepButton}><Minus size={16} aria-hidden="true" /></button>
               <span aria-live="polite" className="w-10 text-center text-lg font-bold text-foreground">{quantity}</span>
               <button type="button" onClick={() => onQuantity(quantity + 1)} disabled={quantity >= 20} aria-label="Přidat sestavu" className={stepButton}><Plus size={16} aria-hidden="true" /></button>
@@ -45,7 +45,7 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
                 type="button"
                 aria-pressed={control === label}
                 onClick={() => onControl(label)}
-                className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${control === label ? 'border-[var(--brand-cyan-dark)] bg-accent/15 text-foreground' : 'border-border text-foreground hover:border-foreground'}`}
+                className={`min-h-11 border px-4 text-sm font-medium transition-colors ${control === label ? 'border-[var(--brand-cyan-dark)] bg-accent/15 text-foreground' : 'border-border text-foreground hover:border-foreground'}`}
               >
                 {label}
               </button>
@@ -54,7 +54,7 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
           <p className="mt-3 text-sm text-muted-foreground" aria-live="polite">{note}</p>
         </div>
 
-        <button type="button" onClick={onInquiry} className="mt-6 flex min-h-14 w-full items-center justify-center rounded-full bg-accent px-6 text-base font-bold text-accent-foreground transition hover:brightness-110">
+        <button type="button" onClick={onInquiry} className="ds-btn-primary mt-6 w-full">
           Připravit poptávku
         </button>
         <p className="mt-3 text-sm text-muted-foreground">Cena na vyžádání</p>

@@ -6,7 +6,7 @@ import { intake } from '@/components/forms/webIntake';
 import { uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import { trackInquirySubmitted } from '@/lib/ga4';
 
-const field = 'mt-2 block w-full rounded-2xl border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none';
+const field = 'mt-2 block w-full border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none';
 const label = 'mt-4 block text-sm font-bold text-foreground';
 
 export default function KruhInquiryDialog({ open, onOpenChange, product, quantity, control }) {
@@ -60,11 +60,11 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[92svh] w-[calc(100%-2rem)] max-w-md gap-0 overflow-y-auto rounded-[2rem] border-0 bg-card p-6 sm:rounded-[2rem]">
+      <DialogContent className="max-h-[92svh] w-[calc(100%-2rem)] max-w-md gap-0 overflow-y-auto rounded-none border-0 bg-card p-6 sm:rounded-none">
         <DialogTitle className="text-3xl font-bold text-foreground">Vaše poptávka</DialogTitle>
         <DialogDescription className="sr-only">Shrnutí vybrané sestavy a kontaktní údaje pro zaslání nabídky.</DialogDescription>
 
-        <div className="mt-5 rounded-2xl bg-muted px-5 py-4 text-base text-foreground">
+        <div className="mt-5 bg-muted px-5 py-4 text-base text-foreground">
           <p>{product.name}</p>
           <p>Počet sestav – {quantity}</p>
           <p>Ovládání – {control}</p>
@@ -92,9 +92,9 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
             <span>Potvrzuji, že kontaktní údaje jsou správné, a souhlasím s jejich použitím pro zpracování poptávky a zaslání nabídky.</span>
           </label>
 
-          {error && <p role="alert" className="mt-4 rounded-2xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</p>}
+          {error && <p role="alert" className="mt-4 border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">{error}</p>}
 
-          <button disabled={sending} className="mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-secondary px-7 text-base font-bold text-secondary-foreground transition-opacity hover:opacity-90 disabled:opacity-60">
+          <button disabled={sending} className="ds-btn-secondary mt-5 inline-flex items-center gap-2 disabled:opacity-60">
             {sending ? <><Loader size={17} className="animate-spin" aria-hidden="true" /> Odesílám…</> : 'Odeslat poptávku'}
           </button>
         </form>

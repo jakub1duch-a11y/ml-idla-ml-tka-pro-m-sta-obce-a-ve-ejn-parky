@@ -45,6 +45,14 @@ export default function HomeSimpleHero() {
         >
           Rychlá poptávka <ArrowRight size={18} aria-hidden="true" />
         </Link>
+        <dl className="mt-10 grid max-w-3xl gap-y-4 sm:grid-cols-3">
+          {[['Vlastní výroba', 'HolmTec, Trutnov'], ['Nerezová ocel', 'provedení podle sestavy'], ['Realizace', 'Zoo Praha, Jičín, Polná']].map(([term, detail]) => (
+            <div key={term} className="border-l border-accent pl-4">
+              <dt className="font-heading text-lg font-bold text-secondary-foreground">{term}</dt>
+              <dd className="text-sm text-secondary-foreground/70">{detail}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

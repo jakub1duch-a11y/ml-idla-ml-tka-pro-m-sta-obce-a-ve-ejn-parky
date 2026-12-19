@@ -30,6 +30,26 @@ const spaces = [
   { number: '04', icon: Sparkles, title: 'Eventy a areály', subtitle: 'Výrazný zážitek pro návštěvníky', path: '/pronajem' },
 ];
 
+function HomeStartHere() {
+  const links = [
+    { path: '#ml-home26-spaces', title: 'Řešení podle místa', detail: 'Náměstí, park, školka nebo zahrada.', icon: MapPin },
+    { path: '#projektove-studio', title: 'Najít správný tvar', detail: 'Porovnejte bránu, mlžnou sochu a kruh.', icon: Waves },
+    { path: '/reference', title: 'Podívat se na realizace', detail: 'Jak mlžítka vypadají na skutečných místech.', icon: Building2 },
+  ];
+  return (
+    <nav className="darwin-home-start" aria-labelledby="darwin-home-start-title">
+      <div className="ml-home26-container">
+        <p className="darwin-studio-label">Nerezové mlžení · Česká výroba HolmTec</p>
+        <h2 id="darwin-home-start-title">Kde chcete vytvořit příjemnější léto?</h2>
+        <ul>{links.map(({ path, title, detail, icon: Icon }) => {
+          const label = <><Icon size={20} aria-hidden="true" /><span><strong>{title}</strong><small>{detail}</small></span><ArrowRight size={17} aria-hidden="true" /></>;
+          return <li key={path}>{path.startsWith('#') ? <a href={path}>{label}</a> : <Link to={path}>{label}</Link>}</li>;
+        })}</ul>
+      </div>
+    </nav>
+  );
+}
+
 function HomeIntro() {
   return (
     <section className="ml-home26-intro" id="ml-home26-intro" aria-labelledby="ml-home26-intro-title">
@@ -104,7 +124,7 @@ function HomeSmart() {
 }
 
 function HomeFinalCTA() {
- return <section className="ml-home26-finalcta"><div className="ml-home26-container ml-home26-finalcta-row"><div><p className="ml-home26-eyebrow">PŘIPRAVME PROSTOR NA LÉTO</p><MotionHeading className="ml-home26-heading">Máte místo.<br /><span>My máme nápad.</span></MotionHeading><p>Pošlete nám fotografii místa nebo krátký popis. Doporučíme vhodné mlžítko, umístění i technologii.</p></div><Link className="ml-home26-btn ml-home26-btn-dark" to="/poptavka">Nezávazně poptat projekt <ArrowRight size={18} aria-hidden="true" /></Link></div></section>;
+ return <section className="ml-home26-finalcta"><div className="ml-home26-container ml-home26-finalcta-row"><div><p className="ml-home26-eyebrow">PŘIPRAVME PROSTOR NA LÉTO</p><MotionHeading className="ml-home26-heading">Máte místo.<br /><span>My máme nápad.</span></MotionHeading><p>Pošlete nám fotografii místa nebo krátký popis. Doporučíme vhodné mlžítko, umístění i technologii.</p></div><Link className="ml-home26-btn ml-home26-btn-dark" to="/poptavka">Rychlá poptávka <ArrowRight size={18} aria-hidden="true" /></Link></div></section>;
 }
 
 export default function Home2026() {
@@ -120,11 +140,12 @@ export default function Home2026() {
   return <div className="ml-home26 darwin-home"><MotionConfig reducedMotion="user">
     <HomeGsapMotion />
     <HomeZooPrahaHero />
+    <HomeStartHere />
+    <HomeSpaces />
     <HomeProjectStudio />
-    <HomeIntro />
     <Suspense fallback={null}><MistSceneSelector /></Suspense>
     <HomeCollections />
-    <HomeSpaces />
+    <HomeIntro />
     <Suspense fallback={<div className="ml-home26-loading" aria-hidden="true" />}><ProductPhotoGallery /></Suspense>
     <HomeSmart />
     <Suspense fallback={null}><ReferencesStrip /><HomeHolmTec /></Suspense>

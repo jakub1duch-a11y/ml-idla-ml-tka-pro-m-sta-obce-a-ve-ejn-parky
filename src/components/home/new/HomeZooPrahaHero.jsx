@@ -1,39 +1,30 @@
-import React, { useEffect, useState } from 'react';
-import { base44 } from '@/api/base44Client';
+import React from 'react';
 import CinematicReferenceHero from '@/components/CinematicReferenceHero';
+import { MRAK_1414_MEDIA } from '@/lib/reference-media-r02';
 
-const ZOO_ID = '6a42491409abbf575447aaeb';
-const isNativeVideo = (url = '') => /^https?:\/\//i.test(url) && /\.(mp4|webm)(\?.*)?$/i.test(url);
+const kids = {
+  // 10–17 s from the original public MLŽIDLA.cz recording in ZooKidsVideoSection.
+  scene: { src: '/media/reference-videos/r02/zoo-deti-hero.mp4', poster: '/media/reference-stills/r02/zoo-deti-hero.webp' },
+  label: 'Děti a vodní mlha · Zoo Praha',
+  href: '/reference/mlzitka-pro-zoo-praha',
+  position: '50% 63%',
+};
+const scenes = [
+  kids,
+  { scene: MRAK_1414_MEDIA.find(item => item.src?.endsWith('/mrak-1414-celek.mp4')), label: 'MRAK 1414 · zahrada', href: '/reference/mlzitko-mrak-soukroma-zahrada', position: '50% 55%' },
+].filter(item => item.scene);
+const videos = scenes.map(item => item.scene.src);
+const homeScenes = Object.fromEntries(scenes.map(({ scene, ...details }) => [scene.src, details]));
+const project = { name: 'Realizace MLŽIDLA.cz', image_url: kids.scene.poster };
 
 export default function HomeZooPrahaHero() {
-  const [project, setProject] = useState(null);
-
-  useEffect(() => {
-    let active = true;
-    base44.entities.Realizace.get(ZOO_ID)
-      .then((record) => { if (active && record) setProject(record); })
-      .catch(() => {});
-    return () => { active = false; };
-  }, []);
-
-  if (!project) {
-    return <section aria-label="Úvodní prezentace MLŽIDLA.cz" className="flex h-[60svh] min-h-[410px] sm:min-h-[440px] items-end bg-[#061f2b] px-6 pb-16 text-white">
-      <div className="mx-auto w-full max-w-7xl">
-        <p className="text-xs font-semibold uppercase tracking-[.2em] text-cyan-200">MLŽIDLA® / BY HOLMTEC</p>
-        <h1 className="mt-5 max-w-3xl font-heading text-4xl sm:text-6xl">Ochlazení, které má tvar.</h1>
-      </div>
-    </section>;
-  }
-
-  const videos = [project.video_url, ...(project.gallery_urls || []).filter(isNativeVideo)]
-    .filter(isNativeVideo).filter((video, i, all) => all.indexOf(video) === i);
-
   return <CinematicReferenceHero
     project={project}
     videos={videos}
+    homeScenes={homeScenes}
     title="Ochlazení, které má tvar."
-    badge="Realizace ZOO Praha"
-    description="Nerezová mlžítka a mlžné sochy HolmTec pro města, parky, školy i zahrady. Jemná vodní mlha v reálném prostoru ZOO Praha."
+    badge="Skutečná realizace"
+    description="Nerezová mlžítka a mlžné sochy z dílny HolmTec. Pro města, parky, školy i zahrady."
     homeMode
   />;
 }

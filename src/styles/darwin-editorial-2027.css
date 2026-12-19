@@ -1,0 +1,144 @@
+/* DARWIN R01 — isolated editorial redesign. No backend or global token changes. */
+.darwin-home,.darwin-product,.darwin-landing{--dw-ink:#123b45;--dw-muted:#526b70;--dw-paper:#f6f7f3;--dw-accent:#007e8d;--dw-line:#d8e2df;--dw-gutter:clamp(20px,5vw,84px)}
+.darwin-home .ml-home26-container{width:min(calc(100% - var(--dw-gutter)*2),1440px)}
+.darwin-home .ml-home26-heading{font-size:clamp(2rem,4.6vw,4.5rem);font-weight:600;letter-spacing:-.055em;line-height:1.04}
+.darwin-home .ml-home26-heading span{color:var(--dw-muted)}
+.darwin-home .ml-home26-intro,.darwin-home .ml-home26-spaces{background:var(--dw-paper)}
+.darwin-home .ml-home26-proof-grid{gap:0;border-top:1px solid var(--dw-line);border-bottom:1px solid var(--dw-line)}
+.darwin-home .ml-home26-proof-grid>div{border:0;border-right:1px solid var(--dw-line);border-radius:0;background:transparent;min-height:180px;padding:24px}
+.darwin-home .ml-home26-proof-grid>div:last-child{border-right:0}
+.darwin-home .ml-home26-products{background:white}
+.darwin-home .ml-home26-product-grid{gap:12px;grid-template-columns:1.3fr 1fr 1fr}
+.darwin-home .ml-home26-product-card{border-radius:4px;min-height:clamp(340px,37vw,570px)}
+.darwin-home .ml-home26-spaces-grid,.darwin-home .ml-home26-smart-panel{border-radius:4px}
+.darwin-home .ml-home26-btn,.darwin-hero-cta{border-radius:4px}
+.darwin-home .darwin-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.darwin-hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;font-size:14px;font-weight:650;line-height:1.4;background:#e6fbf9;color:#123b45;text-decoration:none}
+.darwin-hero-cta--outline{background:transparent;color:#fff;border:1px solid #ffffff99}
+.darwin-home .darwin-cinematic-title{font-size:clamp(2.6rem,6.2vw,6.25rem);font-weight:600;letter-spacing:-.055em;line-height:1.02}
+.darwin-home .darwin-hero-cta:focus-visible,.darwin-product a:focus-visible,.darwin-landing a:focus-visible{outline:3px solid #007e8d;outline-offset:4px}
+.darwin-product .darwin-product-overview{background:var(--dw-paper)}
+.darwin-product .darwin-product-overview h1{font-weight:600;letter-spacing:-.05em;line-height:1.04;color:var(--dw-ink);overflow-wrap:anywhere}
+.darwin-product .darwin-product-media{border-radius:4px;background:#edf2f0;border-color:var(--dw-line)}
+.darwin-product .darwin-product-actions{display:flex;flex-wrap:wrap;gap:10px}
+.darwin-product .darwin-product-actions>a{flex:1 1 175px;min-height:48px;border-radius:4px;white-space:normal}
+.darwin-landing .darwin-landing-hero{min-height:0;background:var(--dw-ink)}
+.darwin-landing .darwin-landing-content{min-height:clamp(590px,80svh,850px);padding-top:calc(var(--site-header-height,68px) + 52px)}
+.darwin-landing h1{font-weight:600;letter-spacing:-.055em;line-height:1.05;font-size:clamp(2.6rem,5.8vw,5.8rem);text-wrap:balance}
+.darwin-landing .darwin-landing-actions>a{min-height:48px;border-radius:4px}
+.darwin-landing .darwin-usecases{background:var(--dw-paper)}
+.darwin-landing .darwin-usecases .darwin-case{border:0;border-top:1px solid var(--dw-line);border-radius:0;background:transparent;box-shadow:none;padding:20px 4px}
+@media(max-width:700px){.darwin-home .ml-home26-product-grid{grid-template-columns:1fr}.darwin-home .ml-home26-proof-grid>div{border-right:0;border-bottom:1px solid var(--dw-line);min-height:0;padding:20px 0}.darwin-home .ml-home26-proof-grid>div:last-child{border-bottom:0}.darwin-home .darwin-hero-actions{gap:8px;margin-top:16px}.darwin-home .darwin-hero-cta{flex:1 1 140px;padding-inline:12px}.darwin-landing .darwin-landing-content{min-height:0;padding-top:calc(var(--site-header-height,68px) + 38px);padding-bottom:44px}.darwin-landing .darwin-landing-actions>a{flex:1 1 100%;justify-content:center}.darwin-product .darwin-product-actions>a{flex:1 1 145px}}
+@media(prefers-reduced-motion:reduce){.darwin-home *,.darwin-product *,.darwin-landing *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* R02 — immersive product gallery, based on STÉBLO, KRUH and TEEPEE references. */
+.darwin-product .darwin-product-cinematic{background:#071f29;color:#f5fbfb}
+.darwin-product .darwin-product-stage{gap:clamp(24px,4vw,70px);align-items:center}
+.darwin-product .darwin-product-cinematic h1{color:#5edbe0;font-size:clamp(2.6rem,6.6vw,6.5rem);font-weight:750;line-height:.98;letter-spacing:-.055em}
+.darwin-product .darwin-product-kicker{color:#d8e9eb;letter-spacing:.08em;font-size:12px}
+.darwin-product .darwin-product-kicker>a{color:#ecf9f9;background:transparent;border-color:#58747e}
+.darwin-product .darwin-product-kicker>a:hover{background:#183a46}
+.darwin-product .darwin-product-intro{color:#d5e5e9;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.6}
+.darwin-product .darwin-product-cinematic .darwin-product-media{background:#12333d;border:0;border-radius:20px;isolation:isolate}
+.darwin-product .darwin-product-media:after{content:"";position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,#071f29b3);pointer-events:none;z-index:1}
+.darwin-product .darwin-product-cinematic .darwin-product-actions>a{border-radius:100px}
+.darwin-product .darwin-product-actions>a:first-child{background:#5edbe0;color:#071f29;border:1px solid #5edbe0}
+.darwin-product .darwin-product-actions>a:not(:first-child){color:#f5fbfb;background:transparent;border:1px solid #729099}
+.darwin-product .darwin-product-actions>a:hover{filter:brightness(.93)}
+.darwin-product .darwin-view-controls{z-index:2;max-width:calc(100% - 24px);width:max-content;padding:5px;border:1px solid #7d969e;background:#112c37ed;border-radius:999px;gap:4px;box-shadow:none}
+.darwin-product .darwin-view-button{flex:none;min-height:44px;padding:8px 14px;white-space:nowrap;color:#f5fbfb;font-size:14px;font-weight:600;background:transparent;border-radius:999px}
+.darwin-product .darwin-view-button[aria-pressed=true]{background:#fff;color:#071f29}
+.darwin-product .darwin-view-button:focus-visible,.darwin-product .darwin-product-cinematic a:focus-visible{outline:2px solid #5edbe0;outline-offset:3px}
+@media(max-width:1023px){.darwin-product .darwin-product-stage{padding:0;gap:0;max-width:none}.darwin-product .darwin-product-cinematic .darwin-product-media{border-radius:0;aspect-ratio:1/1;min-height:260px}.darwin-product .darwin-product-copy{padding:20px clamp(20px,5.5vw,48px) 36px}.darwin-product .darwin-product-cinematic h1{font-size:clamp(2.6rem,12vw,5.6rem)}.darwin-product .darwin-view-controls{left:12px;right:auto;bottom:14px}.darwin-product .darwin-product-actions{gap:8px}}
+@media(max-width:380px){.darwin-product .darwin-view-button{padding-inline:11px;font-size:13px}.darwin-product .darwin-product-actions>a{flex-basis:100%}}
+
+/* R03 — Project Studio: a clear path from product to configuration. */
+.darwin-home .darwin-project-studio{background:#071f29;color:#f5fbfb;padding:clamp(48px,7vw,110px) var(--dw-gutter)}
+.darwin-studio-head,.darwin-studio-grid{max-width:1440px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,84px)}
+.darwin-studio-head{align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.darwin-studio-head h2{font-size:clamp(2.5rem,5.6vw,5.6rem);font-weight:650;letter-spacing:-.06em;line-height:1.04;margin:12px 0 0;text-wrap:balance}
+.darwin-studio-head>p,.darwin-studio-panel p{color:#c3d8dd;line-height:1.65}
+.darwin-studio-label{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#7fe0e3!important;font-weight:650}
+.darwin-studio-visual{margin:0;position:relative;min-width:0;background:#163641;overflow:hidden;border-radius:20px;aspect-ratio:5/4}
+.darwin-studio-visual img{width:100%;height:100%;object-fit:contain;display:block;animation:dwStudioReveal .38s ease-out}
+.darwin-studio-visual figcaption{position:absolute;inset:auto 0 0;background:#071f29e8;color:white;font-size:12px;padding:12px 16px}
+.darwin-studio-panel{min-width:0;align-self:center}
+.darwin-studio-panel h3{font-size:clamp(2rem,4vw,3.8rem);font-weight:700;letter-spacing:-.045em;line-height:1.1;margin:24px 0 12px;color:#5edbe0}
+.darwin-studio-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.darwin-studio-choices button{min-height:44px;padding:9px 14px;border:1px solid #6c8c96;border-radius:999px;background:transparent;color:#fff;font-size:13px;font-weight:650}
+.darwin-studio-choices button[aria-pressed=true]{background:#e8fafa;color:#071f29;border-color:#e8fafa}
+.darwin-studio-steps{counter-reset:dwStep;list-style:none;padding:0;margin:20px 0}
+.darwin-studio-steps li{counter-increment:dwStep;display:flex;align-items:center;gap:16px;border-top:1px solid #42606b;padding:12px 0;font-size:14px}
+.darwin-studio-steps li:before{content:counter(dwStep,decimal-leading-zero);color:#89dfe0;font-size:12px;font-variant-numeric:tabular-nums}
+.darwin-studio-primary,.darwin-studio-secondary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 16px;font-weight:650;text-decoration:none}
+.darwin-studio-primary{background:#5edbe0;color:#071f29;border-radius:999px}
+.darwin-studio-secondary{color:#ecf9f9;margin-top:10px;padding-inline:0}
+.darwin-project-studio :is(button,a):focus-visible{outline:2px solid #87f2f5;outline-offset:4px}
+.darwin-product .darwin-product-actions>a.darwin-config-primary{background:#5edbe0;color:#071f29;border:1px solid #5edbe0;order:-1}
+.darwin-product .darwin-product-actions>a:first-child:not(.darwin-config-primary){background:transparent;color:#f5fbfb;border:1px solid #729099}
+@keyframes dwStudioReveal{from{opacity:.6;transform:scale(.99)}to{opacity:1;transform:none}}
+@media(max-width:850px){.darwin-studio-head,.darwin-studio-grid{grid-template-columns:minmax(0,1fr);gap:24px}.darwin-studio-visual{aspect-ratio:4/3}.darwin-studio-head>p{max-width:55ch}.darwin-studio-panel h3{font-size:clamp(2.2rem,9vw,4rem)}}
+@media(prefers-reduced-motion:reduce){.darwin-studio-visual img{animation:none}}
+
+/* R04 — public editorial, support, company and footer system */
+.darwin-footer-intro,.darwin-home-journal{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.5fr);gap:clamp(24px,5vw,84px);align-items:end}
+.darwin-footer-intro{padding-block:12px clamp(36px,6vw,80px);margin-bottom:clamp(32px,5vw,64px);border-bottom:1px solid #45616a}
+.darwin-footer-intro h2,.darwin-home-journal h2{font-size:clamp(2.4rem,5.8vw,5.4rem);font-weight:650;letter-spacing:-.055em;line-height:1.04;margin:14px 0 18px;text-wrap:balance;color:#f5fbfb}
+.darwin-footer-intro p:not(.darwin-studio-label),.darwin-home-journal p:not(.darwin-studio-label){max-width:60ch;color:#c3d8dd;line-height:1.6}
+.darwin-home-journal{background:#071f29;color:white;padding:clamp(36px,7vw,100px) clamp(20px,7vw,110px)}
+.darwin-journal-links a,.darwin-resource-list a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:14px 0;border-bottom:1px solid #729099;font-weight:650;text-decoration:none}
+.darwin-journal-links a{color:white}
+.darwin-resource-list{display:grid;gap:0;margin-top:24px}
+.darwin-resource-list a{border-color:#cddde0;color:#123b45}
+.darwin-resource-list svg{flex-shrink:0}
+.darwin-about{--about-ink:#123b45;--about-dark:#006c82;padding-top:0}
+.darwin-about .about-r01-hero{padding-block:clamp(30px,6vw,90px)}
+.darwin-about .about-r01-btn{border-radius:999px;padding-inline:20px}
+.darwin-about .about-r01-two article{border:0;border-top:1px solid #cddde0;border-radius:0;padding:24px 0}
+.darwin-about-technology{background:#eef6f5}
+.darwin-tech-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#cddde0;border:1px solid #cddde0;margin-block:28px}
+.darwin-tech-flow>div{background:white;min-width:0;padding:20px 14px;display:grid;gap:12px;align-content:start}
+.darwin-tech-flow span{font-size:12px;color:#007e8d}
+.darwin-tech-flow strong{font-size:clamp(14px,1.7vw,19px);overflow-wrap:anywhere}
+.darwin-tech-note{padding:16px;border-left:3px solid #007e8d;background:#eef6f5;margin-top:20px}
+.darwin-support{padding-top:calc(var(--site-header-height,68px) + clamp(24px,4vw,60px))}
+.darwin-support .darwin-support-hero{background:#eef6f5;border:0;border-radius:8px;box-shadow:none}
+.darwin-support h1{font-weight:650;line-height:1.05}
+.darwin-support-topic{scroll-margin-top:calc(var(--site-header-height,68px) + 32px)}
+.darwin-journal-page .darwin-journal-hero{background:#071f29;color:white}
+.darwin-journal-hero h1{color:#f5fbfb;font-weight:650;font-size:clamp(3rem,7vw,6.6rem)}
+.darwin-journal-hero p{color:#d5e5e9}
+.darwin-journal-search{max-width:80rem;margin:auto;padding:20px clamp(20px,4vw,40px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.darwin-journal-search input{min-width:0;flex:1 1 220px;border:1px solid #b7cdd0;border-radius:999px;padding:12px 18px;font-size:16px}
+.darwin-journal-search button{min-height:44px;text-decoration:underline;text-underline-offset:3px}
+:is(.darwin-footer,.darwin-home-journal,.darwin-support,.darwin-journal-page) :is(a,button,input):focus-visible{outline:2px solid #00a9b5;outline-offset:3px}
+@media(max-width:850px){.darwin-footer-intro,.darwin-home-journal{grid-template-columns:minmax(0,1fr);gap:24px}.darwin-tech-flow{grid-template-columns:1fr}.darwin-tech-flow>div{grid-template-columns:32px 1fr;align-items:center}.darwin-journal-filters{position:relative;top:0}}
+@media(prefers-reduced-motion:reduce){:is(.darwin-footer,.darwin-about,.darwin-support,.darwin-journal-page) *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* R05 — restrained cinematic opening */
+.darwin-home .mlz-home-cinematic{min-height:clamp(590px,calc(100svh - var(--site-header-height,68px)),1000px)}
+.darwin-home .mlz-home-cinematic-inner{min-height:inherit;justify-content:flex-end;gap:clamp(24px,4vw,52px);padding-top:clamp(40px,7vw,110px);padding-bottom:28px}
+.darwin-home .darwin-cinematic-title{max-width:15ch;font-size:clamp(3rem,7vw,7.2rem);line-height:.98;text-wrap:balance}
+.darwin-home .darwin-hero-cta{border-radius:999px;min-height:48px;padding-inline:24px}
+.darwin-home .darwin-hero-cta:not(.darwin-hero-cta--outline){background:#5edbe0;color:#071f29}
+.darwin-home .darwin-hero-cta--outline{background:#071f2955;color:white}
+.darwin-home .mlz-home-cinematic-actions button{min-height:44px}
+@media(max-width:600px){.darwin-home .mlz-home-cinematic{min-height:calc(100svh - var(--site-header-height,68px))}.darwin-home .mlz-home-cinematic-inner{padding-inline:20px;gap:22px;padding-bottom:24px}.darwin-home .darwin-cinematic-title{font-size:clamp(2.8rem,11vw,4.4rem)}.darwin-home .mlz-home-cinematic-actions{gap:8px}.darwin-home .mlz-home-cinematic-actions button{padding-inline:10px}}
+.darwin-footer-intro-actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.darwin-home-start{padding-block:clamp(28px,5vw,62px);background:#071f29;color:#f5fbfb}
+.darwin-home-start h2{margin-block:10px 24px;font-size:clamp(1.7rem,3vw,2.7rem);font-weight:650;line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+.darwin-home-start ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0;list-style:none}
+.darwin-home-start a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:84px;height:100%;padding:14px;border:1px solid #45616a;border-radius:8px;color:inherit;text-decoration:none}
+.darwin-home-start a:hover{background:#12333d;border-color:#76dadd}
+.darwin-home-start a:focus-visible{outline:2px solid #76dadd;outline-offset:3px}
+.darwin-home-start a>svg{color:#76dadd;flex-shrink:0}
+.darwin-home-start strong,.darwin-home-start small{display:block}
+.darwin-home-start small{margin-top:4px;color:#c3d8dd;line-height:1.35}
+.darwin-home-film{align-items:center}
+.darwin-home-film figure{margin:0}
+.darwin-home-film .darwin-studio-secondary{margin-top:16px}
+@media(min-width:851px){.darwin-home-film{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}}
+.darwin-home #ml-home26-spaces,.darwin-home #projektove-studio{scroll-margin-top:calc(var(--site-header-height,68px) + 16px)}
+@media(max-width:850px){.darwin-home-start ul{grid-template-columns:1fr}.darwin-home-start a{min-height:68px}}
+
+.darwin-support .darwin-resource-list a:hover{color:#08717b;text-decoration:underline;text-underline-offset:4px}
+

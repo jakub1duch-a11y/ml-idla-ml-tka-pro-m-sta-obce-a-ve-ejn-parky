@@ -7,6 +7,8 @@ import { ArrowRight, Building2, Factory, School, Trees, Wifi, Waves, Check, Drop
 import { MotionConfig } from 'framer-motion';
 import { setSEO } from '@/lib/seo';
 import '@/styles/home-2026-redesign.css';
+import HomeGsapMotion from '@/components/home/new/HomeGsapMotion';
+import '@/styles/darwin-editorial-2027.css';
 
 const ProductPhotoGallery = lazy(() => import('@/components/home/new/ProductPhotoGallery'));
 const ReferencesStrip = lazy(() => import('@/components/home/new/ReferencesStrip'));
@@ -28,6 +30,48 @@ const spaces = [
   { number: '04', icon: Sparkles, title: 'Eventy a areály', subtitle: 'Výrazný zážitek pro návštěvníky', path: '/pronajem' },
 ];
 
+const PRODUCTION_VIDEO = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/88e61f2bafaec4061641bffacc3cf409_MLZIDLA_O_nas_Od_nerezu_k_jemne_mlze_R02.mp4';
+const PRODUCTION_POSTER = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/779157ad6d47c6dbd3b5f036cb3cb3a7_MLZIDLA_O_nas_Poster_R02.webp';
+const BrandViewportVideo = lazy(() => import('@/components/media/BrandViewportVideo'));
+
+function HomeProductionFilm() {
+  return (
+    <section className="darwin-home-journal darwin-home-film" aria-labelledby="home-production-film">
+      <div>
+        <p className="darwin-studio-label">Z dílny HolmTec · skutečné záběry</p>
+        <h2 id="home-production-film">Od nerezu k jemné mlze.</h2>
+        <p>Podívejte se, jak mlžítka vznikají v dílně a jak vypadají po instalaci v Zoo Praha.</p>
+        <Link className="darwin-studio-secondary" to="/reference">Další realizace <ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
+      <figure className="min-w-0 overflow-hidden rounded-lg border border-white/20">
+        <Suspense fallback={<img src={PRODUCTION_POSTER} alt="" loading="lazy" decoding="async" className="aspect-video w-full object-cover" />}>
+          <BrandViewportVideo src={PRODUCTION_VIDEO} poster={PRODUCTION_POSTER} label="Výroba mlžítek HolmTec a jejich provoz v Zoo Praha" loop={false} />
+        </Suspense>
+      </figure>
+    </section>
+  );
+}
+
+function HomeStartHere() {
+  const links = [
+    { path: '#ml-home26-spaces', title: 'Řešení podle místa', detail: 'Náměstí, park, školka nebo zahrada.', icon: MapPin },
+    { path: '#projektove-studio', title: 'Najít správný tvar', detail: 'Porovnejte bránu, mlžnou sochu a kruh.', icon: Waves },
+    { path: '/reference', title: 'Podívat se na realizace', detail: 'Jak mlžítka vypadají na skutečných místech.', icon: Building2 },
+  ];
+  return (
+    <nav className="darwin-home-start" aria-labelledby="darwin-home-start-title">
+      <div className="ml-home26-container">
+        <p className="darwin-studio-label">Nerezové mlžení · Česká výroba HolmTec</p>
+        <h2 id="darwin-home-start-title">Kde chcete vytvořit příjemnější léto?</h2>
+        <ul>{links.map(({ path, title, detail, icon: Icon }) => {
+          const label = <><Icon size={20} aria-hidden="true" /><span><strong>{title}</strong><small>{detail}</small></span><ArrowRight size={17} aria-hidden="true" /></>;
+          return <li key={path}>{path.startsWith('#') ? <a href={path}>{label}</a> : <Link to={path}>{label}</Link>}</li>;
+        })}</ul>
+      </div>
+    </nav>
+  );
+}
+
 function HomeIntro() {
   return (
     <section className="ml-home26-intro" id="ml-home26-intro" aria-labelledby="ml-home26-intro-title">
@@ -42,6 +86,30 @@ function HomeIntro() {
       </div>
     </section>
   );
+}
+
+export function HomeProjectStudio() {
+  const [selected, setSelected] = React.useState(0);
+  const model = collections[selected];
+  return <section className="darwin-project-studio" id="projektove-studio" aria-labelledby="darwin-studio-title">
+    <div className="darwin-studio-head" data-home-reveal data-no-scroll-motion>
+      <div><p className="darwin-studio-label">01 / Projektové studio</p><h2 id="darwin-studio-title">Vyberte tvar.<br />Navrhněte prostor.</h2></div>
+      <p>Začněte výběrem modelu. V jeho detailu upřesníte sestavu, podmínky místa a požadovaný režim mlžení.</p>
+    </div>
+    <div className="darwin-studio-grid">
+      <figure className="darwin-studio-visual" data-no-scroll-motion><img key={model.image} src={model.image} alt={model.name + ' — produktový náhled'} loading="lazy" decoding="async" /><figcaption>Produktový náhled · provedení dle konkrétního projektu</figcaption></figure>
+      <div className="darwin-studio-panel">
+        <p className="darwin-studio-label">Model / {model.index}</p>
+        <div className="darwin-studio-choices" role="group" aria-label="Vybrat model">
+          {collections.map((item, index) => <button key={item.path} type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>{item.name}</button>)}
+        </div>
+        <div aria-live="polite"><h3>{model.name}</h3><p>{model.description}</p></div>
+        <ol className="darwin-studio-steps"><li>Model a provedení</li><li>Počet prvků a umístění</li><li>Provoz a spotřeba</li><li>Poptávka projektu</li></ol>
+        <Link className="darwin-studio-primary" to={model.path}>Otevřít produkt a konfiguraci <ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link className="darwin-studio-secondary" to="/kalkulacka">Kalkulátor provozních nákladů <ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
+    </div>
+  </section>;
 }
 
 function HomeCollections() {
@@ -78,7 +146,7 @@ function HomeSmart() {
 }
 
 function HomeFinalCTA() {
- return <section className="ml-home26-finalcta"><div className="ml-home26-container ml-home26-finalcta-row"><div><p className="ml-home26-eyebrow">PŘIPRAVME PROSTOR NA LÉTO</p><MotionHeading className="ml-home26-heading">Máte místo.<br /><span>My máme nápad.</span></MotionHeading><p>Pošlete nám fotografii místa nebo krátký popis. Doporučíme vhodné mlžítko, umístění i technologii.</p></div><Link className="ml-home26-btn ml-home26-btn-dark" to="/poptavka">Nezávazně poptat projekt <ArrowRight size={18} aria-hidden="true" /></Link></div></section>;
+ return <section className="ml-home26-finalcta"><div className="ml-home26-container ml-home26-finalcta-row"><div><p className="ml-home26-eyebrow">PŘIPRAVME PROSTOR NA LÉTO</p><MotionHeading className="ml-home26-heading">Máte místo.<br /><span>My máme nápad.</span></MotionHeading><p>Pošlete nám fotografii místa nebo krátký popis. Doporučíme vhodné mlžítko, umístění i technologii.</p></div><Link className="ml-home26-btn ml-home26-btn-dark" to="/poptavka">Rychlá poptávka <ArrowRight size={18} aria-hidden="true" /></Link></div></section>;
 }
 
 export default function Home2026() {
@@ -91,17 +159,22 @@ export default function Home2026() {
     });
   }, []);
 
-  return <div className="ml-home26"><MotionConfig reducedMotion="user">
+  return <div className="ml-home26 darwin-home"><MotionConfig reducedMotion="user">
+    <HomeGsapMotion />
     <HomeZooPrahaHero />
-    <HomeIntro />
+    <HomeStartHere />
+    <HomeSpaces />
+    <HomeProjectStudio />
     <Suspense fallback={null}><MistSceneSelector /></Suspense>
     <HomeCollections />
-    <HomeSpaces />
+    <HomeIntro />
     <Suspense fallback={<div className="ml-home26-loading" aria-hidden="true" />}><ProductPhotoGallery /></Suspense>
     <HomeSmart />
+    <HomeProductionFilm />
     <Suspense fallback={null}><ReferencesStrip /><HomeHolmTec /></Suspense>
     <HomeFinalCTA />
     <HomeFaqTeaser />
+    <section className="darwin-home-journal"><div><p className="darwin-studio-label">Magazín MLŽIDLA</p><h2>Novinky a inspirace</h2><p>Realizace, produkty, vlastní technologie a péče o mlžítka.</p></div><div className="darwin-journal-links"><Link to="/blog">Číst magazín →</Link><Link to="/reference">Skutečné realizace →</Link><Link to="/blog?sekce=videa">Videa a inspirace →</Link></div></section>
     <Suspense fallback={null}><HomeInquiryForm /><MobileStickyBar /></Suspense>
   </MotionConfig></div>;
 }

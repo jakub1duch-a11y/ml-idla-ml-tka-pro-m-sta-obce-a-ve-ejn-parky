@@ -7,7 +7,7 @@ export const HERO_MIN_SECONDS = 1.4;
 export function pickHeroVideoCandidates(sources, limit = HERO_CANDIDATE_LIMIT) {
   if (!Array.isArray(sources)) return [];
   return [...new Set(sources.filter((src) => typeof src === 'string'
-    && /^https?:\/\//i.test(src)
+    && (/^https?:\/\//i.test(src) || /^\/media\/reference-videos\/r02\/[a-z\d-]+\.mp4$/i.test(src))
     && /\.(?:mp4|webm)(?:\?.*)?$/i.test(src)))].slice(0, limit);
 }
 

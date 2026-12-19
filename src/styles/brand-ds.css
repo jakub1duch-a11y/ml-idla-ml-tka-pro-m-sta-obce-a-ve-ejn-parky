@@ -117,6 +117,27 @@
 .ds-btn-icon:hover { border-color: var(--brand-accent); color: var(--brand-accent); }
 .ds-btn-icon:active { transform: translateY(1px); }
 
+/* Karta Produkt z design systému. Místo ukázkového přechodu nese studiový snímek výrobku na bílé. */
+.ds-card-product {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: var(--brand-font-body);
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius-lg);
+  overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.ds-card-product:hover { border-color: var(--brand-primary); transform: translateY(-2px); }
+.ds-card-product .media { position: relative; aspect-ratio: 4 / 3; background: var(--brand-surface); border-bottom: 1px solid var(--brand-border); }
+.ds-card-product .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 12px; }
+.ds-card-product .body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 22px; }
+.ds-card-product .eyebrow { font-family: var(--brand-font-body); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-primary); }
+.ds-card-product h3 { font-family: var(--brand-font-heading); font-weight: var(--brand-font-weight-bold); font-size: 20px; color: var(--brand-text); margin: 8px 0 6px; letter-spacing: var(--brand-font-heading-letter-spacing); }
+.ds-card-product p { font-size: 13.5px; color: var(--brand-muted-foreground); margin: 0 0 16px; }
+.ds-card-product .cta { display: inline-block; margin-top: auto; font-size: 13px; font-weight: var(--brand-font-weight-semibold); color: var(--brand-on-primary); background: var(--brand-primary); padding: 9px 16px; border-radius: var(--brand-radius-sm); }
+
 .ds-badge-primary,
 .ds-badge-secondary,
 .ds-badge-accent {

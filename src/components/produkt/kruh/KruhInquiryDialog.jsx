@@ -9,7 +9,7 @@ import { trackInquirySubmitted } from '@/lib/ga4';
 const field = 'mt-2 block w-full border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none';
 const label = 'mt-4 block text-sm font-bold text-foreground';
 
-export default function KruhInquiryDialog({ open, onOpenChange, product, quantity, control }) {
+export default function KruhInquiryDialog({ open, onOpenChange, product, quantity, control, variant = '' }) {
   const navigate = useNavigate();
   const [form, setForm] = useState({ misto: '', poznamka: '', jmeno: '', email: '', telefon: '' });
   const [consent, setConsent] = useState(false);
@@ -42,6 +42,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
         service_type: product.slug,
         zprava: [
           `${product.name} · Počet sestav: ${quantity} · Ovládání: ${control}`,
+          variant ? `Vybraná varianta: ${variant}` : '',
           `Místo instalace: ${form.misto}`,
           form.poznamka,
         ].filter(Boolean).join('\n'),
@@ -66,6 +67,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
 
         <div className="mt-5 bg-muted px-5 py-4 text-base text-foreground">
           <p>{product.name}</p>
+          {variant && <p>Varianta – {variant}</p>}
           <p>Počet sestav – {quantity}</p>
           <p>Ovládání – {control}</p>
         </div>

@@ -1,40 +1,33 @@
-import ProductExperience from '@/components/ui/ProductExperience';
 import React, { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Loader, Search, X, Building2, Home, Dumbbell, School, UtensilsCrossed, SlidersHorizontal, CalendarDays } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Loader, Search, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { setSEO, SEO_PAGES } from '@/lib/seo';
 import { preparePublicCatalogProducts } from '@/lib/publicCatalogProducts';
-import { getLine, getFamily, getFamilyById, sortByStructure } from '@/lib/productFamilies';
-import { SPACE_RECOMMENDATIONS, rankProductsForSpace } from '@/lib/catalogSpaceRecommendations';
-import KolekceHero from '@/components/kolekce/KolekceHero';
-import ProductCategoryExplorer from '@/components/kolekce/ProductCategoryExplorer';
-import { Link, useSearchParams } from 'react-router-dom';
-import FamilyNav from '@/components/kolekce/FamilyNav';
+import { FAMILIES, getLine, getFamily, getFamilyById, sortByStructure } from '@/lib/productFamilies';
+import { SPACE_RECOMMENDATIONS, rankProductsForSpace, isTopSpacePick } from '@/lib/catalogSpaceRecommendations';
 import LineChips from '@/components/kolekce/LineChips';
-import BentoCatalogGrid from '@/components/kolekce/BentoCatalogGrid';
-import GatesSlider from '@/components/kolekce/GatesSlider';
-import FeaturesBenefitsSection from '@/components/kolekce/FeaturesBenefitsSection';
-import LiveDemoSection from '@/components/kolekce/LiveDemoSection';
-import CatalogAudience from '@/components/kolekce/CatalogAudience';
+import CatalogCard from '@/components/kolekce/CatalogCard';
 
 const SPACE_FILTERS = [
-{ value: 'all', label: 'Všechny prostory', icon: SlidersHorizontal, CalendarDays },
-{ value: 'city', label: 'Města a obce', icon: Building2 },
-{ value: 'garden', label: 'Zahrady', icon: Home },
-{ value: 'sport', label: 'Sportoviště', icon: Dumbbell },
-{ value: 'school', label: 'Školy & hřiště', icon: School },
-{ value: 'gastro', label: 'Gastro & hotel', icon: UtensilsCrossed },
-{ value: 'event', label: 'Eventy & letní akce', icon: CalendarDays }];
+  { value: 'all', label: 'Všechny prostory' },
+  { value: 'city', label: 'Města a obce' },
+  { value: 'garden', label: 'Zahrady' },
+  { value: 'sport', label: 'Sportoviště' },
+  { value: 'school', label: 'Školy a hřiště' },
+  { value: 'gastro', label: 'Gastro a hotel' },
+  { value: 'event', label: 'Eventy a letní akce' },
+];
+
+const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const chip = (active) => `min-h-11 border px-4 text-sm font-medium transition-colors ${active ? 'border-[var(--brand-cyan-dark)] bg-accent/15 text-foreground' : 'border-border bg-card text-foreground hover:border-foreground'}`;
 
 export default function Kolekce() {
-  const reduced = useReducedMotion();
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [searchParams, setSearchParams] = useSearchParams();
   const categorySlug = searchParams.get('kategorie');
   const selectedCategory = categories.find((c) => c.slug === categorySlug);
-  useEffect(() => {base44.entities.ProductCategory.list('order', 100).then(setCategories).catch(() => {});}, []);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [family, setFamily] = useState(null);
@@ -42,103 +35,107 @@ export default function Kolekce() {
   const [space, setSpace] = useState('all');
   const [search, setSearch] = useState('');
 
-  useEffect(() => {setSEO(SEO_PAGES.kolekce);}, []);
-  useEffect(() => {setFamily(null);setLine(null);setSpace('all');setSearch('');}, [categorySlug]);
-
+  useEffect(() => { setSEO(SEO_PAGES.kolekce); }, []);
+  useEffect(() => { base44.entities.ProductCategory.list('order', 100).then(setCategories).catch(() => {}); }, []);
+  useEffect(() => { setFamily(null); setLine(null); setSpace('all'); setSearch(''); }, [categorySlug]);
   useEffect(() => {
-    base44.entities.Product.list('name', 200).
-    then((list) => {
-      setProducts(preparePublicCatalogProducts(list || []));
-    }).
-    catch(() => setLoadError(true)).
-    finally(() => setLoading(false));
+    base44.entities.Product.list('name', 200)
+      .then((list) => setProducts(preparePublicCatalogProducts(list || [])))
+      .catch(() => setLoadError(true))
+      .finally(() => setLoading(false));
   }, []);
 
-  const familyCounts = useMemo(() => products.reduce((acc, p) => {const id = getFamily(p).id;acc[id] = (acc[id] || 0) + 1;return acc;}, {}), [products]);
-  const lineCounts = useMemo(() => products.reduce((acc, p) => {const k = getLine(p).key;acc[k] = (acc[k] || 0) + 1;return acc;}, {}), [products]);
+  const familyCounts = useMemo(() => products.reduce((acc, p) => { const id = getFamily(p).id; acc[id] = (acc[id] || 0) + 1; return acc; }, {}), [products]);
+  const lineCounts = useMemo(() => products.reduce((acc, p) => { const k = getLine(p).key; acc[k] = (acc[k] || 0) + 1; return acc; }, {}), [products]);
 
-  const displayed = useMemo(() => rankProductsForSpace(sortByStructure(products.
-  filter((p) => !selectedCategory || p.category_id === selectedCategory.id).
-  filter((p) => !family || getFamily(p).id === family).
-  filter((p) => !line || getLine(p).key === line).
-  filter((p) => !search.trim() || `${p.name} ${p.short_description || ''} ${getLine(p).label} ${p.slug === 'y-armist-tr60' ? 'Ypsilon trubka' : p.slug === 'y-armist-j70' ? 'Ypsilon jekl' : ''}`.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes(search.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()))
-  ), space), [products, family, line, space, search, selectedCategory]);
+  const displayed = useMemo(() => {
+    const query = plain(search.trim());
+    return rankProductsForSpace(sortByStructure(products
+      .filter((p) => !selectedCategory || p.category_id === selectedCategory.id)
+      .filter((p) => !family || getFamily(p).id === family)
+      .filter((p) => !line || getLine(p).key === line)
+      .filter((p) => !query || plain(`${p.name} ${p.short_description || ''} ${getLine(p).label} ${p.slug === 'y-armist-tr60' ? 'Ypsilon trubka' : p.slug === 'y-armist-j70' ? 'Ypsilon jekl' : ''}`).includes(query))
+    ), space);
+  }, [products, family, line, space, search, selectedCategory]);
 
   const activeFamily = family ? getFamilyById(family) : null;
   const hasFilter = selectedCategory || family || line || space !== 'all' || search.trim();
-  const clear = () => {setFamily(null);setLine(null);setSpace('all');setSearch('');setSearchParams({});};
-  const selectFamily = (id) => {
-    setFamily(id);
-    setLine(null);
-    document.getElementById('catalog')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-  };
+  const clear = () => { setFamily(null); setLine(null); setSpace('all'); setSearch(''); setSearchParams({}); };
+  const selectFamily = (id) => { setFamily(family === id ? null : id); setLine(null); };
 
   return (
-    <div className="catalog-premium min-h-screen overflow-x-clip bg-white">
-      {selectedCategory ? <section className="relative overflow-hidden bg-slate-950 px-5 pb-16 pt-32 text-white lg:px-10"><div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 md:items-center"><div><p className="text-xs uppercase tracking-widest text-cyan-300">Kategorie produktů</p><h1 className="mt-4 font-heading text-4xl sm:text-5xl">{selectedCategory.name}</h1><p className="mt-5 max-w-xl leading-7 text-slate-200">{selectedCategory.description}</p><a href="#catalog" className="mt-7 inline-flex min-h-11 items-center rounded-full bg-cyan-300 px-6 font-semibold text-slate-950">Prohlédnout produkty</a></div>{selectedCategory.image_url && <div className="aspect-[4/3] max-h-[440px] overflow-hidden rounded-2xl bg-slate-900"><img src={selectedCategory.image_url} alt={selectedCategory.name} className="h-full w-full object-cover object-center" /></div>}</div></section> : <KolekceHero />}
-      <div id="catalog" className="catalog-pattern relative mx-auto max-w-[1500px] scroll-mt-24 px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
-        <div className="mb-10 flex flex-col gap-6 border-b border-[#DCE9ED] pb-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[.18em] text-[#153863]">{activeFamily ? `// ${activeFamily.code} ${activeFamily.label}` : '// Kompletní katalog'}</p>
-            <h2 className="mt-3 max-w-4xl font-heading text-4xl font-black leading-[.98] tracking-[-.055em] text-[#07131D] sm:text-5xl">{selectedCategory ? selectedCategory.name : activeFamily ? activeFamily.title : 'Katalog mlžítek, mlžných bran a mlžných prvků'}</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-[#5A6B78]">{activeFamily ? activeFamily.description : 'Přehled funkčních produktů členěný podle produktových řad a využití. Pro města a obce doporučujeme filtrovat podle typu veřejného prostoru; cenu připravujeme podle konfigurace, počtu prvků a rozsahu instalace.'}</p>
+    <div className="min-h-screen bg-background text-foreground">
+      <section className="bg-secondary px-5 pb-12 pt-32 text-secondary-foreground sm:px-8 lg:px-10 lg:pt-40">
+        <div className="mx-auto max-w-6xl">
+          <p className="font-mono text-xs uppercase text-accent">// {selectedCategory ? 'Kategorie produktů' : 'Katalog'}</p>
+          <h1 className="mt-3 max-w-3xl font-bold text-secondary-foreground">{selectedCategory ? selectedCategory.name : 'Mlžítka, mlžné brány a mlžné prvky'}</h1>
+          <p className="mt-4 max-w-2xl text-lg text-secondary-foreground/80">
+            {selectedCategory?.description || 'Nerezová mlžítka z vlastní výroby. Vyberte model podle prostoru, cenu připravíme podle konfigurace a rozsahu instalace.'}
+          </p>
+          <Link to="/poptavka" className="ds-btn-primary-dark mt-7 inline-flex">Rychlá poptávka</Link>
+        </div>
+      </section>
+
+      <div id="catalog" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:px-8 lg:px-10">
+        <div className="border border-border bg-card p-4">
+          <p id="katalog-prostor" className="text-sm font-bold text-foreground">Typ prostoru</p>
+          <div role="group" aria-labelledby="katalog-prostor" className="mt-3 flex flex-wrap gap-2">
+            {SPACE_FILTERS.map(({ value, label }) => (
+              <button key={value} type="button" aria-pressed={space === value} onClick={() => setSpace(value)} className={chip(space === value)}>{label}</button>
+            ))}
           </div>
-          {!loading && <span className="badge-brand-secondary shrink-0">{displayed.length} produktů</span>}
+
+          <p id="katalog-kolekce" className="mt-5 text-sm font-bold text-foreground">Kolekce</p>
+          <div role="group" aria-labelledby="katalog-kolekce" className="mt-3 flex flex-wrap gap-2">
+            {FAMILIES.filter((f) => familyCounts[f.id]).map((f) => (
+              <button key={f.id} type="button" aria-pressed={family === f.id} onClick={() => selectFamily(f.id)} className={chip(family === f.id)}>
+                {f.label} <span className="ml-1 font-mono text-xs text-muted-foreground">{familyCounts[f.id]}</span>
+              </button>
+            ))}
+            <Link to="/kolekce/mrak" className={`${chip(false)} inline-flex items-center`}>MRAK →</Link>
+            <Link to="/kolekce/yarmist" className={`${chip(false)} inline-flex items-center`}>Y-ARMIST →</Link>
+          </div>
+          {family && <div className="mt-3"><LineChips familyId={family} activeLine={line} onSelect={setLine} counts={lineCounts} /></div>}
+
+          <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-border pt-4">
+            <label className="relative min-w-0 flex-1 sm:max-w-xs">
+              <Search size={16} strokeWidth={1.5} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-primary" aria-hidden="true" />
+              <input aria-label="Hledat produkt v katalogu" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Hledat produkt…" className="h-11 w-full border border-input bg-background pl-11 pr-4 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none" />
+            </label>
+            {!loading && <span className="ds-badge-secondary">{displayed.length} produktů</span>}
+            {hasFilter && <button type="button" onClick={clear} className="ds-link ml-auto inline-flex items-center gap-1"><X size={14} aria-hidden="true" /> Zrušit filtry</button>}
+          </div>
         </div>
 
-        <nav aria-label="Produktové kolekce" className="mb-5 flex flex-wrap gap-2">
-          <Link className="rounded-full border border-[#B8DAE3] bg-[#F0FAFC] px-4 py-3 text-sm font-semibold text-[#0A2536] hover:bg-[#D8F1F6]" to="/kolekce/mrak">MRAK · 4 modely →</Link>
-          <Link className="rounded-full border border-[#B8DAE3] bg-[#F0FAFC] px-4 py-3 text-sm font-semibold text-[#0A2536] hover:bg-[#D8F1F6]" to="/kolekce/yarmist">Y-ARMIST · TRUBKA / JEKL →</Link>
-        </nav>
-        <motion.div initial={reduced ? false : { opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="sticky top-[var(--site-header-height,72px)] z-30 mb-12 rounded-[1.5rem] border border-white/70 bg-white/[.78] p-3 shadow-[0_18px_60px_rgba(7,19,29,.10)] backdrop-blur-2xl sm:p-4">
-          <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
-            <div className="flex min-w-0 flex-1 flex-wrap gap-2">
-              {SPACE_FILTERS.map(({ value, label, icon: Icon }) => {
-                const active = space === value;
-                return (
-                  <motion.button key={value} type="button" onClick={() => setSpace(value)} aria-pressed={active} whileHover={reduced ? undefined : { y: -2 }} whileTap={reduced ? undefined : { scale: 0.97 }} className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border px-4 font-heading text-[13px] font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-700 ${active ? 'border-[#07131D] bg-[#07131D] text-white shadow-sm' : 'border-[#D3E2E8] bg-white/80 text-[#0A1628] hover:border-[#7CCBD8] hover:bg-[#EFFAFC]'}`}>
-                    <Icon size={15} strokeWidth={1.6} aria-hidden="true" />{label}
-                  </motion.button>);
+        {activeFamily && <p className="mt-6 max-w-3xl text-muted-foreground"><strong className="text-foreground">{activeFamily.title}.</strong> {activeFamily.description}</p>}
+        {space !== 'all' && (
+          <p className="mt-6 border-l-2 border-accent pl-4 text-sm text-foreground" role="status">
+            <strong>Doporučené pořadí · {SPACE_RECOMMENDATIONS[space].label}.</strong> {SPACE_RECOMMENDATIONS[space].text} Vhodnost instalace potvrdíme podle místa.
+          </p>
+        )}
 
-              })}
-            </div>
-            <label className="relative xl:w-[280px]">
-              <Search size={16} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[hsl(var(--primary))]" />
-              <input aria-label="Hledat produkt v katalogu" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Hledat produkt…" className="h-[42px] w-full rounded-full border border-[#D3E2E8] bg-[#F4FAFC]/80 pl-11 pr-4 outline-none transition focus:border-[#7CCBD8] focus:bg-white focus:ring-4 focus:ring-[#DDF7FA]/60 text-[hsl(var(--card-foreground))] text-base" />
-            </label>
-          </div>
-          {family &&
-          <div className="mt-3 border-t border-[#D3E2E8] pt-3">
-              <LineChips familyId={family} activeLine={line} onSelect={setLine} counts={lineCounts} />
-            </div>
-          }
-          {hasFilter &&
-          <div className="mt-3 flex items-center justify-end border-t border-[#D3E2E8] pt-3">
-              <button type="button" onClick={clear} className="btn-brand-text inline-flex items-center gap-1 !p-0"><X size={13} /> Zrušit filtry</button>
-            </div>
-          }
-        </motion.div>
-
-        {space !== 'all' && <div className="mist-brand-flow mb-6 rounded-2xl border border-[#D1E6EB] p-5 sm:p-6" role="status"><p className="text-xs font-bold uppercase tracking-widest text-[#08738B]">Doporučené pořadí · {SPACE_RECOMMENDATIONS[space].label}</p><p className="mt-2 text-sm text-[#173847]">{SPACE_RECOMMENDATIONS[space].text} Další modely najdete níže; vhodnost instalace potvrdíme podle místa.</p></div>}
-        {loading ?
-        <div className="flex justify-center py-24"><Loader size={24} className="animate-spin text-[#D3E2E8]" /></div> :
-
-        <ProductExperience products={displayed}>
-<AnimatePresence mode="popLayout"><motion.div layout>
-            <BentoCatalogGrid products={displayed} space={space}>
-              {displayed.length === 0 && <p className="col-span-full py-16 text-center text-sm text-[#5A6B78]" role="status">{loadError ? 'Produkty se nepodařilo načíst. Obnovte stránku nebo nás kontaktujte s výběrem řešení.' : 'Žádné produkty neodpovídají výběru. Zkuste jiný výraz nebo zrušte filtry.'}</p>}
-            </BentoCatalogGrid>
-          </motion.div></AnimatePresence>
-</ProductExperience>
-        }
+        {loading ? (
+          <div className="flex justify-center py-24"><Loader size={24} className="animate-spin text-muted-foreground" aria-label="Načítám produkty" /></div>
+        ) : displayed.length === 0 ? (
+          <p className="py-16 text-center text-sm text-muted-foreground" role="status">{loadError ? 'Produkty se nepodařilo načíst. Obnovte stránku nebo nás kontaktujte s výběrem řešení.' : 'Žádné produkty neodpovídají výběru. Zkuste jiný výraz nebo zrušte filtry.'}</p>
+        ) : (
+          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {displayed.map((product) => (
+              <li key={product.id || product.slug}><CatalogCard product={product} recommended={isTopSpacePick(product, space)} /></li>
+            ))}
+          </ul>
+        )}
       </div>
 
-      {!loading && !loadError && <FamilyNav activeFamily={family} onSelect={selectFamily} counts={familyCounts} />}
-      {!selectedCategory && <ProductCategoryExplorer />}
-      <GatesSlider />
-      <FeaturesBenefitsSection />
-      <LiveDemoSection />
-      <CatalogAudience />
-    </div>);
-
+      <section className="bg-secondary px-5 py-14 text-secondary-foreground sm:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2 className="font-bold text-secondary-foreground">Nevíte, který model zvolit?</h2>
+            <p className="mt-3 max-w-xl text-secondary-foreground/80">Pošlete nám místo, přibližné rozměry a fotografii. Doporučíme vhodný typ a připravíme nabídku.</p>
+          </div>
+          <Link to="/poptavka" className="ds-btn-primary-dark inline-flex">Rychlá poptávka</Link>
+        </div>
+      </section>
+    </div>
+  );
 }

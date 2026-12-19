@@ -2,18 +2,19 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { getProductPreview } from '@/lib/productPageMedia';
 
 const SLUGS = ['mlzitko-kruh', 'mlzitko-steblo', 'mlzitko-bendy', 'mlzny-mrak-1414', 'ostrev-city', 'teepee'];
 
 export default function KruhModelStrip({ product }) {
-  const [models, setModels] = useState([product]);
+  const [selected, setSelected] = useState([]);
 
   useEffect(() => {
     base44.entities.Product.filter({ slug: { $in: SLUGS } }).then((found) => {
-      const ordered = SLUGS.map((slug) => found.find((item) => item.slug === slug)).filter(Boolean);
-      if (ordered.length) setModels(ordered);
+      setSelected(SLUGS.map((slug) => found.find((item) => item.slug === slug)).filter(Boolean));
     });
   }, []);
+  const models = selected.some((item) => item.slug === product.slug) ? selected : [product, ...selected];
 
   return (
     <section className="bg-muted py-8" aria-labelledby="kruh-modely">
@@ -32,7 +33,7 @@ export default function KruhModelStrip({ product }) {
                   aria-current={current ? 'page' : undefined}
                   className={`relative block aspect-square overflow-hidden border-[3px] bg-card ${current ? 'border-accent' : 'border-transparent'}`}
                 >
-                  <img src={model.hero_background_url || model.image_url} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                  <img src={model.hero_background_url || getProductPreview(model)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                   <span className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-secondary/85 to-transparent" aria-hidden="true" />
                   {current && (
                     <span className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center bg-accent text-accent-foreground">

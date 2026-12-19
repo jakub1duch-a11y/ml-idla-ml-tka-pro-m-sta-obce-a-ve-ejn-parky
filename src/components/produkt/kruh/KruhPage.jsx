@@ -4,6 +4,7 @@ import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import KruhViewer from '@/components/produkt/kruh/KruhViewer';
 import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
 import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
+import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
 import PdSpecs from '@/components/produkt/new/PdSpecs';
 import PdFaq from '@/components/produkt/new/PdFaq';
 
@@ -35,16 +36,7 @@ export default function KruhPage({ product }) {
         </div>
       </section>
 
-      <section className="border-b border-border bg-background px-5 py-12 sm:px-8 lg:px-10">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="font-mono text-xs uppercase text-[var(--brand-cyan-dark)]">// Simulátor</p>
-            <h2 className="mt-3 text-[clamp(1.7rem,6vw,2.4rem)] font-bold text-foreground">Kam vítr odnese mlhu?</h2>
-            <p className="mt-3 max-w-xl text-muted-foreground">Nastavte rychlost a směr větru a sledujte, kam se mlha přesune. Simulátor počítá se sestavou mlžítek STÉBLO, chování mlhy ve větru platí obecně.</p>
-          </div>
-          <a href="/aplikace/mlha-ve-vetru.html" className="ds-btn-secondary inline-flex items-center">Spustit simulátor</a>
-        </div>
-      </section>
+      <MistSimulatorTeaser />
 
       <div className="product-detail-page darwin-product">
         <div id="parametry" className="scroll-mt-28">

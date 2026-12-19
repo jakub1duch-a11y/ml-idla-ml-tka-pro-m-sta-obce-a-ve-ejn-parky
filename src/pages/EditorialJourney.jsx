@@ -73,7 +73,9 @@ export function MistLab(){
   const angle=direction*Math.PI/180;
   const active=play&&!reduced;
   return <div className="journey-page">
-    <Hero eyebrow="MLŽIDLA / Virtuální laboratoř" title="Vítr mění příběh mlhy." description="Pozorujte názorné rozdíly v proudění a odpařování. Tento model nepočítá skutečný dosah, srážení kapek ani teplotu po ochlazení."/>
+    <Hero eyebrow="MLŽIDLA / Virtuální laboratoř" title="Vítr mění příběh mlhy." description="Vyzkoušejte si, jak vítr mění směr jemné vodní mlhy. V plném simulátoru si nastavíte i počasí a intervaly chytrého mlžení.">
+      <a className="journey-cta" href="/aplikace/mlha-ve-vetru.html#vitr">Spustit simulátor na fotografii<ArrowRight size={17} aria-hidden="true"/></a>
+    </Hero>
     <section className="journey-shell journey-section" data-no-scroll-motion><div className="journey-grid journey-lab">
       <div className="journey-lab-stage"><div className="journey-toolbar"><span>Ilustrační model · bez připojení k zařízení</span><button type="button" aria-pressed={view==='top'} onClick={()=>setView('top')}>Shora</button><button type="button" aria-pressed={view==='side'} onClick={()=>setView('side')}>Z boku</button></div>
       <svg viewBox="0 0 480 340" role="img" aria-label={'Schematické proudění mlhy: '+windName+', pohled '+(view==='top'?'shora':'z boku')}>

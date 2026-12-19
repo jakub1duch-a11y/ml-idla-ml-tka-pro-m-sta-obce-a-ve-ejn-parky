@@ -30,6 +30,28 @@ const spaces = [
   { number: '04', icon: Sparkles, title: 'Eventy a areály', subtitle: 'Výrazný zážitek pro návštěvníky', path: '/pronajem' },
 ];
 
+const PRODUCTION_VIDEO = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/88e61f2bafaec4061641bffacc3cf409_MLZIDLA_O_nas_Od_nerezu_k_jemne_mlze_R02.mp4';
+const PRODUCTION_POSTER = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/779157ad6d47c6dbd3b5f036cb3cb3a7_MLZIDLA_O_nas_Poster_R02.webp';
+const BrandViewportVideo = lazy(() => import('@/components/media/BrandViewportVideo'));
+
+function HomeProductionFilm() {
+  return (
+    <section className="darwin-home-journal" aria-labelledby="home-production-film">
+      <div>
+        <p className="darwin-studio-label">Z dílny HolmTec · skutečné záběry</p>
+        <h2 id="home-production-film">Od nerezu k jemné mlze.</h2>
+        <p>Podívejte se, jak mlžítka vznikají v dílně a jak vypadají po instalaci v Zoo Praha.</p>
+        <Link className="darwin-studio-secondary" to="/reference">Další realizace <ArrowRight size={16} aria-hidden="true" /></Link>
+      </div>
+      <figure className="min-w-0 overflow-hidden rounded-lg border border-white/20">
+        <Suspense fallback={<img src={PRODUCTION_POSTER} alt="" loading="lazy" decoding="async" className="aspect-video w-full object-cover" />}>
+          <BrandViewportVideo src={PRODUCTION_VIDEO} poster={PRODUCTION_POSTER} label="Výroba mlžítek HolmTec a jejich provoz v Zoo Praha" loop={false} />
+        </Suspense>
+      </figure>
+    </section>
+  );
+}
+
 function HomeStartHere() {
   const links = [
     { path: '#ml-home26-spaces', title: 'Řešení podle místa', detail: 'Náměstí, park, školka nebo zahrada.', icon: MapPin },
@@ -148,6 +170,7 @@ export default function Home2026() {
     <HomeIntro />
     <Suspense fallback={<div className="ml-home26-loading" aria-hidden="true" />}><ProductPhotoGallery /></Suspense>
     <HomeSmart />
+    <HomeProductionFilm />
     <Suspense fallback={null}><ReferencesStrip /><HomeHolmTec /></Suspense>
     <HomeFinalCTA />
     <HomeFaqTeaser />

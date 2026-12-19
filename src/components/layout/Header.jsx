@@ -76,6 +76,7 @@ export default function Header() {
   const location = useLocation();
   const locale = getLocaleFromPath(location.pathname);
   const productDetail = location.pathname.startsWith('/produkt/');
+  const lightHeader = location.pathname === '/produkt/mlzitko-kruh';
   const referenceDetail = location.pathname.startsWith('/reference/');
   const internationalCopy = INTERNATIONAL_NAV[locale];
   const homePath = ROUTE_MAP.home[locale];
@@ -135,12 +136,12 @@ export default function Header() {
 
 
 
-      <header ref={headerRef} className={`mlz-site-header fixed left-0 right-0 top-0 z-50 border-b border-white/10 text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none bg-[#000000]/[0.9] ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-full'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
-        <div className="mx-auto flex h-[var(--site-header-height)] max-w-[1560px] items-center justify-between gap-3 px-4 xl:px-6 lg:gap-4">
+      <header ref={headerRef} className={`mlz-site-header fixed left-0 right-0 top-0 z-50 border-b border-white/10 text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none bg-[#000000]/[0.9] ${lightHeader ? 'mlz-site-header--light' : ''} ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-full'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
+        <div className="mlz-header-bar mx-auto flex h-[var(--site-header-height)] max-w-[1560px] items-center justify-between gap-3 px-4 xl:px-6 lg:gap-4">
 
           {/* Logo */}
           <Link to={homePath} className="flex min-w-0 shrink-0 items-center gap-2.5 opacity-100">
-            <Logo size="sm" variant="header" />
+            <Logo size="sm" variant="header" tone={lightHeader ? 'light' : 'dark'} />
           </Link>
 
           {/* Desktop nav — centered elegant style */}
@@ -237,7 +238,7 @@ export default function Header() {
             <div className="hidden xl:flex items-center gap-2 rounded-none">
               <LanguageSwitcher />
               <Link to={inquiryPath}
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#08B5B7] px-5 py-2.5 text-sm font-bold text-[#052B3E] shadow-sm transition-colors hover:bg-[#55D6D4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55D6D4]">{locale === 'cs' ? 'Poptat řešení' : internationalCopy.quote}
+              className="mlz-header-cta inline-flex min-h-11 items-center justify-center rounded-full bg-[#08B5B7] px-5 py-2.5 text-sm font-bold text-[#052B3E] shadow-sm transition-colors hover:bg-[#55D6D4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#55D6D4]">{locale === 'cs' ? 'Poptat řešení' : internationalCopy.quote}
               </Link>
             </div>
             

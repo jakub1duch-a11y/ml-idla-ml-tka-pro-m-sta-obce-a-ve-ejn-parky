@@ -40,7 +40,7 @@ export default function PdKruhHero({ product }) {
               sizes="100vw"
               width={1600}
               height={1200}
-              alt={product.image_alt || `${product.name} — mlžná brána v prostoru`}
+              alt={product.image_alt || `${product.name} — mlžítko v prostoru`}
               fetchPriority="high"
               className={`absolute inset-0 h-full w-full object-cover transition-[filter,opacity] duration-700 ${mode === 'vec' ? 'brightness-[.62] saturate-[1.05]' : ''} ${paused ? 'opacity-95' : ''}`}
             />
@@ -97,7 +97,7 @@ export default function PdKruhHero({ product }) {
 
         <div className="px-5 pb-9 pt-6 sm:px-8 sm:pb-12 lg:mx-auto lg:max-w-5xl lg:px-10">
           <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.22em] text-[#29C5B7]">
-            <span className="h-px w-6 bg-[#29C5B7]" aria-hidden="true" /> Mlžná brána
+            <span className="h-px w-6 bg-[#29C5B7]" aria-hidden="true" /> Mlžítko KRUH
           </p>
           <h1 className="mt-3 font-heading text-[clamp(2.6rem,11vw,4.5rem)] font-black leading-[.95] tracking-[-.04em]">{product.name}</h1>
           <p className="mt-3 max-w-xl text-base leading-7 text-white/80">

@@ -7,6 +7,7 @@ import { setSEO, getProductSEO } from '@/lib/seo';
 import { isArchived } from '@/lib/newMedia';
 import PdCompactHero from '@/components/produkt/new/PdCompactHero';
 import PdKruhHero from '@/components/produkt/new/PdKruhHero';
+import PdKruhModelGallery from '@/components/produkt/new/PdKruhModelGallery';
 import PdBendyFullscreenHero from '@/components/produkt/new/PdBendyFullscreenHero';
 import { BENDY60_MASTER, isBendy60HeroEnabled } from '@/lib/bendy60Hero';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
@@ -80,6 +81,7 @@ export default function ProduktDetail() {
   return (
     <div className={`product-detail-page darwin-product min-h-screen bg-background text-foreground pt-[var(--site-header-height)]${bendyFullscreen ? ' product-detail-page--bendy' : ''}`}>
       {bendyFullscreen ? <PdBendyFullscreenHero product={product} /> : product.slug === 'mlzitko-kruh' ? <PdKruhHero product={product} /> : product.slug === 'mlzna-brana-gate' ? <GateVariantHero product={product} /> : <PdCompactHero product={product} />}
+      {product.slug === 'mlzitko-kruh' && <PdKruhModelGallery product={product} />}
       <PdFamilyNav product={product} />
       <PdSectionNav product={product} />
       {isCinematicProduct(product) && <ProductMotionSection key={product.slug} product={product} />}
@@ -98,7 +100,7 @@ export default function ProduktDetail() {
         </section>
       )}
       <AvenueConfigurator product={product} />
-      <div id={bendyFullscreen ? undefined : 'galerie'} className="scroll-mt-36"><PdVisualGalleryCompact product={product} /></div>
+      {product.slug !== 'mlzitko-kruh' && <div id={bendyFullscreen ? undefined : 'galerie'} className="scroll-mt-36"><PdVisualGalleryCompact product={product} /></div>}
       {product.slug === 'ostrev-city' && <PdOstrevSiteComparison key={product.slug} />}
       {!bendyFullscreen && <PdInSpace product={product} />}
       {product.slug === 'mlzna-spirála' && <SpiralEditorialSections product={product} />}

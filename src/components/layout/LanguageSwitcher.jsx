@@ -69,7 +69,7 @@ export default function LanguageSwitcher({ mobile = false, onNavigate = undefine
           transition={{ duration: .16, ease: [0.22, 1, 0.36, 1] }}
           className={mobile ?
           'absolute left-0 top-[calc(100%+8px)] z-[90] w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xl shadow-slate-950/10' :
-          'absolute right-0 top-[calc(100%+8px)] z-[90] w-56 overflow-hidden rounded-2xl border border-white/15 bg-[#082a37]/98 p-1.5 text-white shadow-2xl shadow-slate-950/30 backdrop-blur-xl'}>
+          'mlz-lang-panel absolute right-0 top-[calc(100%+8px)] z-[90] w-56 overflow-hidden rounded-2xl border border-white/15 bg-[#082a37]/98 p-1.5 text-white shadow-2xl shadow-slate-950/30 backdrop-blur-xl'}>
           
             <div role="listbox" aria-label={ariaLabel} className="max-h-64 overflow-y-auto overscroll-contain pr-0.5 [scrollbar-width:thin]">
               {targets.map((item, index) => {

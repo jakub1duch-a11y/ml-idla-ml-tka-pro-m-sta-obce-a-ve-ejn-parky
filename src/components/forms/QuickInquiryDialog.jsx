@@ -5,6 +5,12 @@ import { intake } from './webIntake';
 import { trackInquirySubmitted } from '@/lib/ga4';
 import './quickInquiry.css';
 
+const QUOTE_OPTIONS = [
+  { id: 'misting-only', label: 'Samotné mlžítko' },
+  { id: 'interval', label: 'Mlžítko s intervalovým časovačem' },
+  { id: 'supla', label: 'Mlžítko s SUPLA, intervaly a senzory' },
+];
+
 export function QuickInquiryButton({ children, className, product, variant }) {
   const [open, setOpen] = useState(false);
   return <>
@@ -18,6 +24,8 @@ export default function QuickInquiryDialog({ open, onOpenChange, product, quanti
   const submitLock = useRef(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
+  const [quoteOptions, setQuoteOptions] = useState([]);
+  const hasSupla = quoteOptions.includes('supla');
   const title = useId();
   const description = useId();
   const navigate = useNavigate();
@@ -40,6 +48,8 @@ export default function QuickInquiryDialog({ open, onOpenChange, product, quanti
       setError('Vyplňte prosím místo, jméno, e-mail a potvrďte kontaktní údaje.');
       return;
     }
+    const requested = QUOTE_OPTIONS.filter(({ id }) => quoteOptions.includes(id)).map(({ label }) => label);
+    const temperature = hasSupla ? get('teplota') : '';
     submitLock.current = true;
     setSending(true);
     setError('');
@@ -50,7 +60,10 @@ export default function QuickInquiryDialog({ open, onOpenChange, product, quanti
         request_type: 'standard', installation_location: misto,
         contact_confirmed_by_user: true, privacy_contact_consent: true,
         zprava: [name && ('Mlžítko: ' + name), variant && ('Varianta: ' + variant),
-          quantity != null && ('Počet sestav: ' + quantity), control && ('Ovládání: ' + control),
+          quantity != null && ('Počet sestav: ' + quantity),
+          requested.length > 0 && ('Nacenit k porovnání: ' + requested.join('; ')),
+          !requested.length && control && ('Ovládání z konfigurátoru: ' + control),
+          temperature && ('SUPLA: požadované spouštění pouze při teplotě nad ' + temperature.replace('.', ',') + ' °C.'),
           'Místo instalace: ' + misto, poznamka].filter(Boolean).join('\n'),
       });
       try { trackInquirySubmitted('poptavka', slug || 'projekt', created.id); } catch { /* Analytics does not decide intake status. */ }
@@ -78,7 +91,7 @@ export default function QuickInquiryDialog({ open, onOpenChange, product, quanti
       <p className="quick-inquiry-intro" id={description}>Napište nám, kam chcete mlžítko umístit. Ozveme se s návrhem pro vaše místo.</p>
       {name && <div className="quick-inquiry-summary">
         <strong>{name}</strong>
-        {(variant || quantity != null || control) && <span>{[variant, quantity != null ? quantity + ' ks' : null, control].filter(Boolean).join(' · ')}</span>}
+        {(variant || quantity != null || (control && !quoteOptions.length)) && <span>{[variant, quantity != null ? quantity + ' ks' : null, control && !quoteOptions.length ? 'Předvolba: ' + control : null].filter(Boolean).join(' · ')}</span>}
       </div>}
       <form className="quick-inquiry-form" onSubmit={submit} aria-busy={sending}>
         <fieldset disabled={sending} className="quick-inquiry-fields">
@@ -87,6 +100,22 @@ export default function QuickInquiryDialog({ open, onOpenChange, product, quanti
             <label>Jméno<input name="jmeno" required maxLength={160} autoComplete="name" /></label>
             <label>E-mail<input name="email" required type="email" maxLength={254} autoComplete="email" /></label>
           </div>
+          <fieldset className="quick-inquiry-options">
+            <legend>Co chcete nacenit?</legend>
+            <p>Můžete zaškrtnout více variant k porovnání.</p>
+            {QUOTE_OPTIONS.map(({ id, label }) => (
+              <label key={id} className="quick-inquiry-option">
+                <input type="checkbox" checked={quoteOptions.includes(id)} onChange={(event) => {
+                  const checked = event.target.checked;
+                  setQuoteOptions((selected) => checked ? [...selected, id] : selected.filter((item) => item !== id));
+                }} />
+                <span>{label}</span>
+              </label>
+            ))}
+            {hasSupla && <label className="quick-inquiry-temperature">Spouštět až při teplotě nad <span className="quick-inquiry-optional">(nepovinné)</span>
+              <span className="quick-inquiry-temperature-value"><input type="number" step="any" name="teplota" placeholder="např. 26" /><span>°C</span></span>
+            </label>}
+          </fieldset>
           <label>Poznámka k projektu <span className="quick-inquiry-optional">(nepovinné)</span>
             <textarea name="poznamka" rows={2} maxLength={2000} placeholder="Např. přívod vody nebo termín instalace" /></label>
           <label className="quick-inquiry-consent"><input name="souhlas" type="checkbox" required />

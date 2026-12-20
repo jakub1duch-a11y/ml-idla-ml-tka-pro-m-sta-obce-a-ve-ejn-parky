@@ -22,3 +22,12 @@ html:has(.quick-inquiry[open]){overflow:hidden}
 .quick-inquiry button:disabled{opacity:.6;cursor:wait}.quick-inquiry-error{margin-top:.6rem;color:#a12527;font-size:.88rem}
 @media(min-width:32rem){.quick-inquiry-contact{grid-template-columns:1fr 1fr}}
 
+.quick-inquiry-options{min-width:0;margin:0;padding:.15rem .65rem .45rem;border:1px solid #cfe0e4;border-radius:10px;background:#f5fafb}
+.quick-inquiry-options legend{padding:0 .28rem;font-size:.88rem;font-weight:750;color:#102c38}
+.quick-inquiry-options p{font-size:.77rem;color:#395766;margin:.1rem 0 .2rem}
+.quick-inquiry-form .quick-inquiry-option{display:flex;align-items:center;gap:.55rem;min-height:44px;font-weight:550;cursor:pointer}
+.quick-inquiry-option+.quick-inquiry-option{border-top:1px solid #dfeaec}
+.quick-inquiry-option input{height:1.12rem;width:1.12rem;flex:none;accent-color:#076b82}
+.quick-inquiry-temperature{padding:.35rem 0 .2rem}
+.quick-inquiry-temperature-value{display:flex;align-items:center;gap:.55rem;margin-top:.25rem}
+.quick-inquiry-form .quick-inquiry-temperature-value input{width:7.5rem;margin-top:0}

@@ -36,10 +36,10 @@ export default function Dekujeme() {
           Děkujeme za vaši {SOURCE_LABELS[zdroj] || 'poptávku'}!
         </h1>
         <p className="text-slate-500 leading-relaxed mb-4">
-          Děkujeme, vaši poptávku jsme přijali. Do 24 hodin se vám náš tým ozve s nezávaznou cenovou nabídkou nebo doplňujícími dotazy.
+          {zdroj === 'poptavka' ? 'Poptávku máme. Projdeme popis místa a případnou fotku. Ozveme se s doporučením nebo doplňující otázkou.' : 'Děkujeme, vaši poptávku jsme přijali. Do 24 hodin se vám náš tým ozve s nezávaznou cenovou nabídkou nebo doplňujícími dotazy.'}
         </p>
         <p className="text-xs text-slate-400 leading-relaxed mb-10">
-          Potvrzení vám zašleme na uvedený e-mail. Pokud nedorazí, zkontrolujte prosím složku spam nebo nám napište.
+          {zdroj === 'poptavka' ? 'Přílohu můžete doplnit i později e-mailem. Připište prosím jméno a místo, kterého se poptávka týká.' : 'Potvrzení vám zašleme na uvedený e-mail. Pokud nedorazí, zkontrolujte prosím složku spam nebo nám napište.'}
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3 justify-center mb-10">

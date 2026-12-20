@@ -28,16 +28,6 @@ export default function KruhPage({ product }) {
       <ProductViewer slug={product.slug} name={product.name} photos={gallery.filter((url) => url !== scene)} />
       <KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity} control={control} onControl={setControl} onInquiry={openInquiry} onTechnical={openTechnical} />
 
-      <section className="bg-secondary px-5 py-12 text-secondary-foreground sm:px-8 lg:px-10">
-        <div className="mx-auto max-w-5xl">
-          <p className="font-semibold text-accent">Provoz a spotřeba</p>
-          <h2 className="mt-3 text-[clamp(1.7rem,6vw,2.4rem)] font-bold text-secondary-foreground">Kolik vody spotřebuje {product.name}?</h2>
-          <p className="mt-4 max-w-2xl text-secondary-foreground/75">
-            Orientačně 6,4 až 17,7 l/h na jednu trysku M2. Počet trysek potvrdíme podle technického listu konkrétního provedení. Skutečná spotřeba závisí na tlaku vody a nastavení provozu.
-          </p>
-        </div>
-      </section>
-
       <MistSimulatorTeaser />
 
       <div className="product-detail-page darwin-product">

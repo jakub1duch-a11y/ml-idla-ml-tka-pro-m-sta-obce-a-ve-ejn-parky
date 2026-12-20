@@ -23,12 +23,8 @@ export default function AvenueConfigurator({ product }) {
   const [count, setCount] = useState(5);
   const [spacing, setSpacing] = useState(3);
   const [layout, setLayout] = useState('single');
-  const [space, setSpace] = useState('Park nebo promenáda');
   const [operatingProfile, setOperatingProfile] = useState(null);
   const [supla, setSupla] = useState(true);
-  const [length, setLength] = useState('');
-  const [width, setWidth] = useState('');
-  const [place, setPlace] = useState('');
   const [customNozzles, setCustomNozzles] = useState('');
   const nozzlesPerUnit = customNozzles ? integer(customNozzles, 1, 100) : knownNozzleCount(product);
   const totalNozzles = operatingProfile?.totalNozzles ?? (nozzlesPerUnit === null ? null : count * nozzlesPerUnit);
@@ -45,10 +41,6 @@ export default function AvenueConfigurator({ product }) {
     pocet: String(count),
     roztec: String(spacing),
     rozmisteni: LAYOUTS.find(item => item.id === layout)?.label || layout,
-    prostor: space,
-    delka: length,
-    sirka: width,
-    lokalita: place,
     supla: supla ? 'ano' : 'ne',
   });
   if (operatingProfile) {
@@ -82,16 +74,6 @@ export default function AvenueConfigurator({ product }) {
             <label className="mt-5 block text-sm font-semibold text-[#0D2F4F]">Rozmístění
               <select className="mt-2 w-full rounded-xl border border-slate-200 p-3" value={layout} onChange={e => setLayout(e.target.value)}>{LAYOUTS.map(x => <option key={x.id} value={x.id}>{x.label}</option>)}</select>
             </label>
-            <label className="mt-5 block text-sm font-semibold text-[#0D2F4F]">Typ prostoru
-              <select className="mt-2 w-full rounded-xl border border-slate-200 p-3" value={space} onChange={e => setSpace(e.target.value)}>{['Park nebo promenáda', 'Náměstí', 'Pěší zóna', 'Školní areál', 'Cyklostezka', 'Jiné místo'].map(x => <option key={x}>{x}</option>)}</select>
-            </label>
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <label className="text-sm font-semibold text-[#0D2F4F]">Délka místa (m)<input className="mt-2 w-full rounded-xl border border-slate-200 p-3" type="number" min="0" step="0.5" value={length} onChange={e => setLength(e.target.value)} placeholder="Nepovinné" /></label>
-              <label className="text-sm font-semibold text-[#0D2F4F]">Šířka místa (m)<input className="mt-2 w-full rounded-xl border border-slate-200 p-3" type="number" min="0" step="0.5" value={width} onChange={e => setWidth(e.target.value)} placeholder="Nepovinné" /></label>
-            </div>
-            <label className="mt-5 block text-sm font-semibold text-[#0D2F4F]">Lokalita instalace
-              <input className="mt-2 w-full rounded-xl border border-slate-200 p-3" value={place} onChange={e => setPlace(e.target.value)} placeholder="Město, ulice nebo odkaz na mapu (nepovinné)" />
-            </label>
             {nozzlesPerUnit === null && <label className="mt-5 block text-sm font-semibold text-[#0D2F4F]">Trysky na jeden prvek (dle potvrzené dokumentace)
               <input className="mt-2 w-full rounded-xl border border-slate-200 p-3" type="number" min="1" max="30" value={customNozzles} onChange={e => setCustomNozzles(e.target.value)} placeholder="Zatím neurčeno" />
             </label>}
@@ -115,7 +97,7 @@ export default function AvenueConfigurator({ product }) {
             </div>
             <a href="#provozni-rezimy" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0B5EA8] underline underline-offset-4">Nastavit provozní režim a spotřebu ↓</a>
             <Link to={`/poptavka?${query.toString()}`} className="mt-7 inline-flex w-full min-h-14 items-center justify-center gap-3 rounded-xl bg-[#0B5EA8] px-5 py-4 text-center font-bold text-white transition hover:bg-[#084A86]">Poptat tuto sestavu <ArrowRight size={19} /></Link>
-            <p className="mt-3 text-xs text-slate-500">Nezávazná poptávka. Cenu výrobků a technologie připravíme podle aktuální kalkulace.</p>
+            <p className="mt-3 text-xs text-slate-500">V poptávce stačí kontakt a krátký popis. Fotku místa můžete přiložit.</p>
           </div>
         </div>
         <div className="mt-8"><ProductOperatingModes product={product} units={count} onProfileChange={setOperatingProfile}/></div>

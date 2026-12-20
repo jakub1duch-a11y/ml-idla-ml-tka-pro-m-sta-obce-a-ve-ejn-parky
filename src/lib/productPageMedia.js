@@ -19,6 +19,15 @@ export function getProductPageMedia(product) {
     : all.find((url) => url !== product.image_url) || all[0] || '';
   return { scene, photos: all.filter((url) => url !== scene) };
 }
-// Přepínač zobrazujeme jen pro výslovně schválenou večerní scénu téže varianty.
-const APPROVED_EVENING_SCENES = Object.freeze({});
+// Společná atmosférická scéna pro řadu MRAK; nejde o technické zobrazení konkrétní varianty.
+const MRAK_EVENING = Object.freeze({
+  url: '/media/product-scenes/mrak-rodina-vecer-r02.webp',
+  label: 'Řada MRAK za podvečerního světla · ilustrační vizualizace',
+});
+const APPROVED_EVENING_SCENES = Object.freeze({
+  'mlzny-mrak-1414': MRAK_EVENING,
+  'mlzny-mrak-1413': MRAK_EVENING,
+  'mlzny-mrak-1480': MRAK_EVENING,
+  'mlzny-mrak-2424': MRAK_EVENING,
+});
 export const getProductEveningScene = (slug) => APPROVED_EVENING_SCENES[slug] || null;

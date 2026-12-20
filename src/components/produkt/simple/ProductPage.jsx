@@ -19,17 +19,18 @@ export default function ProductPage({ product }) {
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const isGate = product.slug === 'mlzna-brana-gate';
   const { scene, photos } = getProductPageMedia(product);
+  const eveningScene = getProductEveningScene(product.slug);
   const openInquiry = () => setInquiryOpen(true);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       {isGate
         ? <div className="pt-[var(--site-header-height)]"><GateVariantHero product={product} onTechnical={openTechnical} /></div>
-        : <ProductSceneHero product={product} image={scene} eveningImage={getProductEveningScene(product.slug)} onInquiry={openInquiry} onTechnical={openTechnical} />}
+        : <ProductSceneHero key={product.slug} product={product} image={scene} eveningImage={eveningScene?.url} eveningLabel={eveningScene?.label} onInquiry={openInquiry} onTechnical={openTechnical} />}
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} />}
       {isGate && <GateWorkshopGallery />}
-      {product.slug === 'bendy-alej' && <EveningOfferScene />}
+      {['bendy-alej', 'mlzitko-steblo'].includes(product.slug) && <EveningOfferScene singleProduct={product.slug === 'mlzitko-steblo'} />}
       <AvenueConfigurator product={product} />
 
       <MistSimulatorTeaser />

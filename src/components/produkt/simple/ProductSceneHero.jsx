@@ -5,7 +5,7 @@ import { getLine } from '@/lib/productFamilies';
 import { responsiveProductSrcSet } from '@/lib/responsiveProductMedia';
 
 // Úvod produktové stránky podle vzoru KRUHU: velký snímek, název, jedna věta a cesta k poptávce.
-export default function ProductSceneHero({ product, image, eveningImage, onInquiry, onTechnical }) {
+export default function ProductSceneHero({ product, image, eveningImage, eveningLabel, onInquiry, onTechnical }) {
   const [evening, setEvening] = useState(false);
   const showEvening = Boolean(image && eveningImage && evening);
   const sceneImage = showEvening ? eveningImage : image;
@@ -19,14 +19,14 @@ export default function ProductSceneHero({ product, image, eveningImage, onInqui
             src={sceneImage}
             srcSet={responsiveProductSrcSet(sceneImage)}
             sizes="100vw"
-            alt={showEvening ? `${product.name}: večerní návrhová vizualizace` : product.image_alt || `${product.name} v prostoru`}
+            alt={showEvening ? (eveningLabel || 'Večerní návrhová vizualizace') : product.image_alt || `${product.name} v prostoru`}
             fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover"
           />
           <div className="product-sites-hero-shade pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-secondary to-transparent" />
           {eveningImage && <div className="product-sites-hero-controls absolute inset-x-0 top-0 flex items-center gap-3 px-5 sm:px-8">
             <ProductSceneToggle evening={showEvening} onChange={setEvening} />
-            <span className="product-scene-caption" aria-live="polite">{showEvening ? 'Večerní návrhová vizualizace' : 'Denní scéna'}</span>
+            <span className="product-scene-caption" aria-live="polite">{showEvening ? (eveningLabel || 'Večerní návrhová vizualizace') : 'Denní scéna'}</span>
           </div>}
 
         </div>

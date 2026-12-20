@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { QuickInquiryButton } from '@/components/forms/QuickInquiryDialog';
 import { ArrowRight } from 'lucide-react';
 
 const VIDEO = 'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/4d05eca71_mlzidla-gate-hero-faststart.mp4';
@@ -39,12 +39,11 @@ export default function HomeSimpleHero() {
         <h1 id="home-hero-title" className="mt-4 max-w-3xl font-heading font-bold text-secondary-foreground">
           Nerezová mlžítka, která v horku ochladí náměstí, parky i zahrady jemnou vodní mlhou.
         </h1>
-        <Link
-          to="/poptavka"
+        <QuickInquiryButton
           className="ds-btn-primary-dark mt-8 inline-flex items-center gap-2"
         >
           Rychlá poptávka <ArrowRight size={18} aria-hidden="true" />
-        </Link>
+        </QuickInquiryButton>
         <dl className="mt-10 grid max-w-3xl gap-y-4 sm:grid-cols-3">
           {[['Vlastní výroba', 'HolmTec, Trutnov'], ['Nerezová ocel', 'provedení podle sestavy'], ['Realizace', 'Zoo Praha, Jičín, Polná']].map(([term, detail]) => (
             <div key={term} className="border-l border-accent pl-4">

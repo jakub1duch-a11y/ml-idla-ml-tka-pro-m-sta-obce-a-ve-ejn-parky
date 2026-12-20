@@ -3,7 +3,7 @@ import KruhHero from '@/components/produkt/kruh/KruhHero';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import ProductViewer from '@/components/produkt/viewer/ProductViewer';
 import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
-import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
+import QuickInquiryDialog from '@/components/forms/QuickInquiryDialog';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
 import ProductTechnicalDialog from '@/components/produkt/simple/ProductTechnicalDialog';
 import PdFaq from '@/components/produkt/new/PdFaq';
@@ -35,7 +35,7 @@ export default function KruhPage({ product }) {
       </div>
 
       <ProductTechnicalDialog product={product} apiRef={techRef} onInquiry={openInquiry} />
-      <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product} quantity={quantity} control={control} />
+      <QuickInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product} quantity={quantity} control={control} />
     </div>
   );
 }

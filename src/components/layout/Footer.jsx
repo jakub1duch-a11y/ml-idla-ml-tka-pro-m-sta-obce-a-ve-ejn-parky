@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { QuickInquiryButton } from '@/components/forms/QuickInquiryDialog';
+
 import { ArrowRight, ArrowUpRight, ChevronDown, Instagram, Linkedin, Youtube, MapPin, Phone, Mail } from 'lucide-react';
 import '@/styles/darwin-editorial-2027.css';
 import Logo from '@/components/layout/Logo';
@@ -53,7 +55,7 @@ export default function Footer() {
     <footer id="site-footer" className="relative isolate overflow-hidden darwin-footer bg-[#071f29] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_12%_20%,rgba(4,119,171,.14),transparent_47%)]" />
       <div className="relative mx-auto max-w-[1500px] px-5 pb-7 pt-14 sm:px-8 lg:px-12 lg:pt-16">
-        <div className="darwin-footer-intro"><div><p className="darwin-studio-label">MLŽIDLA · HOLMTEC</p><h2>Prostor pro svěží nápady.</h2><p>Navrhneme mlžítko pro konkrétní místo. S provozem a údržbou vám pomůže naše centrum podpory.</p></div><div className="darwin-footer-intro-actions"><Link to="/poptavka" className="darwin-studio-primary">Rychlá poptávka <ArrowRight size={18} aria-hidden="true"/></Link><Link to="/podpora" className="darwin-studio-secondary">Potřebuji technickou pomoc <ArrowRight size={16} aria-hidden="true"/></Link></div></div>
+        <div className="darwin-footer-intro"><div><p className="darwin-studio-label">MLŽIDLA · HOLMTEC</p><h2>Prostor pro svěží nápady.</h2><p>Navrhneme mlžítko pro konkrétní místo. S provozem a údržbou vám pomůže naše centrum podpory.</p></div><div className="darwin-footer-intro-actions"><QuickInquiryButton className="darwin-studio-primary">Rychlá poptávka <ArrowRight size={18} aria-hidden="true"/></QuickInquiryButton><Link to="/podpora" className="darwin-studio-secondary">Potřebuji technickou pomoc <ArrowRight size={16} aria-hidden="true"/></Link></div></div>
         <div className="grid gap-12 border-b border-white/15 pb-12 xl:grid-cols-[minmax(260px,.95fr)_minmax(0,1.75fr)] xl:gap-20">
           <div className="min-w-0">
             <Link to="/" className="inline-flex max-w-full" aria-label="MLŽIDLA.cz — úvodní stránka">

@@ -1,5 +1,6 @@
+import { QuickInquiryButton } from '@/components/forms/QuickInquiryDialog';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, ChevronRight, Droplets, Ruler, Layers3, ScanLine } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { responsiveProductSrcSet } from '@/lib/responsiveProductMedia';
@@ -76,7 +77,6 @@ export default function GateVariantHero({ product, onTechnical }) {
   const current = variants[active] || variants[0];
   const kind = getShape(current.name);
   const image = current.image_url || '';
-  const quoteUrl = `/poptavka?produkt=${encodeURIComponent(product.slug)}&varianta=${encodeURIComponent(current.name)}`;
   // Motion is driven by the selected variant, not a timer. For users who
   // prefer reduced motion, all content remains immediately visible.
   const enter = (delay = 0, distance = 16) => reducedMotion
@@ -151,9 +151,9 @@ export default function GateVariantHero({ product, onTechnical }) {
               <button type="button" aria-haspopup="dialog" aria-controls="technicke-informace" onClick={onTechnical} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#88B9CB] bg-white px-6 py-3 text-sm font-bold text-[#0B3D56] transition hover:bg-[#EBF7FA]">
                 Technické informace <ScanLine size={16} aria-hidden="true" />
               </button>
-              <Link to={quoteUrl} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#00B8EB] px-6 py-3 text-sm font-bold text-[#061D2C] transition hover:bg-[#6CDAF5]">
+              <QuickInquiryButton product={product} variant={current.name} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#00B8EB] px-6 py-3 text-sm font-bold text-[#061D2C] transition hover:bg-[#6CDAF5]">
                 Poptat cenu varianty <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              </QuickInquiryButton>
             </div>
           </div>
 

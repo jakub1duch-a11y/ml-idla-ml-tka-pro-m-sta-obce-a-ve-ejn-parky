@@ -1,0 +1,24 @@
+.quick-inquiry{position:fixed;inset:0;margin:auto;padding:0;width:min(34rem,calc(100% - 1.25rem));max-width:none;max-height:calc(100dvh - 1.25rem);overscroll-behavior:contain;overflow:auto;background:#fff;color:#102c38;border:1px solid #cbdfe3;border-radius:20px;box-shadow:0 24px 80px #061d2a59}
+.quick-inquiry::backdrop{background:#071d2ac7}
+html:has(.quick-inquiry[open]){overflow:hidden}
+.quick-inquiry-inner{padding:clamp(1rem,4vw,1.8rem)}
+.quick-inquiry-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.65rem}
+.quick-inquiry-heading h2{color:#102c38;font-size:clamp(1.55rem,5vw,2.1rem);line-height:1.13;font-weight:750}
+.quick-inquiry-brand{color:#116577;letter-spacing:.085em;font-size:.73rem;font-weight:750;margin:0 0 .28rem}
+.quick-inquiry-close{width:44px;height:44px;display:grid;place-items:center;flex:none;border:1px solid #c5dbe0;border-radius:50%;background:#fff;color:#102c38}
+.quick-inquiry-intro{font-size:.92rem;color:#395766;margin:.6rem 0 1rem}
+.quick-inquiry-summary{display:grid;gap:.15rem;background:#eef7f9;border-inline-start:3px solid #178da9;border-radius:8px;padding:.6rem .8rem;margin-bottom:.9rem;overflow-wrap:anywhere}
+.quick-inquiry-summary span{font-size:.86rem;color:#395766}
+.quick-inquiry-fields,.quick-inquiry-contact{display:grid;gap:.7rem;min-inline-size:0}
+.quick-inquiry-form label{display:block;font-size:.88rem;font-weight:650;min-width:0}
+.quick-inquiry-form input:not([type=checkbox]),.quick-inquiry-form textarea{display:block;width:100%;margin-top:.25rem;padding:.55rem .65rem;min-height:44px;border:1px solid #a9c2c9;border-radius:8px;background:#fff;color:#102c38;font-size:1rem}
+.quick-inquiry-form textarea{resize:vertical}
+.quick-inquiry-optional{font-weight:400;color:#395766}
+.quick-inquiry-form .quick-inquiry-consent{display:flex;align-items:flex-start;gap:.65rem;color:#395766;padding:.25rem 0;font-weight:450;font-size:.83rem}
+.quick-inquiry-consent input{width:1.14rem;height:1.14rem;flex:none;margin-top:.12rem;accent-color:#076b82}
+.quick-inquiry-submit{display:flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;width:100%;margin-top:.85rem;padding:.6rem .7rem;border-radius:999px;background:#103845;color:white;font-size:.91rem;font-weight:750}
+.quick-inquiry-close:hover{background:#edf7f8}.quick-inquiry-submit:hover{background:#185166}
+.quick-inquiry button:focus-visible,.quick-inquiry input:focus-visible,.quick-inquiry textarea:focus-visible{outline:2px solid #0b8099;outline-offset:2px}
+.quick-inquiry button:disabled{opacity:.6;cursor:wait}.quick-inquiry-error{margin-top:.6rem;color:#a12527;font-size:.88rem}
+@media(min-width:32rem){.quick-inquiry-contact{grid-template-columns:1fr 1fr}}
+

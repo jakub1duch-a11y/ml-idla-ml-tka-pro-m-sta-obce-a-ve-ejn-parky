@@ -18,7 +18,7 @@ export default function GateWorkshopGallery() {
           <p className="mt-4 max-w-md text-base leading-7 text-white/85">Prohlédněte si celou nerezovou konstrukci, proud mlhy v protisvětle i detail trysek v provozu.</p>
           <p className="mt-5 max-w-md border-l-2 border-cyan-300 pl-4 text-sm leading-6 text-white/75">Brána je při zkoušce dočasně postavená na paletách. Nejde o finální instalaci ani o snímek konkrétní katalogové varianty.</p>
         </div>
-        <ReferenceVideoGallery scenes={media} label="Fotografie a videa ze skutečné zkoušky GATE" />
+        <ReferenceVideoGallery allowLargeVideo scenes={media} label="Fotografie a videa ze skutečné zkoušky GATE" />
       </div>
     </section>
   );

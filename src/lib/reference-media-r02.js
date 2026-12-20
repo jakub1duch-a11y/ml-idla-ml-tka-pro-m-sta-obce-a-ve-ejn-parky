@@ -41,6 +41,12 @@ export const REFERENCE_MEDIA = {
   '6a480c0da87022c6c9559115': [
     photo('/media/optimized/ad39c3ee1_mlzitkoprodomovsenioru.webp', 'AURA u fasády domova'),
     photo('/media/optimized/3ffb5387e_mlzitkoprodomovsenioru-2.webp', 'Detail mlžítka a výsadby'),
+    photo('/media/reference-stills/r02/palata-aura-detail.webp', 'Kruhová hlavice AURA nad záhonem u fasády'),
+    {
+      poster: '/media/reference-stills/r02/palata-aura-detail.webp',
+      title: 'AURA v provozu – detail jemné mlhy v protisvětle',
+      src: '/media/optimized/feff82d99_Aura-mlzitko-video-01.webm',
+    },
   ],
   '6a71d1ff57598752eed27bfb': [
     clip('jicin-namesti', 'BENDY na Valdštejnově náměstí'),

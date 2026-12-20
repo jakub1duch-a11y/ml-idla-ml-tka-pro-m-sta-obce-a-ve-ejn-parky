@@ -15,7 +15,7 @@ export default function KruhHero({ product, image, onInquiry, onTechnical }) {
   const stageRef = useRef(null);
   const reduced = useReducedMotion();
   const [running, setRunning] = useState(true);
-  const features = ['Nízkotlaké trysky M2', 'Nerezová ocel', product.micron_size || '50–100 µm'];
+  const features = [product.material, product.pressure, product.micron_size].filter(Boolean);
 
   const toggleFullscreen = () => {
     if (document.fullscreenElement) document.exitFullscreen?.();

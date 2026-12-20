@@ -34,7 +34,7 @@ export default function KruhPage({ product }) {
         <PdFaq product={product} />
       </div>
 
-      <ProductTechnicalDialog product={{ ...product, water_consumption: '6,4–17,7 l/h na trysku M2 · počet trysek podle provedení' }} apiRef={techRef} onInquiry={openInquiry} />
+      <ProductTechnicalDialog product={product} apiRef={techRef} onInquiry={openInquiry} />
       <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product} quantity={quantity} control={control} />
     </div>
   );

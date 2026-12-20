@@ -4,6 +4,7 @@ import ProductSceneHero from '@/components/produkt/simple/ProductSceneHero';
 import ProductViewer from '@/components/produkt/viewer/ProductViewer';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
+import GateWorkshopGallery from '@/components/produkt/new/GateWorkshopGallery';
 import AvenueConfigurator from '@/components/produkt/avenue/AvenueConfigurator';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import ProductTechnicalDialog from '@/components/produkt/simple/ProductTechnicalDialog';
@@ -26,6 +27,7 @@ export default function ProductPage({ product }) {
         : <ProductSceneHero product={product} image={scene} eveningImage={getProductEveningScene(product.slug)} onInquiry={openInquiry} onTechnical={openTechnical} />}
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} />}
+      {isGate && <GateWorkshopGallery />}
       <AvenueConfigurator product={product} />
 
       <MistSimulatorTeaser />

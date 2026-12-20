@@ -20,7 +20,11 @@ export function getPublicProductFaq(product) {
     let q = item.question.trim(), a = item.answer.trim();
     if (/zůstává po mlžení mokrá dlažba/i.test(q)) return [{question:'Může po mlžení zvlhnout dlažba?',answer:wet}];
     if (/jak dlouho trvá výroba/i.test(q)) a = lead;
-    if (/materiál/i.test(q) && steel.includes(slug)) a = 'Konstrukci vyrábíme z nerezové oceli pro venkovní použití.';
+    if (/materiál/i.test(q) && steel.includes(slug)) {
+      a = slug === 'mlzitko-kruh'
+        ? 'KRUH vyrábíme z nerezové oceli. Provedení s trubkou Ø 50 × 2 mm má materiál AISI 304 (1.4301).'
+        : 'Konstrukci vyrábíme z nerezové oceli pro venkovní použití.';
+    }
     if (/spotřeb/i.test(q) && ['mlzitko-kruh','linea-ce-gate','mlzna-brana-steblo','mlzitko-volavka'].includes(slug)) { q = 'Na čem závisí spotřeba vody?'; a = water; }
     if (slug === 'mlzitko-volavka' && /jaké jsou varianty/i.test(q)) a = 'Gracilis je menší varianta pro zahrady a klidové zóny. Vyšší Gigantea je výraznější prvek do otevřených parků a veřejných prostor.';
     if (slug === 'mlzna-brana-gate' && /jaké varianty/i.test(q)) a = 'V přehledu najdete pět katalogových provedení a referenční náhled GATE V s lomeným středem.';

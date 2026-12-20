@@ -157,6 +157,8 @@ const AuthenticatedApp = () => {
         <Route path="/produkt/linea-solo" element={<Navigate to="/produkt/Linea-ce" replace />} />
         <Route caseSensitive path="/produkt/linea-ce" element={<Navigate to="/produkt/Linea-ce" replace />} />
         <Route path="/produkt/brana-bendy" element={<Navigate to="/produkt/mlzna-brana-steblo" replace />} />
+        <Route path="/produkt/linea-gate" element={<Navigate to="/produkt/linea-CE-gate" replace />} />
+        <Route path="/produkt/steblo-gate" element={<Navigate to="/produkt/mlzna-brana-steblo" replace />} />
         <Route path="/produkt/:slug" element={<ProduktDetail />} />
         <Route path="/produkt2/:slug" element={<ProduktDetail />} />
         <Route path="/search-analytics" element={<SearchAnalytics />} />

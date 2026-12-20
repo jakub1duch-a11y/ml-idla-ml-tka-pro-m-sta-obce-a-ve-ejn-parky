@@ -12,7 +12,7 @@ const stepButton = 'flex h-11 w-11 items-center justify-center text-foreground d
 
 const chip = (active) => `min-h-11 border px-4 text-sm font-medium transition-colors ${active ? 'border-[var(--brand-cyan-dark)] bg-accent/15 text-foreground' : 'border-border text-foreground hover:border-foreground'}`;
 
-export default function KruhConfigurator({ product, quantity, onQuantity, control, onControl, onInquiry, variants = [], variant, onVariant }) {
+export default function KruhConfigurator({ product, quantity, onQuantity, control, onControl, onInquiry, onTechnical, variants = [], variant, onVariant }) {
   const note = CONTROLS.find((item) => item.label === control)?.note;
 
   return (
@@ -33,9 +33,9 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
               <button type="button" onClick={() => onQuantity(quantity + 1)} disabled={quantity >= 20} aria-label="Přidat sestavu" className={stepButton}><Plus size={16} aria-hidden="true" /></button>
             </div>
           </div>
-          <a href="#parametry" className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-foreground underline-offset-4 hover:underline">
-            <FileText size={18} strokeWidth={1.5} aria-hidden="true" /> Technické údaje
-          </a>
+          <button type="button" aria-haspopup="dialog" aria-controls="technicke-informace" onClick={onTechnical} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-foreground underline-offset-4 hover:underline">
+            <FileText size={18} strokeWidth={1.5} aria-hidden="true" /> Technické informace
+          </button>
         </div>
 
         {variants.length > 0 && (

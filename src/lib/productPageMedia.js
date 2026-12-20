@@ -1,7 +1,9 @@
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
 
 const IMAGE = /\.(avif|gif|jpe?g|png|webp)([?#]|$)/i;
-const isImageUrl = (url) => typeof url === 'string' && !/^\/media\/(studio|products)\//.test(url) && (IMAGE.test(url) || /drive\.google\.com\/thumbnail/i.test(url));
+// This Drive thumbnail has been verified to return a document instead of an image.
+const brokenThumbnail = 'drive.google.com/thumbnail?id=1cJun_BHkZitfbOZjIdHxxRpnmovTDO0G';
+const isImageUrl = (url) => typeof url === 'string' && !url.includes(brokenThumbnail) && !/^\/media\/(studio|products)\//.test(url) && (IMAGE.test(url) || /drive\.google\.com\/thumbnail/i.test(url));
 
 // Studiový náhled produktu pro karty: hlavní snímek, případně první použitelný snímek z galerie.
 export function getProductPreview(product) {

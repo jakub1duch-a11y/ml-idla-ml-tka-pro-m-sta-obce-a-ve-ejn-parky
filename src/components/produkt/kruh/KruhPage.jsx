@@ -1,15 +1,17 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import KruhHero from '@/components/produkt/kruh/KruhHero';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import ProductViewer from '@/components/produkt/viewer/ProductViewer';
 import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
 import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
-import PdSpecs from '@/components/produkt/new/PdSpecs';
+import ProductTechnicalDialog from '@/components/produkt/simple/ProductTechnicalDialog';
 import PdFaq from '@/components/produkt/new/PdFaq';
 
 // Zjednodušená produktová stránka KRUH: scéna, modely, náhled, konfigurace a jedna cesta k poptávce.
 export default function KruhPage({ product }) {
+  const techRef = useRef(null);
+  const openTechnical = (event) => techRef.current?.(event.currentTarget);
   const [quantity, setQuantity] = useState(1);
   const [control, setControl] = useState('Ruční');
   const [inquiryOpen, setInquiryOpen] = useState(false);
@@ -21,10 +23,10 @@ export default function KruhPage({ product }) {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <KruhHero product={product} image={scene} onInquiry={openInquiry} />
+      <KruhHero product={product} image={scene} onInquiry={openInquiry} onTechnical={openTechnical} />
       <KruhModelStrip product={product} />
       <ProductViewer slug={product.slug} name={product.name} photos={gallery.filter((url) => url !== scene)} />
-      <KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity} control={control} onControl={setControl} onInquiry={openInquiry} />
+      <KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity} control={control} onControl={setControl} onInquiry={openInquiry} onTechnical={openTechnical} />
 
       <section className="bg-secondary px-5 py-12 text-secondary-foreground sm:px-8 lg:px-10">
         <div className="mx-auto max-w-5xl">
@@ -39,12 +41,10 @@ export default function KruhPage({ product }) {
       <MistSimulatorTeaser />
 
       <div className="product-detail-page darwin-product">
-        <div id="parametry" className="scroll-mt-28">
-          <PdSpecs product={{ ...product, water_consumption: '6,4–17,7 l/h na trysku M2 · počet trysek podle provedení' }} />
-        </div>
         <PdFaq product={product} />
       </div>
 
+      <ProductTechnicalDialog product={{ ...product, water_consumption: '6,4–17,7 l/h na trysku M2 · počet trysek podle provedení' }} apiRef={techRef} onInquiry={openInquiry} />
       <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product} quantity={quantity} control={control} />
     </div>
   );

@@ -3,7 +3,14 @@ import { Droplets, Gauge, Layers3, PlugZap, Ruler, Scan, Waves } from 'lucide-re
 import PdSpecTable from '@/components/produkt/new/PdSpecTable';
 import PdDocuments from '@/components/produkt/new/PdDocuments';
 
-export default function PdSpecs({ product }) {
+export function formatTechnicalDimensions(value) {
+  const text = typeof value === 'string' ? value.trim() : '';
+  if (!text || /^výška spec\.?$/iu.test(text) || /\b(?:undefined|NaN)\b/i.test(text)) return 'Upřesníme podle provedení';
+  const incomplete = text.match(/^([\d\s.,]+)\s*[x×]\s*[-–—]\s*(?:mm)?$/iu);
+  return incomplete ? `${incomplete[1].trim()} mm · druhý rozměr upřesníme` : text;
+}
+
+export default function PdSpecs({ product, compact = false }) {
   const construction = [
     product.material && { label: 'Materiál', value: product.material, icon: Layers3 },
     product.coverage_area && { label: 'Plocha pokrytí / dosah', value: product.coverage_area, icon: Ruler },
@@ -16,13 +23,13 @@ export default function PdSpecs({ product }) {
   ].filter(Boolean);
   const variants = Array.isArray(product.variants) ? product.variants.filter((item) => item?.name) : [];
   return (
-    <section className="bg-[#F6FBFD] py-12 sm:py-16 lg:py-20">
+    <section className={compact ? "bg-[#F6FBFD] py-5 sm:py-6" : "bg-[#F6FBFD] py-12 sm:py-16 lg:py-20"}>
       <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-10">
-        <div className="mb-8 max-w-2xl">
+        {!compact && <div className="mb-8 max-w-2xl">
           <p className="text-sm font-semibold text-primary">Technická specifikace</p>
           <h2 className="mt-3 font-heading text-3xl font-bold tracking-[-.035em] text-[#0A2342] sm:text-4xl">Parametry pro váš projekt</h2>
           <p className="mt-4 text-base text-muted-foreground">Konstrukce a provozní údaje produktu {product.name}. Rozměry a počty trysek jednotlivých provedení najdete ve variantách.</p>
-        </div>
+        </div>}
         {construction.length + operation.length > 0 ? (
           <div className="grid items-start gap-5 lg:grid-cols-2">
             <PdSpecTable title="Konstrukce a provedení" rows={construction} icon={Ruler} />
@@ -46,8 +53,8 @@ export default function PdSpecs({ product }) {
                     <tr key={`${variant.name}-${index}`}>
                       <th scope="row" className="px-5 py-4 font-semibold text-[#0A2342] sm:px-6">{variant.name}</th>
                       <td className="px-5 py-4 text-[#426272]">{variant.profile || '—'}</td>
-                      <td className="px-5 py-4 text-[#426272]">{variant.dimensions || '—'}</td>
-                      <td className="px-5 py-4 text-[#426272]">{variant.nozzles || '—'}</td>
+                      <td className="px-5 py-4 text-[#426272]">{formatTechnicalDimensions(variant.dimensions)}</td>
+                      <td className="px-5 py-4 text-[#426272]">{variant.nozzles || 'Upřesníme podle provedení'}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -30,7 +30,7 @@ function formatDimensions(variant) {
   return `${variant.dimensions} mm`;
 }
 
-export default function GateVariantHero({ product }) {
+export default function GateVariantHero({ product, onTechnical }) {
   const reducedMotion = useReducedMotion();
   const [params, setParams] = useSearchParams();
   const variants = useMemo(() => {
@@ -148,9 +148,9 @@ export default function GateVariantHero({ product }) {
             </AnimatePresence>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a href="#gate-variant-info" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#88B9CB] bg-white px-6 py-3 text-sm font-bold text-[#0B3D56] transition hover:bg-[#EBF7FA]">
-                Detail varianty <ScanLine size={16} aria-hidden="true" />
-              </a>
+              <button type="button" aria-haspopup="dialog" aria-controls="technicke-informace" onClick={onTechnical} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#88B9CB] bg-white px-6 py-3 text-sm font-bold text-[#0B3D56] transition hover:bg-[#EBF7FA]">
+                Technické informace <ScanLine size={16} aria-hidden="true" />
+              </button>
               <Link to={quoteUrl} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#00B8EB] px-6 py-3 text-sm font-bold text-[#061D2C] transition hover:bg-[#6CDAF5]">
                 Poptat cenu varianty <ArrowRight size={16} aria-hidden="true" />
               </Link>

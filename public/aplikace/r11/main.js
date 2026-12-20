@@ -2,17 +2,17 @@
 const paths={
  mail:'M3 4H21V20H3ZM3 5L12 12 21 5',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8Q12 12 12 14M12 17v.1',
  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.1',reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',
- sun:'M17 12a5 5 0 1 0-10 0 5 5 0 1 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5M18.5 18.5L20 20M4 20l1.5-1.5m13-13L20 4',
- cloud:'M6 17a4 4 0 1 1 0-8 6 6 0 0 1 11.6 1A3.5 3.5 0 1 1 18 17ZM7 21h10',
- wind:'M2 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3',
+ sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5',
+ cloud:'M6 15a3.5 3.5 0 1 1 .8-6.9A5 5 0 0 1 16.4 9H18a3 3 0 0 1 0 6ZM5 19h14',
+ wind:'M3 8h8.5a2.5 2.5 0 1 0-2.4-3M2 12h17a2.5 2.5 0 1 0-2.4-3M4 16h10a2.5 2.5 0 1 1-2.4 3',
  timer:'M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 14V9M9 2h6m2.5 6L20 5',
  shuffle:'M3 6h2q3 0 6 6t6 6h4m-3-3 3 3-3 3M3 18h2q2 0 4-3m4-6q2-3 4-3h4m-3-3 3 3-3 3',
- pointer:'M12 2L19 21 12 17 5 21Z',mute:'M3 9h4l5-5v16l-5-5H3ZM16 10l5 5m0-5-5 5',
+ pointer:'M12 3 19 20 12 16.5 5 20Z',mute:'M3 9h4l5-5v16l-5-5H3ZM16 10l5 5m0-5-5 5',
  volume:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14',
  pause:'M7 5h3v14H7zM14 5h3v14h-3z',play:'M6 4l13 8-13 8Z',expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',close:'M5 5l14 14M5 19 19 5'
 }
-function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="'+(['pointer','pause','play'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
-document.querySelectorAll('i').forEach(i=>i.innerHTML=icon(i.dataset.i))
+function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="'+(['pause','play'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
+document.querySelectorAll('i[data-i]').forEach(i=>{if(paths[i.dataset.i])i.innerHTML=icon(i.dataset.i)})
 const dirs=['S','SV','V','JV','J','JZ','Z','SZ'],ranges=['on','off','speed','rh','temp','threshold'],advice=['Ponechte volný průchod mimo mlhu a zkontrolujte polohu laviček.','Zohledněte koruny stromů, kořeny a trasy chodců.','Prověřte povrch a směr proudění u vstupu a šaten.','Vyberte trasu mimo stoly, vstupní dveře a zázemí obsluhy.','Mlžítko není herní prvek. Vyberte místo mimo herní plochy.']
 for(let j=0;j<8;j++){
  let b=document.createElement('button');b.textContent=dirs[j];b.style.left=(50+39*sin(j*PI/4))+'%';b.style.top=(50-39*cos(j*PI/4))+'%';b.setAttribute('aria-label',bearings[j]);b.onclick=()=>chooseDir(j);$('compass').append(b)

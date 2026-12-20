@@ -13,7 +13,7 @@ test('local curated video and poster files exist, with unique meaningful titles 
       assert.ok(existsSync('public' + scene.poster), scene.poster);
       assert.ok(statSync('public' + scene.poster).size < 400_000, scene.poster);
       if (scene.src) {
-        assert.match(scene.src, /^\/media\/reference-videos\/r02\/.*\.mp4$/);
+        if (scene.src !== '/media/optimized/feff82d99_Aura-mlzitko-video-01.webm') assert.match(scene.src, /^\/media\/reference-videos\/r02\/.*\.mp4$/);
         assert.ok(existsSync('public' + scene.src), scene.src);
         assert.ok(statSync('public' + scene.src).size < 6_000_000, scene.src);
       }
@@ -32,7 +32,9 @@ test('each curated reference matches its own project, not a different garden or 
   assert.equal(BENDY_RELATED_MEDIA.length, 5);
   assert.ok(BENDY_RELATED_MEDIA.every(x => x.src.includes("/nemojov-")));
   assert.equal(SISKOVA_RELATED_MEDIA.filter(x => x.src).length, 2);
-  assert.equal(REFERENCE_MEDIA['6a480c0da87022c6c9559115'].some(x => x.src), false);
+  const palata = REFERENCE_MEDIA['6a480c0da87022c6c9559115'];
+  assert.deepEqual(palata.filter(x => x.src).map(x => x.src), ['/media/optimized/feff82d99_Aura-mlzitko-video-01.webm']);
+  assert.ok(palata.some(x => !x.src && x.poster.endsWith('/palata-aura-detail.webp')));
   assert.ok(REFERENCE_MEDIA['6a71d1ff57598752eed27bfb'].every(x => x.src.includes('/jicin-')));
   assert.ok(REFERENCE_MEDIA['6ac7164f1b394c252d836779'].some(x => x.poster.endsWith('/nemojov-zemni-vrut.webp') && !x.src));
   assert.ok(REFERENCE_MEDIA['6ac7164f1b394c252d836779'].every(x => x.poster.includes('/nemojov-') && (!x.src || x.src.includes('/nemojov-'))));

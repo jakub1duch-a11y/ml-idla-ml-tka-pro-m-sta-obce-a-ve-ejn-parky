@@ -13,3 +13,14 @@ aside,.timeline{background:white;border:1px solid var(--line);border-radius:24px
 @media(max-width:410px){#heading{font-size:clamp(1.24rem,6.1vw,1.53rem)}.direction p{font-size:.875rem}}
 
 @media(max-width:350px){.bar .primary{padding:0 10px}.brand img{width:98px}.intro h1{max-width:100%;padding-right:98px}.tools{gap:4px}#help{padding:0 8px}#compass{width:126px}.direction{grid-template-columns:1fr 126px}.direction p{font-size:.81rem}.seg>*{font-size:.82rem}}
+
+/* R02 preview: quiet brand controls; the photograph remains the focal point. */
+body{--ink:#102c38;--muted:#395766;--a:#0d6678;--teal:#13859a;--line:#cfe0e4;--light:#eef7f9}
+.glass{background:#102e3de8;border-color:#ccf0f27a;backdrop-filter:none}
+.dial{background:#122f40e8;color:#bcf3f5}
+#compass{background:#f5fafb;border:1px solid #a9c7ce}
+#compass::before{content:'';position:absolute;inset:23%;border:1px solid #cfe0e4;border-radius:50%;pointer-events:none}
+#compass #hand{color:#0d6678}
+#weather button{gap:.42rem}
+#weather i,.tools i{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){button,a{transition:none}}

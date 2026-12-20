@@ -71,7 +71,12 @@ export default function useSketchScene({ sketch, wrapRef, glRef, mistRef, angle,
 
         let width = 0;
         let height = 0;
-        const render = () => renderer.render(scene, camera);
+        let modelDrawn = false;
+        const render = () => {
+          if (!width || !height) return;
+          renderer.render(scene, camera);
+          modelDrawn = true;
+        };
         const resize = () => {
           width = wrap.clientWidth;
           height = wrap.clientHeight;
@@ -83,6 +88,7 @@ export default function useSketchScene({ sketch, wrapRef, glRef, mistRef, angle,
           canvas.height = height * dpr;
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           render();
+          start();
         };
         const ro = new ResizeObserver(resize);
         ro.observe(wrap);
@@ -138,7 +144,7 @@ export default function useSketchScene({ sketch, wrapRef, glRef, mistRef, angle,
           if (visible && (live.current.mist || particles.length)) frame = requestAnimationFrame(tick);
         };
         const start = () => {
-          if (frame || !visible) return;
+          if (frame || !visible || !modelDrawn) return;
           last = performance.now();
           frame = requestAnimationFrame(tick);
         };

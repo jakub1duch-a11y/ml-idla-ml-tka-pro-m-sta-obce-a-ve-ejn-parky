@@ -76,8 +76,8 @@ const FAQ_SECTIONS = [
     a: 'Před zimním obdobím je nutné odvodnit celý systém — vypustit vodu z trubek, čerpadla i filtrů, aby nedošlo k poškození mrazem. Podrobný postup zimování je součástí manuálu. Nabízíme také službu zimování v rámci servisní smlouvy.'
   },
   {
-    q: 'Je nerezová konstrukce mlžítek odolná vůči vandalismu?',
-    a: 'Ano. Materiál AISI 316L je velmi odolný vůči mechanickému poškození, UV záření i chemikáliím. Trysky jsou zapuštěny do trubkového systému. Na konstrukci poskytujeme záruku 5 let. V případě poškození vandaly lze většinou vyměnit pouze poškozený díl.'
+    q: 'Lze poškozené mlžítko opravit?',
+    a: 'Podle rozsahu poškození lze u některých provedení vyměnit trysku nebo opravit jednotlivý díl. Pošlete servisu fotografii a název modelu. Poškozené mlžítko do opravy nepoužívejte.'
   }]
 
 },
@@ -89,11 +89,11 @@ const FAQ_SECTIONS = [
   items: [
   {
     q: 'Jaká je spotřeba vody mlžítka za hodinu?',
-    a: 'Spotřeba závisí na počtu trysek mlžítka a provozním tlaku. Orientačně: malé mlžítko (2–4 trysky) spotřebuje cca 20–60 l/hod. Středně velká instalace (8–12 trysek) cca 80–150 l/hod. Velká mlžná socha s 20+ tryskami může spotřebovat 200–400 l/hod. Přesné údaje jsou v technickém listu každého produktu.'
+    a: 'Jedna tryska M2 spotřebuje podle tlaku přibližně 6,4–17,7 litru za hodinu nepřetržitého mlžení. Průtok vynásobte počtem aktivních trysek. Při intervalovém provozu počítejte jen dobu, kdy mlžítko skutečně mlží.'
   },
   {
     q: 'Padá voda na zem a tvoří se louže?',
-    a: 'Správně navržené mlžení vytváří velmi jemné kapky přibližně 50–100 μm a je nastavené tak, aby se velká část vody odpařila ve vzduchu. Výsledný efekt závisí na teplotě, vlhkosti, větru, počtu trysek a jejich umístění. Návrh proto vždy přizpůsobujeme konkrétnímu prostoru.'
+    a: 'Dlažba může zvlhnout, hlavně při delším mlžení, za bezvětří nebo při vyšší vlhkosti. Kratší intervaly a vhodný směr trysek pomáhají omezit množství vody na povrchu.'
   },
   {
     q: 'Jaký tlak vody je potřeba pro mlžítka?',
@@ -116,7 +116,7 @@ const FAQ_SECTIONS = [
   navTitle: 'Intervaly a chytré ovládání',
   items: [
     { q: 'Musí mlžítko běžet nepřetržitě?', a: 'Nemusí. U sestavy s časovým řízením lze střídat mlžení a pauzu. Vhodné nastavení závisí na místě, počtu trysek a požadovaném způsobu provozu.' },
-    { q: 'Co mám uvést do rychlé poptávky?', a: 'Popište místo a co od mlžení čekáte. Pokud už víte, jaký máte přívod vody nebo kde má mlžítko stát, připište to. Konkrétní model můžete vybrat až společně s námi.' },
+    { q: 'Co mám uvést do rychlé poptávky?', a: 'Napište, co chcete osvěžit, a přidejte kontakt. Fotografie místa pomůže, ale není povinná. Rozměry ani kotvení do první poptávky zadávat nemusíte.' },
   ],
 }];
 

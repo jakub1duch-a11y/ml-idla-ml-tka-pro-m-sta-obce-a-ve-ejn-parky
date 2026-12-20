@@ -90,6 +90,29 @@ export default function Header() {
   const lastScrollYRef = useRef(0);
 
   useEffect(() => {
+    const header = headerRef.current;
+    const bar = header?.querySelector('.mlz-header-bar');
+    if (!bar) return undefined;
+    const root = document.documentElement;
+    const reserve = () => {
+      const style = window.getComputedStyle(header);
+      const px = key => Number.parseFloat(style[key]) || 0;
+      // Use layout dimensions, not a rect affected by the hide-on-scroll transform.
+      const offset = px('top') + px('borderTopWidth') + bar.offsetHeight + px('borderBottomWidth') + 8;
+      root.style.setProperty('--site-header-height', Math.ceil(offset) + 'px');
+    };
+    reserve();
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(reserve) : null;
+    observer?.observe(bar);
+    window.addEventListener('resize', reserve, { passive: true });
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', reserve);
+      root.style.removeProperty('--site-header-height');
+    };
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => {
       const currentY = window.scrollY;
       setScrolled(currentY > 24);

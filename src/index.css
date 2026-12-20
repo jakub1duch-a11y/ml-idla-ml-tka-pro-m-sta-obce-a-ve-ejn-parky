@@ -58,7 +58,7 @@
     --input: 197 31% 87%;
     --ring: 213 65% 24%;
     --radius: 0px;
-    --site-header-height: 68px;
+    --site-header-height: 82px; /* 12px top + 60px bar + 2px border + 8px clearance. */
     --font-heading: 'Space Grotesk', system-ui, sans-serif;
     --font-display: 'Space Grotesk', system-ui, sans-serif;
     --font-body: 'Albert Sans', system-ui, sans-serif;

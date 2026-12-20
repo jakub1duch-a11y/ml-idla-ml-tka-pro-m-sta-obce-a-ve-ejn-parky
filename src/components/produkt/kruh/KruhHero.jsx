@@ -11,10 +11,22 @@ const FIT = { aspect: 1024 / 558, x: 0.22, y: 0.5 };
 
 const roundButton = 'flex h-11 w-11 items-center justify-center border border-secondary-foreground/35 bg-secondary/40 text-secondary-foreground backdrop-blur transition-colors hover:bg-secondary/70';
 
-export default function KruhHero({ product, image, onInquiry }) {
+export default function KruhHero(props) {
+  return <KruhHeroScene key={props.image} {...props} />;
+}
+
+function KruhHeroScene({ product, image, onInquiry }) {
   const stageRef = useRef(null);
   const reduced = useReducedMotion();
   const [running, setRunning] = useState(true);
+  const [imageReady, setImageReady] = useState(false);
+  const onImageLoad = ({ currentTarget: img }) => {
+    const source = img.currentSrc;
+    const decoded = img.decode ? img.decode() : Promise.resolve();
+    decoded.then(() => requestAnimationFrame(() => {
+      if (img.isConnected && img.currentSrc === source && img.complete && img.naturalWidth > 0) setImageReady(true);
+    })).catch(() => setImageReady(false));
+  };
   const features = ['Nízkotlaké trysky M2', 'Nerezová ocel', product.micron_size || '50–100 µm'];
 
   const toggleFullscreen = () => {
@@ -33,15 +45,17 @@ export default function KruhHero({ product, image, onInquiry }) {
           height={558}
           alt={`${product.name}: návrhová vizualizace mlžné brány v parku`}
           fetchPriority="high"
+          onLoad={onImageLoad}
+          onError={() => setImageReady(false)}
           className="absolute inset-0 h-full w-full object-cover"
           style={{ objectPosition: '22% 50%' }}
         />
-        {!reduced && <KruhMistCanvas running={running} nozzles={NOZZLES} target={TARGET} fit={FIT} />}
+        {imageReady && !reduced && <KruhMistCanvas running={running} nozzles={NOZZLES} target={TARGET} fit={FIT} />}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-secondary to-transparent" />
 
         <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 px-5 pb-4 sm:px-8">
           <span className="text-sm text-secondary-foreground/90">Vizualizace</span>
-          {!reduced && (
+          {imageReady && !reduced && (
             <button type="button" onClick={() => setRunning((value) => !value)} aria-pressed={!running} aria-label={running ? 'Pozastavit mlhu' : 'Spustit mlhu'} className={roundButton}>
               {running ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
             </button>

@@ -53,19 +53,19 @@ export default function GateVariantHero({ product }) {
   }, [product.variants, product.visual_master_reference_url, product.visual_master_verified]);
 
   const selectedName = params.get('varianta');
-  const initial = Math.max(0, variants.findIndex((v) => v.name === selectedName));
+  const requestedIndex = variants.findIndex((v) => v.name === selectedName);
+  const defaultIndex = Math.max(0, variants.findIndex((v) => v.dimensions && v.image_url));
+  const initial = requestedIndex < 0 ? defaultIndex : requestedIndex;
   const [active, setActive] = useState(initial);
-  const [imageFailed, setImageFailed] = useState(false);
+  const [failedImage, setFailedImage] = useState(null);
 
   useEffect(() => {
-    setActive(Math.max(0, variants.findIndex((v) => v.name === selectedName)));
-  }, [selectedName, product.slug, variants]);
-
-  useEffect(() => { setImageFailed(false); }, [active]);
+    setActive(initial);
+  }, [initial, product.slug]);
 
   const select = (index) => {
-    const chosen = (index + variants.length) % variants.length;
     if (!variants.length) return;
+    const chosen = (index + variants.length) % variants.length;
     setActive(chosen);
     const next = new URLSearchParams(params);
     next.set('varianta', variants[chosen].name);
@@ -158,44 +158,24 @@ export default function GateVariantHero({ product }) {
           </div>
 
           <div className="order-1 min-w-0 lg:order-2">
-            <div className="relative isolate aspect-video overflow-hidden rounded-[1.75rem] border border-[#D3E8EF] bg-[radial-gradient(ellipse_at_50%_24%,#FFFFFF_12%,#EAF4F7_67%,#D6E6EB_100%)] shadow-[0_22px_65px_rgba(9,48,70,.08)] lg:aspect-[16/10] 2xl:aspect-video">
+            <div className="relative isolate aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-[#D3E8EF] bg-[radial-gradient(ellipse_at_50%_24%,#FFFFFF_12%,#EAF4F7_67%,#D6E6EB_100%)] shadow-[0_22px_65px_rgba(9,48,70,.08)] lg:aspect-[16/10] 2xl:aspect-video">
               <AnimatePresence mode="wait" initial={false}>
-                {image && !imageFailed ? (
+                {image && failedImage !== image ? (
                   <motion.img key={current.name} src={image} srcSet={responsiveProductSrcSet(image)}
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     alt={`${current.name} — katalogový náhled provedení`}
-                    onError={() => setImageFailed(true)}
+                    onError={() => setFailedImage(image)}
                     initial={reducedMotion ? false : { opacity: 0, scale: 1.035, x: 12 }}
                     animate={{ opacity: 1, scale: 1, x: 0 }}
                     exit={reducedMotion ? undefined : { opacity: 0, scale: .99, x: -12 }}
                     transition={{ duration: reducedMotion ? 0 : .65, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute inset-0 h-full w-full object-contain p-3 sm:p-5 xl:p-7" />
+                    className="absolute inset-0 h-full w-full object-contain px-12 py-2 sm:px-14 sm:py-4" />
                 ) : (
                   <motion.div key={`fallback-${current.name}`} className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center text-[#37667F]">
                     <GateShapeIcon kind={kind} className="h-24 w-32" />
                     <span className="max-w-xs text-sm font-semibold">Katalogový náhled varianty čeká na ověření.</span>
                   </motion.div>
                 )}
-              </AnimatePresence>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div key={`hero-metadata-${current.name}`} {...enter(reducedMotion ? 0 : .25, 12)}
-                  className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2 sm:bottom-5 sm:left-5 sm:right-5">
-                  <span className="rounded-full border border-white/75 bg-white/90 px-3 py-1.5 text-[10px] font-semibold text-[#406A7F] shadow-sm backdrop-blur-md">
-                    {current.variant_visual_state || 'Katalogový podklad'}
-                  </span>
-                  <span className="inline-flex max-w-full items-center gap-2 rounded-2xl border border-white/80 bg-white/95 px-3 py-2 text-[#0C425D] shadow-[0_8px_24px_rgba(12,54,82,.12)] backdrop-blur-xl sm:px-4">
-                    <motion.span aria-hidden="true"
-                      initial={reducedMotion ? false : { opacity: 0, rotate: -10, scale: .75 }}
-                      animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                      transition={{ duration: reducedMotion ? 0 : .5, delay: reducedMotion ? 0 : .28 }}>
-                      <GateShapeIcon kind={kind} className="h-7 w-9 sm:h-9 sm:w-12" />
-                    </motion.span>
-                    <span className="flex flex-col">
-                      <span className="text-[9px] font-semibold uppercase tracking-[.08em] text-[#4E7D91]">Šířka × výška</span>
-                      <span className="text-xs font-bold tabular-nums sm:text-sm">{formatDimensions(current)}</span>
-                    </span>
-                  </span>
-                </motion.div>
               </AnimatePresence>
               <button type="button" onClick={() => select(active - 1)} aria-label="Předchozí varianta"
                 className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#D7E8EF] bg-white/95 text-[#123F59] shadow-md transition hover:bg-white sm:left-4">
@@ -206,6 +186,10 @@ export default function GateVariantHero({ product }) {
                 <ChevronRight size={22} aria-hidden="true" />
               </button>
             </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-1 pt-3 text-xs text-[#34576C]" aria-live="polite">
+              <span>{current.variant_visual_state || (image ? 'Návrhová vizualizace' : 'Bez ověřeného náhledu')}</span>
+              <span><strong>Šířka × výška:</strong> {formatDimensions(current)}</span>
+            </div>
             <div role="group" aria-label="Vybrat rozměr a tvar brány" className="mt-4 flex gap-2 overflow-x-auto pb-3">
               {variants.map((item, index) => (
                 <button key={item.name} type="button" onClick={() => select(index)}
@@ -215,7 +199,7 @@ export default function GateVariantHero({ product }) {
                     transition={{ duration: .4, ease: 'easeOut' }}>
                     <GateShapeIcon kind={getShape(item.name)} className="h-8 w-12" />
                   </motion.span>
-                  <span className="line-clamp-1 max-w-[125px] text-[10px] font-bold">{item.name.replace(/^BRÁNA /, '')}</span>
+                  <span className="max-w-[125px] text-[11px] font-bold leading-tight">{item.name.replace(/^BRÁNA /, '')}</span>
                   <span className="text-[10px] font-semibold">{item.dimensions ? `${item.dimensions} mm` : 'Rozměr na dotaz'}</span>
                 </button>
               ))}
@@ -233,7 +217,7 @@ export default function GateVariantHero({ product }) {
             <span><strong>Trysky:</strong> {current.nozzles || 'Na upřesnění'}</span>
           </div>
           <p className="mt-5 text-xs leading-6 text-[#6D7F8D]">
-            Rozměry a technické údaje jsou převzaty z katalogového záznamu. Náhledy jednotlivých variant nepředstavují výrobní výkres. Nové studiové vizualizace podléhají kontrole geometrie podle jejich MASTER podkladů.
+            Náhled je ilustrační, nikoli výrobní výkres.
           </p>
         </div>
       </div>

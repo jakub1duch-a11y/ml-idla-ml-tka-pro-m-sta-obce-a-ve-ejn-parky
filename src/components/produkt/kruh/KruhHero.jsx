@@ -11,7 +11,7 @@ const FIT = { aspect: 1024 / 558, x: 0.22, y: 0.5 };
 
 const roundButton = 'flex h-11 w-11 items-center justify-center border border-secondary-foreground/35 bg-secondary/40 text-secondary-foreground backdrop-blur transition-colors hover:bg-secondary/70';
 
-export default function KruhHero({ product, image, onInquiry }) {
+export default function KruhHero({ product, image, onInquiry, onTechnical }) {
   const stageRef = useRef(null);
   const reduced = useReducedMotion();
   const [running, setRunning] = useState(true);
@@ -23,8 +23,8 @@ export default function KruhHero({ product, image, onInquiry }) {
   };
 
   return (
-    <section id="prehled" className="bg-secondary text-secondary-foreground">
-      <div ref={stageRef} className="relative aspect-[9/10] w-full overflow-hidden bg-secondary sm:aspect-[16/10] lg:aspect-[16/8]">
+    <section id="prehled" className={`product-sites-hero ${image ? 'has-scene' : ''} bg-secondary text-secondary-foreground`}>
+      <div ref={stageRef} className="product-sites-hero-media relative aspect-[9/10] w-full overflow-hidden bg-secondary sm:aspect-[16/10] lg:aspect-[16/8]">
         <img
           src={image}
           srcSet={responsiveProductSrcSet(image)}
@@ -37,9 +37,9 @@ export default function KruhHero({ product, image, onInquiry }) {
           style={{ objectPosition: '22% 50%' }}
         />
         {!reduced && <KruhMistCanvas running={running} nozzles={NOZZLES} target={TARGET} fit={FIT} />}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-secondary to-transparent" />
+        <div className="product-sites-hero-shade pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-secondary to-transparent" />
 
-        <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 px-5 pb-4 sm:px-8">
+        <div className="product-sites-hero-controls absolute inset-x-0 bottom-0 flex items-center gap-3 px-5 pb-4 sm:px-8">
           <span className="text-sm text-secondary-foreground/90">Vizualizace</span>
           {!reduced && (
             <button type="button" onClick={() => setRunning((value) => !value)} aria-pressed={!running} aria-label={running ? 'Pozastavit mlhu' : 'Spustit mlhu'} className={roundButton}>
@@ -52,7 +52,7 @@ export default function KruhHero({ product, image, onInquiry }) {
         </div>
       </div>
 
-      <div className="mx-auto max-w-5xl px-5 pb-10 pt-5 sm:px-8 lg:px-10">
+      <div className="product-sites-hero-copy mx-auto max-w-5xl px-5 pb-10 pt-5 sm:px-8 lg:px-10">
         <p className="flex items-center gap-3 text-sm font-semibold uppercase text-secondary-foreground">
           <span className="h-0.5 w-8 bg-accent" aria-hidden="true" /> Mlžná brána
         </p>
@@ -71,9 +71,9 @@ export default function KruhHero({ product, image, onInquiry }) {
           <button type="button" onClick={onInquiry} className="ds-btn-primary-dark">
             Připravit poptávku
           </button>
-          <a href="#parametry" className="inline-flex min-h-12 items-center justify-center border border-secondary-foreground/35 px-7 text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary-foreground/10">
-            Technické údaje
-          </a>
+          <button type="button" aria-haspopup="dialog" aria-controls="technicke-informace" onClick={onTechnical} className="inline-flex min-h-12 items-center justify-center border border-secondary-foreground/35 px-7 text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary-foreground/10">
+            Technické informace
+          </button>
         </div>
       </div>
     </section>

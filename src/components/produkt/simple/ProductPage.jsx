@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import ProductSceneHero from '@/components/produkt/simple/ProductSceneHero';
 import ProductViewer from '@/components/produkt/viewer/ProductViewer';
@@ -6,12 +6,14 @@ import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
 import AvenueConfigurator from '@/components/produkt/avenue/AvenueConfigurator';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
-import PdSpecs from '@/components/produkt/new/PdSpecs';
+import ProductTechnicalDialog from '@/components/produkt/simple/ProductTechnicalDialog';
 import PdFaq from '@/components/produkt/new/PdFaq';
 import { getProductPageMedia } from '@/lib/productPageMedia';
 
 // Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, podrobná konfigurace a jedna cesta k poptávce.
 export default function ProductPage({ product }) {
+  const techRef = useRef(null);
+  const openTechnical = (event) => techRef.current?.(event.currentTarget);
   const reduced = useReducedMotion();
   const isGate = product.slug === 'mlzna-brana-gate';
   const { scene, photos } = getProductPageMedia(product);
@@ -20,8 +22,8 @@ export default function ProductPage({ product }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {isGate
-        ? <div className="pt-[var(--site-header-height)]"><GateVariantHero product={product} /></div>
-        : <ProductSceneHero product={product} image={scene} onInquiry={toConfigurator} />}
+        ? <div className="pt-[var(--site-header-height)]"><GateVariantHero product={product} onTechnical={openTechnical} /></div>
+        : <ProductSceneHero product={product} image={scene} onInquiry={toConfigurator} onTechnical={openTechnical} />}
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} />}
       <AvenueConfigurator product={product} />
@@ -39,9 +41,9 @@ export default function ProductPage({ product }) {
       )}
 
       <MistSimulatorTeaser />
+      <ProductTechnicalDialog product={product} apiRef={techRef} onInquiry={toConfigurator} />
 
       <div className="product-detail-page darwin-product">
-        <div id="parametry" className="scroll-mt-28"><PdSpecs product={product} /></div>
         <PdFaq product={product} />
       </div>
     </div>

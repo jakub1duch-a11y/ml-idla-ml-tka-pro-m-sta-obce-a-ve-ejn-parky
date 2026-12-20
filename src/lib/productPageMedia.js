@@ -19,3 +19,6 @@ export function getProductPageMedia(product) {
     : all.find((url) => url !== product.image_url) || all[0] || '';
   return { scene, photos: all.filter((url) => url !== scene) };
 }
+// Přepínač zobrazujeme jen pro výslovně schválenou večerní scénu téže varianty.
+const APPROVED_EVENING_SCENES = Object.freeze({});
+export const getProductEveningScene = (slug) => APPROVED_EVENING_SCENES[slug] || null;

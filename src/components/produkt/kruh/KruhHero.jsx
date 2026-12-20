@@ -3,6 +3,7 @@ import { useReducedMotion } from 'framer-motion';
 import { CircleCheck, Maximize, Pause, Play } from 'lucide-react';
 import { responsiveProductSrcSet } from '@/lib/responsiveProductMedia';
 import KruhMistCanvas from '@/components/produkt/kruh/KruhMistCanvas';
+import ProductSceneToggle from '@/components/produkt/simple/ProductSceneToggle';
 
 // Polohy trysek odečtené z parkové vizualizace KRUHU (podíl šířky a výšky snímku 1024 × 558).
 const NOZZLES = [[0.215, 0.2], [0.265, 0.15], [0.318, 0.115], [0.37, 0.11], [0.42, 0.13], [0.469, 0.18], [0.142, 0.44], [0.137, 0.54], [0.577, 0.42]];
@@ -15,6 +16,8 @@ export default function KruhHero({ product, image, onInquiry, onTechnical }) {
   const stageRef = useRef(null);
   const reduced = useReducedMotion();
   const [running, setRunning] = useState(true);
+  const [evening, setEvening] = useState(false);
+  const sceneImage = evening ? '/media/gates/kruh-vecer-r02.webp' : image;
   const features = [product.material, product.pressure, product.micron_size].filter(Boolean);
 
   const toggleFullscreen = () => {
@@ -26,22 +29,23 @@ export default function KruhHero({ product, image, onInquiry, onTechnical }) {
     <section id="prehled" className={`product-sites-hero ${image ? 'has-scene' : ''} bg-secondary text-secondary-foreground`}>
       <div ref={stageRef} className="product-sites-hero-media relative aspect-[9/10] w-full overflow-hidden bg-secondary sm:aspect-[16/10] lg:aspect-[16/8]">
         <img
-          src={image}
-          srcSet={responsiveProductSrcSet(image)}
+          src={sceneImage}
+          srcSet={responsiveProductSrcSet(sceneImage)}
           sizes="100vw"
           width={1024}
           height={558}
-          alt={`${product.name}: návrhová vizualizace mlžné brány v parku`}
+          alt={`${product.name}: ${evening ? 'večerní' : 'denní'} návrhová vizualizace mlžné brány v parku`}
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: '22% 50%' }}
+          style={{ objectPosition: evening ? '50% 50%' : '22% 50%' }}
         />
-        {!reduced && <KruhMistCanvas running={running} nozzles={NOZZLES} target={TARGET} fit={FIT} />}
+        {!reduced && !evening && <KruhMistCanvas running={running} nozzles={NOZZLES} target={TARGET} fit={FIT} />}
         <div className="product-sites-hero-shade pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-secondary to-transparent" />
 
         <div className="product-sites-hero-controls absolute inset-x-0 bottom-0 flex items-center gap-3 px-5 pb-4 sm:px-8">
-          <span className="text-sm text-secondary-foreground/90">Vizualizace</span>
-          {!reduced && (
+          <ProductSceneToggle evening={evening} onChange={setEvening} />
+          <span className="product-scene-caption" aria-live="polite">{evening ? 'Večerní vizualizace · osvětlení ilustrační' : 'Denní vizualizace'}</span>
+          {!reduced && !evening && (
             <button type="button" onClick={() => setRunning((value) => !value)} aria-pressed={!running} aria-label={running ? 'Pozastavit mlhu' : 'Spustit mlhu'} className={roundButton}>
               {running ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
             </button>

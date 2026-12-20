@@ -8,7 +8,7 @@ import AvenueConfigurator from '@/components/produkt/avenue/AvenueConfigurator';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import ProductTechnicalDialog from '@/components/produkt/simple/ProductTechnicalDialog';
 import PdFaq from '@/components/produkt/new/PdFaq';
-import { getProductPageMedia } from '@/lib/productPageMedia';
+import { getProductPageMedia, getProductEveningScene } from '@/lib/productPageMedia';
 
 // Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, podrobná konfigurace a jedna cesta k poptávce.
 export default function ProductPage({ product }) {
@@ -23,7 +23,7 @@ export default function ProductPage({ product }) {
     <div className="min-h-screen bg-background text-foreground">
       {isGate
         ? <div className="pt-[var(--site-header-height)]"><GateVariantHero product={product} onTechnical={openTechnical} /></div>
-        : <ProductSceneHero product={product} image={scene} onInquiry={toConfigurator} onTechnical={openTechnical} />}
+        : <ProductSceneHero product={product} image={scene} eveningImage={getProductEveningScene(product.slug)} onInquiry={toConfigurator} onTechnical={openTechnical} />}
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} />}
       <AvenueConfigurator product={product} />

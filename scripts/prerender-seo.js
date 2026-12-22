@@ -50,7 +50,7 @@ function escapeAttr(str = '') {
 }
 
 function renderPage(page) {
-  const fullTitle = `${page.title} | ${SITE_NAME}`;
+  const fullTitle = String(page.title || SITE_NAME).toLowerCase().includes(SITE_NAME.toLowerCase()) ? page.title : page.title + ' | ' + SITE_NAME;
   const locale = page.locale || 'cs';
   const localeConfig = LOCALE_CONFIG[locale] || LOCALE_CONFIG.cs;
   const imagePath = page.image || DEFAULT_IMAGE;
@@ -155,7 +155,7 @@ for (const path of PRIVATE_PATHS) {
 }
 let redirectCount = 0;
 for (const [fromPath, toPath] of Object.entries(LEGACY_REDIRECTS)) {
-  const targetUrl = `${BASE_URL}${toPath === '/' ? '/' : toPath}`;
+  const targetUrl = new URL(toPath, BASE_URL).href.split('#')[0].split('?')[0];
   const navigationUrl = toPath;
   const outDir = join(distDir, fromPath.replace(/^\//, ''));
   mkdirSync(outDir, { recursive: true });
@@ -164,11 +164,11 @@ for (const [fromPath, toPath] of Object.entries(LEGACY_REDIRECTS)) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="\${isPrivateRoute(fromPath) ? 'noindex, nofollow' : 'noindex, follow'}" />
+    <meta name="robots" content="${isPrivateRoute(fromPath) ? 'noindex, nofollow' : 'noindex, follow'}" />
     <link rel="canonical" href="${escapeAttr(targetUrl)}" />
     <meta http-equiv="refresh" content="0;url=${escapeAttr(navigationUrl)}" />
     <title>Přesměrování | ${SITE_NAME}</title>
-    <script>window.location.replace(${JSON.stringify(navigationUrl)});</script>
+    <script>const next = new URL(${JSON.stringify(navigationUrl)}, window.location.origin); const original = new URLSearchParams(window.location.search); for (const [k,v] of original) if (!next.searchParams.has(k)) next.searchParams.append(k,v); if (!next.hash) next.hash = window.location.hash; window.location.replace(next.href);</script>
   </head>
   <body>
     <p>Tato adresa byla přesunuta. <a href="${escapeAttr(navigationUrl)}">Pokračovat na MLŽIDLA.cz</a>.</p>

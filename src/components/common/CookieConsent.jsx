@@ -2,12 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Cookie, Settings } from 'lucide-react';
-import NotificationPrompt from './NotificationPrompt';
+import { getCookieChoice, saveCookieChoice } from '@/lib/cookieConsent';
 
-const STORAGE_KEY = 'cookie_consent';
 
 const COPY = {
-  cs: { text: 'Používáme cookies pro zlepšení fungování webu.', details: 'Zásady ochrany osobních údajů a cookies', essential: 'Pouze nezbytné', accept: 'Přijmout vše', close: 'Zavřít' },
+  cs: { text: 'Nezbytné cookies umožňují fungování webu. Analytické a marketingové cookies používáme jen s vaším souhlasem.', details: 'Zásady ochrany osobních údajů a cookies', essential: 'Pouze nezbytné', accept: 'Přijmout vše', close: 'Zavřít' },
   en: { text: 'We use cookies to improve how this website works.', details: 'Privacy and cookie policy', essential: 'Essential only', accept: 'Accept all', close: 'Close' },
   de: { text: 'Wir verwenden Cookies, um die Funktion dieser Website zu verbessern.', details: 'Datenschutz und Cookies', essential: 'Nur notwendige', accept: 'Alle akzeptieren', close: 'Schließen' },
   pl: { text: 'Używamy plików cookie, aby poprawić działanie strony.', details: 'Prywatność i pliki cookie', essential: 'Tylko niezbędne', accept: 'Akceptuj wszystkie', close: 'Zamknij' },
@@ -20,14 +19,16 @@ export default function CookieConsent({ locale = 'cs' }) {
   const [preferences, setPreferences] = useState(false);
 
   useEffect(() => {
-    if (!['accepted', 'essential'].includes(localStorage.getItem(STORAGE_KEY))) setVisible(true);
+    if (!getCookieChoice()) setVisible(true);
     const reopen = () => { setPreferences(true); setVisible(true); };
     window.addEventListener('mlzidla:open-cookie-settings', reopen);
     return () => window.removeEventListener('mlzidla:open-cookie-settings', reopen);
   }, []);
 
   const choose = (value) => {
-    localStorage.setItem(STORAGE_KEY, value);
+    const previous = getCookieChoice();
+    if (!saveCookieChoice(value)) { setVisible(true); return; }
+    if (previous === 'accepted' && value === 'essential') { window.location.reload(); return; }
     window.dispatchEvent(new CustomEvent('mlzidla:cookie-consent', { detail: { value } }));
     setVisible(false);
     setPreferences(false);
@@ -57,14 +58,14 @@ export default function CookieConsent({ locale = 'cs' }) {
           </p>
         </div>
         {preferences && <p id="mlz-cookie-preferences" className="mb-4 text-xs leading-relaxed text-white/75">Nezbytné ukládání zajišťuje fungování webu. Analytika (Google Analytics) a marketingové měření (Google Ads, Meta) se aktivují pouze po přijetí všech cookies. Volbu lze kdykoliv změnit na stránce GDPR.</p>}
-        {locale === 'cs' && <NotificationPrompt showPreviouslyDismissed={preferences} />}
+        
         <div className="flex flex-wrap items-stretch gap-2">
           <button onClick={() => choose('essential')}
-            type="button" className="flex-[1_1_115px] min-h-11 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-sm font-medium transition-colors">
+            type="button" className="flex-[1_1_115px] min-h-11 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-semibold transition-colors">
             {copy.essential}
           </button>
           <button onClick={() => choose('accepted')}
-            type="button" className="flex-[1_1_115px] min-h-11 px-2.5 py-2 rounded-xl bg-[#006C82] text-white hover:bg-[#005468] text-sm font-bold transition-colors">
+            type="button" className="flex-[1_1_115px] min-h-11 px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-semibold transition-colors">
             {copy.accept}
           </button>
         </div>

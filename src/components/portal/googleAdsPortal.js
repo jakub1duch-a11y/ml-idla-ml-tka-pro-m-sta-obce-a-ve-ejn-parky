@@ -1,9 +1,11 @@
+import { trackingAllowed } from '@/lib/cookieConsent';
 // Module-scope bootstrap: available before an order success handler can run.
 if (typeof document !== 'undefined' && !window.__gads_loaded) {
   window.__gads_loaded = true;
   window.dataLayer = window.dataLayer || [];
   const inIframe = (() => { try { return window.self !== window.top; } catch { return true; } })();
   window.gtag = function gtag() {
+    if (arguments[0] !== 'consent' && !trackingAllowed()) return;
     window.dataLayer.push(arguments);
     if (inIframe) {
       try {
@@ -13,13 +15,12 @@ if (typeof document !== 'undefined' && !window.__gads_loaded) {
       } catch { /* Tracking must not interrupt an order. */ }
     }
   };
-  let accepted = false;
-  try { accepted = localStorage.getItem('cookie_consent') === 'accepted'; } catch { /* Essential only. */ }
+  const accepted = trackingAllowed();
   const consent = accepted ? 'granted' : 'denied';
   window.gtag('consent', 'default', { ad_storage: consent, analytics_storage: consent, ad_user_data: consent, ad_personalization: consent });
   // Marketing tag must not load before explicit opt-in.
   const loadAds = () => {
-    if (window.__mlzidla_ads_script_loaded) return;
+    if (!trackingAllowed() || window.__mlzidla_ads_script_loaded) return;
     window.__mlzidla_ads_script_loaded = true;
     const s = document.createElement('script');
     s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18399688870';

@@ -1,4 +1,4 @@
-const CONSENT_STORAGE_KEY = 'cookie_consent';
+import { getCookieChoice, trackingAllowed } from '@/lib/cookieConsent';
 
 let pixelId = '';
 let loadPromise = null;
@@ -7,7 +7,7 @@ let initialized = false;
 function getStoredConsent() {
   if (typeof window === 'undefined') return '';
   try {
-    return localStorage.getItem(CONSENT_STORAGE_KEY) || '';
+    return getCookieChoice();
   } catch (_) {
     return '';
   }
@@ -94,7 +94,7 @@ export function updateMetaConsent(value) {
   }
 
   void initMetaPixel().then((ready) => {
-    if (!ready || typeof window.fbq !== 'function') return;
+    if (!ready || !trackingAllowed() || typeof window.fbq !== 'function') return;
     window.fbq('consent', 'grant');
     // A visitor can accept cookies after the SPA route page_view already fired.
     // Record the current page once consent is granted so attribution is not lost.
@@ -124,7 +124,7 @@ const CUSTOM_EVENT_MAP = {
 export async function trackMetaEvent(eventName, properties = {}) {
   if (!pixelId || getStoredConsent() !== 'accepted') return;
   const ready = await initMetaPixel();
-  if (!ready || typeof window.fbq !== 'function') return;
+  if (!ready || !trackingAllowed() || typeof window.fbq !== 'function') return;
 
   const standardName = STANDARD_EVENT_MAP[eventName];
   if (standardName) {

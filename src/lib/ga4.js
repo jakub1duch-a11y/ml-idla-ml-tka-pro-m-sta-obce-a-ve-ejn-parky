@@ -6,7 +6,7 @@ const GOOGLE_ADS_ID = 'AW-18276263329';
 // Keep empty until the real label is available — this prevents false/invalid conversion hits.
 const GOOGLE_ADS_CONVERSION_LABEL = 'RcQVCNuc79McEKHL5opE';
 const GOOGLE_ADS_PHONE_CONVERSION_LABEL = 'zqF5CKLzmsYcEKHL5opE';
-const CONSENT_STORAGE_KEY = 'cookie_consent';
+import { getCookieChoice, trackingAllowed } from '@/lib/cookieConsent';
 
 let initPromise = null;
 let measurementId = '';
@@ -39,8 +39,7 @@ function consentState(value) {
 function setDefaultConsent() {
   if (typeof window === 'undefined') return;
   defineGtag();
-  let stored = '';
-  try { stored = localStorage.getItem(CONSENT_STORAGE_KEY) || ''; } catch (_) {}
+  const stored = getCookieChoice();
   safeGtag('consent', 'default', {
     ...consentState(stored),
     wait_for_update: 500,
@@ -241,7 +240,7 @@ function loadScript(id) {
 export function initGoogleAnalytics() {
   if (typeof window === 'undefined') return Promise.resolve(false);
   // Do not request analytics configuration or load third-party scripts before consent.
-  if (localStorage.getItem(CONSENT_STORAGE_KEY) !== 'accepted') {
+  if (!trackingAllowed()) {
     installGlobalListeners();
     return Promise.resolve(false);
   }
@@ -256,9 +255,12 @@ export function initGoogleAnalytics() {
       measurementId = response?.data?.measurementId || '';
       if (!measurementId) throw new Error(response?.data?.error || 'Missing GA4 Measurement ID');
 
+      if (!trackingAllowed()) return false;
       await configureMetaPixel(response?.data?.metaPixelId || '');
+      if (!trackingAllowed()) return false;
       defineGtag();
       await loadScript(measurementId);
+      if (!trackingAllowed()) return false;
       safeGtag('js', new Date());
       safeGtag('config', measurementId, {
         send_page_view: false,
@@ -278,13 +280,13 @@ export function initGoogleAnalytics() {
 
 async function emit(eventName, properties = {}) {
   const ready = await initGoogleAnalytics();
-  if (!ready) return;
+  if (!ready || !trackingAllowed()) return;
   safeGtag('event', eventName, properties);
   void trackMetaEvent(eventName, properties);
 }
 
 function sendToGoogleAds({ transactionId = '', value = 1 } = {}) {
-  if (!GOOGLE_ADS_CONVERSION_LABEL) return;
+  if (!trackingAllowed() || !GOOGLE_ADS_CONVERSION_LABEL) return;
   safeGtag('event', 'conversion', {
     send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_CONVERSION_LABEL}`,
     value,
@@ -294,7 +296,7 @@ function sendToGoogleAds({ transactionId = '', value = 1 } = {}) {
 }
 
 function sendToGoogleAdsPhone() {
-  if (!GOOGLE_ADS_PHONE_CONVERSION_LABEL) return;
+  if (!trackingAllowed() || !GOOGLE_ADS_PHONE_CONVERSION_LABEL) return;
   safeGtag('event', 'conversion', {
     send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_PHONE_CONVERSION_LABEL}`,
     value: 1,

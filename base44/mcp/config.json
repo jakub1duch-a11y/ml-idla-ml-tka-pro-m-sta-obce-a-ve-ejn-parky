@@ -5,33 +5,7 @@
   "tools": {
     "excluded_agents": [],
     "entity_overrides": {
-      "ARSession": {
-        "operations": [],
-        "description": null
-      },
       "CallSignal": {
-        "operations": [],
-        "description": null
-      },
-      "ContactInquiry": {
-        "operations": [
-          "read"
-        ],
-        "description": null
-      },
-      "DatabricksConfig": {
-        "operations": [],
-        "description": null
-      },
-      "DatabricksSyncRun": {
-        "operations": [],
-        "description": null
-      },
-      "Dummy": {
-        "operations": [],
-        "description": null
-      },
-      "InstagramPost": {
         "operations": [],
         "description": null
       },
@@ -51,26 +25,8 @@
         "operations": [],
         "description": null
       },
-      "PortalOtp": {
-        "operations": [],
-        "description": null
-      },
-      "PortalSession": {
-        "operations": [],
-        "description": null
-      },
-      "ThumbnailProject": {
-        "operations": [],
-        "description": null
-      },
       "User": {
         "operations": [],
-        "description": null
-      },
-      "WebAdvisorLead": {
-        "operations": [
-          "read"
-        ],
         "description": null
       },
       "_noop": {

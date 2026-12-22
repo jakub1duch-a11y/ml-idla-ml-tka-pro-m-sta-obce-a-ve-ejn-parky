@@ -14,7 +14,13 @@ export const REFERENCE_ROUTE_PAGES = [
   {
     title: 'Mlžítka pro ZOO Praha – šest nerezových mlžných soch',
     description: 'Skutečné záběry mlžných soch v areálu pražské zoologické zahrady, jejich tvaru a provozu.',
-    canonicalPath: '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
+    canonicalPath: '/reference/mlzitka-pro-zoo-praha',
+    image: ZOO_REFERENCE_MEDIA[0].poster,
+  },
+  {
+    title: 'Ochlazování areálu Zoo Praha',
+    description: 'Ukázka provozu nerezových mlžítek ve venkovním areálu Zoo Praha.',
+    canonicalPath: '/reference/ochlazovani-v-zoo-praha',
     image: ZOO_REFERENCE_MEDIA[0].poster,
   },
   reference('6a480e05664f948152611f5f', 'mlzitko-mrak-materska-skola-siskova',

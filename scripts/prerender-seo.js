@@ -23,6 +23,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mistGuides, guideSEO } from '../src/lib/mistGuides.js';
 import { SEO_PAGES } from '../src/lib/seo.js';
+import { LEGACY_REDIRECTS, PRIVATE_PATHS, isPrivateRoute, getInternalSeo } from '../src/lib/seo-route-policy.js';
 import { REFERENCE_ROUTE_PAGES } from '../src/lib/reference-route-meta.js';
 import { LOCALIZED_SEO_PAGES } from '../src/lib/localized-content.js';
 import { LOCALE_CONFIG, getLanguageAlternates, getRouteKeyFromPath } from '../src/lib/i18n.js';
@@ -37,31 +38,10 @@ const DEFAULT_IMAGE = 'https://media.base44.com/images/public/6a3ee88c10959cd358
 // Base44 does not expose per-path HTTP 301 rules in the app configuration, so
 // we emit exact static redirect documents with noindex + canonical + instant
 // meta/JS redirect. Static route files take precedence over the SPA fallback.
-const LEGACY_REDIRECTS = {
-  '/reference/mlzitka-pro-zoo-praha': '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
-  '/reference/6a42491409abbf575447aaeb': '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
-  '/reference/6a60d9d9702abda4e28159d3': '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
-  '/produkt/linea-solo': '/produkt/Linea-ce',
-  '/produkt/linea-ce': '/produkt/Linea-ce',
-  '/mlziste': '/mlhoviste',
-  '/realizace': '/reference',
-  '/domu': '/',
-  '/hello-world': '/',
-  '/category/uncategorized': '/blog',
-  '/product-category/vodni-mlzitka': '/mlzidla-mlzitka',
-  '/mlzici-brany': '/mlzne-brany',
-  '/terms-privacy': '/gdpr',
-  '/faq': '/podpora',
-  '/technologie': '/jak-to-funguje',
-  '/chytra-mlzidla': '/smart-ovladani',
-  '/manualy': '/ke-stazeni',
-  '/kolekce/city': '/mestske-mlzitka',
-  '/kolekce/garden': '/zahradni-mlzitka',
-  '/kolekce/art': '/zakazkova-mlzitka',
-  '/mlzidla': '/mlzidla-mlzitka',
-};
 
-const productPages = JSON.parse(readFileSync(join(__dirname, '..', 'src', 'lib', 'product-page-meta.json'), 'utf-8'));
+const contentSnapshot = JSON.parse(readFileSync(join(__dirname, '..', 'src', 'lib', 'seo-content-snapshot.json'), 'utf-8'));
+const productPages = contentSnapshot.products;
+const blogPages = contentSnapshot.blog;
 
 const template = readFileSync(join(distDir, 'index.html'), 'utf-8');
 
@@ -77,6 +57,8 @@ function renderPage(page) {
   const img = imagePath.startsWith('http') ? imagePath : `${BASE_URL}${imagePath}`;
   const url = `${BASE_URL}${page.canonicalPath}`;
   let html = template;
+  html = html.replace(/<meta name="robots"[^>]*>/gi, '');
+  html = html.replace('</head>', \`<meta name="robots" content="\${escapeAttr(page.robots || 'index, follow')}" />\n</head>\`);
 
   html = html.replace(/<html lang=".*?">/s, `<html lang="${localeConfig.htmlLang}">`);
   html = html.replace(/<title>.*?<\/title>/s, `<title>${escapeAttr(fullTitle)}</title>`);
@@ -131,7 +113,7 @@ function renderPage(page) {
 }
 
 let count = 0;
-const pagesToRender = [...Object.values(SEO_PAGES), ...mistGuides.map(guideSEO), ...LOCALIZED_SEO_PAGES, ...REFERENCE_ROUTE_PAGES, ...productPages.filter(page => /^\/produkt\/[\p{L}\p{N}-]+$/u.test(page.canonicalPath))];
+const pagesToRender = [...new Map([...Object.values(SEO_PAGES), ...mistGuides.map(guideSEO), ...LOCALIZED_SEO_PAGES, ...REFERENCE_ROUTE_PAGES, ...productPages, ...blogPages].filter(page => !isPrivateRoute(page.canonicalPath) && !(page.canonicalPath in LEGACY_REDIRECTS)).map(page=>[page.canonicalPath,page])).values()];
 for (const page of pagesToRender) {
   if (!page.canonicalPath) continue;
 
@@ -156,10 +138,16 @@ for (const page of pagesToRender) {
   count++;
 }
 
+for (const path of PRIVATE_PATHS) {
+  if (path in LEGACY_REDIRECTS) continue;
+  const outDir = join(distDir, path.replace(/^\//, ''));
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, 'index.html'), renderPage(getInternalSeo(path)));
+}
 let redirectCount = 0;
 for (const [fromPath, toPath] of Object.entries(LEGACY_REDIRECTS)) {
   const targetUrl = `${BASE_URL}${toPath === '/' ? '/' : toPath}`;
-  const navigationUrl = fromPath.startsWith('/reference/') ? toPath : targetUrl;
+  const navigationUrl = toPath;
   const outDir = join(distDir, fromPath.replace(/^\//, ''));
   mkdirSync(outDir, { recursive: true });
   const redirectHtml = `<!doctype html>
@@ -194,6 +182,7 @@ const canonicalPaths = new Set([
   ...pagesToRender.map((page) => page.canonicalPath).filter(Boolean),
 ]);
 for (const path of excludedRedirectPaths) canonicalPaths.delete(path);
+for (const path of canonicalPaths) if (isPrivateRoute(path)) canonicalPaths.delete(path);
 const sitemapEntries = [...canonicalPaths]
   .filter((path) => path.startsWith('/') && !path.includes('?') && !path.includes('#'))
   .map((path) => {

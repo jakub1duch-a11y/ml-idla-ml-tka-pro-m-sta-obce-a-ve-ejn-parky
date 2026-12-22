@@ -490,6 +490,22 @@ export function getReferenceSEO(project) {
 // ─── Per-page SEO presets ────────────────────────────────────────────────────
 
 export const SEO_PAGES = {
+  smartOvladani: {"canonicalPath": "/smart-ovladani", "title": "Chytré ovládání mlžítek", "description": "Řízení mlžení, provozní režimy a automatizace podle potřeb konkrétního prostoru."},
+  kalkulacka: {"canonicalPath": "/kalkulacka", "title": "Kalkulačka spotřeby vody", "description": "Orientační výpočet spotřeby vody a provozních nákladů mlžítek."},
+  partnerstvi: {"canonicalPath": "/partnerstvi", "title": "Partnerství a spolupráce", "description": "Technické podklady a návrh mlžení pro architekty, města a realizační firmy."},
+  servis: {"canonicalPath": "/servis-udrzba", "title": "Servis a údržba mlžítek", "description": "Informace k péči o mlžítka, čištění trysek a přípravě na sezónu."},
+  keStazeni: {"canonicalPath": "/ke-stazeni", "title": "Ke stažení – návody a podklady", "description": "Technické dokumenty, návody a podklady k mlžítkům MLŽIDLA.cz."},
+  upravaVody: {"canonicalPath": "/uprava-vody", "title": "Úprava vody pro mlžení", "description": "Informace k úpravě vody a péči o mlžicí systém."},
+  vyhody: {"canonicalPath": "/vyhody", "title": "Výhody vodní mlhy", "description": "Možnosti využití jemné vodní mlhy ve venkovních prostorech."},
+  ochranaZdravi: {"canonicalPath": "/ochrana-zdravi", "title": "Ochrana zdraví při mlžení", "description": "Důležité informace k hygieně a bezpečnému provozu mlžicího systému."},
+  zadostOPodklady: {"canonicalPath": "/zadost-o-podklady", "title": "Žádost o technické podklady", "description": "Vyžádejte si technické listy, výkresy a montážní dokumentaci pro konkrétní produkt a projekt."},
+  udrzitelnost: {"canonicalPath": "/udrzitelnost", "title": "Udržitelnost a spotřeba vody", "description": "Provoz mlžítek, spotřeba vody a návrh venkovního ochlazování."},
+  mobilniMlzitka: {"canonicalPath": "/mobilni-mlzitka", "title": "Mobilní mlžítka", "description": "Mobilní nerezová mlžítka pro letní akce a venkovní pobytové zóny."},
+  obchodniPodminky: {"canonicalPath": "/obchodni-podminky", "title": "Obchodní podmínky", "description": "Obchodní podmínky společnosti HolmTec s.r.o. pro MLŽIDLA.cz."},
+  vraceniZbozi: {"canonicalPath": "/vraceni-zbozi", "title": "Vrácení zboží", "description": "Informace k postupům při vrácení zboží."},
+  gdpr: {"canonicalPath": "/gdpr", "title": "Ochrana osobních údajů", "description": "Informace o zpracování osobních údajů na MLŽIDLA.cz."},
+  zazimovani: {"canonicalPath": "/blog/zazimovani-mlzitek", "title": "Zazimování mlžítek", "description": "Jak připravit mlžítka na zimní období a další sezónu."},
+
   ...JOURNEY_SEO,
   home: {
     title: 'Česká výroba mlžítek pro města, obce a parky',

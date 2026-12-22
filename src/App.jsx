@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -97,12 +97,32 @@ import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
+import { getInternalSeo, isPrivateRoute } from '@/lib/seo-route-policy';
+import { setSEO } from '@/lib/seo';
 import { ROUTE_MAP, SUPPORTED_LOCALES } from '@/lib/i18n';
 
 const LOCALIZED_ROUTES = Object.entries(ROUTE_MAP).flatMap(([routeKey, paths]) =>
   SUPPORTED_LOCALES.filter((locale) => locale !== 'cs').map((locale) => ({ routeKey, locale, path: paths[locale] }))
 );
 
+function LegacyRedirect({ to }) {
+  const { search, hash } = useLocation();
+  const target = new URL(to, 'https://mlzidla.cz');
+  for (const [k,v] of new URLSearchParams(search)) if (!target.searchParams.has(k)) target.searchParams.append(k,v);
+  return <Navigate to={target.pathname + target.search + (target.hash || hash)} replace />;
+}
+function InternalOnly({ children }) {
+  const { user } = useAuth();
+  if (user?.role !== 'admin') return <Navigate to="/admin-login" replace />;
+  return children;
+}
+function PrivateSeoGuard() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (isPrivateRoute(pathname)) setSEO(getInternalSeo(pathname));
+  }, [pathname]);
+  return null;
+}
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
 
@@ -127,52 +147,56 @@ const AuthenticatedApp = () => {
         ))}
         <Route path="/" element={<Home />} />
         <Route path="/katalog-mlzitek" element={<Kolekce />} />
-        <Route path="/mlzidla-mlzitka" element={<Navigate to="/katalog-mlzitek" replace />} />
+        <Route path="/mlzidla-mlzitka" element={<LegacyRedirect to="/katalog-mlzitek" />} />
         <Route path="/mestske-mlzitka" element={<CollectionDetail forcedCollection="city" canonicalPath="/mestske-mlzitka" />} />
-        <Route path="/kolekce/city" element={<Navigate to="/mestske-mlzitka" replace />} />
+        <Route path="/kolekce/city" element={<LegacyRedirect to="/mestske-mlzitka" />} />
         <Route path="/zahradni-mlzitka" element={<CollectionDetail forcedCollection="garden" canonicalPath="/zahradni-mlzitka" />} />
-        <Route path="/kolekce/garden" element={<Navigate to="/zahradni-mlzitka" replace />} />
+        <Route path="/kolekce/garden" element={<LegacyRedirect to="/zahradni-mlzitka" />} />
         <Route path="/zakazkova-mlzitka" element={<CollectionDetail forcedCollection="art" canonicalPath="/zakazkova-mlzitka" />} />
-        <Route path="/kolekce/art" element={<Navigate to="/zakazkova-mlzitka" replace />} />
+        <Route path="/kolekce/art" element={<LegacyRedirect to="/zakazkova-mlzitka" />} />
         <Route path="/kolekce/:collection" element={<CollectionDetail />} />
-        <Route path="/brand-identity" element={<BrandIdentity />} />
+        <Route path="/brand-identity" element={<InternalOnly><BrandIdentity /></InternalOnly>} />
         <Route path="/jak-to-funguje" element={<Technologie />} />
         <Route path="/planovani-projektu" element={<ProjectPlanning />} />
         <Route path="/mlha-ve-vetru" element={<MistLab />} />
         <Route path="/obrazove-navody" element={<VisualGuides />} />
         <Route path="/mlhoviste" element={<Mlhoviste />} />
-        <Route path="/mlziste" element={<Navigate to="/mlhoviste" replace />} />
+        <Route path="/mlziste" element={<LegacyRedirect to="/mlhoviste" />} />
         <Route path="/vodni-mlha" element={<VodniMlha />} />
         <Route path="/sloupkova-mlzitka" element={<CategoryLanding variant="sloupky" />} />
         <Route path="/mlzne-brany" element={<MlzneBrany />} />
         <Route path="/atelierove-prvky" element={<CategoryLanding variant="atelier" />} />
         <Route path="/rezidencni-mlzeni" element={<RezidencniMlzeni />} />
         <Route path="/kontakt" element={<Kontakt />} />
-        <Route path="/connect" element={<Connect />} />
-        <Route path="/vyvoj-systemu" element={<Navigate to="/admin?tab=development" replace />} />
-        <Route path="/produkt/tepee-vodni-mlha" element={<Navigate to="/produkt/teepee" replace />} />
-        <Route path="/produkt/mrak" element={<Navigate to="/produkt/mlzny-mrak-1414" replace />} />
-        <Route path="/produkt/mlzitko-mrak" element={<Navigate to="/produkt/mlzny-mrak-1414" replace />} />
-        <Route path="/produkt/gate70" element={<Navigate to="/produkt/mlzna-brana-gate" replace />} />
-        <Route path="/produkt/linea-solo" element={<Navigate to="/produkt/Linea-ce" replace />} />
-        <Route caseSensitive path="/produkt/linea-ce" element={<Navigate to="/produkt/Linea-ce" replace />} />
-        <Route path="/produkt/brana-bendy" element={<Navigate to="/produkt/mlzna-brana-steblo" replace />} />
+        <Route path="/connect" element={<InternalOnly><Connect /></InternalOnly>} />
+        <Route path="/vyvoj-systemu" element={<LegacyRedirect to="/admin?tab=development" />} />
+        <Route path="/produkt/tepee-vodni-mlha" element={<LegacyRedirect to="/produkt/teepee" />} />
+        <Route path="/produkt/teepee-vodni-mlha" element={<LegacyRedirect to="/produkt/teepee" />} />
+        <Route path="/produkt/steblo-gate" element={<LegacyRedirect to="/produkt/mlzna-brana-steblo" />} />
+        <Route path="/produkt/linea-gate" element={<LegacyRedirect to="/produkt/linea-CE-gate" />} />
+        <Route path="/produkt/mrak" element={<LegacyRedirect to="/produkt/mlzny-mrak-1414" />} />
+        <Route path="/produkt/mlzitko-mrak" element={<LegacyRedirect to="/produkt/mlzny-mrak-1414" />} />
+        <Route path="/produkt/gate70" element={<LegacyRedirect to="/produkt/mlzna-brana-gate" />} />
+        <Route path="/produkt/linea-solo" element={<LegacyRedirect to="/produkt/Linea-ce" />} />
+        <Route caseSensitive path="/produkt/linea-ce" element={<LegacyRedirect to="/produkt/Linea-ce" />} />
+        <Route path="/produkt/brana-bendy" element={<LegacyRedirect to="/produkt/mlzna-brana-steblo" />} />
         <Route path="/produkt/:slug" element={<ProduktDetail />} />
         <Route path="/produkt2/:slug" element={<ProduktDetail />} />
-        <Route path="/search-analytics" element={<SearchAnalytics />} />
-        <Route path="/klientska-sekce" element={<Navigate to="/kontakt" replace />} />
-        <Route path="/muj-projekt" element={<Navigate to="/kontakt" replace />} />
-        <Route path="/klient" element={<Navigate to="/kontakt" replace />} />
-        <Route path="/klient-prihlaseni" element={<Navigate to="/kontakt" replace />} />
+        <Route path="/search-analytics" element={<InternalOnly><SearchAnalytics /></InternalOnly>} />
+        <Route path="/klientska-sekce" element={<LegacyRedirect to="/kontakt" />} />
+        <Route path="/muj-projekt" element={<LegacyRedirect to="/kontakt" />} />
+        <Route path="/klient" element={<LegacyRedirect to="/kontakt" />} />
+        <Route path="/klient-prihlaseni" element={<LegacyRedirect to="/kontakt" />} />
         <Route path="/poradce" element={<Poradce />} />
-        <Route path="/ai-vizualizace" element={<Navigate to="/poptavka" replace />} />
-        <Route path="/ar/bendy-single" element={<BendyARPrototype />} />
-        <Route path="/ar/gate" element={<GateARPrototype />} />
+        <Route path="/ai-vizualizace" element={<LegacyRedirect to="/poptavka" />} />
+        <Route path="/ar/bendy-single" element={<InternalOnly><BendyARPrototype /></InternalOnly>} />
+        <Route path="/ar/gate" element={<InternalOnly><GateARPrototype /></InternalOnly>} />
         <Route path="/kalkulacka" element={<Kalkulacka />} />
         <Route path="/o-nas" element={<ONas />} />
         <Route path="/reference" element={<Reference />} />
-        <Route path="/realizace" element={<Navigate to="/reference" replace />} />
-        <Route path="/reference/mlzitka-pro-zoo-praha" element={<Navigate to="/blog/zoo-praha-mlzitka-sest-nerezovych-soch" replace />} />
+        <Route path="/realizace" element={<LegacyRedirect to="/reference" />} />
+        <Route path="/reference/mlzitka-pro-zoo-praha" element={<ReferenceDetail fixedId="6a42491409abbf575447aaeb" />} />
+        <Route path="/reference/ochlazovani-v-zoo-praha" element={<ReferenceDetail fixedId="6a60d9d9702abda4e28159d3" />} />
         <Route path="/reference/mlzitko-mrak-materska-skola-siskova" element={<ReferenceDetail fixedId="6a480e05664f948152611f5f" />} />
         <Route path="/reference/mlzitko-aura-domov-palata-praha-5" element={<ReferenceDetail fixedId="6a480c0da87022c6c9559115" />} />
         <Route path="/reference/mlzitko-mrak-soukroma-zahrada" element={<ReferenceDetail fixedId="6a72947ef1579cba611a2f6b" />} />
@@ -182,8 +206,8 @@ const AuthenticatedApp = () => {
         <Route path="/reference/mesto-polna-mlzitko-mrkev" element={<ReferenceDetail fixedId="6a450e035aef0b45b2a8728f" />} />
         <Route path="/reference/bendy-nemojov" element={<ReferenceDetail fixedId="6ac7164f1b394c252d836779" />} />
         <Route path="/reference/teepee-nove-mesto-na-morave" element={<ReferenceDetail fixedId="6ac7164f1b394c252d83677a" />} />
-        <Route path="/reference/6a42491409abbf575447aaeb" element={<Navigate to="/blog/zoo-praha-mlzitka-sest-nerezovych-soch" replace />} />
-        <Route path="/reference/6a60d9d9702abda4e28159d3" element={<Navigate to="/blog/zoo-praha-mlzitka-sest-nerezovych-soch" replace />} />
+        <Route path="/reference/6a42491409abbf575447aaeb" element={<LegacyRedirect to="/reference/mlzitka-pro-zoo-praha" />} />
+        <Route path="/reference/6a60d9d9702abda4e28159d3" element={<LegacyRedirect to="/reference/ochlazovani-v-zoo-praha" />} />
         <Route path="/reference/:id" element={<ReferenceDetail />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/zazimovani-mlzitek" element={<ZazimovaniMlzitekClanek />} />
@@ -205,10 +229,10 @@ const AuthenticatedApp = () => {
         <Route path="/mlzitka-pro-sportoviste" element={<SeoPublicSpace variant="sport" />} />
         <Route path="/mlzitka-mestsky-mobiliar" element={<SeoPublicSpace variant="furniture" />} />
         <Route path="/mlzitka-pro-mesta-obce" element={<MestaObce />} />
-        <Route path="/kategorie/mesta-obce" element={<Navigate to="/mlzitka-pro-mesta-obce" replace />} />
+        <Route path="/kategorie/mesta-obce" element={<LegacyRedirect to="/mlzitka-pro-mesta-obce" />} />
         <Route path="/kategorie/parky-hriste" element={<ParkyHriste />} />
-        <Route path="/parky" element={<Navigate to="/kategorie/parky-hriste" replace />} />
-        <Route path="/parky-a-hriste" element={<Navigate to="/kategorie/parky-hriste" replace />} />
+        <Route path="/parky" element={<LegacyRedirect to="/kategorie/parky-hriste" />} />
+        <Route path="/parky-a-hriste" element={<LegacyRedirect to="/kategorie/parky-hriste" />} />
         <Route path="/kategorie/koupaliste" element={<Koupaliste />} />
         <Route path="/kategorie/architekti" element={<Architekti />} />
         <Route path="/kategorie/komercni" element={<Komercni />} />
@@ -218,49 +242,46 @@ const AuthenticatedApp = () => {
         <Route path="/kategorie/skoly-skolky-deti" element={<Deti />} />
         <Route path="/kategorie/:categorySlug" element={<UseCaseCategory />} />
         <Route path="/gdpr" element={<Gdpr />} />
-        <Route path="/gate70" element={<Navigate to="/produkt/mlzna-brana-gate" replace />} />
-        <Route path="/faq" element={<Navigate to="/podpora#caste-dotazy" replace />} />
-        <Route path="/technologie" element={<Navigate to="/jak-to-funguje" replace />} />
+        <Route path="/gate70" element={<LegacyRedirect to="/produkt/mlzna-brana-gate" />} />
+        <Route path="/faq" element={<LegacyRedirect to="/podpora#caste-dotazy" />} />
+        <Route path="/technologie" element={<LegacyRedirect to="/jak-to-funguje" />} />
         <Route path="/vyhody" element={<Vyhody />} />
         <Route path="/ke-stazeni" element={<KeStazeni />} />
         <Route path="/ochrana-zdravi" element={<OchranaZdravi />} />
         <Route path="/servis-udrzba" element={<ServisUdrzba />} />
         <Route path="/vraceni-zbozi" element={<VraceniZbozi />} />
-        <Route path="/chytra-mlzidla" element={<Navigate to="/smart-ovladani" replace />} />
-        <Route path="/katalog" element={<Navigate to="/katalog-mlzitek" replace />} />
+        <Route path="/chytra-mlzidla" element={<LegacyRedirect to="/smart-ovladani" />} />
+        <Route path="/katalog" element={<LegacyRedirect to="/katalog-mlzitek" />} />
         <Route path="/smart-ovladani" element={<SmartOvladani />} />
         <Route path="/chytre-reseni-pro-prostor" element={<ChytreReseniProProstor />} />
-        <Route path="/ppc/mlzitka-pro-mesta-obce" element={<PpcLanding variant="mesta" />} />
-        <Route path="/ppc/mlzitka-namesti-parky" element={<PpcLanding variant="parky" />} />
-        <Route path="/ppc/chytra-mlzitka" element={<PpcLanding variant="smart" />} />
-        <Route path="/ppc/chytry-ventil-automatizace" element={<PpcLanding variant="ventil" />} />
         <Route path="/udrzitelnost" element={<Udrzitelnost />} />
         <Route path="/partnerstvi" element={<Partnerstvi />} />
-        <Route path="/spoluprace" element={<RedesignSpoluprace />} />
-        <Route path="/manualy" element={<Navigate to="/ke-stazeni" replace />} />
+        <Route path="/spoluprace" element={<LegacyRedirect to="/partnerstvi" />} />
+        <Route path="/manualy" element={<LegacyRedirect to="/ke-stazeni" />} />
         <Route path="/obchodni-podminky" element={<ObchodniPodminky />} />
         <Route path="/obchodni-nabidky" element={<ObchodniNabidky />} />
         <Route path="/obrazove-nabidky" element={<ObrazoveNabidky />} />
         <Route path="/pronajem" element={<Pronajem />} />
         <Route path="/mobilni-mlzitka" element={<MobilniMlzitkaProdej />} />
-        <Route path="/mobilni-mlzitka-prodej" element={<Navigate to="/mobilni-mlzitka" replace />} />
+        <Route path="/mobilni-mlzitka-prodej" element={<LegacyRedirect to="/mobilni-mlzitka" />} />
         <Route path="/prezentace/mlzici-prostor-vysledky" element={<PrezentaceMlziciProstor />} />
         <Route path="/mlzitko" element={<Mlzitko />} />
         <Route path="/linea" element={<Linea />} />
-        <Route path="/domu" element={<Navigate to="/" replace />} />
-        <Route path="/hello-world" element={<Navigate to="/" replace />} />
-        <Route path="/category/uncategorized" element={<Navigate to="/blog" replace />} />
-        <Route path="/product-category/vodni-mlzitka" element={<Navigate to="/katalog-mlzitek" replace />} />
-        <Route path="/mlzici-brany" element={<Navigate to="/mlzne-brany" replace />} />
-        <Route path="/terms-privacy" element={<Navigate to="/gdpr" replace />} />
+        <Route path="/home2026" element={<LegacyRedirect to="/" />} />
+        <Route path="/domu" element={<LegacyRedirect to="/" />} />
+        <Route path="/hello-world" element={<LegacyRedirect to="/" />} />
+        <Route path="/category/uncategorized" element={<LegacyRedirect to="/blog" />} />
+        <Route path="/product-category/vodni-mlzitka" element={<LegacyRedirect to="/katalog-mlzitek" />} />
+        <Route path="/mlzici-brany" element={<LegacyRedirect to="/mlzne-brany" />} />
+        <Route path="/terms-privacy" element={<LegacyRedirect to="/gdpr" />} />
       </Route>
-      <Route path="/mlzidla" element={<Navigate to="/katalog-mlzitek" replace />} />
-      <Route path="/mlzidla/produkt/:id" element={<Navigate to="/katalog-mlzitek" replace />} />
-      <Route path="/aplikace" element={<Navigate to="/kontakt" replace />} />
-      <Route path="/login" element={<Navigate to="/kontakt" replace />} />
-      <Route path="/register" element={<Navigate to="/kontakt" replace />} />
-      <Route path="/forgot-password" element={<Navigate to="/kontakt" replace />} />
-      <Route path="/reset-password" element={<Navigate to="/kontakt" replace />} />
+      <Route path="/mlzidla" element={<LegacyRedirect to="/katalog-mlzitek" />} />
+      <Route path="/mlzidla/produkt/:id" element={<LegacyRedirect to="/katalog-mlzitek" />} />
+      <Route path="/aplikace" element={<LegacyRedirect to="/kontakt" />} />
+      <Route path="/login" element={<LegacyRedirect to="/kontakt" />} />
+      <Route path="/register" element={<LegacyRedirect to="/kontakt" />} />
+      <Route path="/forgot-password" element={<LegacyRedirect to="/kontakt" />} />
+      <Route path="/reset-password" element={<LegacyRedirect to="/kontakt" />} />
       <Route path="/admin" element={<Admin />} />
       <Route path="/admin-login" element={<AdminLogin />} />
       <Route path="/admin-logout" element={<AdminLogout />} />
@@ -280,6 +301,7 @@ function App() {
           <RouteMotion />
           <AnalyticsRouteTracker />
           <AuthenticatedApp />
+          <PrivateSeoGuard />
         </Router>
         <Toaster />
       </QueryClientProvider>

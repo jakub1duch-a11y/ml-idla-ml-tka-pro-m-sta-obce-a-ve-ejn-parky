@@ -52,6 +52,7 @@ export default function ReferenceDetail({ fixedId }) {
   const params = useParams();const referenceId = fixedId || params.id;const [project, setProject] = useState(null);const [loading, setLoading] = useState(true);const [notFound, setNotFound] = useState(false);const [lightbox, setLightbox] = useState(null);
   useEffect(() => {base44.entities.Realizace.get(referenceId).then((p) => {if (p) {setProject(p);trackReferenceView(p.name, p.location, p.category);const seo = getReferenceSEO(p);const canonicalById = {
     '6a42491409abbf575447aaeb': '/reference/mlzitka-pro-zoo-praha',
+    '6a60d9d9702abda4e28159d3': '/reference/ochlazovani-v-zoo-praha',
     '6a480e05664f948152611f5f': '/reference/mlzitko-mrak-materska-skola-siskova',
     '6a480c0da87022c6c9559115': '/reference/mlzitko-aura-domov-palata-praha-5',
     '6a72947ef1579cba611a2f6b': '/reference/mlzitko-mrak-soukroma-zahrada',
@@ -61,7 +62,7 @@ export default function ReferenceDetail({ fixedId }) {
     '6a450e035aef0b45b2a8728f': '/reference/mesto-polna-mlzitko-mrkev',
     '6ac7164f1b394c252d836779': '/reference/bendy-nemojov',
     '6ac7164f1b394c252d83677a': '/reference/teepee-nove-mesto-na-morave',
-  };setSEO({ ...seo, canonicalPath: canonicalById[referenceId] || seo.canonicalPath });} else setNotFound(true);}).catch(() => setNotFound(true)).finally(() => setLoading(false));}, [referenceId]);
+  };const canonicalPath = canonicalById[referenceId] || seo.canonicalPath; const jsonLd = seo.jsonLd ? { ...seo.jsonLd, "@id": "https://mlzidla.cz" + canonicalPath + "#realizace", mainEntityOfPage: "https://mlzidla.cz" + canonicalPath } : undefined; setSEO({ ...seo, canonicalPath, jsonLd, robots: p.published === false ? "noindex, nofollow" : "index, follow" });} else setNotFound(true);}).catch(() => setNotFound(true)).finally(() => setLoading(false));}, [referenceId]);
   if (loading) return <div className="min-h-screen flex items-center justify-center"><Loader className="animate-spin" /></div>;
   if (notFound || !project) return <div className="min-h-screen flex items-center justify-center"><Link to="/reference">← Zpět na reference</Link></div>;
   const curatedScenes = REFERENCE_MEDIA[referenceId];

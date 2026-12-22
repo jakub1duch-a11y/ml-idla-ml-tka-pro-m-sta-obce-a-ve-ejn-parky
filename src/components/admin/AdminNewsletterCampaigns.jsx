@@ -29,6 +29,19 @@ export default function AdminNewsletterCampaigns(){
   const [saving,setSaving]=useState(false);
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
+  const [unsub,setUnsub]=useState({email:'',language:'cs',approved:false});
+  const [unsubResult,setUnsubResult]=useState(null);
+  const [unsubBusy,setUnsubBusy]=useState(false);
+  const issueUnsub=async()=>{
+    setUnsubBusy(true);setUnsubResult(null);setError('');setNotice('');
+    try{
+      const response=await base44.functions.invoke('newsletterUnsubscribe',{action:'issue',email:unsub.email.trim(),language:unsub.language,campaign:form.title.trim(),legal_basis_confirmed:unsub.approved});
+      if(!response?.data?.url)throw new Error('unavailable');
+      setUnsubResult(response.data);
+    }catch{setError('Odkaz se nepodařilo vydat. Kontakt může být vyřazený nebo není dostupná bezpečná evidence. Nic nebylo odesláno.');}
+    finally{setUnsubBusy(false);}
+  };
+
   const load=async()=>{
     setBusy(true);setError('');
     try{
@@ -87,6 +100,15 @@ export default function AdminNewsletterCampaigns(){
       {[{l:'Doložený aktivní souhlas',v:active},{l:'Odběratelé pro téma',v:eligible},{l:'Koncepty kampaní',v:campaigns.length}].map(s=><div key={s.l} className="rounded-xl border border-slate-200 bg-[#f7fbfc] p-4"><div className="text-xs text-slate-500">{s.l}</div><div className="mt-1 text-2xl font-semibold text-[#102b3a]">{busy?'…':s.v}</div></div>)}
     </div>
     <p className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900"><AlertTriangle size={16} className="mt-0.5 shrink-0"/> Do newsletterů nepřebírat automaticky kontakty z poptávek ani obchodní tabulky. Záznam musí obsahovat samostatný platný marketingový souhlas; před případnou rozesílkou je nutná opětovná kontrola odhlášení.</p>
+    <div className="mt-5 rounded-xl border border-slate-200 bg-[#f7fbfc] p-4">
+      <h3 className="text-sm font-bold text-[#102b3a]">Individuální odhlašovací odkaz</h3>
+      <p className="mt-1 text-xs leading-5 text-slate-600">Jen pro schváleného příjemce s doloženým oprávněním k oslovení. Každý příjemce potřebuje vlastní odkaz a vlastní zprávu; nepoužívejte společné BCC dávky. Vydání odkazu nic neodesílá.</p>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2"><label className="text-xs font-semibold">E-mail<input type="email" value={unsub.email} onChange={e=>{setUnsub(u=>({...u,email:e.target.value}));setUnsubResult(null);}} className={field}/></label>
+      <label className="text-xs font-semibold">Jazyk<select value={unsub.language} onChange={e=>{setUnsub(u=>({...u,language:e.target.value}));setUnsubResult(null);}} className={field}><option value="cs">Čeština</option><option value="sk">Slovenština</option><option value="pl">Polština</option></select></label></div>
+      <label className="mt-3 flex items-start gap-2 text-sm"><input type="checkbox" checked={unsub.approved} onChange={e=>{setUnsub(u=>({...u,approved:e.target.checked}));setUnsubResult(null);}}/> Ověřil/a jsem oprávnění k zaslání obchodního sdělení a schváleného příjemce.</label>
+      <button type="button" className="mt-3 min-h-11 rounded-lg bg-[#102b3a] px-4 text-sm text-white disabled:opacity-50" onClick={issueUnsub} disabled={unsubBusy||!unsub.approved||!unsub.email.trim()||!form.title.trim()}>{unsubBusy?'Ověřuji…':'Vydat odhlašovací odkaz'}</button>
+      {unsubResult&&<div className="mt-3 space-y-2 rounded-lg bg-white p-3 text-xs"><p className="font-semibold">Do patičky e-mailu (pouze pro tohoto příjemce):</p><textarea readOnly value={unsubResult.url} className={field} rows={2}/><p className="font-semibold">Technické hlavičky pro skutečné jedno kliknutí v Gmailu:</p><textarea readOnly value={'List-Unsubscribe: '+unsubResult.list_unsubscribe+'\nList-Unsubscribe-Post: '+unsubResult.list_unsubscribe_post} className={field} rows={4}/><p>Prohlížeč zobrazí potvrzení; e-mailový klient odešle odhlášení přímo. Po odeslání je nutné ověřit skutečné MIME hlavičky.</p></div>}
+    </div>
     <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
       <div className="space-y-4">
         <div><h3 className="text-sm font-bold text-[#102b3a]">Nový koncept</h3><p className="mt-1 text-xs text-slate-500">Vyberte šablonu, upravte text a uložte jako koncept bez rozeslání.</p></div>

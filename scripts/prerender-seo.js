@@ -58,7 +58,7 @@ function renderPage(page) {
   const url = `${BASE_URL}${page.canonicalPath}`;
   let html = template;
   html = html.replace(/<meta name="robots"[^>]*>/gi, '');
-  html = html.replace('</head>', `<meta name="robots" content="\${escapeAttr(page.robots || 'index, follow')}" />\n</head>`);
+  html = html.replace("</head>", '<meta name="robots" content="' + escapeAttr(page.robots || "index, follow") + '" />\n</head>');
 
   html = html.replace(/<html lang=".*?">/s, `<html lang="${localeConfig.htmlLang}">`);
   html = html.replace(/<title>.*?<\/title>/s, `<title>${escapeAttr(fullTitle)}</title>`);

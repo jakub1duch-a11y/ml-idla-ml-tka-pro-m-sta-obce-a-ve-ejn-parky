@@ -46,7 +46,7 @@ const blogPages = contentSnapshot.blog;
 const template = readFileSync(join(distDir, 'index.html'), 'utf-8');
 
 function escapeAttr(str = '') {
-  return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function renderPage(page) {
@@ -58,7 +58,7 @@ function renderPage(page) {
   const url = `${BASE_URL}${page.canonicalPath}`;
   let html = template;
   html = html.replace(/<meta name="robots"[^>]*>/gi, '');
-  html = html.replace('</head>', \`<meta name="robots" content="\${escapeAttr(page.robots || 'index, follow')}" />\n</head>\`);
+  html = html.replace('</head>', `<meta name="robots" content="\${escapeAttr(page.robots || 'index, follow')}" />\n</head>`);
 
   html = html.replace(/<html lang=".*?">/s, `<html lang="${localeConfig.htmlLang}">`);
   html = html.replace(/<title>.*?<\/title>/s, `<title>${escapeAttr(fullTitle)}</title>`);
@@ -83,8 +83,17 @@ function renderPage(page) {
 
   // Include verified route-specific JSON-LD in the HTML response so crawlers
   // can parse it without executing JavaScript. Client SEO updates this ID.
-  if (page.jsonLd) {
-    const structuredData = JSON.stringify(page.jsonLd).replace(/</g, '\\u003c');
+  if (page.jsonLd || (page.canonicalPath !== '/' && !isPrivateRoute(page.canonicalPath))) {
+    const homeNames = { cs:'Úvod', sk:'Domov', en:'Home', de:'Startseite', pl:'Strona główna', it:'Home' };
+    const home = getLanguageAlternates('home').find(item => item.hreflang === locale)?.path || '/';
+    const breadcrumbs = {'@type':'BreadcrumbList',itemListElement:[
+      {'@type':'ListItem',position:1,name:homeNames[locale] || 'Úvod',item:BASE_URL + home},
+      {'@type':'ListItem',position:2,name:String(page.title).replace(/\s*\|\s*MLŽIDLA\.cz\s*$/i,''),item:url}
+    ]};
+    let graph = page.jsonLd ? (page.jsonLd['@graph'] || [page.jsonLd]) : [];
+    graph = graph.filter(item => item['@type'] !== 'BreadcrumbList');
+    if (page.canonicalPath !== '/' && !isPrivateRoute(page.canonicalPath)) graph.push(breadcrumbs);
+    const structuredData = JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g, '\\u003c');
     html = html.replace('</head>', `    <script type="application/ld+json" id="json-ld-seo">${structuredData}</script>\n  </head>`);
   }
 
@@ -155,7 +164,7 @@ for (const [fromPath, toPath] of Object.entries(LEGACY_REDIRECTS)) {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, follow" />
+    <meta name="robots" content="\${isPrivateRoute(fromPath) ? 'noindex, nofollow' : 'noindex, follow'}" />
     <link rel="canonical" href="${escapeAttr(targetUrl)}" />
     <meta http-equiv="refresh" content="0;url=${escapeAttr(navigationUrl)}" />
     <title>Přesměrování | ${SITE_NAME}</title>

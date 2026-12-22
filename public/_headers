@@ -73,3 +73,27 @@
 
 /*.pptx
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/ar/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/connect
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/brand-identity
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/home2026
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/vyvoj-systemu
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/aplikace
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/ai-vizualizace
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/obrazove-nabidky
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet

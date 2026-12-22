@@ -12,6 +12,7 @@ export default function PageNotFound({}) {
 
     useEffect(() => {
         setSEO({ title: 'Stránka nenalezena', description: 'Požadovaná stránka nebyla nalezena.', robots: 'noindex, follow' });
+        const status = document.createElement('meta'); status.name='prerender-status-code'; status.content='404'; document.head.appendChild(status); return () => status.remove();
     }, [location.pathname]);
 
     const { data: authData, isFetched } = useQuery({
@@ -46,7 +47,7 @@ export default function PageNotFound({}) {
                         </p>
                     </div>
                     
-                    {/* Admin Note */}
+                    {/* Poznámka pro administrátora */}
                     {isFetched && authData.isAuthenticated && authData.user?.role === 'admin' && (
                         <div className="mt-8 p-4 bg-slate-100 rounded-lg border border-slate-200">
                             <div className="flex items-start space-x-3">
@@ -54,9 +55,9 @@ export default function PageNotFound({}) {
                                     <div className="w-2 h-2 rounded-full bg-orange-400"></div>
                                 </div>
                                 <div className="text-left space-y-1">
-                                    <p className="text-sm font-medium text-slate-700">Admin Note</p>
+                                    <p className="text-sm font-medium text-slate-700">Poznámka pro administrátora</p>
                                     <p className="text-sm text-slate-600 leading-relaxed">
-                                        This could mean that the AI hasn't implemented this page yet. Ask it to implement it in the chat.
+                                        Tato cesta ještě nemusí být dostupná. Ověřte nastavení stránky ve správě webu.
                                     </p>
                                 </div>
                             </div>

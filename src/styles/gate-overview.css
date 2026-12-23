@@ -7,3 +7,5 @@
 
 /* R01: product geometry stays visible; category belongs below the image. */
 .gate-card-image img,.catalog-gate-overview .gate-card-image img{object-fit:contain;padding:8%;object-position:center}.gate-product-card:hover .gate-card-image img{transform:none}.gate-card-tag{position:static;align-self:flex-start;max-width:100%;margin-bottom:12px;background:#e2eff1;color:#123c50}.gate-product-card{transition:box-shadow .25s ease,transform .25s ease}.gate-hero-content>p:not(.gate-eyebrow){text-align:justify}@media(hover:hover) and (prefers-reduced-motion:no-preference){.gate-product-card:hover{transform:translateY(-3px)}}
+/* R02 – neutral studio framing for all GATE overview cards. */
+.gate-card-image,.catalog-gate-overview .gate-card-image{background:radial-gradient(ellipse at 70% 20%,#fff 0%,#FAF9F6 65%,#F2EFE9 100%);overflow:hidden}.gate-card-image img,.catalog-gate-overview .gate-card-image img{object-fit:contain;object-position:center;padding:clamp(8px,2.4%,18px)}.gate-product-card:hover .gate-card-image img{transform:none}

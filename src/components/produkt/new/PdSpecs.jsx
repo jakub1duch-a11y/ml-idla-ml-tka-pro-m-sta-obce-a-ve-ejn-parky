@@ -1,5 +1,6 @@
 import React from 'react';
-import { Droplets, Gauge, Layers3, PlugZap, Ruler, Scan, Waves } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, Droplets, Gauge, Layers3, PlugZap, Ruler, Scan, Waves } from 'lucide-react';
 import PdSpecTable from '@/components/produkt/new/PdSpecTable';
 import PdDocuments from '@/components/produkt/new/PdDocuments';
 
@@ -15,6 +16,7 @@ export default function PdSpecs({ product }) {
     product.power_supply && { label: 'Napájení / řízení', value: product.power_supply, icon: PlugZap },
   ].filter(Boolean);
   const variants = Array.isArray(product.variants) ? product.variants.filter((item) => item?.name) : [];
+  const gate = product.slug === 'mlzna-brana-gate';
   return (
     <section className="bg-[#F6FBFD] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-10">
@@ -23,19 +25,17 @@ export default function PdSpecs({ product }) {
           <h2 className="mt-3 font-heading text-3xl font-bold tracking-[-.035em] text-[#0A2342] sm:text-4xl">Parametry pro váš projekt</h2>
           <p className="mt-4 text-base text-muted-foreground">Konstrukce a provozní údaje produktu {product.name}. Rozměry a počty trysek jednotlivých provedení najdete ve variantách.</p>
         </div>
-        {construction.length + operation.length > 0 ? (
-          <div className="grid items-start gap-5 lg:grid-cols-2">
-            <PdSpecTable title="Konstrukce a provedení" rows={construction} icon={Ruler} />
-            <PdSpecTable title="Voda, mlžení a napájení" rows={operation} icon={Gauge} />
-          </div>
-        ) : <p className="rounded-lg border border-border bg-card p-6 text-muted-foreground">Technické parametry připravujeme. Konkrétní hodnoty potvrdíme při návrhu řešení.</p>}
+        <details open={!gate} className="group rounded-2xl border border-[#D8E8ED] bg-white p-4 sm:p-5"><summary className="flex cursor-pointer items-center justify-between gap-3 rounded-lg py-2 font-semibold text-[#0A2342]">Spotřeba vody a provozní kalkulátor<ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180"/></summary><div className="pt-3">
+        {operation.length > 0 ? <PdSpecTable title="Voda, mlžení a napájení" rows={operation} icon={Gauge} /> : <p className="text-sm text-muted-foreground">Provozní parametry ověříme pro konkrétní variantu.</p>}
+        <Link to="/kalkulacka" className="mt-4 inline-flex min-h-11 items-center rounded-full border border-[#BFCAC6] px-4 font-semibold text-[#0D2A2A]">Otevřít provozní kalkulátor</Link>
+        </div></details>
         {variants.length > 0 && (
-          <div id="varianty" className="mt-8 scroll-mt-36 overflow-hidden rounded-[1.75rem] border border-[#D8E8ED] bg-white shadow-[0_16px_48px_rgba(7,26,47,.055)]">
-            <div className="flex items-center gap-3 border-b border-[#E6F0F3] p-5 sm:p-6">
+          <details id="varianty" open={!gate} className="group mt-4 scroll-mt-36 overflow-hidden rounded-2xl border border-[#D8E8ED] bg-white">
+            <summary className="flex cursor-pointer items-center gap-3 border-b border-[#E6F0F3] p-4 sm:p-5">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E4F6FA] text-[#087E9D]"><Scan size={21} aria-hidden="true" /></span>
-              <div><h3 className="font-heading text-xl font-bold text-[#0A2342]">Dostupná provedení</h3>
-                <p className="mt-1 text-sm text-[#5A7080]">Pouze údaje z katalogu konkrétního produktu.</p></div>
-            </div>
+              <div><h3 className="font-heading text-xl font-bold text-[#0A2342]">Rozměry a dostupná provedení</h3>
+                <p className="mt-1 text-sm text-[#5A7080]">Pouze údaje z katalogu konkrétního produktu.</p></div><ChevronDown size={18} aria-hidden="true" className="ml-auto shrink-0 group-open:rotate-180"/>
+            </summary>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[580px] text-left text-sm">
                 <thead className="bg-[#F2F8FB] text-xs uppercase tracking-wide text-[#486776]">
@@ -53,10 +53,14 @@ export default function PdSpecs({ product }) {
                 </tbody>
               </table>
             </div>
-          </div>
+          </details>
         )}
-        <PdDocuments product={product} />
-        <p className="mt-7 border-l-2 border-primary pl-4 text-sm text-muted-foreground">Kotvení, přívod vody, filtrace a případné řízení se upřesňují podle konkrétního místa a zvolené konfigurace. Chybějící údaje potvrdíme v technickém návrhu.</p>
+        <details open={!gate} className="group mt-4 rounded-2xl border border-[#D8E8ED] bg-white p-4 sm:p-5"><summary className="flex cursor-pointer items-center justify-between gap-3 rounded-lg py-2 font-semibold text-[#0A2342]">Kotvení, přívod vody a stavební připravenost<ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180"/></summary><div className="pt-3">
+          {construction.length > 0 && <PdSpecTable title="Konstrukce a provedení" rows={construction} icon={Ruler} />}
+          <PdDocuments product={product} />
+          <p className="mt-7 border-l-2 border-primary pl-4 text-sm text-muted-foreground">Kotvení, přívod vody, filtrace a případné řízení se upřesňují podle konkrétního místa a zvolené konfigurace. Chybějící údaje potvrdíme v technickém návrhu.</p>
+          <Link to={'/poptavka?'+new URLSearchParams({produkt:product.slug,zprava:'Prosím o technické podklady (PDF/DWG) pro '+product.name}).toString()} className="mt-5 inline-flex min-h-11 items-center rounded-full bg-[#0D2A2A] px-4 text-sm font-bold text-white">Vyžádat technické podklady</Link>
+        </div></details>
       </div>
     </section>
   );

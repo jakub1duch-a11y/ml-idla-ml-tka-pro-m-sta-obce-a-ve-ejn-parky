@@ -29,7 +29,7 @@ const PRIMARY_LINKS = [
 
 
 const TECHNOLOGY_CHILDREN = [
-  { label: 'Mlha ve větru', sub: 'Interaktivní model počasí', path: '/mlha-ve-vetru', icon: Droplets },
+  { label: 'Mlha ve větru', sub: 'Vyzkoušejte proudění mlhy a vliv počasí', path: '/mlha-ve-vetru', icon: Droplets },
   { label: 'Princip technologie', sub: 'Jak funguje mlžení a evaporace', path: '/jak-to-funguje', icon: Cpu },
   { label: 'Vodní mlha', sub: 'Princip, použití a návrh systému', path: '/vodni-mlha', icon: Droplets },
   { label: 'Smart řízení', sub: 'Automatizace a provozní scénáře', path: '/smart-ovladani', icon: Wifi },
@@ -91,7 +91,7 @@ export default function MobileMenu({ open, onClose, productLinks = [], locale = 
                     aria-expanded={technologyOpen}
                     aria-controls="mobile-technology-links"
                     className="flex min-h-14 w-full items-center justify-between gap-3 px-4 text-left text-[15px] font-semibold text-[#16374B]">
-                    <span className="flex items-center gap-2"><Cpu size={18} /> Jak fungují · Technologie</span>
+                    <span className="flex min-w-0 flex-wrap items-center gap-2"><Cpu size={18} className="shrink-0"/> Jak fungují <span className="rounded-full bg-[#C48F56] px-2 py-0.5 text-[10px] font-bold text-[#0D2A2A]">SIMULÁTOR</span></span>
                     <ChevronDown size={18} className={`shrink-0 transition-transform motion-reduce:transition-none ${technologyOpen ? 'rotate-180' : ''}`} />
                   </button>
                   {technologyOpen && (
@@ -100,7 +100,7 @@ export default function MobileMenu({ open, onClose, productLinks = [], locale = 
                         <Link key={path} to={path} onClick={onClose} className="flex min-h-14 items-center gap-3 rounded-2xl bg-white px-4 py-3 text-[#235568]">
                           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E7F4F6]"><Icon size={17} /></span>
                           <span className="min-w-0">
-                            <strong className="block text-[13px] leading-5">{label}</strong>
+                            <strong className="flex flex-wrap items-center gap-1.5 text-[13px] leading-5">{label}{path==='/mlha-ve-vetru'&&<span className="rounded-full bg-[#C48F56] px-2 text-[10px] font-bold text-[#0D2A2A]">INTERAKTIVNÍ SIMULÁTOR</span>}</strong>
                             <span className="block text-[11px] leading-4 text-[#5D7784]">{sub}</span>
                           </span>
                           <ArrowRight size={14} className="ml-auto shrink-0 opacity-60" />

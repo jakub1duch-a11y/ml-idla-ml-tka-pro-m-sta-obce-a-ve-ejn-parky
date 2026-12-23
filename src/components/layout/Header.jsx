@@ -39,7 +39,7 @@ const USAGE_LINKS = [
 
 
 const TECHNOLOGY_LINKS = [
-  { icon: Droplets, label: 'Mlha ve větru', sub: 'Interaktivní model počasí a proudění', path: '/mlha-ve-vetru' },
+  { icon: Droplets, label: 'Mlha ve větru', sub: 'Vyzkoušejte proudění mlhy a vliv počasí', path: '/mlha-ve-vetru' },
   { icon: Cpu, label: 'Princip technologie', sub: 'Jak funguje mlžení a evaporace', path: '/jak-to-funguje' },
   { icon: Droplets, label: 'Vodní mlha', sub: 'Princip, použití a návrh systému', path: '/vodni-mlha' },
   { icon: Wifi, label: 'Automatizace', sub: 'Smart řízení a provozní scénáře', path: '/smart-ovladani' },
@@ -215,7 +215,7 @@ export default function Header() {
                 onClick={() => technologyOpen ? setTechnologyOpen(false) : openTechnology()}
                 aria-expanded={technologyOpen}
                 className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${technologyOpen ? 'bg-white/15 text-white' : 'text-white/85 hover:text-white hover:bg-white/10'}`}>
-                Jak fungují <ChevronDown size={14} className={`transition-transform duration-200 ${technologyOpen ? 'rotate-180' : ''}`} />
+                Jak fungují <span className="rounded-full bg-[#C48F56] px-1.5 py-0.5 text-[10px] font-bold text-[#0D2A2A]">SIMULÁTOR</span> <ChevronDown size={14} className={`transition-transform duration-200 ${technologyOpen ? 'rotate-180' : ''}`} />
               </button>
               <AnimatePresence>
                 {technologyOpen && (
@@ -230,7 +230,7 @@ export default function Header() {
                       <Link key={link.path} to={link.path} onClick={() => setTechnologyOpen(false)} className="group flex items-start gap-3 rounded-xl px-3 py-3 transition hover:bg-white/10">
                         <link.icon size={17} className="mt-0.5 shrink-0 text-cyan-200 transition-colors group-hover:text-white" />
                         <span>
-                          <strong className="block text-sm font-semibold text-white">{link.label}</strong>
+                          <strong className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-white">{link.label}{link.path==='/mlha-ve-vetru'&&<span className="rounded-full bg-[#C48F56] px-2 py-0.5 text-[10px] font-bold text-[#0D2A2A]">INTERAKTIVNÍ SIMULÁTOR</span>}</strong>
                           <span className="mt-0.5 block text-[11px] leading-4 text-white/55">{link.sub}</span>
                         </span>
                       </Link>

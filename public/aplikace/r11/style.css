@@ -13,3 +13,7 @@ aside,.timeline{background:white;border:1px solid var(--line);border-radius:24px
 @media(max-width:410px){#heading{font-size:clamp(1.24rem,6.1vw,1.53rem)}.direction p{font-size:.875rem}}
 
 @media(max-width:350px){.bar .primary{padding:0 10px}.brand img{width:98px}.intro h1{max-width:100%;padding-right:98px}.tools{gap:4px}#help{padding:0 8px}#compass{width:126px}.direction{grid-template-columns:1fr 126px}.direction p{font-size:.81rem}.seg>*{font-size:.82rem}}
+/* R02 – direct way back from the standalone simulator */
+.sim-back{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:650;font-size:.95rem;background:white}.sim-back:hover{text-decoration:underline;color:var(--a)}#sim>.sim-return+.intro{margin-top:14px}
+
+.sim-return{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.sim-return .sim-back{margin-top:0}.sim-breadcrumb{display:flex;gap:8px;min-height:44px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.875rem}.sim-breadcrumb a{display:inline-flex;font-size:.875rem;min-height:40px;height:auto}.sim-breadcrumb a:after{display:none}.sim-breadcrumb [aria-current=page]{font-weight:650;color:var(--ink)}

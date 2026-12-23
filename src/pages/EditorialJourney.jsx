@@ -18,7 +18,7 @@ const scenarios=[
   {name:'Komerční areál',detail:'Hotel, restaurace, sport a návštěvníci',path:'/kategorie/komercni',image:IMAGES.gate}
 ];
 function usePageSEO(key){useEffect(()=>setSEO(JOURNEY_SEO[key]),[key]);}
-function Hero({eyebrow,title,description,image,children}){
+function Hero({eyebrow,title,description,image,children,preview}){
   const root=useRef(null);const reduced=useReducedMotion();
   useEffect(()=>{
     if(reduced!==false||!root.current)return;
@@ -30,9 +30,10 @@ function Hero({eyebrow,title,description,image,children}){
     });
     return ()=>media.revert();
   },[reduced,image]);
-  return <section ref={root} className={'journey-hero '+(image?'journey-hero-photo':'')} data-no-scroll-motion>
+  return <section ref={root} className={'journey-hero '+(image?'journey-hero-photo':'')+(preview?' journey-hero-with-preview':'')} data-no-scroll-motion>
     {image&&<><img data-journey-camera src={image} alt="" decoding="async" fetchPriority="high"/><div className="journey-vignette" aria-hidden="true"/></>}
     <div className="journey-shell journey-hero-copy"><p className="journey-kicker">{eyebrow}</p><h1>{title}</h1><p>{description}</p>{children}</div>
+    {preview&&<figure className="journey-hero-preview"><img src={preview.src} alt={preview.alt} loading="eager" decoding="async"/><figcaption>{preview.caption}</figcaption></figure>}
     {image&&<span className="journey-photo-caption">Produktová vizualizace · konkrétní provedení dle dokumentace</span>}
   </section>;
 }
@@ -73,10 +74,10 @@ export function MistLab(){
   const angle=direction*Math.PI/180;
   const active=play&&!reduced;
   return <div className="journey-page">
-    <Hero eyebrow="MLŽIDLA / Virtuální laboratoř" title="Vítr mění příběh mlhy." description="Vyzkoušejte si, jak vítr mění směr jemné vodní mlhy. V plném simulátoru si nastavíte i počasí a intervaly chytrého mlžení.">
+    <Hero eyebrow="MLŽIDLA / Virtuální laboratoř" title="Vítr mění příběh mlhy." description="Podívejte se, jak se jemná vodní mlha v prostoru mění při bezvětří i v nárazovém větru. Vyzkoušejte různé podmínky prostředí." preview={{src:IMAGES.circle,alt:"Ilustrační umístění mlžné brány KRUH v prostoru",caption:"Ilustrační ukázka KRUHU v prostoru. Živý simulátor otevřete tlačítkem."}}>
       <a className="journey-cta" href="/aplikace/mlha-ve-vetru.html#vitr">Spustit simulátor na fotografii<ArrowRight size={17} aria-hidden="true"/></a>
     </Hero>
-    <section className="journey-shell journey-section" data-no-scroll-motion><div className="journey-grid journey-lab">
+    <section className="journey-shell journey-section" data-no-scroll-motion><div className="journey-lab-intro"><p className="journey-kicker">Virtuální laboratoř / interaktivní model</p><h2>Jak číst proudění mlhy v prostoru</h2><p>Jemné kapky vodní mlhy se ve vzduchu částečně odpařují a odebírají z něj teplo. Tečky a světlé proudnice znázorňují pohyb mlhy. Změňte sílu a směr větru, teplotu a vlhkost a sledujte, jak se oblak rozptyluje. Jde o názornou ilustraci, nikoli výpočet ochlazení či dimenzování.</p></div><div className="journey-grid journey-lab">
       <div className="journey-lab-stage"><div className="journey-toolbar"><span>Ilustrační model · bez připojení k zařízení</span><button type="button" aria-pressed={view==='top'} onClick={()=>setView('top')}>Shora</button><button type="button" aria-pressed={view==='side'} onClick={()=>setView('side')}>Z boku</button></div>
       <svg viewBox="0 0 480 340" role="img" aria-label={'Schematické proudění mlhy: '+windName+', pohled '+(view==='top'?'shora':'z boku')}>
         <defs><pattern id="mist-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#7195a0" opacity=".16"/></pattern><radialGradient id="mist-cloud"><stop offset="0" stopColor="#e4fcff" stopOpacity=".55"/><stop offset="1" stopColor="#e4fcff" stopOpacity="0"/></radialGradient></defs>

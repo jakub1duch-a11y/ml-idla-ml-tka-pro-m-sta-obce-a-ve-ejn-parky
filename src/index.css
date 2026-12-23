@@ -854,7 +854,14 @@ html.lenis { scroll-behavior: auto; }
   }
 }
 
-/* Bílá hlavička na produktové stránce KRUH (Darwin) */
+/* Plovoucí navigace přímo nad sekcí Hero (bez bílého pruhu) */
+.mlz-site-header.mlz-site-header--hero {
+  background-color: rgba(6, 26, 40, 0.54);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* Světlá hlavička při scrollu, otevřeném menu nebo na světlých podstránkách */
 .mlz-site-header.mlz-site-header--light {
   background-color: rgba(255, 255, 255, 0.96);
   border-color: hsl(var(--secondary) / 0.1);
@@ -864,9 +871,9 @@ html.lenis { scroll-behavior: auto; }
 .mlz-site-header--light .mlz-header-bar button {
   color: #123a57;
 }
-.mlz-site-header--light .mlz-header-bar a:hover,
-.mlz-site-header--light .mlz-header-bar button:hover {
+.mlz-site-header--light .mlz-header-bar :is(a, button):not(.mlz-header-cta):hover {
   color: #071a2f;
+  background-color: rgba(18, 58, 87, 0.07);
 }
 .mlz-site-header--light .mlz-header-bar a.mlz-header-cta,
 .mlz-site-header--light .mlz-header-bar a.mlz-header-cta:hover {

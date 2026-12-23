@@ -12,8 +12,8 @@ import BrandApplicationGallery from '@/components/brand/BrandApplicationGallery'
 import '@/components/brand/brand-print.css';
 
 export default function BrandIdentity() {
-  useEffect(() => setSEO({ title: 'Brand manuál | MLŽIDLA®', description: 'Praktický brand manuál MLŽIDLA®: mise, hlas značky, vizuální pravidla, reklamní šablony a ukázky použití.', canonicalPath: '/brand-identity' }), []);
-  return <main className="pulselab-theme brand-manual-print bg-background pt-16 text-foreground">
+  useEffect(() => setSEO({ title: 'Brand manuál | MLŽIDLA®', description: 'Praktický brand manuál MLŽIDLA®: mise, hlas značky, vizuální pravidla, reklamní šablony a ukázky použití.', canonicalPath: '/brand-identity', robots: 'noindex, nofollow' }), []);
+  return <main className="pulselab-theme brand-manual-print bg-background text-foreground">
     <BrandManualHero />
     <BrandManualNav />
     <BrandCoreSection />

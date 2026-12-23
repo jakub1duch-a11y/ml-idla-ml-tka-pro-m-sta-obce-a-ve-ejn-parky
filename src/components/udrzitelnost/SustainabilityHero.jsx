@@ -13,7 +13,7 @@ export default function SustainabilityHero() {
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#041c28]/96 via-[#041c28]/76 to-[#041c28]/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#041c28]/55 via-transparent to-[#041c28]/15" />
-      <div className="relative mx-auto flex min-h-[560px] max-w-7xl items-center px-6 py-24 lg:min-h-[660px] lg:px-10">
+      <div className="relative mx-auto flex min-h-[560px] max-w-7xl items-center px-6 pb-20 pt-28 lg:min-h-[660px] lg:px-10 lg:pb-24 lg:pt-36">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }} className="max-w-4xl">
           <div className="flex items-center gap-2 text-cyan-300"><Leaf size={17}/><p className="font-mono text-[11px] uppercase tracking-[.2em]">Udržitelnost · voda · městské klima</p></div>
           <h1 className="mt-4 font-heading text-4xl leading-[1.03] tracking-[-.03em] sm:text-5xl lg:text-7xl">Udržitelné ochlazení pro veřejný prostor.</h1>

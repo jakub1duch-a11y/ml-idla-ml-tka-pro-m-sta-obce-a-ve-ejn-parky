@@ -1,8 +1,7 @@
-import { useEffect } from 'react';
-import { Toaster } from "@/components/ui/toaster"
-import { QueryClientProvider } from '@tanstack/react-query'
-import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import { Toaster } from "@/components/ui/toaster";
+import { QueryClientProvider } from '@tanstack/react-query';
+import { queryClientInstance } from '@/lib/query-client';
+import { BrowserRouter as Router, Route, Routes, Navigate, useParams } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -11,11 +10,8 @@ import RouteMotion from './components/RouteMotion';
 import AnalyticsRouteTracker from '@/components/common/AnalyticsRouteTracker';
 import BrandLoadingContent from '@/components/common/BrandLoadingContent';
 import Mlzitko from '@/pages/Mlzitko';
-import Mlzidla from '@/pages/Mlzidla';
-import MlzidlaProdukt from '@/pages/MlzidlaProdukt';
 import MestskeOchlazovani from '@/pages/MestskeOchlazovani';
 import SeoPublicSpace from '@/pages/SeoPublicSpace';
-
 
 import SiteLayout from '@/components/layout/SiteLayout';
 import Home from '@/pages/Home2026';
@@ -25,10 +21,7 @@ import BrandIdentity from '@/pages/BrandIdentity';
 import Kontakt from '@/pages/Kontakt';
 import Connect from '@/pages/Connect';
 import ProduktDetail from '@/pages/ProduktDetail';
-import ProduktDetail2 from '@/pages/ProduktDetail2';
 import SearchAnalytics from '@/pages/SearchAnalytics';
-import CustomerPortal from '@/pages/CustomerPortal';
-import AppStart from '@/pages/AppStart';
 
 import '@/components/portal/googleAdsPortal';
 import Poradce from '@/pages/Poradce';
@@ -70,13 +63,11 @@ import KeStazeni from '@/pages/KeStazeni';
 import OchranaZdravi from '@/pages/OchranaZdravi';
 import ServisUdrzba from '@/pages/ServisUdrzba';
 import VraceniZbozi from '@/pages/VraceniZbozi';
-import Katalog from '@/pages/Katalog';
 import SmartOvladani from '@/pages/SmartOvladani';
 import ChytreReseniProProstor from '@/pages/ChytreReseniProProstor';
 import PpcLanding from '@/pages/PpcLanding';
 import Udrzitelnost from '@/pages/Udrzitelnost';
 import Partnerstvi from '@/pages/Partnerstvi';
-import RedesignSpoluprace from '@/pages/RedesignSpoluprace';
 import ObchodniPodminky from '@/pages/ObchodniPodminky';
 import ObchodniNabidky from '@/pages/ObchodniNabidky';
 import ObrazoveNabidky from '@/pages/ObrazoveNabidky';
@@ -93,15 +84,16 @@ import PrezentaceMlziciProstor from '@/pages/PrezentaceMlziciProstor';
 import GateARPrototype from '@/pages/GateARPrototype';
 import LocalizedLanding from '@/pages/LocalizedLanding';
 import OAuthConsent from '@/pages/OAuthConsent';
-import Login from '@/pages/Login';
-import Register from '@/pages/Register';
-import ForgotPassword from '@/pages/ForgotPassword';
-import ResetPassword from '@/pages/ResetPassword';
 import { ROUTE_MAP, SUPPORTED_LOCALES } from '@/lib/i18n';
 
 const LOCALIZED_ROUTES = Object.entries(ROUTE_MAP).flatMap(([routeKey, paths]) =>
   SUPPORTED_LOCALES.filter((locale) => locale !== 'cs').map((locale) => ({ routeKey, locale, path: paths[locale] }))
 );
+
+function RedirectLegacyProduct() {
+  const { slug } = useParams();
+  return <Navigate to={slug ? `/produkt/${slug}` : '/katalog-mlzitek'} replace />;
+}
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -128,6 +120,7 @@ const AuthenticatedApp = () => {
         <Route path="/" element={<Home />} />
         <Route path="/katalog-mlzitek" element={<Kolekce />} />
         <Route path="/mlzidla-mlzitka" element={<Navigate to="/katalog-mlzitek" replace />} />
+        <Route path="/katalog" element={<Navigate to="/katalog-mlzitek" replace />} />
         <Route path="/mestske-mlzitka" element={<CollectionDetail forcedCollection="city" canonicalPath="/mestske-mlzitka" />} />
         <Route path="/kolekce/city" element={<Navigate to="/mestske-mlzitka" replace />} />
         <Route path="/zahradni-mlzitka" element={<CollectionDetail forcedCollection="garden" canonicalPath="/zahradni-mlzitka" />} />
@@ -137,6 +130,7 @@ const AuthenticatedApp = () => {
         <Route path="/kolekce/:collection" element={<CollectionDetail />} />
         <Route path="/brand-identity" element={<BrandIdentity />} />
         <Route path="/jak-to-funguje" element={<Technologie />} />
+        <Route path="/technologie" element={<Navigate to="/jak-to-funguje" replace />} />
         <Route path="/planovani-projektu" element={<ProjectPlanning />} />
         <Route path="/mlha-ve-vetru" element={<MistLab />} />
         <Route path="/obrazove-navody" element={<VisualGuides />} />
@@ -145,20 +139,25 @@ const AuthenticatedApp = () => {
         <Route path="/vodni-mlha" element={<VodniMlha />} />
         <Route path="/sloupkova-mlzitka" element={<CategoryLanding variant="sloupky" />} />
         <Route path="/mlzne-brany" element={<MlzneBrany />} />
+        <Route path="/mlzici-brany" element={<Navigate to="/mlzne-brany" replace />} />
         <Route path="/atelierove-prvky" element={<CategoryLanding variant="atelier" />} />
         <Route path="/rezidencni-mlzeni" element={<RezidencniMlzeni />} />
         <Route path="/kontakt" element={<Kontakt />} />
         <Route path="/connect" element={<Connect />} />
         <Route path="/vyvoj-systemu" element={<Navigate to="/admin?tab=development" replace />} />
+
+        {/* Kanonické a legacy produktové cesty */}
         <Route path="/produkt/tepee-vodni-mlha" element={<Navigate to="/produkt/teepee" replace />} />
         <Route path="/produkt/mrak" element={<Navigate to="/produkt/mlzny-mrak-1414" replace />} />
         <Route path="/produkt/mlzitko-mrak" element={<Navigate to="/produkt/mlzny-mrak-1414" replace />} />
         <Route path="/produkt/gate70" element={<Navigate to="/produkt/mlzna-brana-gate" replace />} />
+        <Route path="/gate70" element={<Navigate to="/produkt/mlzna-brana-gate" replace />} />
         <Route path="/produkt/linea-solo" element={<Navigate to="/produkt/Linea-ce" replace />} />
         <Route caseSensitive path="/produkt/linea-ce" element={<Navigate to="/produkt/Linea-ce" replace />} />
         <Route path="/produkt/brana-bendy" element={<Navigate to="/produkt/mlzna-brana-steblo" replace />} />
         <Route path="/produkt/:slug" element={<ProduktDetail />} />
-        <Route path="/produkt2/:slug" element={<ProduktDetail />} />
+        <Route path="/produkt2/:slug" element={<RedirectLegacyProduct />} />
+
         <Route path="/search-analytics" element={<SearchAnalytics />} />
         <Route path="/klientska-sekce" element={<Navigate to="/kontakt" replace />} />
         <Route path="/muj-projekt" element={<Navigate to="/kontakt" replace />} />
@@ -170,6 +169,8 @@ const AuthenticatedApp = () => {
         <Route path="/ar/gate" element={<GateARPrototype />} />
         <Route path="/kalkulacka" element={<Kalkulacka />} />
         <Route path="/o-nas" element={<ONas />} />
+
+        {/* Reference a jejich čitelné kanonické URL */}
         <Route path="/reference" element={<Reference />} />
         <Route path="/realizace" element={<Navigate to="/reference" replace />} />
         <Route path="/reference/mlzitka-pro-zoo-praha" element={<Navigate to="/blog/zoo-praha-mlzitka-sest-nerezovych-soch" replace />} />
@@ -184,13 +185,25 @@ const AuthenticatedApp = () => {
         <Route path="/reference/teepee-nove-mesto-na-morave" element={<ReferenceDetail fixedId="6ac7164f1b394c252d83677a" />} />
         <Route path="/reference/6a42491409abbf575447aaeb" element={<Navigate to="/blog/zoo-praha-mlzitka-sest-nerezovych-soch" replace />} />
         <Route path="/reference/6a60d9d9702abda4e28159d3" element={<Navigate to="/blog/zoo-praha-mlzitka-sest-nerezovych-soch" replace />} />
+        <Route path="/reference/6a480e05664f948152611f5f" element={<Navigate to="/reference/mlzitko-mrak-materska-skola-siskova" replace />} />
+        <Route path="/reference/6a480c0da87022c6c9559115" element={<Navigate to="/reference/mlzitko-aura-domov-palata-praha-5" replace />} />
+        <Route path="/reference/6a72947ef1579cba611a2f6b" element={<Navigate to="/reference/mlzitko-mrak-soukroma-zahrada" replace />} />
+        <Route path="/reference/6a71d1ff57598752eed27bfb" element={<Navigate to="/reference/bendy-jicinske-namesti" replace />} />
+        <Route path="/reference/6a9fdf2f153be3ee13d70207" element={<Navigate to="/reference/bendy-linea-rodinna-zahrada" replace />} />
+        <Route path="/reference/6a6b8d1d553d8991f46cd6a3" element={<Navigate to="/reference/mestska-mlzna-brana-gate" replace />} />
+        <Route path="/reference/6a450e035aef0b45b2a8728f" element={<Navigate to="/reference/mesto-polna-mlzitko-mrkev" replace />} />
+        <Route path="/reference/6ac7164f1b394c252d836779" element={<Navigate to="/reference/bendy-nemojov" replace />} />
+        <Route path="/reference/6ac7164f1b394c252d83677a" element={<Navigate to="/reference/teepee-nove-mesto-na-morave" replace />} />
         <Route path="/reference/:id" element={<ReferenceDetail />} />
+
+        {/* Blog a interaktivní články */}
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/zazimovani-mlzitek" element={<ZazimovaniMlzitekClanek />} />
-        {mistGuides.map(guide => (
+        {mistGuides.map((guide) => (
           <Route key={guide.slug} path={`/blog/${guide.slug}`} element={<MlhaVeVetru guide={guide} />} />
         ))}
         <Route path="/blog/:slug" element={<BlogDetail />} />
+
         <Route path="/poptavka" element={<Poptavka />} />
         <Route path="/zadost-o-podklady" element={<ZadostOPodklady />} />
         <Route path="/ppc/mlzitka-pro-mesta-obce" element={<PpcLanding variant="mesta" />} />
@@ -200,10 +213,13 @@ const AuthenticatedApp = () => {
         <Route path="/dekujeme" element={<Dekujeme />} />
         <Route path="/p/:slug" element={<CustomPageView />} />
         <Route path="/podpora" element={<Podpora />} />
+        <Route path="/faq" element={<Navigate to="/podpora#caste-dotazy" replace />} />
         <Route path="/uprava-vody" element={<UpravaVody />} />
         <Route path="/mestske-ochlazovani-verejneho-prostoru" element={<MestskeOchlazovani />} />
         <Route path="/mlzitka-pro-sportoviste" element={<SeoPublicSpace variant="sport" />} />
         <Route path="/mlzitka-mestsky-mobiliar" element={<SeoPublicSpace variant="furniture" />} />
+
+        {/* Kategorie podle typu prostoru */}
         <Route path="/mlzitka-pro-mesta-obce" element={<MestaObce />} />
         <Route path="/kategorie/mesta-obce" element={<Navigate to="/mlzitka-pro-mesta-obce" replace />} />
         <Route path="/kategorie/parky-hriste" element={<ParkyHriste />} />
@@ -217,27 +233,22 @@ const AuthenticatedApp = () => {
         <Route path="/kategorie/art-instalace" element={<Art />} />
         <Route path="/kategorie/skoly-skolky-deti" element={<Deti />} />
         <Route path="/kategorie/:categorySlug" element={<UseCaseCategory />} />
+
+        {/* Odborné, servisní a právní podstránky */}
         <Route path="/gdpr" element={<Gdpr />} />
-        <Route path="/gate70" element={<Navigate to="/produkt/mlzna-brana-gate" replace />} />
-        <Route path="/faq" element={<Navigate to="/podpora#caste-dotazy" replace />} />
-        <Route path="/technologie" element={<Navigate to="/jak-to-funguje" replace />} />
+        <Route path="/terms-privacy" element={<Navigate to="/gdpr" replace />} />
         <Route path="/vyhody" element={<Vyhody />} />
         <Route path="/ke-stazeni" element={<KeStazeni />} />
+        <Route path="/manualy" element={<Navigate to="/ke-stazeni" replace />} />
         <Route path="/ochrana-zdravi" element={<OchranaZdravi />} />
         <Route path="/servis-udrzba" element={<ServisUdrzba />} />
         <Route path="/vraceni-zbozi" element={<VraceniZbozi />} />
-        <Route path="/chytra-mlzidla" element={<Navigate to="/smart-ovladani" replace />} />
-        <Route path="/katalog" element={<Navigate to="/katalog-mlzitek" replace />} />
         <Route path="/smart-ovladani" element={<SmartOvladani />} />
+        <Route path="/chytra-mlzidla" element={<Navigate to="/smart-ovladani" replace />} />
         <Route path="/chytre-reseni-pro-prostor" element={<ChytreReseniProProstor />} />
-        <Route path="/ppc/mlzitka-pro-mesta-obce" element={<PpcLanding variant="mesta" />} />
-        <Route path="/ppc/mlzitka-namesti-parky" element={<PpcLanding variant="parky" />} />
-        <Route path="/ppc/chytra-mlzitka" element={<PpcLanding variant="smart" />} />
-        <Route path="/ppc/chytry-ventil-automatizace" element={<PpcLanding variant="ventil" />} />
         <Route path="/udrzitelnost" element={<Udrzitelnost />} />
         <Route path="/partnerstvi" element={<Partnerstvi />} />
-        <Route path="/spoluprace" element={<RedesignSpoluprace />} />
-        <Route path="/manualy" element={<Navigate to="/ke-stazeni" replace />} />
+        <Route path="/spoluprace" element={<Navigate to="/partnerstvi" replace />} />
         <Route path="/obchodni-podminky" element={<ObchodniPodminky />} />
         <Route path="/obchodni-nabidky" element={<ObchodniNabidky />} />
         <Route path="/obrazove-nabidky" element={<ObrazoveNabidky />} />
@@ -247,26 +258,27 @@ const AuthenticatedApp = () => {
         <Route path="/prezentace/mlzici-prostor-vysledky" element={<PrezentaceMlziciProstor />} />
         <Route path="/mlzitko" element={<Mlzitko />} />
         <Route path="/linea" element={<Linea />} />
+
+        {/* Staré WordPress / legacy přesměrování */}
         <Route path="/domu" element={<Navigate to="/" replace />} />
         <Route path="/hello-world" element={<Navigate to="/" replace />} />
         <Route path="/category/uncategorized" element={<Navigate to="/blog" replace />} />
         <Route path="/product-category/vodni-mlzitka" element={<Navigate to="/katalog-mlzitek" replace />} />
-        <Route path="/mlzici-brany" element={<Navigate to="/mlzne-brany" replace />} />
-        <Route path="/terms-privacy" element={<Navigate to="/gdpr" replace />} />
+        <Route path="/mlzidla" element={<Navigate to="/katalog-mlzitek" replace />} />
+        <Route path="/mlzidla/produkt/:id" element={<Navigate to="/katalog-mlzitek" replace />} />
+        <Route path="/aplikace" element={<Navigate to="/kontakt" replace />} />
+        <Route path="/login" element={<Navigate to="/kontakt" replace />} />
+        <Route path="/register" element={<Navigate to="/kontakt" replace />} />
+        <Route path="/forgot-password" element={<Navigate to="/kontakt" replace />} />
+        <Route path="/reset-password" element={<Navigate to="/kontakt" replace />} />
+        <Route path="*" element={<PageNotFound />} />
       </Route>
-      <Route path="/mlzidla" element={<Navigate to="/katalog-mlzitek" replace />} />
-      <Route path="/mlzidla/produkt/:id" element={<Navigate to="/katalog-mlzitek" replace />} />
-      <Route path="/aplikace" element={<Navigate to="/kontakt" replace />} />
-      <Route path="/login" element={<Navigate to="/kontakt" replace />} />
-      <Route path="/register" element={<Navigate to="/kontakt" replace />} />
-      <Route path="/forgot-password" element={<Navigate to="/kontakt" replace />} />
-      <Route path="/reset-password" element={<Navigate to="/kontakt" replace />} />
+
       <Route path="/admin" element={<Admin />} />
       <Route path="/admin-login" element={<AdminLogin />} />
       <Route path="/admin-logout" element={<AdminLogout />} />
       <Route path="/admin-forgot-password" element={<AdminForgotPassword />} />
       <Route path="/oauth/consent" element={<OAuthConsent />} />
-      <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
 };
@@ -284,7 +296,7 @@ function App() {
         <Toaster />
       </QueryClientProvider>
     </AuthProvider>
-  )
+  );
 }
 
-export default App
+export default App;

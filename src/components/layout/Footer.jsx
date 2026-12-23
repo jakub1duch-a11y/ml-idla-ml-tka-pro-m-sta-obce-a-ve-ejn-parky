@@ -129,6 +129,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link to="/obchodni-podminky" className="hover:text-white">Obchodní podmínky</Link>
             <Link to="/gdpr" className="hover:text-white">GDPR</Link>
+            <Link to="/vraceni-zbozi" className="hover:text-white">Vrácení a reklamace</Link>
 
           </div>
           <span className="inline-flex flex-wrap items-center gap-1.5 text-white/75">

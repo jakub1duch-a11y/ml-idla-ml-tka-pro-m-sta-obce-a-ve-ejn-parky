@@ -41,13 +41,13 @@ export default function ServisUdrzba() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-white pt-20 text-slate-900">
+    <main className="min-h-screen bg-white text-slate-900">
       <section className="relative isolate overflow-hidden bg-[#073142] text-white">
         <div className="absolute inset-0">
           <ImageOptimized src="/media/optimized/6a220ebf9_Reference-mstoPolna03.webp" alt="Mlžítko v městském prostoru" width="100%" height="100%" sizes="100vw" loading="eager" fetchPriority="high" className="h-full w-full" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#062b39]/95 via-[#062b39]/75 to-[#062b39]/15" aria-hidden="true" />
         </div>
-        <div className="relative mx-auto flex min-h-[340px] max-w-7xl flex-col justify-center px-5 pb-16 pt-12 sm:min-h-[400px] sm:px-6 lg:min-h-[440px] lg:px-10 lg:py-20">
+        <div className="relative mx-auto flex min-h-[420px] max-w-7xl flex-col justify-center px-5 pb-16 pt-28 sm:min-h-[460px] sm:px-6 lg:min-h-[520px] lg:px-10 lg:pb-20 lg:pt-36">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[.24em] text-cyan-200">Servis a údržba · HolmTec</p>
           <h1 className="max-w-3xl font-heading text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">Péče o mlžení v každé sezóně</h1>
           <p className="mt-5 max-w-xl text-base leading-7 text-white/85 sm:text-lg">Kontrola trysek, filtrace, provozních parametrů a zazimování. Servisní plán podle konkrétní instalace.</p>

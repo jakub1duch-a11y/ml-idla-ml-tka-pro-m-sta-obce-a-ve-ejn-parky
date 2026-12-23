@@ -92,7 +92,7 @@ export default function GateVariantHero({ product }) {
 
   return (
     <section id="prehled" className="min-w-0 overflow-hidden bg-[#F5FAFC]">
-      <div className="mx-auto max-w-[1500px] px-4 pb-10 pt-6 sm:px-8 lg:px-12 lg:pb-16 lg:pt-12">
+      <div className="mx-auto max-w-[1500px] px-4 pb-10 pt-[calc(var(--site-header-height,82px)+1.25rem)] sm:px-8 lg:px-12 lg:pb-16 lg:pt-[calc(var(--site-header-height,88px)+2rem)]">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p className="font-mono text-[11px] font-bold uppercase tracking-[.16em] text-[#07749D]">MLŽNÁ BRÁNA GATE® · varianty provedení</p>
           <span className="rounded-full border border-[#C6E0E9] bg-white px-3 py-1 text-xs font-semibold text-[#34576C]">

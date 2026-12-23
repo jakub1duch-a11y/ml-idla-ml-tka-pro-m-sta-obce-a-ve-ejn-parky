@@ -116,7 +116,7 @@ function installGlobalListeners() {
     if (href.startsWith('/') || href.startsWith(window.location.origin)) {
       let targetPath = href;
       try { targetPath = new URL(href, window.location.origin).pathname; } catch (_) {}
-      const importantTargets = ['/poptavka', '/kontakt', '/kalkulacka', '/ai-vizualizace', '/smart-ovladani', '/ke-stazeni', '/mlzidla-mlzitka', '/pronajem', '/reference', '/kategorie'];
+      const importantTargets = ['/poptavka', '/kontakt', '/kalkulacka', '/ai-vizualizace', '/smart-ovladani', '/ke-stazeni', '/katalog-mlzitek', '/mlzidla-mlzitka', '/pronajem', '/reference', '/kategorie'];
       if (importantTargets.some((target) => targetPath.startsWith(target))) {
         void emit('cta_click', {
           cta_target: targetPath,

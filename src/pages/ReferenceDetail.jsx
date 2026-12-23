@@ -51,7 +51,7 @@ function VideoSlider({ videos, poster }) {
 export default function ReferenceDetail({ fixedId }) {
   const params = useParams();const referenceId = fixedId || params.id;const [project, setProject] = useState(null);const [loading, setLoading] = useState(true);const [notFound, setNotFound] = useState(false);const [lightbox, setLightbox] = useState(null);
   useEffect(() => {base44.entities.Realizace.get(referenceId).then((p) => {if (p) {setProject(p);trackReferenceView(p.name, p.location, p.category);const seo = getReferenceSEO(p);const canonicalById = {
-    '6a42491409abbf575447aaeb': '/reference/mlzitka-pro-zoo-praha',
+    '6a42491409abbf575447aaeb': '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
     '6a480e05664f948152611f5f': '/reference/mlzitko-mrak-materska-skola-siskova',
     '6a480c0da87022c6c9559115': '/reference/mlzitko-aura-domov-palata-praha-5',
     '6a72947ef1579cba611a2f6b': '/reference/mlzitko-mrak-soukroma-zahrada',

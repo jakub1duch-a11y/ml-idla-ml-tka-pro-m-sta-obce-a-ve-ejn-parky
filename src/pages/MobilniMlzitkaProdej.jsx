@@ -30,11 +30,11 @@ export default function MobilniMlzitkaProdej() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-white pt-[var(--site-header-height)] text-slate-900">
+    <main className="min-h-screen bg-white text-slate-900">
       <section className="relative isolate overflow-hidden bg-[#0D2F4F] text-white">
         <img src={image} alt="Mobilní mlžítko v prostředí letní akce – ilustrační vizualizace" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-45" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#092641]/95 via-[#092641]/85 to-[#092641]/20" />
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
+        <div className="mx-auto max-w-7xl px-6 pb-20 pt-28 lg:px-10 lg:pb-28 lg:pt-36">
           <p className="font-mono text-xs font-semibold uppercase tracking-[.2em] text-sky-200">MLŽIDLA.CZ · MOBILNÍ ŘEŠENÍ NA MÍRU</p>
           <h1 className="mt-5 max-w-4xl font-heading text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">Mobilní mlžítka vyrábíme na míru vašemu prostoru.</h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-100/90">Navrhujeme a vyrábíme mobilní nerezová mlžítka pro festivaly, městské slavnosti, veřejná prostranství, zahrady i komerční terasy. Zvolíte si tvar, rozměry a technologii; podle potřeby nabídneme dodávku zařízení k zakoupení nebo krátkodobý pronájem. U vhodných sestav používáme přenosné zátěžové podstavce bez trvalého zásahu do povrchu.</p>

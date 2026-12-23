@@ -8,6 +8,7 @@ import MegaCatalogMenu from '@/components/layout/MegaCatalogMenu';
 import UsageMenu from '@/components/layout/UsageMenu';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import { getLocaleFromPath, ROUTE_MAP } from '@/lib/i18n';
+import { mistGuides } from '@/lib/mistGuides';
 
 const PRODUCT_LINKS = [
 { label: 'Všechny produkty', sub: 'Kompletní katalog MLŽIDLA®', path: '/katalog-mlzitek', image: '/media/optimized/cfc837b23_image.webp', featured: true },
@@ -56,13 +57,33 @@ const INFO_LINKS = [
 { icon: Calculator, label: 'Plánování projektu', path: '/planovani-projektu' },
 { icon: PlayCircle, label: 'Obrazové průvodce', path: '/obrazove-navody' },
 { icon: Building2, label: 'O společnosti', path: '/o-nas' },
+{ icon: Landmark, label: 'Spolupráce a partnerství', path: '/partnerstvi' },
 { icon: Calculator, label: 'Kalkulačka provozních nákladů', path: '/kalkulacka' },
 { icon: HelpCircle, label: 'Nejčastější dotazy', path: '/podpora' },
 { icon: ShieldCheck, label: 'Výhody a benefity', path: '/vyhody' },
 { icon: Wrench, label: 'Servis a údržba', path: '/servis-udrzba' },
+{ icon: Droplets, label: 'Úprava vody', path: '/uprava-vody' },
 { icon: ShieldCheck, label: 'Ochrana zdraví', path: '/ochrana-zdravi' },
+{ icon: Sparkles, label: 'Udržitelnost', path: '/udrzitelnost' },
 { icon: Download, label: 'Ke stažení a manuály', path: '/ke-stazeni' },
 { icon: PlayCircle, label: 'Videa a živé ukázky', path: '/blog?sekce=videa' }];
+
+const LIGHT_TOP_EXACT_PATHS = new Set([
+  '/kontakt', '/poptavka', '/zadost-o-podklady', '/podpora', '/blog',
+  '/blog/zazimovani-mlzitek', '/mlha-ve-vetru', '/o-nas', '/partnerstvi',
+  '/pronajem', '/linea', '/ke-stazeni', '/gdpr', '/obchodni-podminky',
+  '/vraceni-zbozi', '/dekujeme', '/poradce', '/connect', '/search-analytics',
+  '/obrazove-nabidky',
+  ...mistGuides.map((guide) => `/blog/${guide.slug}`),
+]);
+
+function hasLightPageTop(pathname = '/') {
+  const clean = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  if (LIGHT_TOP_EXACT_PATHS.has(clean)) return true;
+  if (clean.startsWith('/ar/') || clean.startsWith('/p/')) return true;
+  if (clean.startsWith('/produkt/') && clean !== '/produkt/mlzitko-kruh') return true;
+  return false;
+}
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -76,7 +97,8 @@ export default function Header() {
   const location = useLocation();
   const locale = getLocaleFromPath(location.pathname);
   const productDetail = location.pathname.startsWith('/produkt/');
-  const lightHeader = true;
+  const anyMenuOpen = mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen;
+  const lightHeader = scrolled || anyMenuOpen || hasLightPageTop(location.pathname);
   const referenceDetail = location.pathname.startsWith('/reference/');
   const internationalCopy = INTERNATIONAL_NAV[locale];
   const homePath = ROUTE_MAP.home[locale];
@@ -159,7 +181,7 @@ export default function Header() {
 
 
 
-      <header ref={headerRef} className={`mlz-site-header fixed left-3 right-3 top-3 z-50 mx-auto max-w-[1560px] rounded-[10px] border text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none ${lightHeader ? 'mlz-site-header--light' : ''} ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-[160%]'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
+      <header ref={headerRef} className={`mlz-site-header fixed left-3 right-3 top-3 z-50 mx-auto max-w-[1560px] rounded-[10px] border text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none ${lightHeader ? 'mlz-site-header--light' : 'mlz-site-header--hero'} ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-[160%]'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
         <div className="mlz-header-bar mx-auto flex h-[60px] max-w-[1560px] xl:h-[68px] items-center justify-between gap-3 px-4 xl:px-6 lg:gap-4">
 
           {/* Logo */}

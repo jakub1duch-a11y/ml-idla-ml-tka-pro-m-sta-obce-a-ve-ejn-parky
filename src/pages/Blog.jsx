@@ -150,8 +150,8 @@ export default function Blog() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFDFD] pt-[68px]">
-      <section className="mx-auto max-w-7xl px-5 pb-8 pt-10 sm:px-7 lg:px-10 lg:pt-14">
+    <div className="min-h-screen bg-[#FCFDFD] pt-[var(--site-header-height,82px)]">
+      <section className="mx-auto max-w-7xl px-5 pb-8 pt-8 sm:px-7 lg:px-10 lg:pt-12">
         <h1 className="font-heading text-4xl font-bold tracking-[-.045em] text-[#112f3b] sm:text-6xl">Blog o mlžení</h1>
         <p className="mt-3 text-base leading-7 text-slate-600">Vyzkoušejte si postupy z článků přímo v simulátoru nebo prozkoumejte realizace a novinky.</p>
         <div className="my-6 flex flex-wrap items-center justify-between gap-4">

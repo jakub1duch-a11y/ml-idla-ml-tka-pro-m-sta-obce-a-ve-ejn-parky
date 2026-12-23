@@ -43,6 +43,7 @@ export default function CollectionDetail({ forcedCollection, canonicalPath }) {
       <section className="bg-secondary text-secondary-foreground">
         <div className="relative aspect-[9/10] w-full overflow-hidden bg-secondary sm:aspect-[16/10] lg:aspect-[16/7]">
           <img src={collection.image} alt={collection.name} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#041624]/70 via-[#041624]/25 to-transparent" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-secondary to-transparent" />
         </div>
         <div className="mx-auto max-w-6xl px-5 pb-12 pt-5 sm:px-8 lg:px-10">

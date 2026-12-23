@@ -24,8 +24,8 @@ export default function UpravaVody() {
     keywords: 'úprava vody pro mlžítka, změkčování vody mlžítka, filtrace vody trysky, vodní kámen mlžení',
     canonicalPath: '/uprava-vody'
   }), []);
-  return <main className="min-h-screen bg-white text-slate-900 pt-20">
-    <section className="relative overflow-hidden bg-[#0d171c] py-12 text-white md:py-16 lg:py-20">
+  return <main className="min-h-screen bg-white text-slate-900">
+    <section className="relative overflow-hidden bg-[#0d171c] pb-14 pt-28 text-white md:pb-16 md:pt-32 lg:pb-24 lg:pt-36">
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-36 h-[32rem] w-[32rem] rounded-full bg-cyan-400/15 blur-[100px]" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-6 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-10 lg:px-10"><div className="min-w-0">
         <p className="font-mono text-xs uppercase tracking-[.3em] text-cyan-300">MLŽIDLA® · Technologie vody</p>

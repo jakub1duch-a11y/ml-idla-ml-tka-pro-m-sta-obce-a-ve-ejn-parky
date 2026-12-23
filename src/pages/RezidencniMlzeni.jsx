@@ -71,7 +71,7 @@ export default function RezidencniMlzeni() {
               <Link to="/poptavka?produkt=Rezidenční%20mlžení" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-slate-950 transition-transform hover:-translate-y-0.5">
                 Navrhnout řešení <ArrowRight size={16} />
               </Link>
-              <Link to="/ai-vizualizace" className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/8 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/14">
+              <Link to="/poptavka" className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/8 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/14">
                 Vizualizovat v mém prostoru <Sparkles size={15} />
               </Link>
             </motion.div>
@@ -195,7 +195,7 @@ export default function RezidencniMlzeni() {
               Stačí fotografie zahrady nebo terasy, přibližné rozměry a informace o přívodu vody. Připravíme vhodné rozmístění, vizuální náhled a doporučení dalšího postupu.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/ai-vizualizace" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-slate-950">Vytvořit vizualizaci <Sparkles size={15} /></Link>
+              <Link to="/poptavka" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-slate-950">Vytvořit vizualizaci <Sparkles size={15} /></Link>
               <Link to="/poptavka?produkt=Rezidenční%20mlžení" className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md">Nezávazně poptat <ArrowRight size={16} /></Link>
             </div>
           </motion.div>

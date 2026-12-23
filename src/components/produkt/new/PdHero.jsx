@@ -136,9 +136,9 @@ export default function PdHero({ product }) {
       <div className="relative z-10 mx-auto grid min-h-[86svh] max-w-[1540px] gap-8 px-5 pt-28 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:px-12 lg:pt-32 xl:px-20">
         <div className="flex flex-col justify-center pb-10 lg:pb-20">
           <nav className="mb-8 flex flex-wrap items-center gap-2 text-xs text-white/48" aria-label="Drobečková navigace produktu">
-            <Link to="/mlzidla-mlzitka" className="transition hover:text-[#22D3EE]">Katalog</Link>
+            <Link to="/katalog-mlzitek" className="transition hover:text-[#22D3EE]">Katalog</Link>
             <span>/</span>
-            <Link to="/mlzidla-mlzitka#catalog" className="transition hover:text-[#22D3EE]">{family.label}</Link>
+            <Link to="/katalog-mlzitek#catalog" className="transition hover:text-[#22D3EE]">{family.label}</Link>
             <span>/</span>
             <span className="font-semibold text-[#22D3EE]">{line.label}</span>
           </nav>
@@ -166,7 +166,7 @@ export default function PdHero({ product }) {
             <Link to={`/poptavka?produkt=${encodeURIComponent(product.slug)}`} className="product-sweep inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-[#22D3EE] px-6 py-4 text-sm font-extrabold uppercase tracking-[.04em] text-[#07131D] shadow-[0_22px_60px_rgba(34,211,238,.24)] transition hover:-translate-y-0.5 hover:bg-white">
               Získat návrh a cenu <ArrowRight size={16} />
             </Link>
-            <Link to={`/ai-vizualizace?produkt=${encodeURIComponent(product.name)}&slug=${encodeURIComponent(product.slug)}`} className="product-sweep product-glass inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl px-6 py-4 text-sm font-bold text-white">
+            <Link to={`/poptavka?produkt=${encodeURIComponent(product.name)}&slug=${encodeURIComponent(product.slug)}`} className="product-sweep product-glass inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl px-6 py-4 text-sm font-bold text-white">
               Vizualizovat v mém prostoru <ExternalLink size={15} />
             </Link>
             <Link to={`/zadost-o-podklady?produkt=${encodeURIComponent(product.slug)}`} className="product-sweep inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl border border-white/[.12] px-6 py-4 text-sm font-bold text-white/[.78] transition hover:-translate-y-0.5 hover:border-[#22D3EE]/60 hover:text-white">
@@ -273,7 +273,7 @@ export default function PdHero({ product }) {
 
       <div className="relative z-10 border-t border-white/10 bg-[#07131D]">
         <div className="mx-auto grid max-w-[1540px] gap-4 px-5 py-7 sm:px-8 lg:grid-cols-4 lg:px-12 xl:px-20">
-          <Link to="/mlzidla-mlzitka" className="product-motion-card rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-[#22D3EE]/40 hover:bg-white/[.06]"><p className="font-mono text-[10px] uppercase tracking-[.18em] text-[#22D3EE]">Katalog</p><strong className="mt-2 block text-white">Další mlžítka</strong><span className="mt-1 block text-sm text-white/52">Porovnat produkty a kolekce.</span></Link>
+          <Link to="/katalog-mlzitek" className="product-motion-card rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-[#22D3EE]/40 hover:bg-white/[.06]"><p className="font-mono text-[10px] uppercase tracking-[.18em] text-[#22D3EE]">Katalog</p><strong className="mt-2 block text-white">Další mlžítka</strong><span className="mt-1 block text-sm text-white/52">Porovnat produkty a kolekce.</span></Link>
           <Link to="/mlzne-brany" className="product-motion-card rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-[#22D3EE]/40 hover:bg-white/[.06]"><p className="font-mono text-[10px] uppercase tracking-[.18em] text-[#22D3EE]">Sestavy</p><strong className="mt-2 block text-white">Mlžné brány</strong><span className="mt-1 block text-sm text-white/52">Průchozí ochlazení veřejného prostoru.</span></Link>
           <Link to="/mestske-mlzitka" className="product-motion-card rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-[#22D3EE]/40 hover:bg-white/[.06]"><p className="font-mono text-[10px] uppercase tracking-[.18em] text-[#22D3EE]">Města</p><strong className="mt-2 block text-white">Městské ochlazování</strong><span className="mt-1 block text-sm text-white/52">Řešení pro náměstí, parky a školy.</span></Link>
           <Link to="/kontakt" className="product-motion-card rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-[#22D3EE]/40 hover:bg-white/[.06]"><p className="font-mono text-[10px] uppercase tracking-[.18em] text-[#22D3EE]">Kontakt</p><strong className="mt-2 block text-white">Konzultace projektu</strong><span className="mt-1 block text-sm text-white/52">Technické dotazy a návrh prostoru.</span></Link>

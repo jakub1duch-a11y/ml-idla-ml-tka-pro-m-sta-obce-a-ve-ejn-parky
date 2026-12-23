@@ -8,7 +8,7 @@ const SPECS = [['Profil', 'Ø 60–70 mm / 70×70 mm'], ['Materiál', 'Nerez AIS
 
 export default function LineaHero() {
   return (
-    <section className="relative overflow-hidden bg-background pt-24 pb-16 lg:pt-32 lg:pb-20">
+    <section className="relative overflow-hidden bg-background pt-28 pb-16 lg:pt-36 lg:pb-20">
       <div className="pointer-events-none absolute inset-0 opacity-[0.5]" style={{ backgroundImage: 'linear-gradient(hsl(var(--border)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px)', backgroundSize: '72px 72px' }} />
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>

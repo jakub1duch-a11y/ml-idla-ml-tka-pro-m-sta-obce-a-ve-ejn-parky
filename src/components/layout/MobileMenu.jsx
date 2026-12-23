@@ -23,7 +23,8 @@ const PRIMARY_LINKS = [
   { label: 'Obrazové průvodce', sub: 'Technologie a péče o mlžítka', path: '/obrazove-navody', icon: LifeBuoy },
   { label: 'Realizace', sub: 'Hotové projekty a reference', path: '/reference', icon: Images },
   { label: 'Blog a novinky', sub: 'Novinky, realizace, inspirace a video', path: '/blog', icon: Newspaper },
-  { label: 'Podpora', sub: 'FAQ, servis a technické informace', path: '/podpora', icon: LifeBuoy },
+  { label: 'O společnosti', sub: 'Česká výroba HolmTec v Trutnově', path: '/o-nas', icon: Building2 },
+  { label: 'Podpora a kontakt', sub: 'FAQ, servis a přímé spojení', path: '/kontakt', icon: LifeBuoy },
 ];
 
 

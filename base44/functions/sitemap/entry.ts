@@ -4,7 +4,7 @@ const BASE_URL = 'https://mlzidla.cz';
 
 const STATIC_PAGES = [
   { loc: '/', priority: '1.0', changefreq: 'weekly' },
-  { loc: '/mlzidla-mlzitka', priority: '0.9', changefreq: 'weekly' },
+  { loc: '/katalog-mlzitek', priority: '0.95', changefreq: 'weekly' },
   { loc: '/mlzitko', priority: '0.9', changefreq: 'weekly' },
   { loc: '/mestske-mlzitka', priority: '0.9', changefreq: 'weekly' },
   { loc: '/zahradni-mlzitka', priority: '0.85', changefreq: 'weekly' },
@@ -47,7 +47,7 @@ const LOCALIZED_STATIC_PAGES = LOCALIZED_STATIC_PATHS.map((loc) => ({
 
 const HREFLANG_GROUPS = [
   { 'cs-CZ': '/', en: '/en', 'de-DE': '/de', 'pl-PL': '/pl', 'sk-SK': '/sk', 'it-IT': '/it', 'x-default': '/' },
-  { 'cs-CZ': '/mlzidla-mlzitka', en: '/en/misting-systems', 'de-DE': '/de/nebelanlagen', 'pl-PL': '/pl/systemy-mglowe', 'sk-SK': '/sk/hmlove-systemy', 'it-IT': '/it/sistemi-nebulizzazione', 'x-default': '/mlzidla-mlzitka' },
+  { 'cs-CZ': '/katalog-mlzitek', en: '/en/misting-systems', 'de-DE': '/de/nebelanlagen', 'pl-PL': '/pl/systemy-mglowe', 'sk-SK': '/sk/hmlove-systemy', 'it-IT': '/it/sistemi-nebulizzazione', 'x-default': '/katalog-mlzitek' },
   { 'cs-CZ': '/mestske-mlzitka', en: '/en/urban-misting', 'de-DE': '/de/stadtnebel', 'pl-PL': '/pl/systemy-mglowe-dla-miast', 'sk-SK': '/sk/hmlove-systemy-pre-mesta', 'it-IT': '/it/nebulizzazione-urbana', 'x-default': '/mestske-mlzitka' },
   { 'cs-CZ': '/zahradni-mlzitka', en: '/en/garden-misting', 'de-DE': '/de/gartennebel', 'pl-PL': '/pl/mgla-wodna-do-ogrodu', 'sk-SK': '/sk/hmlove-systemy-do-zahrady', 'it-IT': '/it/nebulizzazione-giardino', 'x-default': '/zahradni-mlzitka' },
   { 'cs-CZ': '/zakazkova-mlzitka', en: '/en/custom-misting', 'de-DE': '/de/sonderanfertigung', 'pl-PL': '/pl/systemy-mglowe-na-zamowienie', 'sk-SK': '/sk/hmlove-systemy-na-mieru', 'it-IT': '/it/nebulizzazione-su-misura', 'x-default': '/zakazkova-mlzitka' },
@@ -97,9 +97,9 @@ Deno.serve(async (req) => {
       urls.push(buildUrl(page.loc, today, page.priority, page.changefreq, alternatesFor(page.loc)));
     }
 
-    // Product pages
+    // Product pages (exclude archived internal records)
     for (const p of products) {
-      if (p.slug) {
+      if (p.slug && p.category_id !== 'ARCHIV_NEZOBRAZOVAT') {
         const lastmod = toW3CDate(p.updated_date || p.created_date || new Date());
         urls.push(buildUrl(`/produkt/${p.slug}`, lastmod, '0.85', 'weekly'));
       }
@@ -113,11 +113,30 @@ Deno.serve(async (req) => {
       }
     }
 
-    // Reference detail pages
+    // Reference detail pages (use canonical readable slugs when available)
+    const REFERENCE_SLUGS: Record<string, string | null> = {
+      '6a42491409abbf575447aaeb': null,
+      '6a60d9d9702abda4e28159d3': null,
+      '6a480e05664f948152611f5f': '/reference/mlzitko-mrak-materska-skola-siskova',
+      '6a480c0da87022c6c9559115': '/reference/mlzitko-aura-domov-palata-praha-5',
+      '6a72947ef1579cba611a2f6b': '/reference/mlzitko-mrak-soukroma-zahrada',
+      '6a71d1ff57598752eed27bfb': '/reference/bendy-jicinske-namesti',
+      '6a9fdf2f153be3ee13d70207': '/reference/bendy-linea-rodinna-zahrada',
+      '6a6b8d1d553d8991f46cd6a3': '/reference/mestska-mlzna-brana-gate',
+      '6a450e035aef0b45b2a8728f': '/reference/mesto-polna-mlzitko-mrkev',
+      '6ac7164f1b394c252d836779': '/reference/bendy-nemojov',
+      '6ac7164f1b394c252d83677a': '/reference/teepee-nove-mesto-na-morave',
+    };
+    const seenRefPaths = new Set(STATIC_PAGES.map((s) => s.loc));
     for (const ref of references) {
       if (ref.id) {
+        const mapped = Object.prototype.hasOwnProperty.call(REFERENCE_SLUGS, ref.id)
+          ? REFERENCE_SLUGS[ref.id]
+          : `/reference/${ref.id}`;
+        if (!mapped || seenRefPaths.has(mapped)) continue;
+        seenRefPaths.add(mapped);
         const lastmod = toW3CDate(ref.updated_date || ref.created_date || new Date());
-        urls.push(buildUrl(`/reference/${ref.id}`, lastmod, '0.6', 'monthly'));
+        urls.push(buildUrl(mapped, lastmod, '0.75', 'monthly'));
       }
     }
 

@@ -32,32 +32,43 @@ export default function Komercni() {
 
   return (
     <div className="min-h-screen bg-white">
-      <MotionConfig reducedMotion="user"><div className="hero-motion-surface max-w-7xl mx-auto grid items-center gap-10 px-6 lg:px-10 pt-24 pb-16 lg:grid-cols-2">
-        <HeroAtmosphere />
-        <motion.div className="hero-content relative" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center">
-              <Factory size={18} className="text-slate-900" />
-            </div>
-            <p className="font-mono tracking-widest uppercase text-slate-500 text-sm">Komerční a industriální prostory</p>
+      <MotionConfig reducedMotion="user">
+        <section className="hero-motion-surface hero-category relative min-h-[600px] w-full overflow-hidden bg-slate-900 text-white">
+          <HeroAtmosphere />
+          <img
+            src="/media/optimized/03ba352a3_mlzitka-zahradni-hotely-restaurace.webp"
+            alt="Mlžení pro zahrady, hotely a restaurace"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-900/76 to-slate-900/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/45" />
+          <div className="relative mx-auto flex min-h-[600px] max-w-7xl items-end px-6 pb-16 pt-28 lg:min-h-[680px] lg:px-10 lg:pb-20 lg:pt-36">
+            <motion.div className="hero-content relative max-w-3xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+              <div className="mb-4 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/10 backdrop-blur-sm">
+                  <Factory size={18} className="text-white" />
+                </div>
+                <p className="font-mono text-xs uppercase tracking-widest text-white/75">Komerční a pobytové prostory</p>
+              </div>
+              <h1 className="mb-6 font-heading text-4xl text-white lg:text-6xl" style={{ fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.05 }}>
+                Ochlazení, které podporuje<br /><span style={{ fontStyle: 'italic' }}>komfort hostů i provozu.</span>
+              </h1>
+              <p className="mb-8 max-w-2xl font-light text-lg leading-relaxed text-white/75">
+                Pro gastro, wellness, hotelové terasy a zahrady i komerční provozy navrhujeme mlžné systémy podle skutečného využití místa. Jemná vodní mlha vytváří příjemnější místo pro chvíli odpočinku i společné setkání.
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <a href="#poptavka" className="btn-metallic-mist px-7 py-3.5 text-sm font-bold">
+                  Probrat záměr <ArrowRight size={15} />
+                </a>
+                <a href="tel:+420774700390" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-sm text-white transition-all hover:bg-white/10">
+                  Zavolat (+420 774 700 390)
+                </a>
+              </div>
+            </motion.div>
           </div>
-          <h1 className="font-heading text-4xl lg:text-6xl text-slate-900 mb-6" style={{ fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.05 }}>
-            Ochlazení, které podporuje<br /><span style={{ fontStyle: 'italic' }}>komfort hostů i provozu.</span>
-          </h1>
-          <p className="text-slate-500 text-lg max-w-2xl leading-relaxed font-light mb-8">
-            Pro gastro, wellness, hotelové terasy a zahrady i komerční provozy navrhujeme mlžné systémy podle skutečného využití místa. Jemná vodní mlha vytváří příjemnější místo pro chvíli odpočinku i společné setkání.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <a href="#poptavka" className="btn-metallic-mist px-7 py-3.5 text-sm font-bold">
-              Probrat záměr <ArrowRight size={15} />
-            </a>
-            <a href="tel:+420774700390" className="inline-flex items-center gap-2 px-7 py-3.5 border border-slate-300 text-slate-900 text-sm rounded-full hover:bg-slate-100 transition-all">
-              Zavolat (+420774700390)
-            </a>
-          </div>
-        </motion.div>
-      <figure className="hero-content relative overflow-hidden rounded-3xl bg-slate-100"><img src="/media/optimized/03ba352a3_mlzitka-zahradni-hotely-restaurace.webp" alt="Mlžení pro zahrady, hotely a restaurace" fetchPriority="high" className="aspect-[4/5] w-full object-cover" /><figcaption className="p-5 text-sm text-slate-600">Příjemnější atmosféra venkovních prostor.</figcaption></figure>
-      </div></MotionConfig>
+        </section>
+      </MotionConfig>
 
       <section className="bg-slate-50 border-y border-slate-200 py-16">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">

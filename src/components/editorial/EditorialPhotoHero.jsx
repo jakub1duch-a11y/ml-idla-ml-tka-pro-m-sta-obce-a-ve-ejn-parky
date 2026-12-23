@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import ImageOptimized from '@/components/ImageOptimized';
 
-export default function EditorialPhotoHero({ eyebrow, title, description, image, imageAlt, credit = 'Ilustrační vizualizace', cta = 'Prohlédnout mlžítka', href = '/katalog' }) {
+export default function EditorialPhotoHero({ eyebrow, title, description, image, imageAlt, credit = 'Ilustrační vizualizace', cta = 'Prohlédnout mlžítka', href = '/katalog-mlzitek' }) {
   return <section className="relative isolate min-h-[440px] overflow-hidden bg-[#073142] text-white">
     <div className="absolute inset-0">
       <ImageOptimized src={image} alt={imageAlt} width="100%" height="100%" sizes="100vw" loading="eager" fetchPriority="high" className="h-full w-full" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#062b39]/95 via-[#062b39]/75 to-[#062b39]/10" aria-hidden="true" />
     </div>
-    <div className="relative mx-auto flex min-h-[440px] max-w-7xl flex-col justify-center px-6 py-24 lg:px-10">
+    <div className="relative mx-auto flex min-h-[460px] max-w-7xl flex-col justify-center px-6 pb-20 pt-28 lg:px-10 lg:pb-24 lg:pt-36">
       <p className="mb-5 text-xs font-semibold uppercase tracking-[.24em] text-cyan-200">{eyebrow}</p>
       <h2 className="max-w-3xl font-heading text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{title}</h2>
       {description && <p className="mt-6 max-w-xl text-base leading-7 text-white/85 sm:text-lg">{description}</p>}

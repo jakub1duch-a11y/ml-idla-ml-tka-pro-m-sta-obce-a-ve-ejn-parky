@@ -51,6 +51,7 @@ function KruhHeroScene({ product, image, onInquiry }) {
           style={{ objectPosition: '22% 50%' }}
         />
         {imageReady && !reduced && <KruhMistCanvas running={running} nozzles={NOZZLES} target={TARGET} fit={FIT} />}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#041624]/70 via-[#041624]/25 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-secondary to-transparent" />
 
         <div className="absolute inset-x-0 bottom-0 flex items-center gap-3 px-5 pb-4 sm:px-8">

@@ -79,8 +79,8 @@ export default function Mlhoviste() {
     });
   }, []);
   return (
-    <div data-no-scroll-motion className="mist-field-page min-w-0 bg-white pt-16 sm:pt-24">
-      <section className="relative isolate overflow-hidden bg-slate-950 text-white"><div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(34,211,238,0.15),transparent_45%),linear-gradient(120deg,#020617,#0f2531_60%,#0c3340)]" /><div aria-hidden="true" className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.07)_1px,transparent_1px)] [background-size:52px_52px]" /><div className="relative mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 lg:pb-24 lg:pt-16">
+    <div data-no-scroll-motion className="mist-field-page min-w-0 bg-white">
+      <section className="relative isolate overflow-hidden bg-slate-950 text-white"><div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(34,211,238,0.15),transparent_45%),linear-gradient(120deg,#020617,#0f2531_60%,#0c3340)]" /><div aria-hidden="true" className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.07)_1px,transparent_1px)] [background-size:52px_52px]" /><div className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-8 lg:pb-24 lg:pt-36">
         <nav
           aria-label="Drobečková navigace"
           className="mb-8 flex flex-wrap gap-2 text-sm text-slate-300">

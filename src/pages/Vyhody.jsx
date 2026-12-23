@@ -28,12 +28,12 @@ export default function Vyhody() {
     canonicalPath: '/vyhody'
   }), []);
 
-  return <main className="bg-background pt-16">
+  return <main className="bg-background">
     <section className="relative min-h-[520px] overflow-hidden bg-primary text-white lg:min-h-[620px]">
       <img src="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/ccf06b29a_mlzidla-mlzitka-pro-mesta-obce.webp" alt="Městské mlžítko ve veřejném prostoru" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#041c28]/95 via-[#041c28]/72 to-[#041c28]/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#041c28]/55 via-transparent to-[#041c28]/15" />
-      <div className="relative mx-auto flex min-h-[520px] max-w-7xl items-center px-6 py-20 lg:min-h-[620px] lg:px-10 lg:py-28">
+      <div className="relative mx-auto flex min-h-[540px] max-w-7xl items-center px-6 pb-20 pt-28 lg:min-h-[640px] lg:px-10 lg:pb-28 lg:pt-36">
        <div>
         <p className="font-mono text-[11px] uppercase tracking-[.2em] text-cyan-300">Výhody a benefity · MLŽIDLA®</p>
         <h1 className="mt-4 max-w-5xl font-heading text-4xl leading-[1.03] tracking-[-.03em] sm:text-5xl lg:text-7xl">Výhody a benefity mlžítek.</h1>

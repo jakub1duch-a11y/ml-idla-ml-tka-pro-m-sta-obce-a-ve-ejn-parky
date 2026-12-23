@@ -97,7 +97,7 @@ export default function ChytreReseniProProstor() {
               <p className="font-mono text-[10px] uppercase tracking-[.22em] text-[#0878E8]">Nabídkové scénáře</p>
               <h2 className="mt-4 font-heading text-4xl font-bold tracking-[-.04em] sm:text-5xl">Jedna technologie. Čtyři typy prostoru.</h2>
             </div>
-            <Link to="/mlzidla-mlzitka" className="inline-flex items-center gap-2 text-sm font-semibold text-[#0878E8]">Prohlédnout produkty <ArrowRight size={15}/></Link>
+            <Link to="/katalog-mlzitek" className="inline-flex items-center gap-2 text-sm font-semibold text-[#0878E8]">Prohlédnout produkty <ArrowRight size={15}/></Link>
           </div>
 
           <div className="mt-10 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -120,7 +120,7 @@ export default function ChytreReseniProProstor() {
             <p className="mt-5 max-w-xl text-base leading-7 text-white/62">Z fotografie, plánku nebo zadání připravíme vhodný produkt, rozmístění, smart scénář a vizuální náhled.</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <Link to="/ai-vizualizace" className="btn-brand-outline-dark justify-center">Vizualizovat prostor</Link>
+            <Link to="/poptavka" className="btn-brand-outline-dark justify-center">Vizualizovat prostor</Link>
             <Link to="/poptavka" className="btn-brand-primary-dark justify-center">Nezávazná poptávka <ArrowRight size={16}/></Link>
           </div>
         </div>

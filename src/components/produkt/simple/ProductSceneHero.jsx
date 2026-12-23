@@ -10,18 +10,19 @@ export default function ProductSceneHero({ product, image, onInquiry }) {
   return (
     <section id="prehled" className="bg-secondary text-secondary-foreground">
       {image ? (
-        <div className="relative aspect-[4/5] min-h-[330px] w-full overflow-hidden bg-[#EDF5F7] sm:aspect-[16/10] lg:aspect-[16/8]">
-          <img
-            src={image}
-            srcSet={responsiveProductSrcSet(image)}
-            sizes="100vw"
-            alt={`${product.name}: produktový náhled`}
-            fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-contain p-3 sm:p-5"
-          />
-
+        <div className="w-full bg-[#EDF5F7] pt-[var(--site-header-height,82px)]">
+          <div className="relative aspect-[4/5] min-h-[300px] w-full overflow-hidden bg-[#EDF5F7] sm:aspect-[16/10] lg:aspect-[16/8]">
+            <img
+              src={image}
+              srcSet={responsiveProductSrcSet(image)}
+              sizes="100vw"
+              alt={`${product.name}: produktový náhled`}
+              fetchPriority="high"
+              className="absolute inset-0 h-full w-full object-contain p-3 sm:p-5"
+            />
+          </div>
         </div>
-      ) : <div className="h-28" />}
+      ) : <div className="h-32" />}
 
       <div className="mx-auto max-w-5xl px-5 pb-10 pt-5 sm:px-8 lg:px-10">
         <p className="flex items-center gap-3 text-sm font-semibold uppercase text-secondary-foreground">

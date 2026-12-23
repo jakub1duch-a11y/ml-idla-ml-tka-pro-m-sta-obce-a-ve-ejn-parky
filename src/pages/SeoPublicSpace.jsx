@@ -63,7 +63,7 @@ export default function SeoPublicSpace({ variant = 'sport' }) {
   }, [page]);
 
   return <main className="min-h-screen bg-white text-slate-900">
-    <section className="bg-slate-950 px-6 py-20 text-white lg:py-28">
+    <section className="bg-slate-950 px-6 pb-20 pt-28 text-white lg:pb-28 lg:pt-36">
       <div className="mx-auto max-w-6xl">
         <p className="mb-5 text-xs font-semibold uppercase tracking-[.2em] text-cyan-300">{page.eyebrow}</p>
         <h1 className="max-w-4xl font-heading text-4xl font-bold leading-tight md:text-6xl">{page.title}</h1>

@@ -247,7 +247,7 @@ export default function CinematicReferenceHero({
         </motion.div>
 
         <div className={`flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-4 text-xs sm:text-sm ${homeMode ? 'mlz-home-cinematic-actions' : ''}`}>
-          {homeMode ? <Link to={shownHomeScene?.href || "/reference/mlzitka-pro-zoo-praha"} className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat realizaci</Link> : <a href="#reference-story" className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat projekt</a>}
+          {homeMode ? <Link to={shownHomeScene?.href || "/blog/zoo-praha-mlzitka-sest-nerezovych-soch"} className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat realizaci</Link> : <a href="#reference-story" className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat projekt</a>}
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Ovládání videa realizace">
             {hasVideo && (
               <>

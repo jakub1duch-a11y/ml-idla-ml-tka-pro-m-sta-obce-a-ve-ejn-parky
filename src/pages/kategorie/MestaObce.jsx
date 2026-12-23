@@ -59,17 +59,14 @@ export default function MestaObce() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white pt-0">
-
-      <nav aria-label="Související řešení pro města" className="mx-auto flex max-w-7xl flex-wrap gap-3 px-6 py-4">{RELATED_SEO_LINKS.map(([label, url]) => <Link key={url} to={url} className="rounded-full border border-slate-200 px-4 py-2 text-sm text-slate-700 hover:border-cyan-500">{label}</Link>)}</nav>
-
+    <div className="min-h-screen bg-white">
       {/* Hero */}
       <MotionConfig reducedMotion="user">
-<section className="hero-motion-surface hero-category relative h-[80vh] min-h-[560px] w-full overflow-hidden bg-slate-900">
+<section className="hero-motion-surface hero-category relative h-[84svh] min-h-[600px] w-full overflow-hidden bg-slate-900">
         <HeroAtmosphere />
         <HeroBackgroundVideo src={VIDEO_ASSETS.heroJicin.src} poster={VIDEO_ASSETS.heroJicin.poster} className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute bg-gradient-to-t from-slate-900 via-slate-900/20 to-slate-900/60 inset-0" />
-        <div className="relative h-full flex items-end">
+        <div className="absolute bg-gradient-to-t from-slate-900 via-slate-900/25 to-slate-900/65 inset-0" />
+        <div className="relative flex h-full items-end pt-28">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-7xl mx-auto px-6 lg:px-10 pb-16 w-full">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
@@ -97,6 +94,9 @@ export default function MestaObce() {
 </MotionConfig>
 
       <MunicipalPageNav />
+      <div className="border-b border-slate-200 bg-slate-50/70">
+        <nav aria-label="Související řešení pro města" className="mx-auto flex max-w-7xl flex-wrap gap-2.5 px-6 py-3.5 lg:px-10">{RELATED_SEO_LINKS.map(([label, url]) => <Link key={url} to={url} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm text-slate-700 transition-colors hover:border-cyan-500 hover:text-slate-950">{label}</Link>)}</nav>
+      </div>
 
       {/* Konverzní cesta pro města a obce */}
       <section id="prinos" className="scroll-mt-32 border-b border-slate-200 bg-white" data-analytics-section="cities-funnel">
@@ -115,7 +115,7 @@ export default function MestaObce() {
             ))}
           </div>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link to="/ai-vizualizace" onClick={() => trackFunnelStep('cities', 'visualizer_click', 'funnel')}
+            <Link to="/poptavka" onClick={() => trackFunnelStep('cities', 'visualizer_click', 'funnel')}
               className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800 transition-colors">
               Vytvořit vizualizaci záměru <ArrowRight size={14} />
             </Link>
@@ -226,7 +226,7 @@ export default function MestaObce() {
 </ProductExperience>
           }
           <div className="mt-8 text-center">
-            <Link to="/mlzidla-mlzitka" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-slate-900 transition-colors font-mono">
+            <Link to="/katalog-mlzitek" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-slate-900 transition-colors font-mono">
               Zobrazit celý katalog <ArrowRight size={14} />
             </Link>
           </div>

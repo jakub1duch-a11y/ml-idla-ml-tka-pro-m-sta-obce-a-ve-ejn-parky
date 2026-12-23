@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Camera, Check, Construction, Droplets, Gauge, Loader2, QrCode, Ruler, ScanLine, ShieldCheck, Upload } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { setSEO } from '@/lib/seo';
 
 const PRODUCT = {
   id: '6a44c4c21c908c5616376be1',
@@ -29,6 +30,7 @@ export default function GateARPrototype() {
   const [savedKey, setSavedKey] = useState('');
 
   useEffect(() => {
+    setSEO({ title: 'AR náhled BRÁNA GATE', canonicalPath: '/ar/gate', robots: 'noindex, nofollow' });
     track('gate_ar_project_view', { product: PRODUCT.slug, model: PRODUCT.arVersion });
   }, []);
 
@@ -99,7 +101,7 @@ export default function GateARPrototype() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f4f7f8] pt-24 pb-16 text-slate-900">
+    <main className="min-h-screen bg-[#f4f7f8] pb-16 pt-28 text-slate-900 lg:pt-32">
       <section className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link to="/produkt/mlzna-brana-gate" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-950">
@@ -162,7 +164,7 @@ export default function GateARPrototype() {
               </div>
             </div>
 
-            <Link to={`/ai-vizualizace?produkt=${encodeURIComponent(PRODUCT.name)}&slug=${encodeURIComponent(PRODUCT.slug)}`} className="flex items-center justify-center gap-2 rounded-full bg-[#0b4860] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#08394c]">
+            <Link to={`/poptavka?produkt=${encodeURIComponent(PRODUCT.name)}&slug=${encodeURIComponent(PRODUCT.slug)}`} className="flex items-center justify-center gap-2 rounded-full bg-[#0b4860] px-5 py-3.5 text-sm font-bold text-white hover:bg-[#08394c]">
               <ScanLine size={16}/> Vyfotit místo a vložit GATE <ArrowRight size={15}/>
             </Link>
 

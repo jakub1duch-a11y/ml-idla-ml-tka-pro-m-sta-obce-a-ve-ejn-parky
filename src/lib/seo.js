@@ -452,13 +452,20 @@ export function getReferenceSEO(project) {
       : isPolnaMrkev
         ? 'Zakázkové nerezové mlžítko MRKEV na Husově náměstí v Polné. Fotografie realizace a videoreportáž i-vysočina.cz ukazují městskou mlžnou sochu v provozu.'
         : project.description;
-  const canonicalPath = isBendyJicin
-    ? '/reference/bendy-jicinske-namesti'
-    : isBendyLineaGarden
-      ? '/reference/bendy-linea-rodinna-zahrada'
-      : isPolnaMrkev
-        ? '/reference/mesto-polna-mlzitko-mrkev'
-        : `/reference/${project.id}`;
+  const REFERENCE_CANONICAL_BY_ID = {
+    '6a42491409abbf575447aaeb': '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
+    '6a60d9d9702abda4e28159d3': '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
+    '6a480e05664f948152611f5f': '/reference/mlzitko-mrak-materska-skola-siskova',
+    '6a480c0da87022c6c9559115': '/reference/mlzitko-aura-domov-palata-praha-5',
+    '6a72947ef1579cba611a2f6b': '/reference/mlzitko-mrak-soukroma-zahrada',
+    '6a71d1ff57598752eed27bfb': '/reference/bendy-jicinske-namesti',
+    '6a9fdf2f153be3ee13d70207': '/reference/bendy-linea-rodinna-zahrada',
+    '6a6b8d1d553d8991f46cd6a3': '/reference/mestska-mlzna-brana-gate',
+    '6a450e035aef0b45b2a8728f': '/reference/mesto-polna-mlzitko-mrkev',
+    '6ac7164f1b394c252d836779': '/reference/bendy-nemojov',
+    '6ac7164f1b394c252d83677a': '/reference/teepee-nove-mesto-na-morave',
+  };
+  const canonicalPath = REFERENCE_CANONICAL_BY_ID[project.id] || `/reference/${project.id}`;
   return {
     title,
     description,
@@ -765,5 +772,122 @@ export const SEO_PAGES = {
     description: 'Nerezová mlžítka pro mateřské a základní školy, školní zahrady a pobytové zóny. Návrh umístění, přívodu vody, bezpečného provozního režimu a údržby.',
     keywords: 'mlžítka pro školky, mlžítka pro školy, mlhoviště pro děti, ochlazení školní zahrady, mlžné prvky pro školky',
     canonicalPath: '/kategorie/skoly-skolky-deti',
+  },
+  dopravniUzly: {
+    title: 'Mlžítka pro dopravní uzly, nádraží a terminály',
+    description: 'Mlžicí prvky pro přednádražní prostory, zastávky, přestupní terminály a pěší přístupové trasy. Návrh zohledňuje pohyb cestujících, průchodnost, přívod vody a údržbu.',
+    keywords: 'mlžítka dopravní uzly, ochlazování nádraží, mlžení zastávek, mlžítka pro terminály',
+    canonicalPath: '/kategorie/dopravni-uzly',
+  },
+  sportovisteKategorie: {
+    title: 'Sportoviště a rekreační areály: mlžicí zóny',
+    description: 'Mlžicí zóny pro sportovní areály, tribuny, venkovní posilovny, běžecké trasy a odpočinková místa. Konfiguraci volíme podle provozu a nároků na odolnost.',
+    keywords: 'mlžítka sportoviště, mlžicí zóny pro sport, ochlazování sportovních areálů',
+    canonicalPath: '/kategorie/sportoviste',
+  },
+  hotelyResorty: {
+    title: 'Mlžítka pro hotely, resorty a wellness areály',
+    description: 'Designová mlžítka pro hotelové vstupy, terasy, zahrady, nádvoří a wellness areály. Návrh propojuje komfort hostů, architekturu a servisní přístup.',
+    keywords: 'mlžítka hotely, mlžení teras, mlžítka wellness, ochlazování resortů',
+    canonicalPath: '/kategorie/hotely-resorty',
+  },
+  verejneInstituce: {
+    title: 'Mlžítka pro veřejné instituce a budovy',
+    description: 'Řešení pro vstupy do veřejných budov, nádvoří, školní areály, úřady a instituce. Pomůžeme určit vhodné umístění, technickou přípravu i návazný servis.',
+    keywords: 'mlžítka veřejné budovy, mlžení institucí, ochlazování veřejných areálů',
+    canonicalPath: '/kategorie/verejne-instituce',
+  },
+  smartOvladani: {
+    title: 'Řízení mlžítek HolmTec – intervaly a SMART SUPLA',
+    description: 'Vlastní řídicí technologie MLŽIDLA od HolmTec. Intervalové mlžení, řídicí jednotka, vodní technologie, volitelná integrace SUPLA a možnosti vzdálené správy.',
+    keywords: 'smart cooling, chytré městské ochlazování, automatizace mlžení, SUPLA mlžítka, řízení mlžného systému',
+    canonicalPath: '/smart-ovladani',
+  },
+  vyhody: {
+    title: 'Výhody a benefity nerezových mlžítek',
+    description: 'Tepelný komfort, nízké nároky na provoz, jednoduchá správa a architektonická hodnota nerezových mlžítek ve veřejném i soukromém prostoru.',
+    keywords: 'výhody mlžítek, přínosy vodní mlhy, nerezová mlžítka benefity, městské ochlazování',
+    canonicalPath: '/vyhody',
+  },
+  keStazeni: {
+    title: 'Ke stažení: manuály a technické podklady mlžítek',
+    description: 'Návody k obsluze, údržbě a zazimování mlžítek. Výkresy, technické listy a projektové podklady pro architekty, obce i správce.',
+    keywords: 'manuály mlžítka, technické listy mlžítka, návod k zazimování mlžítek, podklady HolmTec',
+    canonicalPath: '/ke-stazeni',
+  },
+  ochranaZdravi: {
+    title: 'Hygiena a ochrana zdraví u veřejných mlžítek',
+    description: 'Praktické informace ke zdroji pitné vody, omezení stagnace, proplachu, filtraci a bezpečnému provozu mlžítek ve veřejném prostoru.',
+    keywords: 'hygiena mlžítek, pitná voda mlhoviště, bezpečný provoz mlžítek, ochrana zdraví mlžení',
+    canonicalPath: '/ochrana-zdravi',
+  },
+  servisUdrzba: {
+    title: 'Servis, údržba a zazimování mlžítek',
+    description: 'Předsezónní spuštění, kontrola trysek a filtrace, nastavení řízení a odborné zazimování nerezových mlžítek a mlžných bran HolmTec.',
+    keywords: 'servis mlžítek, údržba mlhoviště, zazimování mlžítek, čištění trysek mlžítka',
+    canonicalPath: '/servis-udrzba',
+  },
+  upravaVody: {
+    title: 'Úprava a filtrace vody pro mlžítka',
+    description: 'Filtrace a volitelné změkčování vody pro ochranu trysek nízkotlakých mlžítek před nečistotami a vodním kamenem.',
+    keywords: 'úprava vody mlžítka, filtrace vody mlhoviště, změkčovač vody mlžení, ochrana trysek',
+    canonicalPath: '/uprava-vody',
+  },
+  udrzitelnost: {
+    title: 'Udržitelné ochlazení veřejného prostoru vodní mlhou',
+    description: 'Řízená spotřeba vody, přirozené odpařování, dlouhá životnost nerezové oceli AISI 316L a udržitelný provoz městských mlžítek.',
+    keywords: 'udržitelné ochlazování měst, spotřeba vody mlžítka, nerez AISI 316L životnost, adaptace na horko',
+    canonicalPath: '/udrzitelnost',
+  },
+  partnerstvi: {
+    title: 'Spolupráce a partnerství pro architekty, města a realizátory',
+    description: 'Spolupráce s MLŽIDLA.cz pro architekty, města a realizační firmy. Technické podklady, návrh mlžné zóny a česká výroba HolmTec v Trutnově.',
+    keywords: 'spolupráce mlžítka, partnerství architekti, podklady pro projektanty mlhoviště, výroba HolmTec',
+    canonicalPath: '/partnerstvi',
+  },
+  mobilniMlzitka: {
+    title: 'Mobilní mlžítka na míru: výroba i pronájem',
+    description: 'Navrhujeme a vyrábíme mobilní nerezová mlžítka s přenosnými zátěžovými podstavci pro festivaly, městské slavnosti, zahrady a terasy.',
+    keywords: 'mobilní mlžítka, přenosné mlžítko, mobilní mlžná brána, mlžítka na festivaly',
+    canonicalPath: '/mobilni-mlzitka',
+  },
+  kalkulacka: {
+    title: 'Kalkulačka spotřeby vody a provozu mlžítek',
+    description: 'Spočítejte si orientační spotřebu vody a náklady na sezónní provoz nerezového mlžítka nebo mlhoviště podle počtu trysek a režimu řízení.',
+    keywords: 'kalkulačka spotřeby vody mlžítko, provozní náklady mlhoviště, kolik vody spotřebuje mlžítko',
+    canonicalPath: '/kalkulacka',
+  },
+  poradce: {
+    title: 'AI Projektant mlžení: doporučení vhodné sestavy',
+    description: 'Popište prostor a AI Projektant MLŽIDLA® doporučí vhodnou kolekci, rozsah sestavy a připraví zadání pro nezávaznou cenovou nabídku.',
+    keywords: 'návrh mlžítka, výběr mlhoviště, poradce mlžení, konfigurace mlžítka',
+    canonicalPath: '/poradce',
+  },
+  linea: {
+    title: 'Mlžítko LINEA: sloupová kolekce pro města a parky',
+    description: 'Minimalistické nerezové sloupové mlžítko LINEA v kulatém i hranatém profilu pro náměstí, promenády a moderní veřejná prostranství.',
+    keywords: 'mlžítko LINEA, sloupové mlžítko, nerezový mlžný sloup, LINEA AVENUE',
+    canonicalPath: '/linea',
+  },
+  zazimovaniMlzitek: {
+    title: 'Zazimování mlžítek: příprava mlžítka na zimu',
+    description: 'Jak správně zazimovat nerezové mlžítko, vodní rozvody, filtraci a armatury před mrazem. Odborný servis HolmTec i postup pro vlastní údržbu.',
+    keywords: 'zazimování mlžítka, příprava mlhoviště na zimu, vypuštění mlžítka před mrazem',
+    canonicalPath: '/blog/zazimovani-mlzitek',
+  },
+  obchodniPodminky: {
+    title: 'Všeobecné obchodní podmínky a reklamační řád',
+    description: 'Všeobecné obchodní podmínky, dodací a záruční podmínky společnosti HolmTec s.r.o. pro zakázkovou výrobu mlžítek MLŽIDLA.cz.',
+    canonicalPath: '/obchodni-podminky',
+  },
+  gdpr: {
+    title: 'GDPR a zásady ochrany osobních údajů',
+    description: 'Zásady ochrany osobních údajů společnosti HolmTec s.r.o. při zpracování poptávek, objednávek a provozu webu MLŽIDLA.cz.',
+    canonicalPath: '/gdpr',
+  },
+  vraceniZbozi: {
+    title: 'Zásady pro vracení zboží a reklamace',
+    description: 'Podmínky pro uplatnění reklamace a vracení zakázkově vyráběných nerezových mlžítek MLŽIDLA.cz společnosti HolmTec s.r.o.',
+    canonicalPath: '/vraceni-zbozi',
   },
 };

@@ -22,7 +22,7 @@ export default function ProductPage({ product }) {
     <div className="min-h-screen bg-background text-foreground">
       {isGate
         ? <GateVariantHero product={product} />
-        : <ProductSceneHero product={product} image={scene} onInquiry={toConfigurator} />}
+        : <ProductSceneHero product={product} image={scene} photos={photos} onInquiry={toConfigurator} />}
       {isGate && <GateTubeDraft />}
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} />}

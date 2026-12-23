@@ -1,25 +1,38 @@
-import React from 'react';
-import { CircleCheck } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { CircleCheck, Maximize } from 'lucide-react';
 import { getLine } from '@/lib/productFamilies';
 import { responsiveProductSrcSet } from '@/lib/responsiveProductMedia';
 
 // Úvod produktové stránky podle vzoru KRUHU: velký snímek, název, jedna věta a cesta k poptávce.
-export default function ProductSceneHero({ product, image, onInquiry }) {
+export default function ProductSceneHero({ product, image, photos = [], onInquiry }) {
   const features = [product.material, product.pressure, product.micron_size].filter(Boolean);
+  const views = [...new Set([image, ...photos].filter(Boolean))].slice(0, 3);
+  const [active, setActive] = useState(0);
+  const frame = useRef(null);
+  useEffect(() => setActive(0), [product.slug]);
+  const shown = views[active] || views[0];
 
   return (
     <section id="prehled" className="bg-secondary text-secondary-foreground">
-      {image ? (
+      {shown ? (
         <div className="w-full bg-[#EDF5F7] pt-[var(--site-header-height,82px)]">
-          <div className="relative aspect-[4/5] min-h-[300px] w-full overflow-hidden bg-[#EDF5F7] sm:aspect-[16/10] lg:aspect-[16/8]">
+          <div ref={frame} className="relative aspect-[4/5] min-h-[300px] w-full overflow-hidden bg-[#FAF9F6] sm:aspect-[16/10] lg:aspect-[16/8]">
             <img
-              src={image}
-              srcSet={responsiveProductSrcSet(image)}
+              key={shown}
+              src={shown}
+              srcSet={responsiveProductSrcSet(shown)}
               sizes="100vw"
-              alt={`${product.name}: produktový náhled`}
+              alt={`${product.name}: pohled ${active+1}`}
               fetchPriority="high"
               className="absolute inset-0 h-full w-full object-contain p-3 sm:p-5"
             />
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-secondary px-5 py-3 text-secondary-foreground sm:px-8">
+            <span className="text-xs font-semibold">Produktový náhled</span>
+            <div className="flex flex-wrap items-center gap-2">
+              {views.length > 1 && <div role="group" aria-label="Přepínání pohledu" className="flex rounded-full border border-white/40 p-1">{views.map((url,i)=><button type="button" key={url} onClick={()=>setActive(i)} aria-pressed={i===active} className={`min-h-11 rounded-full px-3 text-sm font-bold ${i===active?'bg-white text-[#081F32]':'text-white'}`}>Pohled {i+1}</button>)}</div>}
+              {typeof document !== 'undefined' && document.fullscreenEnabled && <button type="button" className="rounded-full border border-white/40 p-3" aria-label="Celá obrazovka" onClick={()=>frame.current?.requestFullscreen?.()?.catch(()=>{})}><Maximize size={18}/></button>}
+            </div>
           </div>
         </div>
       ) : <div className="h-32" />}

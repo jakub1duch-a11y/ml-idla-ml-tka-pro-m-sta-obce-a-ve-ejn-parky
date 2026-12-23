@@ -34,7 +34,7 @@ function Hero({eyebrow,title,description,image,children,preview}){
     {image&&<><img data-journey-camera src={image} alt="" decoding="async" fetchPriority="high"/><div className="journey-vignette" aria-hidden="true"/></>}
     <div className="journey-shell journey-hero-copy"><p className="journey-kicker">{eyebrow}</p><h1>{title}</h1><p>{description}</p>{children}</div>
     {preview&&<figure className="journey-hero-preview"><img src={preview.src} alt={preview.alt} loading="eager" decoding="async"/><figcaption>{preview.caption}</figcaption></figure>}
-    {image&&<span className="journey-photo-caption">Produktová vizualizace · konkrétní provedení dle dokumentace</span>}
+    {image&&<span className="journey-photo-caption">Produktová vizualizace · podobu pro konkrétní projekt ověřuje projektová dokumentace</span>}
   </section>;
 }
 const links=keys=>keys.map(k=>JOURNEY_LINKS[k]);
@@ -74,8 +74,8 @@ export function MistLab(){
   const angle=direction*Math.PI/180;
   const active=play&&!reduced;
   return <div className="journey-page">
-    <Hero eyebrow="MLŽIDLA / Virtuální laboratoř" title="Vítr mění příběh mlhy." description="Podívejte se, jak se jemná vodní mlha v prostoru mění při bezvětří i v nárazovém větru. Vyzkoušejte různé podmínky prostředí." preview={{src:IMAGES.circle,alt:"Ilustrační umístění mlžné brány KRUH v prostoru",caption:"Ilustrační ukázka KRUHU v prostoru. Živý simulátor otevřete tlačítkem."}}>
-      <a className="journey-cta" href="/aplikace/mlha-ve-vetru.html#vitr">Spustit simulátor na fotografii<ArrowRight size={17} aria-hidden="true"/></a>
+    <Hero eyebrow="MLŽIDLA / Virtuální laboratoř" title="Jak vítr ovlivňuje vodní mlhu" description="Podívejte se, jak se jemná vodní mlha v prostoru mění při bezvětří i v nárazovém větru. Vyzkoušejte různé podmínky prostředí." preview={{src:IMAGES.circle,alt:"Ilustrační umístění mlžné brány KRUH v prostoru",caption:"Ilustrační ukázka KRUHU v prostoru. Živý simulátor otevřete tlačítkem."}}>
+      <a className="journey-cta" href="/aplikace/mlha-ve-vetru.html#vitr">Otevřít interaktivní simulátor<ArrowRight size={17} aria-hidden="true"/></a>
     </Hero>
     <section className="journey-shell journey-section" data-no-scroll-motion><div className="journey-lab-intro"><p className="journey-kicker">Virtuální laboratoř / interaktivní model</p><h2>Jak číst proudění mlhy v prostoru</h2><p>Jemné kapky vodní mlhy se ve vzduchu částečně odpařují a odebírají z něj teplo. Tečky a světlé proudnice znázorňují pohyb mlhy. Změňte sílu a směr větru, teplotu a vlhkost a sledujte, jak se oblak rozptyluje. Jde o názornou ilustraci, nikoli výpočet ochlazení či dimenzování.</p></div><div className="journey-grid journey-lab">
       <div className="journey-lab-stage"><div className="journey-toolbar"><span>Ilustrační model · bez připojení k zařízení</span><button type="button" aria-pressed={view==='top'} onClick={()=>setView('top')}>Shora</button><button type="button" aria-pressed={view==='side'} onClick={()=>setView('side')}>Z boku</button></div>
@@ -111,7 +111,7 @@ const guides=[
 ];
 export function VisualGuides(){
   usePageSEO('visualGuides');const [step,setStep]=useState(0);const guide=guides[step];
-  return <div className="journey-page"><Hero eyebrow="MLŽIDLA / Visual Guide" title="Technologie názorně." description="Od prvního výběru až po sezónní péči. Projděte témata a otevřete odpovídající technické podklady." image={IMAGES.mrak}/>
+  return <div className="journey-page"><Hero eyebrow="MLŽIDLA / Obrazový průvodce" title="Technologie názorně." description="Od prvního výběru až po sezónní péči. Projděte témata a otevřete odpovídající technické podklady." image={IMAGES.mrak}/>
     <section className="journey-shell journey-section" data-no-scroll-motion aria-label="Obrazový průvodce"><p className="journey-kicker">Téma {step+1} / {guides.length}</p><div className="journey-grid"><figure className="journey-figure"><img src={guide.image} alt="Ilustrační produktová vizualizace" loading="lazy"/><figcaption>Ilustrační produktové médium, nikoli fotografie montážního kroku.</figcaption></figure><div className="journey-panel"><div aria-live="polite"><h2>{guide.title}</h2><p>{guide.copy}</p></div><div className="journey-toolbar"><button type="button" disabled={step===0} onClick={()=>setStep(s=>s-1)}><ChevronLeft size={17}/> Zpět</button><button type="button" disabled={step===guides.length-1} onClick={()=>setStep(s=>s+1)}>Další <ChevronRight size={17}/></button></div><div className="journey-options" role="group" aria-label="Téma průvodce">{guides.map((g,i)=><button type="button" key={g.path} aria-pressed={step===i} onClick={()=>setStep(i)}>{i+1}. {g.title}</button>)}</div><Cta to={guide.path}>{guide.cta}</Cta><small>Podrobný postup se vždy řídí schváleným manuálem konkrétního výrobku.</small></div></div></section>
     <ContextLinks title="Podklady pro váš projekt." items={links(['downloads','controls','plan'])}/>
   </div>;

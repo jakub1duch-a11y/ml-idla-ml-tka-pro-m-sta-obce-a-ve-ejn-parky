@@ -1,7 +1,7 @@
 // Public editorial navigation. No prices, live control or customer records.
 export const JOURNEY_SEO = {
   projectPlanning: {title:'Plánování projektu mlžítek | MLŽIDLA.cz',description:'Připravte podklady pro návrh mlžítek: typ prostoru, požadované využití, vodu, řízení a další kroky projektu.',keywords:'návrh mlžítek, plánování mlhoviště, projekt mlžení',canonicalPath:'/planovani-projektu',robots:'index, follow'},
-  mistLab: {title:'Mlha ve větru – interaktivní model | MLŽIDLA.cz',description:'Názorný model vlivu větru, teploty a vlhkosti na vodní mlhu. Vzdělávací simulace, nikoli výpočet skutečného dosahu.',keywords:'vodní mlha, vítr, odpařování, simulace mlhy',canonicalPath:'/mlha-ve-vetru',robots:'index, follow'},
+  mistLab: {title:'Jak vítr ovlivňuje vodní mlhu | MLŽIDLA.cz',description:'Názorný model vlivu větru, teploty a vlhkosti na vodní mlhu. Vzdělávací simulace, nikoli výpočet skutečného dosahu.',keywords:'vodní mlha, vítr, odpařování, simulace mlhy',canonicalPath:'/mlha-ve-vetru',robots:'index, follow'},
   visualGuides: {title:'Obrazové průvodce mlžením | MLŽIDLA.cz',description:'Přehled obrazových průvodců k výběru mlžítka, technologii, řízení, přípravě projektu, péči a odborným návodům.',keywords:'mlžítka návody, obrazový průvodce, údržba mlžítek',canonicalPath:'/obrazove-navody',robots:'index, follow'},
 };
 export const JOURNEY_LINKS = {

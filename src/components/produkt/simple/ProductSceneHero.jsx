@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CircleCheck, Maximize } from 'lucide-react';
+import { isAvenueDesignPhoto } from '@/lib/productPageMedia';
 import { getLine } from '@/lib/productFamilies';
 import { responsiveProductSrcSet } from '@/lib/responsiveProductMedia';
 
@@ -22,13 +23,13 @@ export default function ProductSceneHero({ product, image, photos = [], onInquir
               src={shown}
               srcSet={responsiveProductSrcSet(shown)}
               sizes="100vw"
-              alt={`${product.name}: pohled ${active+1}`}
+              alt={`${product.name}: ${isAvenueDesignPhoto(shown) ? 'návrhová vizualizace sestavy' : 'pohled'} ${active+1}`}
               fetchPriority="high"
               className="absolute inset-0 h-full w-full object-contain p-3 sm:p-5"
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 bg-secondary px-5 py-3 text-secondary-foreground sm:px-8">
-            <span className="text-xs font-semibold">Produktový náhled</span>
+            <span className="text-xs font-semibold">{isAvenueDesignPhoto(shown) ? 'Návrhová vizualizace sestavy · provedení dle projektu' : 'Produktový náhled'}</span>
             <div className="flex flex-wrap items-center gap-2">
               {views.length > 1 && <div role="group" aria-label="Přepínání pohledu" className="flex rounded-full border border-white/40 p-1">{views.map((url,i)=><button type="button" key={url} onClick={()=>setActive(i)} aria-pressed={i===active} className={`min-h-11 rounded-full px-3 text-sm font-bold ${i===active?'bg-white text-[#081F32]':'text-white'}`}>Pohled {i+1}</button>)}</div>}
               {typeof document !== 'undefined' && document.fullscreenEnabled && <button type="button" className="rounded-full border border-white/40 p-3" aria-label="Celá obrazovka" onClick={()=>frame.current?.requestFullscreen?.()?.catch(()=>{})}><Maximize size={18}/></button>}

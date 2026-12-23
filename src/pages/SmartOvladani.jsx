@@ -3,7 +3,7 @@ import { setSEO } from '@/lib/seo';
 import ClaberIntervalDemo from '@/components/smart-ovladani/ClaberIntervalDemo';
 import ControlOptions from '@/components/smart-ovladani/ControlOptions';
 import SuplaIntervalStudio from '@/components/smart-ovladani/SuplaIntervalStudio';
-import SmartHero from '@/components/smart-ovladani/SmartHero';
+import AutomationStory from '@/components/smart-ovladani/AutomationStory';
 import SmartBenefits from '@/components/smart-ovladani/SmartBenefits';
 import SmartAppConsumptionSection from '@/components/smart-ovladani/SmartAppConsumptionSection';
 import SmartSensorsSection from '@/components/smart-ovladani/SmartSensorsSection';
@@ -26,6 +26,23 @@ const SMART_OVERVIEW = [
 
 export default function SmartOvladani() {
   const [mobileSection, setMobileSection] = useState('prehled');
+  const [techOpen, setTechOpen] = useState(false);
+  useEffect(() => {
+    const reveal = () => {
+      const target = location.hash.slice(1);
+      if (target.startsWith('smart-') && target !== 'smart-prehled') setTechOpen(true);
+    };
+    reveal();
+    window.addEventListener('hashchange', reveal);
+    return () => window.removeEventListener('hashchange', reveal);
+  }, []);
+  useEffect(() => {
+    if (!techOpen) return;
+    const target = location.hash.slice(1);
+    if (target.startsWith('smart-') && target !== 'smart-tech' && target !== 'smart-prehled') {
+      requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({block:'start'}));
+    }
+  }, [techOpen]);
   const jumpTo = (id) => {
     setMobileSection(id);
     document.getElementById(`smart-${id}`)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -64,7 +81,10 @@ export default function SmartOvladani() {
 
   return (
     <div className="architecture-site smart-control-page min-h-screen bg-[#f5fafc]">
-      <div id="smart-prehled" className="scroll-mt-28"><SmartHero /></div>
+      <AutomationStory />
+      <details id="smart-tech" className="scroll-mt-28 bg-white border-t border-slate-200" open={techOpen} onToggle={e => setTechOpen(e.currentTarget.open)}>
+        <summary className="cursor-pointer mx-auto max-w-7xl px-6 py-6 text-lg font-bold text-slate-900">Technické podrobnosti a konfigurace systému SUPLA</summary>
+        {techOpen && <div>
       <SmartControlCabinetSection />
       <div className="sticky top-16 z-30 mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-5xl rounded-[20px] border border-slate-200/80 bg-white/90 p-1.5 shadow-lg shadow-slate-900/5 backdrop-blur-xl">
@@ -101,6 +121,8 @@ export default function SmartOvladani() {
       <SmartValveMediaSection />
       <div id="smart-varianty" className="scroll-mt-32"><SmartOfferSection /></div>
       <section className="bg-primary py-20 lg:py-24"><div className="mx-auto max-w-7xl px-6 lg:px-10"><p className="font-mono text-[11px] uppercase tracking-[.18em] text-accent">Kalkulačka provozu</p><h2 className="mt-4 max-w-3xl font-heading text-3xl leading-[1.08] tracking-[-.02em] text-primary-foreground sm:text-4xl lg:text-5xl">Spočítejte orientační spotřebu vody.</h2><p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/70 sm:text-lg">Spočítejte orientační provoz vody podle počtu trysek M2 a osmihodinového nepřetržitého provozu. Kalkulace ukáže rozpětí spotřeby a modelovou cenu; automatizace umožňuje upravit skutečnou dobu mlžení.</p><div className="mt-10"><MlzeniKalkulator /></div></div></section>
+        </div>}
+      </details>
       <ContextLinks eyebrow="Související obsah" title="Automatizace je jedna část celého řešení." items={[
         { path: '/jak-to-funguje', kicker: 'Princip', title: 'Jak mlžítka fungují', text: 'Technický princip mlžení, napojení a provozní souvislosti.' },
         { path: '/mestske-mlzitka', kicker: 'Produkty', title: 'Městská mlžítka', text: 'Vyberte konkrétní systém, který lze doplnit o automatizaci.' },

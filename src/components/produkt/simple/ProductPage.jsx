@@ -4,7 +4,6 @@ import ProductSceneHero from '@/components/produkt/simple/ProductSceneHero';
 import ProductViewer from '@/components/produkt/viewer/ProductViewer';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
-import GateTubeDraft from '@/components/produkt/new/GateTubeDraft';
 import AvenueConfigurator from '@/components/produkt/avenue/AvenueConfigurator';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import PdSpecs from '@/components/produkt/new/PdSpecs';
@@ -23,7 +22,6 @@ export default function ProductPage({ product }) {
       {isGate
         ? <GateVariantHero product={product} />
         : <ProductSceneHero product={product} image={scene} photos={photos} onInquiry={toConfigurator} />}
-      {isGate && <GateTubeDraft />}
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} />}
       <AvenueConfigurator product={product} />

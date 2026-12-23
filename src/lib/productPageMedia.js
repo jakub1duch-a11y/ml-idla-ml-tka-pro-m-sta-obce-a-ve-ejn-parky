@@ -21,7 +21,8 @@ function usable(product, url) {
 
 // Studiový náhled produktu pro karty: hlavní snímek, případně první použitelný snímek z galerie.
 export function getProductPreview(product) {
-  return HERO_IMAGES[product.slug] || [product.image_url, ...(Array.isArray(product.gallery_urls) ? product.gallery_urls : [])].find(url => usable(product, url)) || '';
+  const mapped = HERO_IMAGES[product.slug];
+  return (usable(product, mapped) ? mapped : '') || [product.image_url, ...(Array.isArray(product.gallery_urls) ? product.gallery_urls : [])].find(url => usable(product, url)) || '';
 }
 
 // Snímky pro produktovou stránku: scéna do úvodu a zbytek do prohlížeče snímků.

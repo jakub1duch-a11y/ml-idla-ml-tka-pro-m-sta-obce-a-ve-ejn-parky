@@ -3,6 +3,7 @@ import { Images, Play, ImageOff } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import AutoPlayVideoPreview from '@/components/ui/AutoPlayVideoPreview';
 import { getStudioMedia } from '@/lib/studioMedia';
+import { isProductMediaAllowed } from '@/lib/productMediaGuard';
 import { getOptimizedMediaUrl, getOriginalMediaUrl } from '@/lib/optimizedMedia';
 
 const VIDEO_RE = /\.(mp4|webm|mov|m4v)(\?|#|$)/i;
@@ -36,14 +37,15 @@ export default function ProductHoverImage({ product, alt = '', className = '', o
   const reduced = useReducedMotion();
 
   const views = useMemo(() => {
-    const studioMedia = getStudioMedia(product);
-    const productImage = isUsableImage(product?.image_url) ? getOptimizedMediaUrl(product.image_url) : '';
-    const fallbackImage = isUsableImage(fallback) ? getOptimizedMediaUrl(fallback) : '';
+    const studio = getStudioMedia(product);
+    const studioMedia = studio && isProductMediaAllowed(product, studio) ? studio : '';
+    const productImage = isUsableImage(product?.image_url) && isProductMediaAllowed(product, product.image_url) ? getOptimizedMediaUrl(product.image_url) : '';
+    const fallbackImage = isUsableImage(fallback) && isProductMediaAllowed(product, fallback) ? getOptimizedMediaUrl(fallback) : '';
     // Always lead with the approved studio asset when it exists. This keeps every
     // product grid consistent, while the hover gallery still reveals real installations.
     const primary = studioMedia || productImage || fallbackImage;
-    const gallery = Array.isArray(product?.gallery_urls) ? product.gallery_urls.map(getOptimizedMediaUrl) : [];
-    const videoUrl = isDirectVideo(product?.video_url)
+    const gallery = Array.isArray(product?.gallery_urls) ? product.gallery_urls.filter(url => isProductMediaAllowed(product, url)).map(getOptimizedMediaUrl) : [];
+    const videoUrl = isDirectVideo(product?.video_url) && isProductMediaAllowed(product, product.video_url)
       ? product.video_url
       : gallery.find((url) => isDirectVideo(url));
 
@@ -66,7 +68,7 @@ export default function ProductHoverImage({ product, alt = '', className = '', o
     });
 
     // 3. Visualization (AI hero environment)
-    const heroBackground = getOptimizedMediaUrl(product?.hero_background_url);
+    const heroBackground = isProductMediaAllowed(product, product?.hero_background_url) ? getOptimizedMediaUrl(product.hero_background_url) : '';
     if (heroBackground && heroBackground !== primary && !isBrokenLocalPath(heroBackground)) {
       list.push({ type: 'viz', url: heroBackground, label: VIEW_LABELS.viz });
     }
@@ -133,7 +135,7 @@ export default function ProductHoverImage({ product, alt = '', className = '', o
   return (
     <div
       ref={containerRef}
-      className={`group/product-media relative overflow-hidden bg-slate-200 ${className}`}
+      className={`group/product-media relative overflow-hidden ${cleanPreview ? 'bg-[#FAF9F6]' : 'bg-slate-200'} ${className}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onTouchStart={handleTouchStart}
@@ -141,7 +143,7 @@ export default function ProductHoverImage({ product, alt = '', className = '', o
     >
       {hasStudioStage && (
         <>
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_18%,rgba(255,255,255,.98)_0%,rgba(232,247,249,.76)_38%,rgba(206,230,235,.92)_100%)]" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_18%,rgba(255,255,255,.98)_0%,rgba(250,249,246,.90)_38%,rgba(242,239,233,.96)_100%)]" />
           <div aria-hidden className="pointer-events-none absolute inset-0 opacity-35 [background-image:linear-gradient(rgba(7,94,112,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(7,94,112,.07)_1px,transparent_1px)] [background-size:3rem_3rem] [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" />
         </>
       )}

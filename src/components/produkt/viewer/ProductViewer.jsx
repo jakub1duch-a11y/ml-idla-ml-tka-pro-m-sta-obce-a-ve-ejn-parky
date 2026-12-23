@@ -1,5 +1,4 @@
 import React, { useId, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize, Pause, Play } from 'lucide-react';
 import { getProductSketch } from '@/lib/productSketches';
 import useSketchScene from '@/components/produkt/viewer/useSketchScene';
@@ -12,7 +11,6 @@ const range = 'mt-1 block h-11 w-full cursor-pointer accent-[hsl(var(--accent))]
 export default function ProductViewer({ slug, name, photos }) {
   const sketch = getProductSketch(slug);
   const hasMist = Boolean(sketch?.nozzles?.length);
-  const reduced = useReducedMotion();
   const id = useId();
   const cardRef = useRef(null);
   const wrapRef = useRef(null);

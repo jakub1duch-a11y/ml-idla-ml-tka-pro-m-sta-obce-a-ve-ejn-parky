@@ -50,7 +50,7 @@ export default function ProductViewer({ slug, name, photos }) {
   return (
     <section id="tvar" className="scroll-mt-28 bg-card px-5 py-10 sm:px-8 lg:px-10">
       <div className="mx-auto max-w-5xl">
-        <div ref={cardRef} className={`relative overflow-hidden border border-border ${is3d ? 'bg-[#FAF9F6] text-[#123748]' : 'bg-card'}`}>
+        <div ref={cardRef} className={`relative overflow-hidden rounded-[1.5rem] border border-border ${is3d ? 'bg-[#FAF9F6] text-[#123748]' : 'bg-card'}`}>
           <div className="absolute inset-x-4 top-4 z-10 flex items-center gap-2">
             {sketch && photos.length > 0 && (
               <button type="button" onClick={() => setMode(is3d ? 'photo' : '3d')} className={`${chip} border-border bg-card text-foreground hover:border-foreground`}>
@@ -101,6 +101,16 @@ export default function ProductViewer({ slug, name, photos }) {
           )}
         </div>
 
+        {photos.length > 0 && (
+          <div className="mt-4 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Galerie produktových pohledů">
+            {photos.map((src,i) => (
+              <button type="button" key={src} onClick={() => {setMode('photo'); setIndex(i);}} aria-label={`Pohled ${i+1}`} aria-pressed={!is3d && index===i}
+                className={`h-20 w-20 shrink-0 overflow-hidden rounded-xl border-2 bg-[#FAF9F6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#087DA5] ${!is3d && index===i ? 'border-[#087DA5]' : 'border-transparent'}`}>
+                <img src={src} alt="" className="h-full w-full object-contain" loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+        )}
         <div className="mt-4 flex items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">{name} · {caption}</p>
           {!is3d && photos.length > 1 && (

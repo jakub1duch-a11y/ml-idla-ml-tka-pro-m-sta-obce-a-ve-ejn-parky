@@ -23,7 +23,7 @@ export default function ProductViewer({ slug, name, photos }) {
   const [index, setIndex] = useState(0);
   const [angle, setAngle] = useState(16);
   const [wind, setWind] = useState(0);
-  const [mist, setMist] = useState(!reduced);
+  const [mist, setMist] = useState(false);
   const is3d = mode === '3d';
   const ready = useSketchScene({ sketch, wrapRef, glRef, mistRef, angle, wind, mist: hasMist && mist && is3d });
 
@@ -52,7 +52,7 @@ export default function ProductViewer({ slug, name, photos }) {
   return (
     <section id="tvar" className="scroll-mt-28 bg-card px-5 py-10 sm:px-8 lg:px-10">
       <div className="mx-auto max-w-5xl">
-        <div ref={cardRef} className={`relative overflow-hidden border border-border ${is3d ? 'bg-secondary text-secondary-foreground' : 'bg-card'}`}>
+        <div ref={cardRef} className={`relative overflow-hidden border border-border ${is3d ? 'bg-[#FAF9F6] text-[#123748]' : 'bg-card'}`}>
           <div className="absolute inset-x-4 top-4 z-10 flex items-center gap-2">
             {sketch && photos.length > 0 && (
               <button type="button" onClick={() => setMode(is3d ? 'photo' : '3d')} className={`${chip} border-border bg-card text-foreground hover:border-foreground`}>
@@ -60,8 +60,8 @@ export default function ProductViewer({ slug, name, photos }) {
               </button>
             )}
             {is3d && hasMist && (
-              <button type="button" onClick={() => setMist((value) => !value)} aria-pressed={mist} className={`${chip} border-secondary-foreground/35 text-secondary-foreground hover:bg-secondary-foreground/10`}>
-                {mist ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />} Mlha
+              <button type="button" onClick={() => setMist((value) => !value)} aria-pressed={mist} className={`${chip} border-[#D6D0C7] bg-white text-[#123748] hover:bg-[#F2EFE9]`}>
+                {mist ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />} {mist ? 'Pozastavit mlžení' : 'Pustit mlžení'}
               </button>
             )}
             <button type="button" onClick={toggleFullscreen} aria-label="Zobrazit na celou obrazovku" className="ds-btn-icon ml-auto bg-card">
@@ -79,22 +79,22 @@ export default function ProductViewer({ slug, name, photos }) {
           >
             {sketch && <canvas ref={glRef} className={`absolute inset-0 h-full w-full ${is3d ? '' : 'hidden'}`} role="img" aria-label={`Orientační 3D skica: ${name}, otočení ${angle} stupňů`} />}
             {sketch && <canvas ref={mistRef} className={`pointer-events-none absolute inset-0 h-full w-full ${is3d ? '' : 'hidden'}`} aria-hidden="true" />}
-            {is3d && !ready && <p className="absolute inset-0 flex items-center justify-center text-sm text-secondary-foreground/70">Načítám náhled…</p>}
+            {is3d && !ready && <p className="absolute inset-0 flex items-center justify-center text-sm text-[#486477]">Načítám náhled…</p>}
             {!is3d && <img src={photos[index]} alt={`${name}: snímek ${index + 1} z ${photos.length}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" />}
           </div>
 
           {is3d && (
             <div className="grid gap-x-8 gap-y-2 px-5 pb-5 sm:grid-cols-2 sm:px-8">
               <div>
-                <label htmlFor={`${id}-angle`} className="flex items-baseline justify-between text-sm text-secondary-foreground/75">
-                  Otočení <strong className="text-base font-bold text-secondary-foreground">{angle}°</strong>
+                <label htmlFor={`${id}-angle`} className="flex items-baseline justify-between text-sm text-[#486477]">
+                  Otočení <strong className="text-base font-bold text-[#123748]">{angle}°</strong>
                 </label>
                 <input id={`${id}-angle`} type="range" min={-180} max={180} step={1} value={angle} onChange={(event) => setAngle(Number(event.target.value))} aria-valuetext={`${angle} stupňů`} className={range} />
               </div>
               {hasMist && (
                 <div>
-                  <label htmlFor={`${id}-wind`} className="flex items-baseline justify-between text-sm text-secondary-foreground/75">
-                    Vítr <strong className="text-base font-bold text-secondary-foreground">{wind.toLocaleString('cs-CZ')} m/s</strong>
+                  <label htmlFor={`${id}-wind`} className="flex items-baseline justify-between text-sm text-[#486477]">
+                    Vítr <strong className="text-base font-bold text-[#123748]">{wind.toLocaleString('cs-CZ')} m/s</strong>
                   </label>
                   <input id={`${id}-wind`} type="range" min={0} max={4} step={0.5} value={wind} onChange={(event) => setWind(Number(event.target.value))} aria-valuetext={`${wind} metrů za sekundu`} className={range} />
                 </div>

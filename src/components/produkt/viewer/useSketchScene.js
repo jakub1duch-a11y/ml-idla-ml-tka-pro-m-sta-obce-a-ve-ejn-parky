@@ -64,8 +64,8 @@ export default function useSketchScene({ sketch, wrapRef, glRef, mistRef, angle,
         sprite.width = sprite.height = 64;
         const sctx = sprite.getContext('2d');
         const gradient = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-        gradient.addColorStop(0, 'rgba(255,255,255,1)');
-        gradient.addColorStop(1, 'rgba(255,255,255,0)');
+        gradient.addColorStop(0, 'rgba(115,151,166,1)');
+        gradient.addColorStop(1, 'rgba(115,151,166,0)');
         sctx.fillStyle = gradient;
         sctx.fillRect(0, 0, 64, 64);
 

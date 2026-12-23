@@ -46,7 +46,7 @@ const PRODUCT_CARD_MEDIA = {
 function ModelImage({ src, fit }) {
   const [unavailable, setUnavailable] = useState(false);
   if (!src || unavailable) return <div className="grid h-full place-items-center text-slate-400" aria-label="Bez fotografie"><ImageOff size={25} aria-hidden="true" /></div>;
-  return <img src={src} alt="" loading="lazy" decoding="async" onError={() => setUnavailable(true)} className={`h-full w-full ${fit === 'cover' ? 'object-cover' : 'object-contain p-2'}`} />;
+  return <img src={src} alt="" loading="lazy" decoding="async" onError={() => setUnavailable(true)} className={`h-full w-full ${fit === 'cover' ? 'object-cover object-top' : 'object-contain p-2'}`} />;
 }
 
 const SLUGS = ['mlzitko-kruh', 'mlzitko-steblo', 'mlzitko-bendy', 'mlzny-mrak-1414', 'ostrev-city', 'teepee'];
@@ -79,7 +79,7 @@ export default function KruhModelStrip({ product }) {
                   aria-current={current ? 'page' : undefined}
                   className={`block h-full overflow-hidden rounded-xl border-2 bg-white text-[#123748] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087DA5] ${current ? 'border-[#087DA5]' : 'border-[#D5E8EF]'}`}
                 >
-                  <div className="relative aspect-square bg-[#EEF6F8]">
+                  <div className="relative aspect-square bg-[#FAF9F6]">
                     <ModelImage key={src} src={src} fit={fit} />
                   {current && (
                     <span className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#087DA5] text-white">

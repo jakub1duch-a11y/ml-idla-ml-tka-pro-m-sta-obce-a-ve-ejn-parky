@@ -66,11 +66,19 @@ async function verifyBtMaster(base44) {
   if (!check.ready) return { ...base, reason: check.error || 'sheets_auth_unavailable' };
   try {
     const { accessToken } = await base44.asServiceRole.connectors.getConnection('googlesheets');
-    const endpoint = 'https://sheets.googleapis.com/v4/spreadsheets/' + BT_MASTER_ID + '/values:batchGet';
+    const root = 'https://sheets.googleapis.com/v4/spreadsheets/' + BT_MASTER_ID;
+    const options = { headers: { Authorization: 'Bearer ' + accessToken }, signal: AbortSignal.timeout(12000) };
+    const meta = await fetch(root + '?fields=spreadsheetId,sheets.properties(title,sheetId,gridProperties(rowCount))', options);
+    if (!meta.ok) return { ...base, reason: 'bt_master_http_' + meta.status };
+    const metaData = await meta.json();
+    const props = (metaData.sheets || []).find(x => x.properties?.title === BT_MASTER_TAB)?.properties;
+    const rowCount = Number(props?.gridProperties?.rowCount || 0);
+    if (props?.sheetId !== 2026121301 || rowCount < 4) return { ...base, reason: 'bt_master_tab_unverified' };
+    const end = Math.min(rowCount, 5000);
     const query = new URLSearchParams();
-    query.append('ranges', "'" + BT_MASTER_TAB + "'!A4:A5000");
-    query.append('ranges', "'" + BT_MASTER_TAB + "'!J4:J5000");
-    const result = await fetch(endpoint + '?' + query.toString(), { headers: { Authorization: 'Bearer ' + accessToken }, signal: AbortSignal.timeout(12000) });
+    query.append('ranges', "'" + BT_MASTER_TAB + "'!A4:A" + end);
+    query.append('ranges', "'" + BT_MASTER_TAB + "'!J4:J" + end);
+    const result = await fetch(root + '/values:batchGet?' + query.toString(), { headers: options.headers, signal: AbortSignal.timeout(12000) });
     if (!result.ok) return { ...base, reason: 'bt_master_http_' + result.status };
     const data = await result.json();
     const [ids, statuses] = (data.valueRanges || []).map(x => x.values || []);
@@ -85,7 +93,7 @@ async function verifyBtMaster(base44) {
       const status = String(statuses[i]?.[0] || '');
       if (!status || /nedoložen|kolize/i.test(status)) unverified++;
     }
-    const bounded = ids.length >= 4997 || statuses.length >= 4997;
+    const bounded = rowCount > 5000;
     return { ...base, ready: !bounded && duplicates === 0, source_access: true, checked_rows: valid, unique_keys: found.size, duplicate_keys: duplicates, unverified_status_rows: unverified, bounded, reason: bounded ? 'bt_master_range_limit' : duplicates ? 'bt_master_duplicate_keys' : null };
   } catch { return { ...base, reason: 'bt_master_api_unavailable' }; }
 }

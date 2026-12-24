@@ -3,8 +3,9 @@ import { AlertTriangle, ArrowUpRight, CheckCircle2, FileCheck2, FolderOpen, GitB
 import { base44 } from '@/api/base44Client';
 
 const SOURCES = [
+  { key: 'bt_master', label: 'BT_AKTUALNI_PREHLED', detail: 'Hlavní obchodní a výrobní evidence · skutečný BT/CN a stav', href: 'https://docs.google.com/spreadsheets/d/1zDl-j3xjKmAIvY3UmMq5D-SF2IkMUJznnuQhvgLRS_s/edit#gid=2026121301', Icon: Table2 },
   { key: 'hubspot', label: 'HubSpot', detail: 'Firemní CRM · portál 149778217', href: 'https://app-eu1.hubspot.com/contacts/149778217/objects/0-3', Icon: Layers3 },
-  { key: 'sheets', label: 'Google Sheets', detail: 'Kontakty, příležitosti a nabídky', href: 'https://docs.google.com/spreadsheets/d/1m-NObbjCYDYG6Sg3B-2g-TcLZkkqGzejDFfCKjqQyUE/edit', Icon: Table2 },
+  { key: 'sheets', label: 'Kontaktní evidence', detail: 'Marketingové kontakty a pomocné přehledy', href: 'https://docs.google.com/spreadsheets/d/1m-NObbjCYDYG6Sg3B-2g-TcLZkkqGzejDFfCKjqQyUE/edit', Icon: Table2 },
   { key: 'gmail', label: 'Gmail', detail: 'meduna@holmtec.cz · pouze koncepty', href: 'https://mail.google.com/mail/u/?authuser=meduna%40holmtec.cz#drafts', Icon: Mail },
   { key: 'drive', label: 'Mlžný disk', detail: 'MASTER, ceny a schválené PDF', href: 'https://drive.google.com/drive/folders/1WdEakL7O80-ZEgx-9zqeF39HvsC-v3s3', Icon: FolderOpen },
 ];
@@ -64,12 +65,13 @@ export default function AdminCrmAgentWorkspace() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {SOURCES.map(({key,label,detail,href,Icon}) => {
           const current = health?.[key];
-          const ready = key === 'sheets' ? current?.ready && current?.source_access : current?.ready;
+          const ready = key === 'sheets' ? current?.ready && current?.source_access : key === 'hubspot' ? current?.ready && current?.pipeline_verified && !current?.pipeline_needs_review : key === 'bt_master' ? current?.ready && current?.source_access : current?.ready;
           return <div key={key} className="rounded-xl border border-slate-200 bg-[#f7fbfc] p-4">
             <div className="flex items-start justify-between gap-2"><Icon size={19} className="text-[#008ea5]"/><Status active={ready} pending={!health}/></div>
             <p className="mt-3 font-semibold text-[#102b3a]">{label}</p>
             <p className="mt-1 min-h-9 text-xs leading-5 text-slate-600">{detail}</p>
-            {health && key === 'hubspot' && current?.pipeline_verified && <p className="mt-1 text-xs text-slate-600">Pipeline: {current.stages} / 8 fází</p>}
+            {health && key === 'hubspot' && current?.pipeline_verified && <p className="mt-1 text-xs text-slate-600">Pipeline: {current.stages} / 8 fází {current.pipeline_needs_review && '· migrace ještě neprovedena'}</p>}
+            {health && key === 'bt_master' && current?.source_access && <p className="mt-1 text-xs text-slate-600">Načteno {current.checked_rows} BT/CMJ aliasů · {current.duplicate_keys} duplicit · {current.unverified_status_rows} stavů k ověření</p>}
             {health && !ready && current?.reason && <p className="mt-1 text-[11px] text-amber-800">{String(current.reason).slice(0,90)}</p>}
             <a href={href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#007b92] hover:underline">Otevřít <ArrowUpRight size={13}/></a>
           </div>;
@@ -83,7 +85,7 @@ export default function AdminCrmAgentWorkspace() {
         <ol className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {WORKFLOW.map((step,index)=><li key={step} className="flex items-center gap-2 rounded-lg bg-[#f2f8fa] p-3 text-xs font-medium text-[#102b3a]"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#d9eef1] font-bold text-[#007b92]">{index+1}</span>{step}</li>)}
         </ol>
-        <p className="mt-3 text-xs leading-5 text-slate-600">HubSpot je zdrojem stavu příležitostí. Google Sheets eviduje kontakty; Base44 je zdrojem poptávky a geometrie produktu. Ceny se kontrolují v Kalkulaci mlžítka 2026. Canva pracuje s kopií schválené šablony. Odeslání nabídky vyžaduje ruční schválení a potvrzení v Gmail SENT.</p>
+        <p className="mt-3 text-xs leading-5 text-slate-600">0_BT / BT_AKTUALNI_PREHLED je hlavní obchodní rozcestník s původním BT, doloženým stavem a odkazy. HubSpot je navázaný CRM, nikoli náhradní evidence; kontaktová tabulka zůstává samostatná. Base44 je zdrojem webové poptávky a geometrie produktu. Ceny se kontrolují v Kalkulaci mlžítka 2026. Canva pracuje s kopií schválené šablony. Odeslání nabídky vyžaduje ruční schválení a potvrzení v Gmail SENT.</p>
       </div>
       <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold text-[#007b92]">
         <a href="https://app-eu1.hubspot.com/agent-hub/149778217/manage-agents/intro" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline"><Workflow size={15}/> Agenti HubSpot <ArrowUpRight size={13}/></a>

@@ -1,0 +1,91 @@
+{
+  "revision": "R01",
+  "status": "validated_definition_not_activated",
+  "production": "unchanged",
+  "purpose": "No automatic customer mail, price, BT allocation, publication, paid AI or foreign connector transmission. Trigger parameter entity_id only, internal existing read-only gate. MERLIN hourly remains source reconciliation.",
+  "workflows": [
+    {
+      "name": "MERLIN · Webová poptávka – kontrola R01",
+      "description": "Interní předběžná kontrola přijatého zdrojového záznamu. Pouze čtení; žádné nové BT, žádná cena, žádný e-mail ani odeslání. MERLIN ověřuje duplicitu a pokračuje podle stávající evidence.",
+      "trigger": {
+        "config": {
+          "trigger_type": "entity",
+          "entity_name": "Poptavka",
+          "events": [
+            "create"
+          ]
+        }
+      },
+      "definition": {
+        "document": {
+          "dsl": "1.0.0",
+          "name": "merlin_web_poptavka_preflight",
+          "version": "1.0.0",
+          "namespace": "base44"
+        },
+        "do": [
+          {
+            "preflight": {
+              "call": "invoke_backend_function",
+              "with": {
+                "function_name": "offerWorkflowPreflight",
+                "args": {
+                  "inquiry_id": "${ .trigger.entity_id }",
+                  "inquiry_type": "poptavka"
+                }
+              },
+              "then": "end",
+              "x-base44": {
+                "title": "Zkontrolovat podklady",
+                "description": "Pouze čtení; schválení až u Merlina"
+              }
+            }
+          }
+        ]
+      },
+      "change_summary": "R01 - bez odesílání a bez obchodních zápisů"
+    },
+    {
+      "name": "MERLIN · Kontaktní formulář – kontrola R01",
+      "description": "Interní předběžná kontrola přijatého zdrojového záznamu. Pouze čtení; žádné nové BT, žádná cena, žádný e-mail ani odeslání. MERLIN ověřuje duplicitu a pokračuje podle stávající evidence.",
+      "trigger": {
+        "config": {
+          "trigger_type": "entity",
+          "entity_name": "ContactInquiry",
+          "events": [
+            "create"
+          ]
+        },
+        "condition": "${ (.trigger.data.service_type // \"\") != \"technical_documents\" }"
+      },
+      "definition": {
+        "document": {
+          "dsl": "1.0.0",
+          "name": "merlin_web_kontakt_preflight",
+          "version": "1.0.0",
+          "namespace": "base44"
+        },
+        "do": [
+          {
+            "preflight": {
+              "call": "invoke_backend_function",
+              "with": {
+                "function_name": "offerWorkflowPreflight",
+                "args": {
+                  "inquiry_id": "${ .trigger.entity_id }",
+                  "inquiry_type": "contact"
+                }
+              },
+              "then": "end",
+              "x-base44": {
+                "title": "Zkontrolovat podklady",
+                "description": "Pouze čtení; schválení až u Merlina"
+              }
+            }
+          }
+        ]
+      },
+      "change_summary": "R01 - bez odesílání a bez obchodních zápisů"
+    }
+  ]
+}

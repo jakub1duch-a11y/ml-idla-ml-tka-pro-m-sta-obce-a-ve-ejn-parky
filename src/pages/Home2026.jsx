@@ -44,22 +44,27 @@ export function HomeProjectStudio() {
 }
 
 function HomeCollections() {
-  return (
-    <section className="ml-home26-products" id="ml-home26-products" aria-labelledby="ml-home26-products-title">
-      <div className="ml-home26-container">
-        <div className="ml-home26-section-header"><div><p className="ml-home26-eyebrow">PRODUKTY</p><MotionHeading id="ml-home26-products-title" className="ml-home26-heading">Mlžítka, mlžné brány<br /><span>a mlžné sochy.</span></MotionHeading></div><p>Vyberte tvar, který se hodí k vašemu místu.</p></div>
-        <div className="ml-home26-product-grid">
-          {collections.map((p) => <Link key={p.index} to={p.path} className={`ml-home26-product-card ml-home26-product-card-${p.className}`} aria-label={`Prohlédnout produkt ${p.name}`}>
-            <img src={p.image} alt="" loading="lazy" decoding="async" /><span className="ml-home26-product-vignette" aria-hidden="true" />
-            <span className="ml-home26-product-index">{p.index} / {p.kicker}</span>
-            <span className="ml-home26-product-copy"><strong>{p.name}</strong><span>{p.description}</span></span>
-            <span className="ml-home26-product-arrow" aria-hidden="true"><ArrowRight size={24} /></span>
-          </Link>)}
-        </div>
-        <div className="ml-home26-center-link"><Link className="ml-home26-btn ml-home26-btn-dark" to="/katalog-mlzitek">Všechny produkty <ArrowRight size={17} aria-hidden="true" /></Link></div>
+  const featured = [
+    {name:'BRÁNA GATE',path:'/produkt/mlzna-brana-gate',image:'/media/gates/gate-u.webp',description:'Průchozí mlžná brána',label:'Návrhová vizualizace',fit:'cover'},
+    {name:'KRUH',path:'/produkt/mlzitko-kruh',image:MEDIA+'bb98ea004_kruh_gate_hero_desktop.webp',description:'Kruhová mlžná brána',label:'Produktový náhled',fit:'contain'},
+    {name:'STÉBLO',path:'/produkt/mlzitko-steblo',image:'/media/optimized/486dbd1bb_mlzitko-steblo-katalog2.webp',description:'Subtilní mlžný prvek',label:'Studiový náhled',fit:'contain'},
+    {name:'BENDY',path:'/produkt/mlzitko-bendy',image:'/media/studio/bendy-studio.webp',description:'Zahnuté mlžítko',label:'Studiový náhled',fit:'contain'},
+  ];
+  return <section id="ml-home26-products" aria-labelledby="selected-models-title" className="bg-[#FAF9F6] px-4 py-8 sm:px-8 lg:px-12 lg:py-14">
+    <div className="mx-auto max-w-[1480px]">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div><p className="text-xs font-semibold tracking-widest text-[#53676a]">ARCHITEKTONICKÉ MLŽNÉ SYSTÉMY</p><h2 id="selected-models-title" className="mt-2 text-3xl font-bold text-[#123748] sm:text-5xl">Vybrané modely</h2><p className="mt-2 max-w-xl text-[#486477]">Nerezové mlžné prvky pro veřejný prostor, parky a zahrady.</p></div>
+        <Link to="/katalog-mlzitek" className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#123748]">Zobrazit všechny modely <ArrowRight size={17} /></Link>
       </div>
-    </section>
-  );
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5">
+        {featured.map(m=><Link className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#dedbd3] bg-white text-[#123748] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#087DA5]" key={m.path} to={m.path}>
+          <div className="aspect-square overflow-hidden bg-[#F2EFE9]"><img src={m.image} alt={m.name+' – '+m.label} loading="lazy" decoding="async" className={'h-full w-full '+(m.fit==='cover'?'object-cover object-top':'object-contain')} /></div>
+          <div className="flex flex-1 flex-col p-3 sm:p-4"><h3 className="text-lg font-bold">{m.name}</h3><p className="mt-1 text-sm">{m.description}</p><small className="mt-2 text-[#486477]">{m.label}</small><span className="mt-auto inline-flex min-h-11 items-center gap-2 pt-2 text-sm font-bold">Detail modelu <ArrowRight size={14}/></span></div>
+        </Link>)}
+      </div>
+      <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-[#123748]"><Link to="/produkt/mlzna-brana-steblo">STÉBLO GATE® →</Link><Link to="/produkt/mlzny-mrak-1414">MRAK 1414 →</Link><Link to="/produkt/teepee">TEEPEE →</Link></div>
+    </div>
+  </section>;
 }
 
 function HomeLinkSection({ label, title, text, links }) {

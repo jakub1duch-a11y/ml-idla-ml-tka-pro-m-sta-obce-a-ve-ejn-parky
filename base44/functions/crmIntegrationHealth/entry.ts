@@ -4,6 +4,8 @@ import { getBusinessConnectorStatus } from '../../shared/businessWorkflowGuard.m
 // Admin-only, read-only health probe. No customer data, tokens or prices are returned.
 const PORTAL_ID = 149778217;
 const SHEET_ID = '1m-NObbjCYDYG6Sg3B-2g-TcLZkkqGzejDFfCKjqQyUE';
+const BT_MASTER_ID = '1zDl-j3xjKmAIvY3UmMq5D-SF2IkMUJznnuQhvgLRS_s';
+const BT_MASTER_TAB = 'BT_AKTUALNI_PREHLED';
 const PRICING_SHEET_ID = '1kyxH-ihr6YC5xnu8Ef5X4jbR81VVaJtDO1UVWK5d_S8';
 const SAFE_HEADERS = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 
@@ -56,22 +58,56 @@ async function verifySheets(base44) {
   } catch { return { ...check, source_access: false, reason: 'sheets_api_unavailable' }; }
 }
 
+// Master BT is separate from the marketing contacts register. Read only column A and J,
+// with boundary/header checks; never return customer identifiers or individual records.
+async function verifyBtMaster(base44) {
+  const check = await getBusinessConnectorStatus(base44, 'googlesheets');
+  const base = { source_id: BT_MASTER_ID, tab: BT_MASTER_TAB, gid: 2026121301, ready: false };
+  if (!check.ready) return { ...base, reason: check.error || 'sheets_auth_unavailable' };
+  try {
+    const { accessToken } = await base44.asServiceRole.connectors.getConnection('googlesheets');
+    const endpoint = 'https://sheets.googleapis.com/v4/spreadsheets/' + BT_MASTER_ID + '/values:batchGet';
+    const query = new URLSearchParams();
+    query.append('ranges', "'" + BT_MASTER_TAB + "'!A4:A5000");
+    query.append('ranges', "'" + BT_MASTER_TAB + "'!J4:J5000");
+    const result = await fetch(endpoint + '?' + query.toString(), { headers: { Authorization: 'Bearer ' + accessToken }, signal: AbortSignal.timeout(12000) });
+    if (!result.ok) return { ...base, reason: 'bt_master_http_' + result.status };
+    const data = await result.json();
+    const [ids, statuses] = (data.valueRanges || []).map(x => x.values || []);
+    if (!ids || !statuses || ids[0]?.[0] !== 'BT číslo' || statuses[0]?.[0] !== 'Stav') return { ...base, reason: 'bt_master_header_changed' };
+    const found = new Set(); let valid = 0, duplicates = 0, unverified = 0;
+    for (let i = 1; i < ids.length; i++) {
+      const key = String(ids[i]?.[0] || '').trim().toUpperCase();
+      if (!/^(BT|CMJ|TOOL)/.test(key)) continue;
+      valid++;
+      if (found.has(key)) duplicates++;
+      found.add(key);
+      const status = String(statuses[i]?.[0] || '');
+      if (!status || /nedoložen|kolize/i.test(status)) unverified++;
+    }
+    const bounded = ids.length >= 4997 || statuses.length >= 4997;
+    return { ...base, ready: !bounded && duplicates === 0, source_access: true, checked_rows: valid, unique_keys: found.size, duplicate_keys: duplicates, unverified_status_rows: unverified, bounded, reason: bounded ? 'bt_master_range_limit' : duplicates ? 'bt_master_duplicate_keys' : null };
+  } catch { return { ...base, reason: 'bt_master_api_unavailable' }; }
+}
+
 export default async function(req) {
   const base44 = createClientFromRequest(req);
   const user = await base44.auth.me().catch(() => null);
   if (!user) return Response.json({ ok: false, error: 'unauthorized' }, { status: 401, headers: SAFE_HEADERS });
   if (user.role !== 'admin') return Response.json({ ok: false, error: 'forbidden' }, { status: 403, headers: SAFE_HEADERS });
   if (req.method !== 'POST') return Response.json({ ok: false, error: 'method_not_allowed' }, { status: 405, headers: SAFE_HEADERS });
-  const [hubspot, sheets, gmail, drive] = await Promise.all([
+  const [hubspot, sheets, gmail, drive, bt_master] = await Promise.all([
     checkHubSpot(base44),
     verifySheets(base44),
     getBusinessConnectorStatus(base44, 'gmail'),
     getBusinessConnectorStatus(base44, 'googledrive'),
+    verifyBtMaster(base44),
   ]);
   return Response.json({
     ok: true, mode: 'read_only', checked_at: new Date().toISOString(),
     expected_hubspot_portal: PORTAL_ID,
-    hubspot, sheets, gmail, drive,
+    hubspot, sheets, gmail, drive, bt_master,
+    severity: !hubspot.ready || !sheets.source_access || !bt_master.source_access || !gmail.ready || !drive.ready ? 'error' : hubspot.pipeline_needs_review || !bt_master.ready ? 'warning' : 'ok',
     can_auto_sync: false,
     can_send_mail: false,
     requires_product_master_approval: true,

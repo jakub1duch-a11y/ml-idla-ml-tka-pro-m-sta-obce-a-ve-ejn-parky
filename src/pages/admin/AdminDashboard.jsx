@@ -6,7 +6,8 @@ import { base44 } from '@/api/base44Client';
 const SOURCES = { Poptavka: 'Poptávky z webu', ContactInquiry: 'Kontaktní formuláře', WebAdvisorLead: 'Webový poradce', ProjectOrder: 'Nabídky a zakázky', OfferAgentRun: 'Schvalování', ProductionOrder: 'Výroba', CrmContact: 'CRM kontakty', AdminTask: 'Úkoly', SyncRun: 'Synchronizace' };
 const LIMIT = 500;
 const date = v => v && Number.isFinite(new Date(v).getTime()) ? new Date(v).toLocaleString('cs-CZ', { dateStyle:'short', timeStyle:'short' }) : '—';
-const sheets = 'https://docs.google.com/spreadsheets/d/1m-NObbjCYDYG6Sg3B-2g-TcLZkkqGzejDFfCKjqQyUE/edit';
+const sheets = 'https://docs.google.com/spreadsheets/d/1zDl-j3xjKmAIvY3UmMq5D-SF2IkMUJznnuQhvgLRS_s/edit#gid=2026121301';
+const contactSheets = 'https://docs.google.com/spreadsheets/d/1m-NObbjCYDYG6Sg3B-2g-TcLZkkqGzejDFfCKjqQyUE/edit';
 const drafts = 'https://mail.google.com/mail/u/?authuser=meduna%40holmtec.cz#drafts';
 const panel = 'rounded-xl border border-white/10 bg-[#111820]';
 export default function AdminDashboard() {
@@ -60,6 +61,7 @@ export default function AdminDashboard() {
     </header>
     <div className="flex flex-wrap items-center gap-2 text-xs text-white/55"><span>Poslední načtení Base44: {date(loadedAt)}</span><span>· automatické obnovení zobrazení každou minutu</span></div>
     {failed.length>0 && <div role="alert" className="flex gap-2 rounded-lg border border-amber-400/30 bg-amber-400/10 p-3 text-sm text-amber-200"><AlertTriangle size={18} className="shrink-0"/> Nedostupné zdroje: {failed.map(k=>SOURCES[k]).join(', ')}. Neověřené hodnoty se zobrazují jako pomlčka.</div>}
+    {Array.isArray(data.AdminTask) && data.AdminTask.some(t => t.priority === 'urgent' && !['completed','cancelled'].includes(t.status)) && <section role="status" className="rounded-lg border border-amber-400/40 bg-amber-400/10 p-4"><div className="flex items-center gap-2 text-amber-200 font-semibold"><AlertTriangle size={18}/> Urgentní interní úkoly</div><ul className="mt-2 space-y-1 text-sm text-white/80">{data.AdminTask.filter(t => t.priority === 'urgent' && !['completed','cancelled'].includes(t.status)).slice(0,5).map(t => <li key={t.id}><Link to="/admin?tab=tasks" className="hover:underline">{t.title}</Link></li>)}</ul><Link to="/admin?tab=tasks" className="mt-2 inline-flex text-sm text-cyan">Otevřít všechny úkoly →</Link></section>}
     <section aria-label="Obchodní ukazatele" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
       {cards.map(([label,Icon,tab,keys,fn])=><Link key={label} to={'/admin?tab='+tab} className={panel+' min-w-0 p-4 hover:border-cyan/50 focus-visible:outline focus-visible:outline-cyan'}><Icon size={18} className="mb-3 text-cyan"/><p className="min-h-10 text-sm text-white/70">{label}</p><p className="mt-1 text-3xl font-semibold tabular-nums text-white">{count(keys,fn)}</p></Link>)}
       <a href={drafts} target="_blank" rel="noopener noreferrer" className={panel+' p-4 hover:border-cyan/50'}><FileText size={18} className="mb-3 text-cyan"/><p className="min-h-10 text-sm text-white/70">Koncepty Gmail</p><p className="mt-2 flex items-center gap-1 text-sm font-medium text-cyan">Otevřít <ExternalLink size={13}/></p></a>
@@ -73,7 +75,8 @@ export default function AdminDashboard() {
       <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold text-white">Evidence a synchronizace</h2><Link to="/admin?tab=sales-hub" className="text-sm text-cyan">Správa synchronizace</Link></div>
       <p className="mt-2 text-sm text-white/60">Poslední evidované běhy, nikoli potvrzení aktivního plánovače.</p>
       <div className="mt-4 divide-y divide-white/10">{['gmail','google_sheets','google_drive','combined'].map(source=>{const r=runs.find(x=>x.source===source);return <div key={source} className="flex flex-wrap justify-between gap-2 py-3 text-sm"><span className="text-white/80">{{gmail:'Gmail',google_sheets:'Google Sheets',google_drive:'Google Drive',combined:'Společná synchronizace'}[source]}</span><span className={r?.status==='failed'?'text-amber-200':'text-white/60'}>{r?({completed:'Dokončeno',failed:'Chyba',running:'Probíhá'}[r.status]||r.status)+' · '+date(r.finished_at||r.started_at):'Bez ověřeného běhu'}</span></div>})}</div>
-      <a href={sheets} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm text-cyan"><ExternalLink size={15}/> Otevřít zdrojovou obchodní tabulku</a>
+      <a href={sheets} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm text-cyan"><ExternalLink size={15}/> Otevřít hlavní BT_AKTUALNI_PREHLED</a>
+      <a href={contactSheets} target="_blank" rel="noopener noreferrer" className="mt-3 ml-4 inline-flex items-center gap-2 text-sm text-cyan"><ExternalLink size={15}/> Kontaktní evidence</a>
       <p className="mt-4 flex items-center gap-2 text-xs text-white/60"><ShieldCheck size={16} className="text-cyan"/> Zákaznické zprávy se automaticky neodesílají.</p>
     </section>
   </main>;

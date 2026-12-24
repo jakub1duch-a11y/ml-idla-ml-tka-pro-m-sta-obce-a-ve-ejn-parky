@@ -39,8 +39,13 @@ export default async function (req) {
     }
     const crm = await readHubSpot(connection.accessToken, '/crm/v3/objects/contacts?limit=1');
     const stage = await readHubSpot(connection.accessToken, '/crm/v3/pipelines/deals/4351532258');
+    const healthy = crm.ok && stage.ok;
+    const stageCount = stage.ok && Array.isArray(stage.data.stages) ? stage.data.stages.length : null;
+    const migrationRequired = healthy && stageCount !== 8;
     return Response.json({
-      ok: crm.ok && stage.ok, state: crm.ok && stage.ok ? 'verified_read_only' : 'permission_or_pipeline_error',
+      ok: healthy, state: !healthy ? 'permission_or_pipeline_error' : migrationRequired ? 'pipeline_migration_required' : 'verified_read_only',
+      severity: !healthy ? 'error' : migrationRequired ? 'warning' : 'ok',
+      expected_stage_count: 8, pipeline_needs_review: migrationRequired,
       portal_id: connectedPortal, expected_portal_id: TARGET_PORTAL,
       checks: { oauth_identity: true, crm_contacts_read: crm.ok, deal_pipeline_read: stage.ok,
         pipeline_stage_count: stage.ok && Array.isArray(stage.data.stages) ? stage.data.stages.length : null },

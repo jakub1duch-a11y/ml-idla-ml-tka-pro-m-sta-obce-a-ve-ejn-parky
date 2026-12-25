@@ -183,5 +183,11 @@ export const LOCALIZED_SEO_PAGES = Object.keys(pages).flatMap((routeKey) => SUPP
     canonicalPath: page.canonicalPath,
     locale,
     alternates: page.alternates,
+    routeKey,
+    heading: page.heading,
+    lead: page.lead,
+    sections: page.sections,
+    primaryCta: page.primaryCta,
+    secondaryCta: page.secondaryCta,
   };
 }));

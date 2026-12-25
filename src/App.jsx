@@ -1,7 +1,7 @@
 import { Toaster } from "@/components/ui/toaster";
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClientInstance } from '@/lib/query-client';
-import { BrowserRouter as Router, Route, Routes, Navigate, useParams } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useParams, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -82,17 +82,78 @@ import RezidencniMlzeni from '@/pages/RezidencniMlzeni';
 import BendyARPrototype from '@/pages/BendyARPrototype';
 import PrezentaceMlziciProstor from '@/pages/PrezentaceMlziciProstor';
 import GateARPrototype from '@/pages/GateARPrototype';
-import LocalizedLanding from '@/pages/LocalizedLanding';
 import OAuthConsent from '@/pages/OAuthConsent';
-import { ROUTE_MAP, SUPPORTED_LOCALES } from '@/lib/i18n';
+import {
+  LocalizedEnHome,
+  LocalizedDeHome,
+  LocalizedPlHome,
+  LocalizedSkHome,
+  LocalizedItHome,
+  LocalizedEnCatalog,
+  LocalizedDeCatalog,
+  LocalizedPlCatalog,
+  LocalizedSkCatalog,
+  LocalizedItCatalog,
+  LocalizedEnCity,
+  LocalizedDeCity,
+  LocalizedPlCity,
+  LocalizedSkCity,
+  LocalizedItCity,
+  LocalizedEnGarden,
+  LocalizedDeGarden,
+  LocalizedPlGarden,
+  LocalizedSkGarden,
+  LocalizedItGarden,
+  LocalizedEnCustom,
+  LocalizedDeCustom,
+  LocalizedPlCustom,
+  LocalizedSkCustom,
+  LocalizedItCustom,
+  LocalizedEnTechnology,
+  LocalizedDeTechnology,
+  LocalizedPlTechnology,
+  LocalizedSkTechnology,
+  LocalizedItTechnology,
+  LocalizedEnSmart,
+  LocalizedDeSmart,
+  LocalizedPlSmart,
+  LocalizedSkSmart,
+  LocalizedItSmart,
+  LocalizedEnReferences,
+  LocalizedDeReferences,
+  LocalizedPlReferences,
+  LocalizedSkReferences,
+  LocalizedItReferences,
+  LocalizedEnContact,
+  LocalizedDeContact,
+  LocalizedPlContact,
+  LocalizedSkContact,
+  LocalizedItContact,
+  LocalizedEnInquiry,
+  LocalizedDeInquiry,
+  LocalizedPlInquiry,
+  LocalizedSkInquiry,
+  LocalizedItInquiry,
+  LocalizedEnAbout,
+  LocalizedDeAbout,
+  LocalizedPlAbout,
+  LocalizedSkAbout,
+  LocalizedItAbout,
+  LocalizedEnFaq,
+  LocalizedDeFaq,
+  LocalizedPlFaq,
+  LocalizedSkFaq,
+  LocalizedItFaq,
+} from '@/pages/LocalizedRoutes';
 
-const LOCALIZED_ROUTES = Object.entries(ROUTE_MAP).flatMap(([routeKey, paths]) =>
-  SUPPORTED_LOCALES.filter((locale) => locale !== 'cs').map((locale) => ({ routeKey, locale, path: paths[locale] }))
-);
+function PreserveLegacyRedirect({ to }) {
+  const location = useLocation();
+  return <Navigate to={{ pathname: to, search: location.search, hash: location.hash }} replace />;
+}
 
 function RedirectLegacyProduct() {
   const { slug } = useParams();
-  return <Navigate to={slug ? `/produkt/${slug}` : '/katalog-mlzitek'} replace />;
+  return <PreserveLegacyRedirect to={slug ? `/produkt/${encodeURIComponent(slug)}` : '/katalog-mlzitek'} />;
 }
 
 const AuthenticatedApp = () => {
@@ -114,9 +175,67 @@ const AuthenticatedApp = () => {
   return (
     <Routes>
       <Route element={<SiteLayout />}>
-        {LOCALIZED_ROUTES.map(({ routeKey, locale, path }) => (
-          <Route key={`${locale}-${routeKey}`} path={path} element={<LocalizedLanding routeKey={routeKey} />} />
-        ))}
+        {/* Literal paths are discoverable by the Base44 SEO route scanner; mappings are checked against ROUTE_MAP. */}
+        <Route path="/en" element={<LocalizedEnHome />} />
+        <Route path="/de" element={<LocalizedDeHome />} />
+        <Route path="/pl" element={<LocalizedPlHome />} />
+        <Route path="/sk" element={<LocalizedSkHome />} />
+        <Route path="/it" element={<LocalizedItHome />} />
+        <Route path="/en/misting-systems" element={<LocalizedEnCatalog />} />
+        <Route path="/de/nebelanlagen" element={<LocalizedDeCatalog />} />
+        <Route path="/pl/systemy-mglowe" element={<LocalizedPlCatalog />} />
+        <Route path="/sk/hmlove-systemy" element={<LocalizedSkCatalog />} />
+        <Route path="/it/sistemi-nebulizzazione" element={<LocalizedItCatalog />} />
+        <Route path="/en/urban-misting" element={<LocalizedEnCity />} />
+        <Route path="/de/stadtnebel" element={<LocalizedDeCity />} />
+        <Route path="/pl/systemy-mglowe-dla-miast" element={<LocalizedPlCity />} />
+        <Route path="/sk/hmlove-systemy-pre-mesta" element={<LocalizedSkCity />} />
+        <Route path="/it/nebulizzazione-urbana" element={<LocalizedItCity />} />
+        <Route path="/en/garden-misting" element={<LocalizedEnGarden />} />
+        <Route path="/de/gartennebel" element={<LocalizedDeGarden />} />
+        <Route path="/pl/mgla-wodna-do-ogrodu" element={<LocalizedPlGarden />} />
+        <Route path="/sk/hmlove-systemy-do-zahrady" element={<LocalizedSkGarden />} />
+        <Route path="/it/nebulizzazione-giardino" element={<LocalizedItGarden />} />
+        <Route path="/en/custom-misting" element={<LocalizedEnCustom />} />
+        <Route path="/de/sonderanfertigung" element={<LocalizedDeCustom />} />
+        <Route path="/pl/systemy-mglowe-na-zamowienie" element={<LocalizedPlCustom />} />
+        <Route path="/sk/hmlove-systemy-na-mieru" element={<LocalizedSkCustom />} />
+        <Route path="/it/nebulizzazione-su-misura" element={<LocalizedItCustom />} />
+        <Route path="/en/how-it-works" element={<LocalizedEnTechnology />} />
+        <Route path="/de/funktionsweise" element={<LocalizedDeTechnology />} />
+        <Route path="/pl/jak-dziala-mgla-wodna" element={<LocalizedPlTechnology />} />
+        <Route path="/sk/ako-funguje-vodna-hmla" element={<LocalizedSkTechnology />} />
+        <Route path="/it/come-funziona" element={<LocalizedItTechnology />} />
+        <Route path="/en/smart-control" element={<LocalizedEnSmart />} />
+        <Route path="/de/smart-steuerung" element={<LocalizedDeSmart />} />
+        <Route path="/pl/inteligentne-sterowanie" element={<LocalizedPlSmart />} />
+        <Route path="/sk/smart-riadenie" element={<LocalizedSkSmart />} />
+        <Route path="/it/controllo-smart" element={<LocalizedItSmart />} />
+        <Route path="/en/projects" element={<LocalizedEnReferences />} />
+        <Route path="/de/referenzen" element={<LocalizedDeReferences />} />
+        <Route path="/pl/realizacje" element={<LocalizedPlReferences />} />
+        <Route path="/sk/realizacie" element={<LocalizedSkReferences />} />
+        <Route path="/it/progetti" element={<LocalizedItReferences />} />
+        <Route path="/en/contact" element={<LocalizedEnContact />} />
+        <Route path="/de/kontakt" element={<LocalizedDeContact />} />
+        <Route path="/pl/kontakt" element={<LocalizedPlContact />} />
+        <Route path="/sk/kontakt" element={<LocalizedSkContact />} />
+        <Route path="/it/contatti" element={<LocalizedItContact />} />
+        <Route path="/en/quote" element={<LocalizedEnInquiry />} />
+        <Route path="/de/anfrage" element={<LocalizedDeInquiry />} />
+        <Route path="/pl/wycena" element={<LocalizedPlInquiry />} />
+        <Route path="/sk/cenova-ponuka" element={<LocalizedSkInquiry />} />
+        <Route path="/it/preventivo" element={<LocalizedItInquiry />} />
+        <Route path="/en/about" element={<LocalizedEnAbout />} />
+        <Route path="/de/ueber-uns" element={<LocalizedDeAbout />} />
+        <Route path="/pl/o-nas" element={<LocalizedPlAbout />} />
+        <Route path="/sk/o-nas" element={<LocalizedSkAbout />} />
+        <Route path="/it/chi-siamo" element={<LocalizedItAbout />} />
+        <Route path="/en/faq" element={<LocalizedEnFaq />} />
+        <Route path="/de/faq" element={<LocalizedDeFaq />} />
+        <Route path="/pl/faq" element={<LocalizedPlFaq />} />
+        <Route path="/sk/faq" element={<LocalizedSkFaq />} />
+        <Route path="/it/faq" element={<LocalizedItFaq />} />
         <Route path="/" element={<Home />} />
         <Route path="/katalog-mlzitek" element={<Kolekce />} />
         <Route path="/mlzidla-mlzitka" element={<Navigate to="/katalog-mlzitek" replace />} />
@@ -147,14 +266,16 @@ const AuthenticatedApp = () => {
         <Route path="/vyvoj-systemu" element={<Navigate to="/admin?tab=development" replace />} />
 
         {/* Kanonické a legacy produktové cesty */}
-        <Route path="/produkt/tepee-vodni-mlha" element={<Navigate to="/produkt/teepee" replace />} />
-        <Route path="/produkt/mrak" element={<Navigate to="/produkt/mlzny-mrak-1414" replace />} />
-        <Route path="/produkt/mlzitko-mrak" element={<Navigate to="/produkt/mlzny-mrak-1414" replace />} />
-        <Route path="/produkt/gate70" element={<Navigate to="/produkt/mlzna-brana-gate" replace />} />
-        <Route path="/gate70" element={<Navigate to="/produkt/mlzna-brana-gate" replace />} />
-        <Route path="/produkt/linea-solo" element={<Navigate to="/produkt/Linea-ce" replace />} />
-        <Route caseSensitive path="/produkt/linea-ce" element={<Navigate to="/produkt/Linea-ce" replace />} />
-        <Route path="/produkt/brana-bendy" element={<Navigate to="/produkt/mlzna-brana-steblo" replace />} />
+        <Route path="/produkt/tepee-vodni-mlha" element={<PreserveLegacyRedirect to="/produkt/teepee" />} />
+        <Route path="/produkt/mrak" element={<PreserveLegacyRedirect to="/produkt/mlzny-mrak-1414" />} />
+        <Route path="/produkt/mlzitko-mrak" element={<PreserveLegacyRedirect to="/produkt/mlzny-mrak-1414" />} />
+        <Route path="/produkt/gate70" element={<PreserveLegacyRedirect to="/produkt/mlzna-brana-gate" />} />
+        <Route path="/gate70" element={<PreserveLegacyRedirect to="/produkt/mlzna-brana-gate" />} />
+        <Route path="/produkt/linea-solo" element={<PreserveLegacyRedirect to="/produkt/Linea-ce" />} />
+        <Route caseSensitive path="/produkt/linea-ce" element={<PreserveLegacyRedirect to="/produkt/Linea-ce" />} />
+        <Route path="/produkt/brana-bendy" element={<PreserveLegacyRedirect to="/produkt/mlzna-brana-steblo" />} />
+        <Route path="/produkt/mlzna-spirala" element={<PreserveLegacyRedirect to="/produkt/mlzna-spirála" />} />
+        <Route path="/produkt/spirala" element={<PreserveLegacyRedirect to="/produkt/mlzna-spirála" />} />
         <Route path="/produkt/:slug" element={<ProduktDetail />} />
         <Route path="/produkt2/:slug" element={<RedirectLegacyProduct />} />
 

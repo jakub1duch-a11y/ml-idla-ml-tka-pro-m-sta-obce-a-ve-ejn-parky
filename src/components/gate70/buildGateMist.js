@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { CONFIG } from '@/components/gate70/gateConfig';
 
 /**
- * Vytváří částicový systém vysokotlakých mlžítek.
+ * Vytváří ilustrační částicový systém vodní mlhy.
  *
  * Klíčové vlastnosti:
  * - Částice nestoupají jako kouř, ale stříkají přímočaře z trysek do středu brány
@@ -93,7 +93,7 @@ export default function buildGateMist(nozzles, mobile) {
         const n = nozzles[s.nozzleIdx];
 
         // Životnost částice — mapováno na scroll rychlost
-        const speedFactor = CONFIG.JET_SPEED + CONFIG.WATER_PRESSURE * 0.003;
+        const speedFactor = CONFIG.JET_SPEED + CONFIG.ANIMATION_SPEED_OFFSET;
         const life = (s.phase + (reduced ? 0 : time * speedFactor)) % 1;
 
         // Délka střiku — roste s aktivací, klesá s odpařováním

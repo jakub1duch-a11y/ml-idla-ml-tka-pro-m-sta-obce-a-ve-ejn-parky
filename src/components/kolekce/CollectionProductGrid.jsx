@@ -18,7 +18,7 @@ export default function CollectionProductGrid({ collection }) {
     base44.entities.Product.list().then((items) => setProducts(orderProducts((items || []).filter(isPublicCatalogProduct).map(normalizeProductMedia), collection))).catch(() => setProducts([]));
   }, [collection]);
 
-  if (!products.length) return null;
+  if (!products.length) return <section id="produkty" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 lg:px-10"><h2 className="font-bold text-foreground">Produkty kolekce</h2><p className="mt-3 text-muted-foreground">Pokud se produkty nezobrazí, otevřete aktuální katalog nebo nám pošlete poptávku.</p><Link to="/katalog-mlzitek" className="mt-4 inline-flex ds-btn-secondary">Otevřít katalog</Link></section>;
 
   return (
     <section id="produkty" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-12 sm:px-8 lg:px-10">

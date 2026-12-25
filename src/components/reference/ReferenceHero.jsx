@@ -17,7 +17,7 @@ export default function ReferenceHero() {
             Osvěžující mlžné sochy<br />pro moderní prostory
           </h1>
           <p className="text-slate-500 max-w-lg text-lg font-light mb-8">
-            Luxusní design z nerezové oceli AISI 316L, jemná mlhová clona a ochlazení okolního vzduchu až o 9 °C — bez kapek na zemi, bez hluku.
+            Luxusní design z nerezové oceli AISI 316L, jemná mlhová clona a ochlazování okolního vzduchu dle aktuálních podmínek.
           </p>
           <div className="flex flex-wrap items-center gap-3 mb-8">
             <Link to="/poptavka" className="btn-metallic-mist px-7 py-3.5 text-sm font-bold">

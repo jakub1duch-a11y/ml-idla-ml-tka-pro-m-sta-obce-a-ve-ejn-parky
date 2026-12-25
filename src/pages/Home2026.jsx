@@ -10,6 +10,7 @@ import HomeGsapMotion from '@/components/home/new/HomeGsapMotion';
 import '@/styles/darwin-editorial-2027.css';
 
 const ReferencesStrip = lazy(() => import('@/components/home/new/ReferencesStrip'));
+const HomeProofStory = lazy(() => import('@/components/home/new/HomeProofStory'));
 const HomeInquiryForm = lazy(() => import('@/components/home/new/HomeInquiryForm'));
 
 const MEDIA = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
@@ -86,6 +87,13 @@ export default function Home2026() {
     <HomeSimpleHero />
     <Suspense fallback={null}><ReferencesStrip /></Suspense>
     <HomeCollections />
+    <Suspense fallback={null}><HomeProofStory /></Suspense>
+    <HomeLinkSection
+      label="Jak fungují"
+      title="Vítr mění příběh mlhy."
+      text="Prozkoumejte vliv počasí a vyberte způsob řízení mlžení podle skutečných podmínek vašeho místa."
+      links={[[ '/mlha-ve-vetru', 'Vyzkoušet simulátor mlhy' ], [ '/smart-ovladani', 'Prozkoumat chytré ovládání SUPLA' ]]}
+    />
     <HomeLinkSection
       label="Magazín MLŽIDLA"
       title="Novinky a inspirace"

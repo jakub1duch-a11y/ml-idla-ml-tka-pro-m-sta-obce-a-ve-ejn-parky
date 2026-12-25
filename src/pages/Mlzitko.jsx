@@ -6,19 +6,19 @@ import { setSEO } from '@/lib/seo';
 
 const TECH_SPECS = [
   { label: 'Materiál', value: 'Nerezová ocel AISI 316L', icon: Layers },
-  { label: 'Trysky', value: 'AISI 316L, kapičky 50–100 μm', icon: Waves },
-  { label: 'Provozní tlak', value: '2–7 bar', icon: Gauge },
-  { label: 'Spotřeba vody', value: '4–15 l/h dle modelu', icon: Droplets },
-  { label: 'Ochlazení prostoru', value: 'až −9 °C', icon: Thermometer },
-  { label: 'Smart ovládání', value: 'Wi-Fi / Bluetooth App', icon: Wifi },
+  { label: 'Trysky', value: 'Výběr podle technického listu', icon: Waves },
+  { label: 'Provozní tlak', value: 'Podle modelu a průtoku', icon: Gauge },
+  { label: 'Spotřeba vody', value: 'Podle počtu trysek a tlaku', icon: Droplets },
+  { label: 'Ochlazení prostoru', value: 'Závisí na podmínkách', icon: Thermometer },
+  { label: 'Smart ovládání', value: 'Dle konfigurace SUPLA', icon: Wifi },
 ];
 
 const BENEFITS = [
-  { title: 'Potravinářská nerezová ocel', desc: 'Veškeré mlžítka jsou vyráběna z nerezové oceli AISI 316L — odolné vůči korozi, UV záření a mrazu. Bez nátěrů, bez chemikálií.' },
-  { title: 'Evaporativní chlazení', desc: 'Mikrotrysky rozprašují kapičky 50–100 μm, které se okamžitě odpařují ve vzduchu. Žádné mokré chodníky — jen příjemný chlad.' },
+  { title: 'Potravinářská nerezová ocel', desc: 'Nerezové provedení volíme podle konkrétního výrobku a prostředí. Způsob údržby určuje technický list.' },
+  { title: 'Evaporativní chlazení', desc: 'Jemné kapky se rozptylují ve vzduchu a při odpařování odebírají teplo. Správný návrh omezuje zvlhčování povrchů.' },
   { title: 'Zakázková výroba na míru', desc: 'Každé mlžítko vzniká na zakázku. Tvar, výška, počet trysek, povrchová úprava — vše přizpůsobíme vašemu prostoru a projektu.' },
   { title: 'Chytré Smart ovládání', desc: 'Volitelný Wi-Fi / Bluetooth modul umožňuje ovládání z mobilní aplikace, automatizaci dle teploty, vlhkosti a denní doby.' },
-  { title: 'Jednoduchos instalace', desc: 'Standardní instalace chemickými kotvami nebo zemním vrutem za jeden den. Napojení na běžný vodovodní řad (min. 2–3 bar).' },
+  { title: 'Jednoduchos instalace', desc: 'Kotvení a napojení na vodu navrhneme podle modelu a podmínek místa; termín potvrdíme po posouzení.' },
   { title: '24 měsíců záruka', desc: 'Na všechny mlžné sochy a mlžítka poskytujeme standardní záruční dobu s rychlým záručním i pozáručním servisem.' },
 ];
 
@@ -35,7 +35,7 @@ const INSTALL_STEPS = [
   { num: '01', title: 'Příprava podkladu', desc: 'Výkop min. 70×50×50 cm, zhutněná vrstva štěrku, betonová deska C25/30. Příprava rozvodu vody a případné elektroinstalace.' },
   { num: '02', title: 'Osazení patky', desc: 'Nerezová patka kotevními závitovými tyčemi M12–M16 do chemických kotev. Vyrovnání vodováhou ve všech směrech.' },
   { num: '03', title: 'Napojení vody', desc: 'Napojení na vodovodní řad (zahradní hadice nebo potrubí do 1"). Minimální tlak 2–3 bar. Filtr proti nečistotám.' },
-  { num: '04', title: 'Instalace mlžítka', desc: 'Upevnění mlžítka na patku nerezovými šrouby, nastavení trysek, tlakový test. Standardně za jeden den.' },
+  { num: '04', title: 'Instalace mlžítka', desc: 'Upevnění mlžítka na patku nerezovými šrouby, nastavení trysek, tlakový test. Termín podle konkrétní instalace.' },
 ];
 
 const DOCS = [
@@ -56,7 +56,7 @@ export default function Mlzitko() {
   useEffect(() => {
     setSEO({
       title: 'Mlžítko — designová mlžná socha z nerezové oceli | Mlžidla.cz',
-      description: 'Mlžítka a mlžné sochy z nerezové oceli AISI 316L. Zakázková výroba, Smart Wi-Fi ovládání, ochlazení až −9 °C. Pro náměstí, parky, zahrady a eventy.',
+      description: 'Mlžítka a mlžné sochy z nerezové oceli AISI 316L. Zakázková výroba, Smart Wi-Fi ovládání, nízkotlaké mlžení. Pro náměstí, parky, zahrady a eventy.',
       keywords: 'mlžítko, mlžná socha, mlžné sochy, nerezová ocel, mlžení, ochlazení, mlžidla',
       canonicalPath: '/mlzitko',
     });
@@ -85,7 +85,7 @@ export default function Mlzitko() {
               Mlžítko
             </h1>
             <p className="text-white/70 text-xl font-light leading-relaxed max-w-xl mb-8">
-              Designové mlžné sochy, brány a mlhoviště z nerezové oceli. Ochlazení až −9 °C, chytré ovládání, zakázková výroba.
+              Designové mlžné sochy, brány a mlhoviště z nerezové oceli. Jemná vodní mlha, chytré ovládání, zakázková výroba.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link to="/poptavka" className="btn-metallic-mist px-7 py-3.5 text-sm font-bold">
@@ -105,11 +105,11 @@ export default function Mlzitko() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
             {[
               { val: 'AISI 316L', label: 'Materiál' },
-              { val: '50–100 μm', label: 'Kapičky mlhy' },
-              { val: '2–7 bar', label: 'Provozní tlak' },
-              { val: '−9 °C', label: 'Ochlazení prostoru' },
-              { val: '4–15 l/h', label: 'Spotřeba vody' },
-              { val: '6–8 týdnů', label: 'Výroba na míru' },
+              { val: 'Podle trysky', label: 'Kapičky mlhy' },
+              { val: 'Podle modelu a průtoku', label: 'Provozní tlak' },
+              { val: 'Dle podmínek', label: 'Ochlazení prostoru' },
+              { val: 'Podle sestavy', label: 'Spotřeba vody' },
+              { val: 'Dle zadání', label: 'Výroba na míru' },
             ].map((s, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>
                 <p className="font-heading font-light text-xl lg:text-2xl text-slate-900 mb-1">{s.val}</p>
@@ -129,13 +129,13 @@ export default function Mlzitko() {
               Designová mlžná socha,<br /><span className="text-slate-400 italic font-extralight">která chladí i okouzluje.</span>
             </h2>
             <p className="text-slate-500 leading-relaxed mb-4">
-              Mlžítko je architektonický prvek z nerezové oceli s integrovanými mlžícími tryskami. Pomocí principu evaporace (odpařování) vytváří jemnou mlhovou clonu, která ochlazuje okolní vzduch až o 9 °C bez mokrého povrchu.
+              Mlžítko je architektonický prvek z nerezové oceli s integrovanými mlžícími tryskami. Pomocí principu evaporace (odpařování) vytváří jemnou mlhovou clonu, která pomáhá ochlazovat okolní vzduch; účinek závisí na podmínkách.
             </p>
             <p className="text-slate-500 leading-relaxed mb-6">
-              Tlak 2–7 bar rozptyluje vodu na mikrokapičky 50–100 μm, které se okamžitě odpařují ve vzduchu — absorbují teplo z okolí. Výsledkem je přirozené, ekologické a esteticky přitažlivé chlazení veřejného prostoru.
+              Při nízkotlakém provozu trysky rozptylují jemné kapky, které při odpařování odebírají teplo z okolí. Přesný tlak a průtok ověříme podle instalace. Výsledkem je přirozené, ekologické a esteticky přitažlivé chlazení veřejného prostoru.
             </p>
             <ul className="space-y-2">
-              {['Bez chemikálií — pouze čistá voda', 'Tichý provoz, žádný hluk', 'Potravinářská nerez — bezpečné pro děti', 'Nízká spotřeba vody vs. klimatizace'].map((item) => (
+              {['Přívod pitné vody', 'Provoz podle zvoleného řešení', 'Nerezové provedení podle modelu', 'Spotřeba závisí na nastavení a průtoku'].map((item) => (
                 <li key={item} className="flex items-center gap-2.5 text-sm text-slate-600">
                   <CheckCircle2 size={15} className="text-slate-700 shrink-0" /> {item}
                 </li>

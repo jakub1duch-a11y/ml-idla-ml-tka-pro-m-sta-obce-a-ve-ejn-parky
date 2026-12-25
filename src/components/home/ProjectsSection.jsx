@@ -17,7 +17,7 @@ const FALLBACK = [
   name: 'ZOO Praha — Mlžné chlazení',
   description: 'Instalace mlžných soch v areálu ZOO Praha. Systém zajišťuje optimální mikroklima pro zvířata i návštěvníky při letních teplotách.',
   image_url: 'https://lh3.googleusercontent.com/d/1JTKWVGMNje7h4Tq0IVdwlaVJOlDuAoOk',
-  stats: [{ val: '−9 °C', label: 'pokles teploty' }, { val: '1 den', label: 'montáž' }, { val: '5 let', label: 'záruka' }]
+  stats: [{ val: 'Nízkotlaké', label: 'mlžení' }, { val: '1 den', label: 'montáž' }, { val: '5 let', label: 'záruka' }]
 },
 {
   id: 'f2',
@@ -37,7 +37,7 @@ const FALLBACK = [
   name: 'Designová mlžná socha AURA',
   description: 'Pro Prahu 1 jsme navrhli custom mlžnou sochu AURA jako dominantu náměstí. Průměr 160 cm, 8 trysek, ovládání přes Smart systém napojený na meteorologická data.',
   image_url: '/media/optimized/9c4797da7_01D04E88-89AB-44FB-9989-C97F3B40E100.webp',
-  stats: [{ val: '−9 °C', label: 'pokles teploty' }, { val: '160 cm', label: 'průměr AURA' }, { val: 'Smart', label: 'automatické řízení' }]
+  stats: [{ val: 'Nízkotlaké', label: 'mlžení' }, { val: '160 cm', label: 'průměr AURA' }, { val: 'Smart', label: 'automatické řízení' }]
 }];
 
 

@@ -15,6 +15,7 @@ const HomeTechnology = lazy(() => import('@/components/home/new/HomeEditorialSec
 const HomeHolmTec = lazy(() => import('@/components/home/new/HomeEditorialSections').then(m => ({ default: m.HomeHolmTec })));
 const ProductPhotoGallery = lazy(() => import('@/components/home/new/ProductPhotoGallery'));
 const ReferencesStrip = lazy(() => import('@/components/home/new/ReferencesStrip'));
+const HomeProofStory = lazy(() => import('@/components/home/new/HomeProofStory'));
 const HomeInquiryForm = lazy(() => import('@/components/home/new/HomeInquiryForm'));
 
 export default function Home() {
@@ -37,6 +38,7 @@ export default function Home() {
           <HomeProjectStudio />
           <HomeOverview />
           <ProductPhotoGallery />
+          <HomeProofStory />
           <HomeTechnology />
           <ReferencesStrip />
           <HomeHolmTec />

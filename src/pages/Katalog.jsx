@@ -11,7 +11,7 @@ import '@/styles/reference-motion.css';
 
 const CATALOG_FEATURES = [
 { icon: Droplets, label: 'Nízká spotřeba vody', value: 'od 4,6 l/h' },
-{ icon: ThermometerSnowflake, label: 'Ochlazení okolí', value: 'až −9 °C' },
+{ icon: ThermometerSnowflake, label: 'Osvěžení prostoru', value: 'Dle podmínek' },
 { icon: Gauge, label: 'Nízkotlaký provoz', value: '2–7 BAR' },
 { icon: Cpu, label: 'Smart řízení', value: 'volitelné moduly' }];
 

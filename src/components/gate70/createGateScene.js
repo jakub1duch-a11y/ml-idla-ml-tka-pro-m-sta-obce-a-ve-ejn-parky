@@ -9,7 +9,7 @@ import { CONFIG } from '@/components/gate70/gateConfig';
  *
  * Scéna obsahuje:
  * - Realistický 3D model brány s nerezovým povrchem (měnící roughness → mokrý lesk)
- * - Částicový systém vysokotlakých mlžítek (striktně směrem do středu, ne kouř)
+ * - Ilustrační částicový systém mlhy; není hydraulickou simulací
  * - Dynamické osvětlení: key light, rim light (azurový), průrazné světlo při ~50% scrollu
  * - Prostředí: odrazová podlaha, jemná mřížka, atmosférická mlha
  * - Interakce: otáčení myší, scroll-driven animace

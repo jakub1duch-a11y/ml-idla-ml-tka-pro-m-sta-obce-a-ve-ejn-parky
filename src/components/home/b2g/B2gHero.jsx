@@ -21,7 +21,7 @@ export default function B2gHero() {
             Chytré chlazení<br />veřejného prostoru.
           </h1>
           <p className="text-measure mt-5 text-lg leading-relaxed text-muted-foreground">
-            Nerezová mlžítka a mlžné brány, které sníží pocitovou teplotu na náměstí, promenádě i hřišti — bez mokrého povrchu, bez čerpadla, s chytrým řízením.
+            Nerezová mlžítka a mlžné brány, které sníží pocitovou teplotu na náměstí, promenádě i hřišti — s nízkotlakým provozem a chytrým řízením podle místa.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/poptavka" className="inline-flex min-h-12 items-center justify-center gap-2 bg-accent px-7 py-4 text-sm font-bold uppercase tracking-[.02em] text-accent-foreground transition-colors hover:bg-primary hover:text-primary-foreground">

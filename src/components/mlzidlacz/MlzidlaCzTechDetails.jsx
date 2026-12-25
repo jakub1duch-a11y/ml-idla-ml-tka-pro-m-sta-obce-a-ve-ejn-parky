@@ -4,7 +4,7 @@ import { Layers, Clock, Droplet, Sparkles, Lightbulb, Ruler, Plug } from 'lucide
 const TECH = [
   { icon: Layers, label: 'Materiál', value: 'Nerezová ocel' },
   { icon: Clock, label: 'Automatické ovládání', value: 'Časové / pohybové čidlo' },
-  { icon: Droplet, label: 'Vysokotlaké trysky', value: 'Nerezové, anti-drip' },
+  { icon: Droplet, label: 'Mlžicí trysky', value: 'Nerezové; typ dle návrhu' },
   { icon: Sparkles, label: 'Povrchová úprava', value: 'Broušený / leštěný' },
   { icon: Lightbulb, label: 'Možnost RGB osvětlení', value: 'LED technologie' },
   { icon: Ruler, label: 'Zakázkové rozměry', value: 'Dle projektové dokumentace' },
@@ -14,7 +14,7 @@ const TECH = [
 
 const GALLERY = [
   { img: '/media/optimized/f436db8ab_generated_image.webp', caption: 'Zábava a ochlazení v horkých dnech' },
-  { img: '/media/optimized/6b51ec82a_19dca9db2_Social_Media_Video_Ads_A_close-up_captures_numerous_water_droplets_OIctonFe.webp', caption: 'Nerezové vysokotlaké trysky' },
+  { img: '/media/optimized/6b51ec82a_19dca9db2_Social_Media_Video_Ads_A_close-up_captures_numerous_water_droplets_OIctonFe.webp', caption: 'Nerezové mlžicí trysky' },
   { img: '/media/optimized/0549d625f_generated_image.webp', caption: 'Realizace v městském parku' },
 ];
 

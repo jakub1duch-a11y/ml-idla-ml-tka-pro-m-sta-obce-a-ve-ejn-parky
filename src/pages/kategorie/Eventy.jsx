@@ -112,7 +112,7 @@ export default function Eventy() {
               {[
                 { val: '1 den', label: 'Min. pronájem' },
                 { val: '<4 hod', label: 'Instalace' },
-                { val: '−9 °C', label: 'Ochlazení' },
+                { val: 'Dle podmínek', label: 'Osvěžení' },
                 { val: '24/7', label: 'Podpora na akci' },
               ].map(s => (
                 <div key={s.label} className="p-6 rounded-2xl bg-white border border-slate-200 text-center">

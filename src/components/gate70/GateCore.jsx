@@ -44,7 +44,7 @@ export default function GateCore({ variant, onVariant }) {
       <div className="gate-sticky">
         {/* Horní lišta */}
         <div className="gate-core-top">
-          <span className="gate-kicker">GATE70 / VYSOKOTLAKÁ MLŽNÁ BRÁNA</span>
+          <span className="gate-kicker">GATE70 / NÍZKOTLAKÁ MLŽNÁ BRÁNA</span>
           <a href="#gate-poptavka" className="gate-brand-button">Poptat řešení →</a>
         </div>
 
@@ -69,12 +69,12 @@ export default function GateCore({ variant, onVariant }) {
 
             <div className="gate-core-facts">
               <div>
-                <strong>70 <small>bar</small></strong>
-                <span>Vysokotlaké mlžení</span>
+                <strong>Dle návrhu</strong>
+                <span>Dostupný tlak</span>
               </div>
               <div>
-                <strong>5–10 <small>μm</small></strong>
-                <span>Mikro-kapky</span>
+                <strong>Jemná mlha</strong>
+                <span>Rozptyl dle podmínek</span>
               </div>
             </div>
 

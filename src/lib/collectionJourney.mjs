@@ -1,0 +1,14 @@
+// R19 — context-specific story copy; no fixed water, temperature or installation claims.
+export const COLLECTION_JOURNEYS={
+ city:[['Místo pro zastavení','Začněte tam, kde lidé čekají, odpočívají nebo procházejí.'],['Tvar podle místa','Vyberte jeden prvek nebo sestavu. Rozmístění porovnáme s přístupem k vodě a pohybem lidí.'],['Provoz pod kontrolou','Ověříme tlak, průtok, servisní přístup a vhodný režim.']],
+ garden:[['Chvilka na terase','Vyberte místo, kde se v létě nejčastěji zastavujete.'],['Mlha mezi zelení','Porovnejte tvar a umístění s prouděním vzduchu tak, aby bylo možné zvolit suchou cestu.'],['Příprava a péče','Upřesníme přívod vody, typ kotvení a sezónní údržbu.']],
+ aura:[['Kruh pro jedno místo','Zvažte prostor u lavičky nebo vstupu.'],['Jeden či dva prvky','Porovnejte SINGLE a DUO podle prostoru a rozmístění.'],['Od návrhu k provozu','Po fotografii a údajích o vodě doporučíme vhodné provedení.']],
+ bendy:[['Přirozený ohyb','Zvolte směr mlhy podle prostoru kolem pěší trasy.'],['Vyberte geometrii','SINGLE, RADIUS a FIELD porovnejte v detailech; tvar se liší podle modelu.'],['Napojení a kotvení','Podle místa ověříme přívod vody i vhodnou instalaci.']],
+ steblo:[['Od jediného stébla','Vyberte bod pro krátké osvěžení.'],['Brána, dvojice nebo alej','Sestavy vycházejí ze stejných prvků STÉBLO. Porovnejte rozmístění podle trasy.'],['Zóny a přístup','Zvažte, kudy lidé procházejí; hloubku kotvení a potřebný průtok potvrdí technik.']],
+ ostrev:[['Osvěžení a orientace','Začněte místem, kde se lidé zastavují a hledají cestu.'],['Měřítko a směry','Porovnejte provedení a požadované orientační prvky.'],['Konkrétní řešení','Zaslání plánku pomůže ověřit umístění, texty a možnosti napojení.']],
+ mrak:[['Mlha jako součást architektury','Zvažte prostor podél cesty nebo pobytového místa.'],['Čtyři samostatné modely','Prohlédněte MRAK 1414, 1413, 1480 a 2424 v jejich vlastních detailech.'],['Vyberte konkrétní provedení','Fotografie, rozměry místa a přívod vody pomohou ověřit výběr.']],
+ yarmist:[['Výrazná silueta v prostoru','Zvolte místo, kde prvek zapadne do celkové architektury.'],['TR60 nebo J70','Porovnejte kruhový a hranatý profil; nejde o stejný výrobek.'],['Od návrhu k zadání','Pro správnou variantu pošlete fotografii nebo situaci místa.']],
+ art:[['Nápad vzniká v konkrétním místě','Popište atmosféru, kterou chcete vytvořit.'],['Od skici k technickému návrhu','Promyslíme tvar, materiál, trysky a umístění.'],['Ověření před výrobou','Konečné provedení i podmínky instalace potvrdíme individuálně.']]
+};
+export function collectionInquiry(slug,name){return '/poptavka?'+new URLSearchParams({zprava:'Mám zájem o '+name+'. Prosím o doporučení modelu, umístění a provozního řešení.'}).toString()}
+export function productInquiry(slug){return '/poptavka?'+new URLSearchParams({produkt:slug}).toString()}

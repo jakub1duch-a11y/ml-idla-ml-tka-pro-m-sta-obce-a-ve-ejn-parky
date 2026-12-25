@@ -8,6 +8,7 @@ import AvenueConfigurator from '@/components/produkt/avenue/AvenueConfigurator';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import PdSpecs from '@/components/produkt/new/PdSpecs';
 import PdFaq from '@/components/produkt/new/PdFaq';
+import ProductNextStep from '@/components/produkt/simple/ProductNextStep';
 import { getProductPageMedia } from '@/lib/productPageMedia';
 
 // Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, podrobná konfigurace a jedna cesta k poptávce.
@@ -44,6 +45,7 @@ export default function ProductPage({ product }) {
         <div id="parametry" className="scroll-mt-28"><PdSpecs product={product} /></div>
         <PdFaq product={product} />
       </div>
+      <ProductNextStep product={product} />
     </div>
   );
 }

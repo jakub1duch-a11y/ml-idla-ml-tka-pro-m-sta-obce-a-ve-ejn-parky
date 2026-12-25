@@ -7,6 +7,7 @@ import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
 import PdSpecs from '@/components/produkt/new/PdSpecs';
 import PdFaq from '@/components/produkt/new/PdFaq';
+import ProductNextStep from '@/components/produkt/simple/ProductNextStep';
 
 // Zjednodušená produktová stránka KRUH: scéna, modely, náhled, konfigurace a jedna cesta k poptávce.
 export default function KruhPage({ product }) {
@@ -45,6 +46,7 @@ export default function KruhPage({ product }) {
         <PdFaq product={product} />
       </div>
 
+      <ProductNextStep product={product} onInquiry={openInquiry} />
       <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product} quantity={quantity} control={control} />
     </div>
   );

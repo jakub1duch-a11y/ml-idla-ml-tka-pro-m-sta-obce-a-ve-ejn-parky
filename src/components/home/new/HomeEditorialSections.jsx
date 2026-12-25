@@ -79,7 +79,7 @@ export function HomeTechnology() {
           <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#087EAA]">Jak mlžení funguje</p>
           <MotionHeading id="home-technology-title" className="mt-4 font-heading text-3xl font-bold tracking-[-.04em] sm:text-4xl">Jednoduchý princip. Promyšlená technologie.</MotionHeading>
           <p className="mt-6 max-w-lg text-base leading-8 text-[#526B7D]">Voda prochází rozvodem k mlžným tryskám, které ji rozptylují na jemné kapky. Konkrétní tlak, spotřeba, počet trysek i způsob řízení závisí na zvoleném modelu a podmínkách instalace.</p>
-          <Link to="/smart-ovladani" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#0A6795] hover:underline">Více o chytrém ovládání <ArrowRight size={17} /></Link>
+          <div className="mt-7 flex flex-wrap gap-4"><Link to="/mlha-ve-vetru" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0D2F4F] px-4 py-2 text-sm font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700">Vyzkoušet proudění mlhy <ArrowRight size={17} /></Link><Link to="/smart-ovladani" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0A6795] hover:underline">Vybrat způsob řízení <ArrowRight size={17} /></Link></div>
         </div>
         <div className="overflow-hidden rounded-2xl border border-[#D9E6ED] bg-white">
           {facts.map((fact, i) => <div key={fact.name} className={`grid gap-2 px-6 py-5 sm:grid-cols-[130px_1fr] sm:gap-5 ${i ? 'border-t border-[#E5EDF1]' : ''}`}>

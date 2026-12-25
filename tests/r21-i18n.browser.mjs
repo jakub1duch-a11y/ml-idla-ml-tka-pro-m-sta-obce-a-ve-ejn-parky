@@ -76,6 +76,36 @@ try{
         results.push([width,alias]);
       }catch(error){errors.push({width,path:alias,error:error.message})}
     }
+    // Existing CZ navigation, collection, product and inquiry smoke. The server
+    // phase-2 redirect is deliberately not simulated. These are client routes.
+    for(const entry of [
+      ['/',/Ochlazení, které má tvar/i,null],
+      ['/kolekce/mrak',/MRAK/i,null],
+      ['/mlha-ve-vetru',/Vítr mění příběh mlhy/i,null],
+      ['/smart-ovladani',/Mlha ve správnou chvíli/i,null],
+      ['/poptavka',/Poptat mlžítko/i,null],
+      ['/faq',/Odpovědi, servis a technická pomoc/i,'/podpora'],
+      ['/produkt/mlzitko-bendy',/BENDY/i,null],
+      ['/produkt/tepee-vodni-mlha?utm_source=newsletter#parametry',/TEEPEE/i,'/produkt/teepee'],
+      ['/produkt/mrak?utm_source=newsletter#parametry',/MRAK/i,'/produkt/mlzny-mrak-1414'],
+      ['/gate70?utm_source=newsletter#parametry',/GATE/i,'/produkt/mlzna-brana-gate']
+    ]){
+      if(width!==390) continue;
+      const [path,heading,target]=entry;
+      try{
+        await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:20000});
+        await page.locator('.architecture-site h1').first().waitFor({timeout:20000});
+        assert.match((await page.locator('.architecture-site h1').first().innerText()).trim(),heading);
+        if(target) assert.equal(decodeURIComponent(new URL(page.url()).pathname),target);
+        if(path.includes('utm_source')) {
+          assert.equal(new URL(page.url()).searchParams.get('utm_source'),'newsletter');
+          assert.equal(new URL(page.url()).hash,'#parametry');
+        }
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+        if(path==='/poptavka') assert.ok(await page.locator('form').count()>0);
+        results.push([width,path]);
+      }catch(error){errors.push({width,path,error:error.message})}
+    }
     await page.unrouteAll({ behavior: 'ignoreErrors' });
     await ctx.close();
   }

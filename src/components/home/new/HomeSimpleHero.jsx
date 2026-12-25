@@ -8,12 +8,13 @@ const POSTER = '/media/optimized/60dab9091_mlnbrnaGATE70V2.webp';
 // Klidný úvod: jedno video ze skutečné realizace, jedna věta, jedno tlačítko.
 export default function HomeSimpleHero() {
   const videoRef = useRef(null);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return undefined;
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { video.pause(); return undefined; }
+    if (paused) { video.pause(); return undefined; }
+    if (!('IntersectionObserver' in window)) { video.play().catch(()=>{}); return () => video.pause(); }
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) video.play().catch(() => {});
       else video.pause();
@@ -32,7 +33,7 @@ export default function HomeSimpleHero() {
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-hidden="true"
       />
       <div className="absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-secondary via-secondary/75 to-secondary/10" aria-hidden="true" />

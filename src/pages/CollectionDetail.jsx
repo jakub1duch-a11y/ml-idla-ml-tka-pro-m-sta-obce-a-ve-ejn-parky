@@ -8,18 +8,6 @@ import StoryWaypoints from '@/components/common/StoryWaypoints';
 import { COLLECTION_JOURNEYS, collectionInquiry } from '@/lib/collectionJourney.mjs';
 const CHAPTERS = [{id:'kolekce-uvod',label:'Záměr'},{id:'produkty',label:'Výběr modelu'},{id:'kolekce-pribeh',label:'Jak postupovat'},{id:'kolekce-poptavka',label:'Poptávka'}];
 
-const CITY_STEPS = [
-  { title: 'Prostor a provoz', text: 'Vyhodnotíme místo, pohyb lidí, charakter veřejného prostoru a možnosti napojení.' },
-  { title: 'Návrh řešení', text: 'Doporučíme vhodný typ mlžítka, rozměry, rozmístění a způsob instalace.' },
-  { title: 'Realizace a servis', text: 'Dodáme hotové řešení a navazující podporu pro bezproblémový provoz.' },
-];
-
-const GARDEN_STEPS = [
-  { title: 'Vybereme místo', text: 'Zohledníme velikost terasy či zahrady, proudění vzduchu, pohyb lidí a zdroj vody.' },
-  { title: 'Doporučíme model', text: 'Vybereme tvar, počet prvků a typ instalace tak, aby mlžítko fungovalo i vizuálně zapadlo.' },
-  { title: 'Připravíme instalaci', text: 'Navrhneme napojení a potřebné příslušenství pro co nejjednodušší používání během sezóny.' },
-];
-
 const code = (index) => String(index + 1).padStart(2, '0');
 
 export default function CollectionDetail({ forcedCollection, canonicalPath }) {

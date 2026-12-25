@@ -7,6 +7,8 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import {setSEO} from '@/lib/seo';
 import {JOURNEY_SEO,JOURNEY_LINKS} from '@/lib/editorialJourney';
 import ContextLinks from '@/components/common/ContextLinks';
+import StoryWaypoints from '@/components/common/StoryWaypoints';
+const MIST_CHAPTERS=[{id:'mist-model',label:'Podmínky prostředí'},{id:'mist-next',label:'Návrh pro vaše místo'}];
 import '@/styles/editorial-journey.css';
 
 const MEDIA='https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
@@ -78,6 +80,7 @@ export function MistLab(){
       <a className="journey-cta" href="/aplikace/mlha-ve-vetru.html#vitr">Otevřít interaktivní simulátor<ArrowRight size={17} aria-hidden="true"/></a>
       <a className="journey-cta journey-cta-secondary" href="#mist-model">Vyzkoušet model proudění <ArrowRight size={17} aria-hidden="true"/></a>
     </Hero>
+    <StoryWaypoints items={MIST_CHAPTERS} label="Cesta od modelu k návrhu" />
     <section id="mist-model" className="journey-shell journey-section scroll-mt-24" data-no-scroll-motion><div className="journey-lab-intro"><p className="journey-kicker">Virtuální laboratoř / interaktivní model</p><h2>Jak číst proudění mlhy v prostoru</h2><p>Jemné kapky vodní mlhy se ve vzduchu částečně odpařují a odebírají z něj teplo. Tečky a světlé proudnice znázorňují pohyb mlhy. Změňte sílu a směr větru, teplotu a vlhkost a sledujte, jak se oblak rozptyluje. Jde o názornou ilustraci, nikoli výpočet ochlazení či dimenzování.</p></div><div className="journey-grid journey-lab">
       <div className="journey-lab-stage"><div className="journey-toolbar"><span>Ilustrační model · bez připojení k zařízení</span><button type="button" aria-pressed={view==='top'} onClick={()=>setView('top')}>Shora</button><button type="button" aria-pressed={view==='side'} onClick={()=>setView('side')}>Z boku</button></div>
       <svg viewBox="0 0 480 340" role="img" aria-label={'Schematické proudění mlhy: '+windName+', pohled '+(view==='top'?'shora':'z boku')}>

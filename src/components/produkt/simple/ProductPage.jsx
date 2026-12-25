@@ -45,7 +45,7 @@ export default function ProductPage({ product }) {
         <div id="parametry" className="scroll-mt-28"><PdSpecs product={product} /></div>
         <PdFaq product={product} />
       </div>
-      <ProductNextStep product={product} />
+      <ProductNextStep product={product} onInquiry={toConfigurator} actionLabel="Pokračovat ke konfiguraci" />
     </div>
   );
 }

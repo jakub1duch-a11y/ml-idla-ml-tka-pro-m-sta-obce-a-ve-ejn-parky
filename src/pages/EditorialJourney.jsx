@@ -132,11 +132,11 @@ export function MistLab(){
             </defs>
             <rect width="480" height="340" fill="url(#mist-field)"/><rect width="480" height="340" fill="url(#mist-grid)"/>
             {view==='top'?<g stroke="#c3d6d4" fill="none" strokeDasharray="2 7"><circle cx="240" cy="170" r="52"/><circle cx="240" cy="170" r="104"/><path d="M240 24V316M24 170H456"/></g>:<g stroke="#a8bebb" fill="none"><path d="M16 292H464" strokeWidth="1.5"/><path d="M40 315L76 292M112 315L148 292M184 315L220 292M256 315L292 292M328 315L364 292M400 315L436 292" strokeWidth="1"/></g>}
-            <g key={view+wind+':'+direction+':'+humidity+':'+temp} transform={view==='top'?'translate(240 170) rotate('+direction+')':'translate(150 145)'} opacity={visibility}>
+            <g key={view+wind+':'+direction+':'+humidity+':'+temp} transform={view==='top'?'translate(240 170) rotate('+direction+')':'translate(240 145)'} opacity={visibility}>
               {Array.from({length:7},(_,i)=>{const a=(i-3)*.65;const x=view==='top'?Math.cos(a)*spread+drift*.55:(Math.cos(a)*spread+drift*.55*Math.cos(angle));const y=view==='top'?Math.sin(a)*spread:(i-3)*12+35;return <ellipse key={i} cx={x} cy={y} rx={spread+drift*.38} ry={spread*.62} fill="url(#mist-cloud)"/>})}
               {Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2;const x=Math.cos(a)*spread+(view==='top'?drift:drift*Math.cos(angle));const y=view==='top'?Math.sin(a)*spread:(i-9)*5+30;return <path key={i} className={active?'mist-r20-flow':undefined} d={'M0 0 Q'+(x*.42)+' '+(y*.16)+' '+x+' '+y} stroke="#176c78" strokeWidth="1.45" strokeDasharray="1 9" strokeLinecap="round" fill="none"/>})}
             </g>
-            {view==='top'?<circle cx="240" cy="170" r="7" stroke="#146575" fill="#fff" strokeWidth="2.5"/>:<g stroke="#146575" strokeWidth="5" strokeLinecap="round"><path d="M150 290V145" fill="none"/><circle cx="150" cy="145" r="5" fill="#fff"/></g>}
+            {view==='top'?<circle cx="240" cy="170" r="7" stroke="#146575" fill="#fff" strokeWidth="2.5"/>:<g stroke="#146575" strokeWidth="5" strokeLinecap="round"><path d="M240 290V145" fill="none"/><circle cx="240" cy="145" r="5" fill="#fff"/></g>}
             <text x="20" y="27" fill="#34575c" fontSize="12" fontWeight="600">Zdroj mlhy</text>
             {wind>0&&<g transform={'translate(430 48) rotate('+direction+')'} stroke="#176c78" strokeWidth="2.5" strokeLinecap="round" fill="none"><path d="M-23 0H18M7 -9L18 0L7 9"/></g>}
           </svg>

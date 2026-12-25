@@ -30,7 +30,7 @@ test('static HTML exposes the same translated heading, content, metadata and rea
     assert.ok(html.includes('<link rel="canonical" href="https://mlzidla.cz'+path+'" />'), path+' canonical');
     assert.ok(html.includes('<h1>'), path+' no-JS heading');
     assert.ok(html.includes(page.heading.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')), path+' heading');
-    assert.ok(html.includes('href="'+ROUTE_MAP.inquiry[locale]+'"'), path+' localized inquiry link');
+    assert.ok(html.includes('href="'+ROUTE_MAP[routeKey==='inquiry'?'contact':'inquiry'][locale]+'"'), path+' localized project CTA');
     assert.equal((html.match(/<link rel="alternate" hreflang=/g)||[]).length, 7, path+' alternate count');
   }
 });

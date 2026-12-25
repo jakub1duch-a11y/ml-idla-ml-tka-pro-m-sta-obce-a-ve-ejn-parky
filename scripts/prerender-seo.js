@@ -162,8 +162,8 @@ function renderPage(page) {
     const contact = ROUTE_MAP.contact[locale];
     const primary = page.routeKey === 'inquiry' ? contact : inquiry;
     const sections = page.sections.map(([title, body]) => `<section><h2>${escapeText(title)}</h2><p>${escapeText(body)}</p></section>`).join('');
-    const secondary = page.routeKey === 'inquiry' ? inquiry : ROUTE_MAP.references[locale];
-    const content = `<main class="mx-auto max-w-7xl px-5 py-16"><h1>${escapeText(page.heading)}</h1><p>${escapeText(page.lead)}</p>${sections}<p><a href="${escapeAttr(primary)}">${escapeText(page.primaryCta)}</a> · <a href="${escapeAttr(secondary)}">${escapeText(page.secondaryCta)}</a></p><p><a href="${escapeAttr(inquiry)}">${escapeText(page.primaryCta)}</a></p></main>`;
+    const secondary = ROUTE_MAP.references[locale];
+    const content = `<main class="mx-auto max-w-7xl px-5 py-16"><h1>${escapeText(page.heading)}</h1><p>${escapeText(page.lead)}</p>${sections}<p><a href="${escapeAttr(primary)}">${escapeText(page.primaryCta)}</a> · <a href="${escapeAttr(secondary)}">${escapeText(page.secondaryCta)}</a></p></main>`;
     html = html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
   }
 

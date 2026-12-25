@@ -54,3 +54,55 @@
 .journey-hero-preview figcaption{padding:12px 16px;font-size:12px;line-height:1.55}
 .journey-lab-intro{max-width:760px;margin:0 0 28px}.journey-lab-intro p:last-child{font-size:1rem;line-height:1.7;color:#476570}
 @media(max-width:800px){.journey-hero-with-preview{grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}.journey-hero-preview img{aspect-ratio:16/10}.journey-hero-with-preview .journey-cta{width:100%;justify-content:center}}
+
+/* R20 – MLŽIDLA / Mlha ve větru: only this journey; no shared layout changes. */
+.mist-r20{--mist-paper:#faf9f6;--mist-steel:#edf3f1;--mist-ink:#123b45;--mist-accent:#007181}
+.mist-r20 .mist-r20-actions{display:flex;flex-wrap:wrap;gap:12px;max-width:680px}
+.mist-r20 .mist-r20-actions .journey-cta{flex:0 1 auto;min-height:50px;text-align:center}
+.mist-r20 .mist-r20-actions .journey-cta-secondary{background:rgba(7,31,41,.78);color:#fff;border-color:#c4e6e8}
+.mist-r20 .mist-r20-actions .journey-cta-secondary:hover{background:#123b45}
+.mist-r20 .mist-r20-section{padding-block:clamp(34px,4vw,70px)}
+.mist-r20-intro{max-width:690px;margin:0 0 clamp(20px,3vw,34px)}
+.mist-r20-intro h2{margin-bottom:10px}
+.mist-r20-intro>p:last-child{color:#476570;line-height:1.55;font-size:1rem}
+.mist-r20-story{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,48px);align-items:start;padding:clamp(12px,2.4vw,30px);border:1px solid #d5e0dc;background:var(--mist-paper);border-radius:16px}
+.mist-r20-stage{position:sticky;top:calc(var(--site-header-height,68px) + 10px);z-index:2;min-width:0;margin:0;background:#fff;border:1px solid #cfddda;border-radius:12px;overflow:hidden}
+.mist-r20-stage-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}
+.mist-r20-view-name{font-size:13px;font-weight:650;color:var(--mist-ink)}
+.mist-r20-view-buttons{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.mist-r20-view-buttons button{border:1px solid #75979e;color:#123b45;background:white;min-height:44px;padding:7px 12px;border-radius:999px;font-size:13px;line-height:1.3;font-weight:650}
+.mist-r20-view-buttons button[aria-pressed=true]{background:var(--mist-ink);color:#fff;border-color:var(--mist-ink)}
+.mist-r20-diagram{display:block;width:100%;height:auto;background:var(--mist-steel)}
+.mist-r20-caption{display:flex;gap:8px;align-items:flex-start;padding:11px 16px;font-size:12px;line-height:1.4;color:#34575c}
+.mist-r20-dot{flex:0 0 7px;width:7px;height:7px;background:var(--mist-accent);margin-top:5px;border-radius:50%}
+.mist-r20-controls{display:grid;min-width:0;gap:20px;padding:4px 0}
+.mist-r20-control-group{min-width:0;margin:0;border:0;border-bottom:1px solid #d0ddda;padding:0 0 18px;display:grid;gap:15px}
+.mist-r20-control-group legend{font-weight:680;letter-spacing:-.02em;color:var(--mist-ink);font-size:clamp(1.15rem,2vw,1.4rem);padding:0 0 14px;max-width:100%}
+.mist-r20-control-group legend>span{display:inline-block;font:600 12px/1.3 ui-monospace,monospace;color:#007181;margin-right:8px}
+.mist-r20-control-group label{display:grid;gap:6px;font-size:14px;font-weight:550;min-width:0}
+.mist-r20-control-group label>span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mist-r20-control-group strong{font-weight:700;color:#123b45}
+.mist-r20-control-group input[type=range]{width:100%;min-height:34px;accent-color:#007181}
+.mist-r20-control-group select{display:block;width:100%;min-width:0;min-height:46px;background:#fff;color:#123b45;border:1px solid #75979e;border-radius:6px;padding:8px 10px;font-size:16px}
+.mist-r20-observation{margin:0;color:#34575c;font-size:13px;line-height:1.45;min-height:2.9em}
+.mist-r20-principle{display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;min-height:44px;color:#0e5260;font-weight:650;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.mist-r20-principle svg,.mist-r20-continue svg{flex-shrink:0}
+.mist-r20-continue{display:inline-flex;align-items:center;gap:10px;color:#123b45;font-weight:650;margin-top:16px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.mist-r20-next{border-top:1px solid #d6e0de;background:#f8fbfa;padding-block:clamp(38px,5vw,70px)}
+.mist-r20-next>p:not(.journey-kicker){max-width:55ch;margin-bottom:20px;line-height:1.6;color:#34575c}
+.mist-r20-flow{animation:mist-r20-flow 1.4s linear 3}
+@keyframes mist-r20-flow{to{stroke-dashoffset:-22}}
+@media(max-width:800px){
+ .mist-r20 .mist-r20-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%}
+ .mist-r20 .mist-r20-actions .journey-cta{width:100%;justify-content:space-between;padding-inline:17px}
+ .mist-r20-story{grid-template-columns:minmax(0,1fr);gap:16px;padding:10px}
+ .mist-r20-stage{top:calc(var(--site-header-height,68px) + 8px)}
+ .mist-r20-stage-header{padding:9px 10px;gap:6px}
+ .mist-r20-view-buttons{gap:4px}
+ .mist-r20-view-buttons button{padding-inline:10px}
+ .mist-r20-caption{padding:8px 10px;font-size:11.5px}
+ .mist-r20-controls{padding:8px 7px;gap:18px}
+}
+@media(max-width:360px){.mist-r20-view-name{font-size:12px}.mist-r20-view-buttons button{padding-inline:8px}.mist-r20-stage-header{padding-inline:8px}}
+@media(max-height:620px){.mist-r20-stage{position:static}}
+@media(prefers-reduced-motion:reduce){.mist-r20-flow{animation:none}}

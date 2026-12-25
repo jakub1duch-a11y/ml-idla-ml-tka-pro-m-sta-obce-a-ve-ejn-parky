@@ -22,7 +22,7 @@ export default function GateLiveDemoCard() {
             Mlžení naší brány GATE v reálném čase
           </h3>
           <p className="text-sm text-white/60 font-light max-w-md mb-5">
-            Jemná mlhová clona bez mokrého povrchu — ideální jako vstupní prvek pro náměstí, parky i eventy.
+            Jemná mlhová clona s provozem navrženým pro konkrétní místo — ideální jako vstupní prvek pro náměstí, parky i eventy.
           </p>
           <span className="inline-flex items-center gap-2 self-start px-5 py-2.5 bg-white text-slate-900 text-xs font-bold rounded-full group-hover:bg-white/90 transition-all">
             Poptat mlžnou bránu GATE <ArrowRight size={13} />

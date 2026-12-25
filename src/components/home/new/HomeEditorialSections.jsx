@@ -32,7 +32,7 @@ const benefits = [
 const facts = [
   { name: 'Konstrukce', value: 'Nerezová ocel' },
   { name: 'Přívod', value: 'Napojení na vodu' },
-  { name: 'Provoz', value: 'Nízkotlaký nebo vysokotlaký systém dle návrhu' },
+  { name: 'Provoz', value: 'Nízkotlaký provoz z vodovodního řadu; dle místních podmínek' },
   { name: 'Řízení', value: 'Ruční nebo automatické / SUPLA' },
 ];
 

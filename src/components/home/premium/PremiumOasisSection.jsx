@@ -14,7 +14,7 @@ const APPLICATIONS = [
 
 const ADVANTAGES = [
 "Ochlazuje vzduch, snižuje teplotu až o 5–10 °C bez použití ventilátorů",
-"Jemná mlha se odpaří ve vzduchu a nezanechává mokrý povrch",
+"Jemná mlha se rozptyluje ve vzduchu; správné řízení omezuje zvlhčování povrchů",
 "Zvyšuje komfort uživatelů, nízká spotřeba vody",
 "Bezúdržbový provoz, dlouhá životnost komponent, snadná údržba a demontáž",
 "Snadná demontáž a přesun – vhodné i jako mobilní zařízení",

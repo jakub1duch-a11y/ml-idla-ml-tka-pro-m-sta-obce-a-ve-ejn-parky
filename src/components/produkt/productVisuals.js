@@ -69,7 +69,7 @@ export const LINEA_VARIANTS = [
 const BENDY = {
   eyebrow: 'Městské mlžení BENDY',
   headline: 'Jeden ohnutý nerezový profil Ø70 mm. Celé náměstí o několik stupňů chladnější.',
-  intro: 'BENDY je subtilní mlžný sloup s charakteristickým ohybem. Ve veřejném prostoru nepůsobí jako technika, ale jako městský prvek — a přitom ochladí procházející o několik stupňů, bez mokré dlažby.',
+  intro: 'BENDY je subtilní mlžný sloup s charakteristickým ohybem. Ve veřejném prostoru nepůsobí jako technika, ale jako městský prvek — a přitom osvěžuje procházející dle podmínek.',
   hero: { url: IMG.bendyHero, alt: 'Mlžný sloup BENDY chladí lidi na městském náměstí v horkém dni', caption: 'Ochlazování městského prostoru', captionNote: 'Mlžná zóna v průchozí trase — lidé jí projdou a mlha se odpaří ve vzduchu.' },
   cards: [
     { icon: 'droplets', title: 'Detail mlžení', desc: 'Trubka Ø70 mm, trysky rozprášují vodu na mikrokapky 50–100 μm. Za vhodných podmínek se část mlhy odpaří ve vzduchu; při delším mlžení může povrch zvlhnout.', image: IMG.nozzleDetail, alt: 'Detail nerezové mlžící trysky na trubce Ø70 mm' },
@@ -97,7 +97,7 @@ const LINEA = {
   hero: { url: IMG.lineaPrague, alt: 'Mlžítko LINEA chladí návštěvníky Staroměstského náměstí', caption: 'Ochlazování městského prostoru', captionNote: 'Kulatá trubka Ø70 mm s trojicí trysek v průchozí zóně náměstí.' },
   cards: [
     { icon: 'droplets', title: 'Detail trysek', desc: 'Precizní nerezové trysky v ose profilu. Jemná mlha se odpařuje podle počasí. Délku mlžení upravte, pokud povrch vlhne.', image: IMG.nozzleDetail, alt: 'Detail mlžící trysky na nerezové trubce Ø70 mm' },
-    { icon: 'users', title: 'Lidé v mlžné zóně', desc: 'Sloup stojí přímo v pěší trase — ochlazení bez zastavení, bez mokrého oblečení.', image: IMG.lineaPlaza, alt: 'Mlžítko LINEA na moderní městské plaze' },
+    { icon: 'users', title: 'Lidé v mlžné zóně', desc: 'Sloup stojí přímo v pěší trase — osvěžení během průchodu; efekt závisí na podmínkách.', image: IMG.lineaPlaza, alt: 'Mlžítko LINEA na moderní městské plaze' },
     { icon: 'wrench', title: 'Instalace LINEA', desc: 'Patka v dlažbě, přívod vody v šachtě a řídicí box. Sloupy lze řadit do alejí i bran.', image: IMG.install, alt: 'Instalace nerezového mlžného sloupu na promenádě' }
   ],
   variants: LINEA_VARIANTS,

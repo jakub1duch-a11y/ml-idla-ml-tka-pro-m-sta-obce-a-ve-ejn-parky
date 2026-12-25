@@ -17,10 +17,10 @@ export default function GateEngineering({ product, loading, error }) {
   const savings = continuous > 0 ? Math.round((1 - daily / continuous) * 100) : 0;
 
   const facts = [
-    ['01 / TLAK', product?.pressure || '70 bar', 'Vysokotlaké mlžení pro mikro-kapky 50–100 μm. Jemná mlha, která se okamžitě odpařuje.'],
-    ['02 / SPOTŘEBA', product?.water_consumption || '0.12 l/h', 'Spotřeba vody na jednu trysku při 70 bar. Úspora až 70 % oproti postřikovačům.'],
-    ['03 / KAPKA', product?.micron_size || '50–100 μm', 'Mikro-kapky vodního aerosolu. Suché mlžení — bez zvlhčování povrchů.'],
-    ['04 / DOSAH', '3–5 m', 'Chladicí dosah ochlazovací zóny od brány. Záleží na proudění vzduchu.'],
+    ['01 / TLAK', 'K ověření', 'Nízkotlaký návrh dle dostupného tlaku a průtoku.'],
+    ['02 / SPOTŘEBA', 'K ověření', 'Dle změřeného průtoku a doby provozu.'],
+    ['03 / KAPKA', 'K ověření', 'Závisí na trysce a provozních podmínkách.'],
+    ['04 / DOSAH', 'Dle místa', 'Závisí na proudění vzduchu.'],
   ];
 
   return (
@@ -52,7 +52,7 @@ export default function GateEngineering({ product, loading, error }) {
           <span className="gate-kicker">MODEL PROVOZU / NE MĚŘENÍ</span>
           <h3>Voda jen tehdy,<br />když ji prostor potřebuje.</h3>
           <p>
-            Příklad s {nozzles} tryskami a průtokem {perNozzle} l/h na trysku.
+            Čistě hypotetický příklad s {nozzles} tryskami a průtokem {perNozzle} l/h na trysku; nejde o parametry výrobku.
             Časové řízení omezuje dobu otevření ventilu — uvedená úspora není garantovaným parametrem výrobku.
           </p>
         </div>
@@ -70,7 +70,7 @@ export default function GateEngineering({ product, loading, error }) {
         <span>{product?.material || 'Nerezová konstrukce'}</span>
         <span>U / V · dvě geometrie</span>
         <span>Zakázkové rozměry a kotvení</span>
-        <span>70 bar · vysokotlaké mlžení</span>
+        <span>Nízkotlaký návrh · parametry k ověření</span>
       </div>
     </section>
   );

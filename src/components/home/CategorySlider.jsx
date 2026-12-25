@@ -32,7 +32,7 @@ const categories = [
 {
   tag: 'Koupaliště & aquaparky',
   title: 'Mlžné brány pro rekreační areály',
-  desc: 'Designová mlžná brána GATE70 z nerezi AISI 316L ochlazuje vstupy koupališť a aquaparků až o −9 °C bez kapek na zemi.',
+  desc: 'Designová mlžná brána GATE70 z nerezi AISI 316L pomáhá osvěžit vstupy koupališť a aquaparků.',
   image: '/media/optimized/6a116eb0b_mlnbranaGATE70U-mlzitkapromesta.webp',
   path: '/kategorie/koupaliste'
 },

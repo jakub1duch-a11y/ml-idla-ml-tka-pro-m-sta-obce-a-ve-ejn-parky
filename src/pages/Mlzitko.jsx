@@ -15,7 +15,7 @@ const TECH_SPECS = [
 
 const BENEFITS = [
   { title: 'Potravinářská nerezová ocel', desc: 'Veškeré mlžítka jsou vyráběna z nerezové oceli AISI 316L — odolné vůči korozi, UV záření a mrazu. Bez nátěrů, bez chemikálií.' },
-  { title: 'Evaporativní chlazení', desc: 'Mikrotrysky rozprašují kapičky 50–100 μm, které se okamžitě odpařují ve vzduchu. Žádné mokré chodníky — jen příjemný chlad.' },
+  { title: 'Evaporativní chlazení', desc: 'Jemné kapky se rozptylují ve vzduchu a při odpařování odebírají teplo. Správný návrh omezuje zvlhčování povrchů.' },
   { title: 'Zakázková výroba na míru', desc: 'Každé mlžítko vzniká na zakázku. Tvar, výška, počet trysek, povrchová úprava — vše přizpůsobíme vašemu prostoru a projektu.' },
   { title: 'Chytré Smart ovládání', desc: 'Volitelný Wi-Fi / Bluetooth modul umožňuje ovládání z mobilní aplikace, automatizaci dle teploty, vlhkosti a denní doby.' },
   { title: 'Jednoduchos instalace', desc: 'Standardní instalace chemickými kotvami nebo zemním vrutem za jeden den. Napojení na běžný vodovodní řad (min. 2–3 bar).' },
@@ -129,10 +129,10 @@ export default function Mlzitko() {
               Designová mlžná socha,<br /><span className="text-slate-400 italic font-extralight">která chladí i okouzluje.</span>
             </h2>
             <p className="text-slate-500 leading-relaxed mb-4">
-              Mlžítko je architektonický prvek z nerezové oceli s integrovanými mlžícími tryskami. Pomocí principu evaporace (odpařování) vytváří jemnou mlhovou clonu, která ochlazuje okolní vzduch až o 9 °C bez mokrého povrchu.
+              Mlžítko je architektonický prvek z nerezové oceli s integrovanými mlžícími tryskami. Pomocí principu evaporace (odpařování) vytváří jemnou mlhovou clonu, která pomáhá ochlazovat okolní vzduch; účinek závisí na podmínkách.
             </p>
             <p className="text-slate-500 leading-relaxed mb-6">
-              Tlak 2–7 bar rozptyluje vodu na mikrokapičky 50–100 μm, které se okamžitě odpařují ve vzduchu — absorbují teplo z okolí. Výsledkem je přirozené, ekologické a esteticky přitažlivé chlazení veřejného prostoru.
+              Při nízkotlakém provozu trysky rozptylují jemné kapky, které při odpařování odebírají teplo z okolí. Přesný tlak a průtok ověříme podle instalace. Výsledkem je přirozené, ekologické a esteticky přitažlivé chlazení veřejného prostoru.
             </p>
             <ul className="space-y-2">
               {['Bez chemikálií — pouze čistá voda', 'Tichý provoz, žádný hluk', 'Potravinářská nerez — bezpečné pro děti', 'Nízká spotřeba vody vs. klimatizace'].map((item) => (

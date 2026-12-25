@@ -4,7 +4,7 @@ import { Layers, Thermometer, Wrench, ShieldCheck } from 'lucide-react';
 
 const INFO_ITEMS = [
 { icon: Layers, label: 'Materiál', value: 'Nerezová ocel AISI 304 / 316L' },
-{ icon: Thermometer, label: 'Ochlazení', value: 'Až −10 °C bez pocitu mokra' },
+{ icon: Thermometer, label: 'Ochlazení', value: 'Dle teploty, vlhkosti a proudění' },
 { icon: Wrench, label: 'Výroba a dodání', value: 'Zakázkově, 1–8 týdnů dle modelu' },
 { icon: ShieldCheck, label: 'Servis a podpora', value: 'Instalace, záruka i servis v ČR' }];
 

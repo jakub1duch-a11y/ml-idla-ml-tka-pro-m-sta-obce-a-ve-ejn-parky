@@ -1,9 +1,9 @@
-// GATE70 — vysokotlaká mlžná brána. Prezentační nastavení scény a animace.
-// Tlak, počet trysek a rychlost částic lze upravit zde — všechny hodnoty se propíší do 3D scény.
+// GATE70 — historický ilustrační model mlžné brány. Prezentační nastavení scény a animace.
+// Vizuální nastavení scény, nikoli ověřené výrobní parametry.
 
 export const CONFIG = {
   NOZZLE_COUNT: 12,           // Počet mlžících trysek podél vnitřního oblouku brány
-  WATER_PRESSURE: 70,         // Provozní tlak v barech (high-pressure mist)
+  ANIMATION_SPEED_OFFSET: 0.21, // Bezrozměrné nastavení animace, není tlak
   PARTICLE_SIZE: 0.016,       // Velikost bodového sprite ve scéně (mikro-kapka)
   PARTICLE_OPACITY: 0.03,     // Extrémně nízká viditelnost — jemný závoj, ne kouř
   PARTICLES_DESKTOP: 5000,    // Počet částic na desktopu
@@ -22,9 +22,9 @@ export const CONFIG = {
 // Čtyři fáze scroll-driven vyprávění
 export const STAGES = [
   ['01', 'Průchod do jiného mikroklimatu.', 'Architektonická nerezová brána. Čistá geometrie a jemná vodní mlha pro příjemnější městský prostor.'],
-  ['02', 'Jemný závoj osvěžení.', 'Trysky míří dovnitř průchodu. Částice proudí do prostoru, nestoupají jako kouř — stříkají pod tlakem 70 barů.'],
+  ['02', 'Jemný závoj osvěžení.', 'Jemná vodní mlha se nese prouděním vzduchu. Směr trysek a účinek závisí na konkrétní variantě a podmínkách.'],
   ['03', 'Světlo ve vodní mlze.', 'Barevný rozptyl názorně přibližuje optický efekt mikro-kapek. Duha vznikající ve vodní tříšti.'],
-  ['04', 'Prostor znovu dýchá.', 'Mlžení utichá. Voda se okamžitě odpaří bez zanechání stop — prostor získá úlevu.'],
+  ['04', 'Prostor znovu dýchá.', 'Mlžení utichá. Rozptýlení a odpařování závisí na teplotě, vlhkosti a větru.'],
 ];
 
 // Produktové fotografie pro Atlas sekci
@@ -39,10 +39,7 @@ export const PHOTOS = [
 
 // Technické parametry pro datové panely
 export const SPECS = [
-  { code: '01', label: 'TLAK', value: '70', unit: 'bar', note: 'Vysokotlaké mlžení pro mikro-kapky 50–100 μm. Jemná mlha, která se okamžitě odpařuje.' },
-  { code: '02', label: 'SPOTŘEBA', value: '0.12', unit: 'l/h', note: 'Spotřeba vody na jednu trysku při 70 bar. Úspora až 70 % oproti postřikovačům.' },
-  { code: '03', label: 'KAPKA', value: '5–10', unit: 'μm', note: 'Mikro-kapky vodního aerosolu. Suché mlžení — bez zvlhčování povrchů.' },
-  { code: '04', label: 'DOSAH', value: '3–5', unit: 'm', note: 'Chladicí dosah ochlazovací zóny od brány. Záleží na proudění vzduchu.' },
+  { code: '00', label: 'PARAMETRY', value: 'Dle návrhu', unit: '', note: 'Tlak, průtok, velikost kapek a dosah ověříme pro konkrétní provedení.' },
 ];
 
 // Smart řízení — ekosystém a kompatibilita

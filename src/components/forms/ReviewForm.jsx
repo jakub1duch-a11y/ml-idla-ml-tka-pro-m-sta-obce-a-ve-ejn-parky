@@ -25,9 +25,8 @@ export default function ReviewForm({ onSubmit, children, ...props }) {
       ['INPUT','TEXTAREA','SELECT'].includes(x.tagName) &&
       !['checkbox','hidden','file','password','submit','button'].includes(x.type) &&
       (x.type !== 'radio' || x.checked) && x.value.trim());
-    const summaries = Array.from(form.querySelectorAll('[data-review-summary]'), node => [node.dataset.reviewSummary,node.textContent]);
     const files = Array.from(form.querySelectorAll('[data-review-file]'), node=>node.textContent);
-    setValues([...fields.map(x=>[title(x),x.type==='radio'?x.parentElement?.textContent?.trim()||x.value:x.selectedOptions?.[0]?.textContent||x.value]),...summaries,
+    setValues([...fields.map(x=>[title(x),x.selectedOptions?.[0]?.textContent || x.value]),
       ['Přílohy ('+files.length+')', files.join('\n') || 'Žádné']]);
     dialog.current.showModal();
     if (reviewBody.current) reviewBody.current.scrollTop = 0;

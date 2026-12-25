@@ -53,7 +53,7 @@ try{
       for(const rec of records.filter((_,idx)=>idx%5===i)){
         try{await checkPage(page,rec,s.width)}catch(error){errors.push({width:s.width,path:rec.path,error:error.message})}
       }
-      await ctx.close();
+      await page.unrouteAll({ behavior: 'ignoreErrors' });\n      await ctx.close();
     }));
     console.log('locale width',s.width,'passed',results.filter(x=>x[0]===s.width).length,'of',records.length);
   }
@@ -75,7 +75,7 @@ try{
         results.push([width,alias]);
       }catch(error){errors.push({width,path:alias,error:error.message})}
     }
-    await ctx.close();
+    await page.unrouteAll({ behavior: 'ignoreErrors' });\n      await ctx.close();
   }
 } finally { await browser.close(); }
 console.log(JSON.stringify({pass:results.length,fail:errors.length,errors},null,2));

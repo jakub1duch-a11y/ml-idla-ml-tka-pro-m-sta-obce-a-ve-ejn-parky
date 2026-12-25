@@ -25,7 +25,7 @@ import { mistGuides, guideSEO } from '../src/lib/mistGuides.js';
 import { SEO_PAGES } from '../src/lib/seo.js';
 import { REFERENCE_ROUTE_PAGES } from '../src/lib/reference-route-meta.js';
 import { LOCALIZED_SEO_PAGES } from '../src/lib/localized-content.js';
-import { LOCALE_CONFIG, getLanguageAlternates, getRouteKeyFromPath } from '../src/lib/i18n.js';
+import { LOCALE_CONFIG, ROUTE_MAP, getLanguageAlternates, getRouteKeyFromPath } from '../src/lib/i18n.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const distDir = join(__dirname, '..', 'dist');
@@ -33,10 +33,9 @@ const BASE_URL = 'https://mlzidla.cz';
 const SITE_NAME = 'MLŽIDLA.cz';
 const DEFAULT_IMAGE = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/84af07a7b_0d4b710a-7605-463b-835a-71e89991f12d.jpg';
 
-// Legacy and alias routes must not fall through to the generic SPA document.
-// Base44 does not expose per-path HTTP 301 rules in the app configuration, so
-// we emit exact static redirect documents with noindex + canonical + instant
-// meta/JS redirect. Static route files take precedence over the SPA fallback.
+// Legacy fallback files are exact, not wildcarded. Base44's separate URL
+// redirects API can add HTTP 301 rules on the published domain after approval.
+// These files remain a client fallback and must retain campaign query/hash.
 const LEGACY_REDIRECTS = {
   '/mlzidla-mlzitka': '/katalog-mlzitek',
   '/katalog': '/katalog-mlzitek',
@@ -54,6 +53,8 @@ const LEGACY_REDIRECTS = {
   '/produkt/mrak': '/produkt/mlzny-mrak-1414',
   '/produkt/mlzitko-mrak': '/produkt/mlzny-mrak-1414',
   '/produkt/brana-bendy': '/produkt/mlzna-brana-steblo',
+  '/produkt/mlzna-spirala': '/produkt/mlzna-spirála',
+  '/produkt/spirala': '/produkt/mlzna-spirála',
   '/produkt/linea-solo': '/produkt/Linea-ce',
   '/produkt/linea-ce': '/produkt/Linea-ce',
   '/reference/mlzitka-pro-zoo-praha': '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
@@ -90,6 +91,10 @@ const template = readFileSync(join(distDir, 'index.html'), 'utf-8');
 
 function escapeAttr(str = '') {
   return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+}
+
+function escapeText(str = '') {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 function renderPage(page) {
@@ -150,6 +155,18 @@ function renderPage(page) {
   }
   if (staticContent) html = html.replace('<div id="root"></div>', `<div id="root">${staticContent}</div>`);
 
+  // Reuse the visible, translated page copy rather than serving an empty root
+  // for non-JavaScript clients. Do not generate technical claims or a fake form.
+  if (page.locale && page.locale !== 'cs' && page.heading) {
+    const inquiry = ROUTE_MAP.inquiry[locale];
+    const contact = ROUTE_MAP.contact[locale];
+    const primary = page.routeKey === 'inquiry' ? contact : inquiry;
+    const sections = page.sections.map(([title, body]) => `<section><h2>${escapeText(title)}</h2><p>${escapeText(body)}</p></section>`).join('');
+    const secondary = ROUTE_MAP.references[locale];
+    const content = `<main class="mx-auto max-w-7xl px-5 py-16"><h1>${escapeText(page.heading)}</h1><p>${escapeText(page.lead)}</p>${sections}<p><a href="${escapeAttr(primary)}">${escapeText(page.primaryCta)}</a> · <a href="${escapeAttr(secondary)}">${escapeText(page.secondaryCta)}</a></p></main>`;
+    html = html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
+  }
+
   return html;
 }
 
@@ -182,7 +199,7 @@ for (const page of pagesToRender) {
 let redirectCount = 0;
 for (const [fromPath, toPath] of Object.entries(LEGACY_REDIRECTS)) {
   const targetUrl = `${BASE_URL}${toPath === '/' ? '/' : toPath}`;
-  const navigationUrl = fromPath.startsWith('/reference/') ? toPath : targetUrl;
+  const navigationUrl = fromPath === '/faq' ? toPath + '#caste-dotazy' : toPath;
   const outDir = join(distDir, fromPath.replace(/^\//, ''));
   mkdirSync(outDir, { recursive: true });
   const redirectHtml = `<!doctype html>
@@ -192,9 +209,8 @@ for (const [fromPath, toPath] of Object.entries(LEGACY_REDIRECTS)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="${escapeAttr(targetUrl)}" />
-    <meta http-equiv="refresh" content="0;url=${escapeAttr(navigationUrl)}" />
     <title>Přesměrování | ${SITE_NAME}</title>
-    <script>window.location.replace(${JSON.stringify(navigationUrl)});</script>
+    <script>const next = new URL(${JSON.stringify(navigationUrl)}, window.location.origin); next.search = window.location.search; if (window.location.hash) next.hash = window.location.hash; window.location.replace(next.href);</script>
   </head>
   <body>
     <p>Tato adresa byla přesunuta. <a href="${escapeAttr(navigationUrl)}">Pokračovat na MLŽIDLA.cz</a>.</p>

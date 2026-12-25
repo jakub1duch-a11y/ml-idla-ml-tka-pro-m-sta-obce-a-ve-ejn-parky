@@ -34,7 +34,7 @@ export default function SpoluHero({ image }) {
             { v: '120+', l: 'realizací' },
             { v: '48 h', l: 'návrh nabídky' },
             { v: '8 týdnů', l: 'výroba na míru' },
-            { v: 'až −9 °C', l: 'ochlazení vzduchu' },
+            { v: 'Dle podmínek', l: 'osvěžení prostoru' },
           ].map((s) => (
             <div key={s.l}>
               <p className="font-heading text-2xl font-light text-white">{s.v}</p>

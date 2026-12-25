@@ -94,7 +94,7 @@ const defaultSlides = [
 const features = [
 { icon: Droplets, label: 'Spotřeba vody', value: "4,6 l / hod\xA0" },
 { icon: Banknote, label: 'Provozní náklady', value: 'od 15 Kč / 8 hod' },
-{ icon: ThermometerSnowflake, label: 'Ochlazení prostoru', value: 'až o −9 °C' },
+{ icon: ThermometerSnowflake, label: 'Osvěžení prostoru', value: 'Dle podmínek' },
 { icon: CloudFog, label: 'Nízkotlaká mlha', value: "kapky 50 - 100\xA0 \u03BCm" },
 { icon: Gauge, label: 'Napojení na vodovodní řád', value: 'min. tlak 2 bar' }];
 

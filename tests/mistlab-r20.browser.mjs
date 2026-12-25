@@ -43,7 +43,7 @@ for(const viewport of [{width:390,height:844},{width:1440,height:900},{width:320
  await page.locator('[data-mist-chapter="side"]').evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-window.innerHeight*.32,behavior:'instant'}));
  await page.waitForTimeout(450);
  check(tag+' scroll changes to side',await stage.getAttribute('data-view')==='side',await stage.getAttribute('data-view'));
- const btn=page.getByRole('button',{name:'Shora',exact:true}); 
+ const btn=page.getByRole('button',{name:'Shora',exact:true});
  await btn.click();
  check(tag+' manual top override',await stage.getAttribute('data-view')==='top');
  await page.evaluate(()=>window.scrollBy(0,8));await page.waitForTimeout(250);

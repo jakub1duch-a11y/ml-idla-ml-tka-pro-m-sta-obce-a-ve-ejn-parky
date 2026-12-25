@@ -37,4 +37,3 @@ export function operatingDescription(params) {
   const entries = keys.map(([k,label]) => [label,safe(params.get(k),80)]).filter(([,v])=>v);
   return entries.length ? 'Orientační vstupy z kalkulátoru (k ověření):\n'+entries.map(([k,v])=>k+': '+v).join('\n') : '';
 }
-

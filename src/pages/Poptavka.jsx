@@ -23,7 +23,7 @@ export default function Poptavka() {
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const arSession = searchParams.get('ar_session') || '';
   const initialProduct = (searchParams.get('produkt') || '').slice(0, 200);
-  const [quickType, setQuickType] = useState(() => requestType(searchParams.get('typ')));
+  const [quickType, setQuickType] = useState(() => initialProduct || searchParams.get('sestava') === '1' ? 'general' : requestType(searchParams.get('typ')));
   const [quantity, setQuantity] = useState(() => searchParams.get('pocet') || (searchParams.get('sestava') === '1' ? '' : '1'));
   const [location, setLocation] = useState(() => (searchParams.get('lokalita') || '').slice(0,200));
   const mrakVariantId = ['mlzitko-mrak','mlzny-mrak-1414','mlzny-mrak-2424','mrak'].includes(initialProduct) ? searchParams.get('varianta') : null;
@@ -138,6 +138,7 @@ export default function Poptavka() {
       const messages = {
         google_login_required: 'Přihlášení přes Google vypršelo. Přihlaste se prosím znovu, nebo pokračujte ručním vyplněním.',
         contact_confirmation_required: 'Potvrďte prosím správnost kontaktních údajů a souhlas se zpracováním.',
+        invalid_quantity: 'Zadejte celý počet od 1 do 100.',
         invalid_files: 'Přílohy se nepodařilo přiložit. Odeberte je a nahrajte znovu (max. 3 soubory do 12 MB).',
         too_many_requests: 'Z tohoto e-mailu přišlo v krátké době více poptávek. Zkuste to prosím za hodinu, nebo nám zavolejte.',
       };

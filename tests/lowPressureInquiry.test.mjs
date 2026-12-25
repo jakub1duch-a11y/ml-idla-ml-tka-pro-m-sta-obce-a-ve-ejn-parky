@@ -10,4 +10,3 @@ test('valid bounds',()=>{assert.equal(validQuantity('1'),true);assert.equal(vali
 test('unknown category falls back',()=>assert.equal(requestType('unknown'),'general'));
 test('operating data is preserved, flagged as estimate',()=>assert.match(operatingDescription(new URLSearchParams('rezim=interval&doba_h=8&mlzeni_min=3')),/Orientační vstupy.*\nRežim: interval\nProvozní okno \(h\): 8\nMlžení \(min\): 3/));
 test('location bounded',()=>assert.equal(quickMetadata({type:'tryska',count:1,location:'x'.repeat(300)}).installation_location.length,200));
-

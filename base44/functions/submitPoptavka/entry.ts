@@ -63,6 +63,9 @@ Deno.serve(async (req) => {
         return accepted(existing[0].id);
       }
     }
+    if (source === 'project' && body.quantity !== undefined && (!Number.isInteger(body.quantity) || body.quantity < 1 || body.quantity > 100)) {
+      return Response.json({error:'invalid_quantity'},{status:400});
+    }
     const names = body.attachment_names ?? [];
     const urls = body.attachment_urls ?? [];
     if (!Array.isArray(names)||!Array.isArray(urls)||names.length>3||names.length!==urls.length||

@@ -7,7 +7,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { trackInquirySubmitted } from '@/lib/ga4';
 import { setSEO } from '@/lib/seo';
-import GoogleContactBox from '@/components/forms/GoogleContactBox';
+import { REQUEST_TYPES, quickMetadata, requestType, operatingDescription } from '@/lib/lowPressureInquiry.mjs';
 
 const input = 'mt-2 w-full border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none';
 
@@ -22,21 +22,24 @@ export default function Poptavka() {
   const [contactConfirmed, setContactConfirmed] = useState(false);
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const arSession = searchParams.get('ar_session') || '';
-  const initialProduct = searchParams.get('produkt') || '';
-  const mrakVariantId = initialProduct === 'mlzitko-mrak' ? searchParams.get('varianta') : null;
+  const initialProduct = (searchParams.get('produkt') || '').slice(0, 200);
+  const [quickType, setQuickType] = useState(() => requestType(searchParams.get('typ')));
+  const [quantity, setQuantity] = useState(() => searchParams.get('pocet') || (searchParams.get('sestava') === '1' ? '' : '1'));
+  const [location, setLocation] = useState(() => (searchParams.get('lokalita') || '').slice(0,200));
+  const mrakVariantId = ['mlzitko-mrak','mlzny-mrak-1414','mlzny-mrak-2424','mrak'].includes(initialProduct) ? searchParams.get('varianta') : null;
   const mrakVariantName = mrakVariantId === 'velky'
     ? 'MLŽNÝ MRAK — Velký, h 2 400 mm (MRAK 13R 2424)'
     : mrakVariantId === 'maly'
       ? 'MLŽNÝ MRAK — Malý, h 1 600 mm (návrhové provedení)'
       : (searchParams.get('varianta') || '');
   const assembly = searchParams.get('sestava') === '1' ? {
-    pocet: searchParams.get('pocet') || '',
+    pocet: quantity,
     roztec: searchParams.get('roztec') || '',
     rozmisteni: searchParams.get('rozmisteni') || '',
     prostor: searchParams.get('prostor') || '',
     delka: searchParams.get('delka') || '',
     sirka: searchParams.get('sirka') || '',
-    lokalita: searchParams.get('lokalita') || '',
+    lokalita: location,
     supla: searchParams.get('supla') || '',
     voda: searchParams.get('voda') || '',
     kotveni: searchParams.get('kotveni') || '',
@@ -47,18 +50,18 @@ export default function Poptavka() {
   } : null;
   const assemblyDescription = assembly ? [
     'Konfigurace sestavy (orientační návrh):',
-    `Počet mlžítek: ${assembly.pocet}`,
+    `Požadovaný počet mlžítek: ${assembly.pocet}`,
     assembly.roztec ? `Rozteč: ${assembly.roztec} m` : '',
-    `Rozmístění: ${assembly.rozmisteni}`,
+    assembly.rozmisteni ? `Rozmístění: ${assembly.rozmisteni}` : '',
     assembly.prostor ? `Typ prostoru: ${assembly.prostor}` : '',
     assembly.delka ? `Délka prostoru: ${assembly.delka} m` : '',
     assembly.sirka ? `Šířka prostoru: ${assembly.sirka} m` : '',
     assembly.lokalita ? `Lokalita: ${assembly.lokalita}` : '',
-    `Řízení SUPLA: ${assembly.supla}`,
+    assembly.supla ? `Požadavek na řízení SUPLA: ${assembly.supla}` : '',
     assembly.voda ? `Přívod vody: ${assembly.voda}` : '',
     assembly.kotveni ? `Kotvení: ${assembly.kotveni}` : '',
     assembly.tryskyCelkem ? `Požadovaný počet trysek celkem: ${assembly.tryskyCelkem}` : '',
-    assembly.trysky ? `Trysky na prvek: ${assembly.trysky}` : '',
+    assembly.trysky ? `Požadované trysky na prvek: ${assembly.trysky}` : '',
     assembly.prutok ? `Průtok trysky: ${assembly.prutok} l/h (zadaný zákazníkem)` : '',
     assembly.cenaVody ? `Cena vody: ${assembly.cenaVody} Kč/m³ (zadaná zákazníkem)` : '',
     'Konečné technické řešení a cenu je nutné potvrdit.',
@@ -74,8 +77,8 @@ export default function Poptavka() {
 
   useEffect(() => {
     setSEO({
-      title: 'Nezávazná poptávka | MLŽIDLA®',
-      description: 'Navrhneme architektonický mlžicí systém podle typu místa, provozu a technických podmínek.',
+      title: 'Poptávka nízkotlakého mlžení | MLŽIDLA®',
+      description: 'Vyberte trysku, rozptylovač nebo mlžnou bránu pro parky, hřiště a městský prostor. Nízkotlaké řešení navrhneme podle místa.' ,
       canonicalPath: '/poptavka',
     });
   }, []);
@@ -93,27 +96,29 @@ export default function Poptavka() {
 
   const submit = async (event) => {
     event.preventDefault();
-    setSending(true);
     setError('');
+    let metadata;
+    try {
+      metadata = quickMetadata({type:quickType,count:quantity,location,product:initialProduct,assembly:assemblyDescription,variant:mrakVariantName,description:form.zprava,operating:operatingDescription(searchParams)});
+    } catch (validationError) {
+      setError(validationError.message === 'invalid_quantity' ? 'Zadejte celý počet od 1 do 100.' : 'Vyberte typ řešení nebo napište krátký popis.');
+      return;
+    }
+    if (!contactConfirmed || !privacyConsent) { setError('Potvrďte kontaktní údaje a souhlas.'); return; }
+    setSending(true);
     try {
       const uploaded = await uploadInquiryAttachments(attachments.files);
       const created = await intake('project', {
         ...uploaded,
         ...form,
-        ...(assembly ? { quantity: Math.min(100, Math.max(1, Number(assembly.pocet) || 1)), installation_location: assembly.lokalita.slice(0, 200), request_type: 'standard' } : {}),
+        ...metadata,
         use_google_contact: useGoogleContact,
         google_contact_email: googleContact.email,
         google_contact_name: googleContact.name,
         google_profile_image_url: googleContact.imageUrl,
         contact_confirmed_by_user: contactConfirmed,
         privacy_contact_consent: privacyConsent,
-        service_type: initialProduct || 'general_inquiry',
-        zprava: [
-          form.zprava,
-          mrakVariantName ? `Vybraná varianta: ${mrakVariantName}` : '',
-          assemblyDescription,
-          arSession ? `AR session: ${arSession}` : '',
-        ].filter(Boolean).join('\n\n'),
+        zprava: [metadata.zprava, arSession ? `AR session: ${arSession}` : ''].filter(Boolean).join('\n\n'),
       });
 
       if (arSession) {
@@ -125,7 +130,7 @@ export default function Poptavka() {
           console.warn('AR session status update skipped', sessionError);
         }
       }
-      try { trackInquirySubmitted('poptavka', form.produkt, created?.id || ''); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
+      try { trackInquirySubmitted('poptavka', metadata.produkt, created?.id || ''); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
       navigate('/dekujeme?zdroj=poptavka');
     } catch (submitError) {
       console.error('Inquiry submit failed', submitError);
@@ -148,8 +153,8 @@ export default function Poptavka() {
         <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
           <aside>
             <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-700">Bezplatná konzultace · bez závazků</p>
-            <h1 className="font-heading text-4xl font-bold text-foreground">Poptat mlžítko</h1>
-            <p className="mt-5 leading-relaxed text-slate-600">Napište, co chcete osvěžit. Pokud máte fotku místa, přiložte ji. Technické detaily s vámi dořešíme.</p>
+            <h1 className="font-heading text-4xl font-bold text-foreground">Poptat nízkotlaké mlžení</h1>
+            <p className="mt-5 leading-relaxed text-slate-600">Vyberte typ řešení, nebo nám napište, co chcete osvěžit. Pokud máte fotku místa, přiložte ji. Tlak, průtok, kotvení a provoz dořešíme společně.</p>
             <div className="mt-10 space-y-5 text-sm text-slate-700">
               <a href="tel:+420774700390" className="flex items-center gap-3"><Phone size={17} className="text-teal-700" />+420 774 700 390</a>
               <a href="mailto:obchod1@holmtec.cz" className="flex items-center gap-3"><Mail size={17} className="text-teal-700" />obchod1@holmtec.cz</a>
@@ -161,6 +166,23 @@ export default function Poptavka() {
             <ReviewForm onSubmit={submit} className="border border-border bg-card p-6 lg:p-10">
 
 
+              <fieldset className="mb-7 border-b border-slate-200 pb-6">
+                <legend className="mb-3 text-sm font-bold text-foreground">Co chcete poptat?</legend>
+                {!initialProduct && !assembly && <div className="grid grid-cols-2 gap-2">
+                  {REQUEST_TYPES.map(t => <label key={t.id} className={`min-h-12 cursor-pointer rounded-lg border p-3 text-sm font-semibold ${quickType===t.id?'border-teal-700 bg-teal-50 text-teal-900':'border-slate-200 bg-white text-slate-700'}`}>
+                    <input type="radio" name="quick_type" value={t.id} aria-label="Typ poptávky" checked={quickType===t.id} onChange={()=>setQuickType(t.id)} className="mr-2 accent-teal-700" />{t.label}
+                  </label>)}
+                </div>}
+                {initialProduct && <p className="mt-2 text-sm text-slate-700" data-review-summary="Produkt">{initialProduct}</p>}
+                {(quickType!=='general'||assembly) && <label className="mt-4 block text-sm font-semibold">Požadovaný počet (ks)
+                  <input aria-label="Požadovaný počet (ks)" type="number" min="1" max="100" step="1" required value={quantity} onChange={e=>setQuantity(e.target.value)} className={input}/>
+                </label>}
+                <label className="mt-4 block text-sm font-semibold">Lokalita (nepovinná)
+                  <input value={location} onChange={e=>setLocation(e.target.value)} maxLength={200} placeholder="Např. městský park" className={input}/>
+                </label>
+                {assembly && <div className="mt-4 whitespace-pre-line rounded-lg bg-slate-50 p-3 text-xs" data-review-summary="Sestava (orientační)">{assemblyDescription}</div>}
+                {operatingDescription(searchParams) && <p className="mt-3 whitespace-pre-line text-xs" data-review-summary="Provozní režim">{operatingDescription(searchParams)}</p>}
+              </fieldset>
               <div id="contact-fields" className="grid gap-x-7 gap-y-6 sm:grid-cols-2">
                 <label className="font-mono text-xs uppercase tracking-wider text-slate-500">Jméno a příjmení *
                   <input required autoComplete="name" value={form.jmeno} onChange={change('jmeno')} placeholder="Jan Novák" className={input} />
@@ -174,8 +196,8 @@ export default function Poptavka() {
               </div>
               {mrakVariantName && <p className="mt-4 rounded-xl bg-teal-50 px-4 py-3 text-sm text-teal-900">Vybraná varianta: <strong>{mrakVariantName}</strong></p>}
               {assembly && !mrakVariantName && <p className="mt-4 text-sm text-slate-600">Vybraná sestava je připojená k poptávce.</p>}
-              <label className="mt-7 block font-mono text-xs uppercase tracking-wider text-slate-500">Popis poptávky *
-                <textarea required value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Například: Chceme v létě osvěžit školní zahradu." className={`${input} resize-none`} />
+              <label className="mt-7 block font-mono text-xs uppercase tracking-wider text-slate-500">Popis poptávky {quickType==='general'&&!assembly ? '*' : '(nepovinný)'}
+                <textarea maxLength={6000} required={quickType==='general'&&!assembly} value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Například: Chceme v létě osvěžit školní zahradu." className={`${input} resize-none`} />
               </label>
 
               <InquiryAttachments attachments={attachments} disabled={sending}/>
@@ -192,7 +214,7 @@ export default function Poptavka() {
 
               {error && <p className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">{error}</p>}
               <button disabled={sending} className="ds-btn-primary mt-7 inline-flex items-center gap-2 disabled:opacity-60">
-                {sending ? <><Loader size={17} className="animate-spin" /> Odesílám…</> : <>Získat návrh a cenu <ArrowRight size={16} /></>}
+                {sending ? <><Loader size={17} className="animate-spin" /> Odesílám…</> : <>Zkontrolovat poptávku <ArrowRight size={16} /></>}
               </button>
               <p className="mt-5 text-xs text-slate-400">Bezplatná konzultace. Bez závazků. Kontaktní údaje můžete před odesláním upravit.</p>
             </ReviewForm>

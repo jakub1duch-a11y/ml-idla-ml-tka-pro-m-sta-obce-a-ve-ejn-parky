@@ -27,9 +27,9 @@ for(const viewport of [{width:390,height:844},{width:1440,height:900},{width:320
  check(tag+' reset and animate controls removed',await page.getByRole('button',{name:/Animovat|Obnovit výchozí podmínky|Pozastavit/}).count()===0);
  await page.screenshot({path:'/tmp/mist-r20-'+w+'-hero.jpg',type:'jpeg',quality:75});
  await page.getByRole('link',{name:'Model proudění níže',exact:true}).click();
- await page.waitForTimeout(500);
+ await page.waitForTimeout(1800);
  check(tag+' hero model link scrolls to named section',await page.evaluate(()=>location.hash==='#mist-model'));
- await page.locator('.mist-r20-stage').evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-125,behavior:'instant'}));
+ await page.locator('.mist-r20-stage').scrollIntoViewIfNeeded();
  await page.waitForTimeout(500);
  const stage=page.locator('.mist-r20-stage');
  await stage.waitFor({state:'visible'});

@@ -104,5 +104,6 @@
  .mist-r20-controls{padding:8px 7px;gap:18px}
 }
 @media(max-width:360px){.mist-r20-view-name{font-size:12px}.mist-r20-view-buttons button{padding-inline:8px}.mist-r20-stage-header{padding-inline:8px}}
-@media(max-height:620px){.mist-r20-stage{position:static}}
+@media(max-height:620px){.mist-r20-diagram{max-height:40vh}}
+@media(max-height:430px){.mist-r20-stage{position:static}}
 @media(prefers-reduced-motion:reduce){.mist-r20-flow{animation:none}}

@@ -80,7 +80,7 @@ try{
     // phase-2 redirect is deliberately not simulated. These are client routes.
     for(const entry of [
       ['/',/Ochlazení, které má tvar/i,null],
-      ['/kolekce/mrak',/MRAK/i,null],
+      ['/kolekce/mrak',/Čtyři tvary. Jeden mlžný oblak./i,null],
       ['/mlha-ve-vetru',/Vítr mění příběh mlhy/i,null],
       ['/smart-ovladani',/Mlha ve správnou chvíli/i,null],
       ['/poptavka',/Poptat mlžítko/i,null],

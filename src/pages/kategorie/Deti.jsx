@@ -67,7 +67,7 @@ export default function Deti() {
               {USE_CASES.map((u, i) => (
                 <motion.div key={u.title} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}
                   className="p-5 rounded-2xl bg-white border border-slate-200 sm:col-span-1 lg:col-span-2">
-                  <span className="text-2xl mb-2 block">{u.emoji}</span>
+                  <span className="mb-2 block font-mono text-xs font-semibold tracking-widest text-slate-500">0{i + 1}</span>
                   <h3 className="text-slate-900 font-medium text-sm mb-1.5">{u.title}</h3>
                   <p className="text-xs text-slate-500 leading-relaxed font-light">{u.desc}</p>
                 </motion.div>

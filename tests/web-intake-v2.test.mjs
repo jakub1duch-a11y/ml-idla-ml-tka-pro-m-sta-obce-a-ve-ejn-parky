@@ -10,8 +10,8 @@ test('BT is reserved for Merlin and the sheet key is stable',()=>{
 test('rejects multiple recipients and header injection',()=>{
  for(const bad of ['a@example.org,b@x.cz','a@example.org\r\nBcc:spam@example.org','x@a.cz;'])assert.equal(validAddress(bad),false);
 });
-function workspace(t,{offline=false,wrong=false,failDraft=false}={}){
- const drafts=[],rows=[],keys=new Set(),record={...submission};
+function workspace(t,{offline=false,wrong=false,failNotice=false}={}){
+ const notices=[],rows=[],keys=new Set(),record={...submission};
  const client={asServiceRole:{connectors:{getConnection:async()=>({accessToken:'mock'})},
    entities:{Poptavka:{update:async(id,patch)=>{assert.equal(id,submission.id);Object.assign(record,patch)}}}}};
  const email=wrong?'other@example.org':'meduna@holmtec.cz';
@@ -20,10 +20,10 @@ function workspace(t,{offline=false,wrong=false,failDraft=false}={}){
    if(url.includes('/values/'))return Response.json({values:rows.map(row=>[row[19]])});
    const data=JSON.parse(args.body);
    if(url.includes('/gmail/')){
-     assert.ok(url.endsWith('/drafts'));
-     if(failDraft)return new Response('unavailable',{status:503});
-     drafts.push(Buffer.from(data.message.raw,'base64url').toString());
-     return Response.json({id:'draft'+drafts.length});
+     assert.ok(url.endsWith('/messages/send'),'existing contract sends only the internal notice');
+     if(failNotice)return new Response('unavailable',{status:503});
+     notices.push(Buffer.from(data.raw,'base64url').toString());
+     return Response.json({id:'internal'+notices.length});
    }
    if(offline)return new Response('unavailable',{status:503});
    const first=data.requests[0];
@@ -34,7 +34,7 @@ function workspace(t,{offline=false,wrong=false,failDraft=false}={}){
    if(data.requests[1])rows.push(data.requests[1].appendCells.rows[0].values.map(x=>x.userEnteredValue.stringValue));
    return Response.json({replies:[{addNamedRange:{namedRange:{namedRangeId:name}}}]});
  });
- return {client,drafts,rows,record,restore:()=>{offline=false}};
+ return {client,notices,rows,record,restore:()=>{offline=false}};
 }
 test('retry reservation is exclusive and can be released after a failed write',async t=>{
  const {client}=workspace(t);
@@ -43,31 +43,31 @@ test('retry reservation is exclusive and can be released after a failed write',a
  await reservation.release();
  assert.ok(await reserveWeb(client,'abc'));
 });
-test('drafts only, literal text and exactly one row even after repeated reconciliation',async t=>{
- const {client,drafts,rows,record}=workspace(t);
+test('internal notice only, literal text and exactly one row even after repeated reconciliation',async t=>{
+ const {client,notices,rows,record}=workspace(t);
  assert.equal(await syncWeb(client,submission,'Poptavka','product',true),true);
  await registerWeb(client,record,'Poptavka');
- assert.equal(drafts.length,2);
- assert.ok(drafts.some(x=>x.includes('To: meduna@holmtec.cz')));
- assert.ok(drafts.some(x=>x.includes('To: user@example.org')));
+ assert.equal(notices.length,1);
+ assert.ok(notices.every(x=>x.includes('To: meduna@holmtec.cz')));
+ assert.ok(notices.every(x=>!x.includes('To: user@example.org')));
  assert.equal(rows.length,1);assert.equal(rows[0][16],'=123');
- assert.deepEqual(rows[0].slice(12,14),['Koncept','Koncept']);
+ assert.deepEqual(rows[0].slice(12,14),['Odesláno interně','Bez automatické odpovědi']);
  assert.equal(record.web_sync_state,'synced');
 });
 test('Sheets downtime can be repaired without replaying Gmail',async t=>{
- const {client,drafts,record,rows,restore}=workspace(t,{offline:true});
+ const {client,notices,record,rows,restore}=workspace(t,{offline:true});
  assert.equal(await syncWeb(client,submission,'Poptavka','home',true),false);
  assert.equal(record.web_sync_state,'review');restore();
  await registerWeb(client,record,'Poptavka');
- assert.equal(rows.length,1);assert.equal(drafts.length,2);assert.equal(record.web_sync_state,'synced');
+ assert.equal(rows.length,1);assert.equal(notices.length,1);assert.equal(record.web_sync_state,'synced');
 });
 test('Gmail outage does not block the Merlin row',async t=>{
- const {client,rows}=workspace(t,{failDraft:true});
+ const {client,rows}=workspace(t,{failNotice:true});
  assert.equal(await syncWeb(client,submission,'Poptavka','project',true),true);
- assert.deepEqual(rows[0].slice(12,14),['Ověřit','Ověřit']);
+ assert.deepEqual(rows[0].slice(12,14),['Ověřit','Bez automatické odpovědi']);
 });
-test('wrong accounts cannot receive either data or drafts',async t=>{
- const {client,rows,drafts}=workspace(t,{wrong:true});
+test('wrong accounts cannot receive either data or internal notices',async t=>{
+ const {client,rows,notices}=workspace(t,{wrong:true});
  assert.equal(await syncWeb(client,submission,'Poptavka','project',true),false);
- assert.equal(rows.length+drafts.length,0);
+ assert.equal(rows.length+notices.length,0);
 });

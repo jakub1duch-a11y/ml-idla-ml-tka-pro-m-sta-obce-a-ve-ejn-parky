@@ -3,16 +3,17 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Cookie, Settings } from 'lucide-react';
 import NotificationPrompt from './NotificationPrompt';
+import { hasMetricoolConsent, storeMetricoolConsent, startMetricoolConsentTracking } from '@/lib/metricoolConsent';
 
 const STORAGE_KEY = 'cookie_consent';
 
 const COPY = {
-  cs: { text: 'Používáme cookies pro zlepšení fungování webu.', details: 'Zásady ochrany osobních údajů a cookies', essential: 'Pouze nezbytné', accept: 'Přijmout vše', close: 'Zavřít' },
-  en: { text: 'We use cookies to improve how this website works.', details: 'Privacy and cookie policy', essential: 'Essential only', accept: 'Accept all', close: 'Close' },
-  de: { text: 'Wir verwenden Cookies, um die Funktion dieser Website zu verbessern.', details: 'Datenschutz und Cookies', essential: 'Nur notwendige', accept: 'Alle akzeptieren', close: 'Schließen' },
-  pl: { text: 'Używamy plików cookie, aby poprawić działanie strony.', details: 'Prywatność i pliki cookie', essential: 'Tylko niezbędne', accept: 'Akceptuj wszystkie', close: 'Zamknij' },
-  sk: { text: 'Používame cookies na zlepšenie fungovania webu.', details: 'Ochrana súkromia a cookies', essential: 'Len nevyhnutné', accept: 'Prijať všetko', close: 'Zavrieť' },
-  it: { text: 'Utilizziamo cookie per migliorare il funzionamento del sito.', details: 'Privacy e cookie', essential: 'Solo essenziali', accept: 'Accetta tutti', close: 'Chiudi' },
+  cs: { text: 'Používáme cookies pro zlepšení webu. Analytiku včetně Metricool zapneme jen s vaším souhlasem.', details: 'Zásady ochrany osobních údajů a cookies', essential: 'Pouze nezbytné', accept: 'Přijmout vše', close: 'Zavřít' },
+  en: { text: 'We use cookies to improve this website. Analytics, including Metricool, runs only with your consent.', details: 'Privacy and cookie policy', essential: 'Essential only', accept: 'Accept all', close: 'Close' },
+  de: { text: 'Wir verwenden Cookies zur Verbesserung der Website. Analysen einschließlich Metricool starten nur mit Ihrer Einwilligung.', details: 'Datenschutz und Cookies', essential: 'Nur notwendige', accept: 'Alle akzeptieren', close: 'Schließen' },
+  pl: { text: 'Używamy plików cookie w celu ulepszania witryny. Analitykę, w tym Metricool, uruchamiamy tylko za Twoją zgodą.', details: 'Prywatność i pliki cookie', essential: 'Tylko niezbędne', accept: 'Akceptuj wszystkie', close: 'Zamknij' },
+  sk: { text: 'Používame cookies na zlepšenie webu. Analytiku vrátane Metricool spustíme len s vaším súhlasom.', details: 'Ochrana súkromia a cookies', essential: 'Len nevyhnutné', accept: 'Prijať všetko', close: 'Zavrieť' },
+  it: { text: 'Utilizziamo cookie per migliorare il sito. Le analisi, incluso Metricool, si attivano solo con il tuo consenso.', details: 'Privacy e cookie', essential: 'Solo essenziali', accept: 'Accetta tutti', close: 'Chiudi' },
 };
 
 export default function CookieConsent({ locale = 'cs' }) {
@@ -21,14 +22,20 @@ export default function CookieConsent({ locale = 'cs' }) {
   const [preferences, setPreferences] = useState(false);
 
   useEffect(() => {
-    if (!['accepted', 'essential'].includes(localStorage.getItem(STORAGE_KEY))) setVisible(true);
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!['accepted', 'essential'].includes(stored) || (stored === 'accepted' && !hasMetricoolConsent())) setVisible(true);
+    const stopMetricool = startMetricoolConsentTracking();
     const reopen = () => { setPreferences(true); setVisible(true); };
     window.addEventListener('mlzidla:open-cookie-settings', reopen);
-    return () => window.removeEventListener('mlzidla:open-cookie-settings', reopen);
+    return () => {
+      window.removeEventListener('mlzidla:open-cookie-settings', reopen);
+      stopMetricool();
+    };
   }, []);
 
   const choose = (value) => {
     localStorage.setItem(STORAGE_KEY, value);
+    storeMetricoolConsent(value);
     window.dispatchEvent(new CustomEvent('mlzidla:cookie-consent', { detail: { value } }));
     setVisible(false);
     setPreferences(false);
@@ -58,7 +65,7 @@ export default function CookieConsent({ locale = 'cs' }) {
             <Link to="/gdpr" className="text-cyan hover:underline">{copy.details}</Link>.
           </p>
         </div>
-        {preferences && <p id="mlz-cookie-preferences" className="mb-4 text-xs leading-relaxed text-white/75">Nezbytné ukládání zajišťuje fungování webu. Analytika (Google Analytics) a marketingové měření (Google Ads, Meta) se aktivují pouze po přijetí všech cookies. Volbu lze kdykoliv změnit na stránce GDPR.</p>}
+        {preferences && <p id="mlz-cookie-preferences" className="mb-4 text-xs leading-relaxed text-white/75">Nezbytné ukládání zajišťuje fungování webu. Analytika (Google Analytics, Metricool) a marketingové měření (Google Ads, Meta) se aktivují pouze po přijetí všech cookies. Volbu lze kdykoliv změnit na stránce GDPR.</p>}
         {locale === 'cs' && <NotificationPrompt showPreviouslyDismissed={preferences} />}
         <div className="flex flex-wrap items-stretch gap-2">
           <button onClick={() => choose('essential')}

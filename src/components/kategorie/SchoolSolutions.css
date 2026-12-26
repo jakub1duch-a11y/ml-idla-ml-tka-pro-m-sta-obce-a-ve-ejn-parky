@@ -1,0 +1,26 @@
+.school-solutions{--school-ink:#0d2f4f;--school-accent:#076b85;background:#f1f6f8;color:var(--school-ink);scroll-margin-top:96px}
+.school-solutions-panel{max-width:1440px;margin:auto;padding:clamp(28px,5vw,68px) clamp(20px,5vw,70px)}
+.school-solutions header h2{font-weight:700;font-size:clamp(2.4rem,5vw,4.7rem);line-height:1.04;letter-spacing:-.045em;margin:10px 0 12px}
+.school-solutions header>p:last-child{color:#486477;max-width:54ch}
+.school-solutions-layout{display:grid;gap:26px;margin-top:24px;align-items:center}
+.school-solutions-visuals{overflow:hidden;min-width:0;background:#fff;border-radius:16px;border:1px solid #d5e3e9}
+.school-solutions-track{display:block}
+.school-solution-frame{display:none;margin:0;min-width:0}
+.school-solution-frame.active{display:block}
+.school-solution-frame img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#e8f1f5}
+.school-solution-frame figcaption{font-size:.76rem;color:#486477;padding:10px 14px}
+.school-solution-detail{min-width:0}
+.school-solution-detail h3{margin:12px 0;font-weight:700;font-size:clamp(1.9rem,3.8vw,3.3rem);line-height:1.06;letter-spacing:-.045em;min-height:2.1em}
+.school-solution-detail p:not(.school-kicker){line-height:1.7;color:#486477;min-height:5.2em}
+.school-solution-nav{display:flex;align-items:center;gap:12px;margin:12px 0 22px}
+.school-solution-nav>button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid #b5c9d4;background:white;flex:none}
+.school-solution-nav>button:disabled{opacity:.42}
+.school-solution-progress{display:flex;flex:1;gap:6px}
+.school-solution-progress button{min-height:48px;display:grid;align-items:center;flex:1;padding:0 2px}
+.school-solution-progress span{display:block;height:3px;background:#b5c9d4}
+.school-solution-progress button[aria-pressed=true] span{background:#076b85}
+.school-solution-nav button:focus-visible{outline:3px solid #076b85;outline-offset:3px}
+.school-solution-skip{display:flex;align-items:center;gap:7px;margin-top:15px;text-decoration:underline;text-underline-offset:4px;font-size:.88rem}
+@media(min-width:1024px){.school-solutions-layout{grid-template-columns:1.45fr 1fr;gap:5%}.school-solutions-enhanced .school-solutions-track{display:flex;width:300%;will-change:transform}.school-solutions-enhanced .school-solution-frame{display:block;width:33.333333%;flex:none}.school-solutions-enhanced .school-solution-copy{animation:school-copy-in .45s ease both}.school-solutions-enhanced .school-solution-frame img{max-height:43vh}}
+@keyframes school-copy-in{from{opacity:.35;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.school-solutions *{animation:none!important;transition:none!important}}

@@ -1,4 +1,5 @@
 import SchoolStory, { SchoolHero } from '@/components/kategorie/SchoolStory';
+import SchoolSolutions from '@/components/kategorie/SchoolSolutions';
 import AllProductsCatalog from '@/components/kategorie/AllProductsCatalog';
 import ProductExperience from '@/components/ui/ProductExperience';
 import React, { useEffect, useState } from 'react';
@@ -44,8 +45,9 @@ export default function Deti() {
 </MotionConfig>
 
       <SchoolStory />
+      <SchoolSolutions />
 
-      <section className="bg-slate-50 border-y border-slate-200 py-16">
+      <section id="podminky-instalace" className="bg-slate-50 border-y border-slate-200 py-16 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>

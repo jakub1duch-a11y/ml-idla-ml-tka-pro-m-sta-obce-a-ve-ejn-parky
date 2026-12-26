@@ -69,13 +69,15 @@ export async function writeRegister(token, key, patch) {
   for (const field of Object.keys(EDITABLE)) {
     if (typeof patch[field] !== 'string') continue;
     const value = patch[field].trim().slice(0, LIMITS[field]);
+    if (value === target[field]) continue;
+    // Stávající duplicitní podání se stejným BT zůstávají; hlídá se jen nové přidělení.
     if (field === 'bt' && value && rows.some((item) => item.key !== key && item.bt === value)) {
       return { error: `Číslo ${value} už má jiné podání`, status: 409 };
     }
     data.push({ range: `'${INQUIRIES}'!${EDITABLE[field]}${target.row}`, values: [[value]] });
     target[field] = value;
   }
-  if (!data.length) return { error: 'Není co zapsat', status: 400 };
+  if (!data.length) return { item: target };
   await sheets(token, '/values:batchUpdate', {
     method: 'POST',
     body: JSON.stringify({ valueInputOption: 'RAW', data }),

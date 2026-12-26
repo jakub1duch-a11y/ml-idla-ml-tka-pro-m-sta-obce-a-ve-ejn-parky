@@ -5,7 +5,7 @@
 .school-kicker{font-family:var(--font-mono);font-size:.75rem;font-weight:600;letter-spacing:.14em;color:var(--school-accent);text-transform:uppercase}
 .school-lead,.school-step-copy>p:not(.school-kicker){font-size:clamp(1rem,1.25vw,1.125rem);line-height:1.65;color:var(--school-muted);max-width:52ch}
 .school-hero h1,.school-story h2,.school-story h3{text-wrap:balance;margin:14px 0 18px}
-.architecture-site .school-story h2,.architecture-site .school-solutions h2{font-size:var(--text-5xl)!important}
+.architecture-site .school-story header h2,.architecture-site .school-solutions header h2{font-size:var(--text-5xl)!important}
 .architecture-site .school-story h3{font-size:var(--text-4xl)!important;font-weight:700}
 
 .school-actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -44,7 +44,7 @@
 /* Příběh – připnutý obraz a postupný text (jen desktop s povoleným pohybem) */
 @media(min-width:1024px) and (min-height:580px) and (prefers-reduced-motion:no-preference){
   .school-motion .school-flow{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:8%;align-items:start}
-  .school-motion .school-stage{display:grid;position:sticky;top:clamp(96px,13vh,150px);width:min(100%,calc(min(64vh,600px)*.75));justify-self:center;min-width:0}
+  .school-motion .school-stage{display:grid;width:min(100%,calc(min(64vh,600px)*.75));justify-self:center;min-width:0}
   .school-motion .school-shot{grid-area:1/1;opacity:0;transition:opacity .6s ease;pointer-events:none}
   .school-motion .school-shot.current{opacity:1}
   .school-shot-frame{overflow:hidden}

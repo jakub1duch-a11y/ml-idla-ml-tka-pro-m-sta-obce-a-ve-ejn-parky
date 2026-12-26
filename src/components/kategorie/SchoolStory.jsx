@@ -57,9 +57,13 @@ export default function SchoolStory(){
     };
     const sync=()=>{const center=window.innerHeight*.52;let nearest=0,best=Infinity;steps.forEach((s,i)=>{const r=s.getBoundingClientRect();const d=Math.abs((r.top+r.bottom)/2-center);if(d<best){best=d;nearest=i;}});select(nearest);};
     const trigger=ScrollTrigger.create({trigger:steps[0],endTrigger:steps[2],start:'top 80%',end:'bottom 20%',onUpdate:sync,onRefresh:sync});
+    // Obraz drží na místě ScrollTrigger; CSS sticky v tomto rozvržení stránky nedrží.
+    const stage=section.querySelector('.school-stage'),flow=section.querySelector('.school-flow');
+    const top=()=>Math.round(Math.max(96,window.innerHeight*.13));
+    const pin=ScrollTrigger.create({trigger:flow,start:()=>'top '+top()+'px',end:()=>'bottom '+(top()+stage.offsetHeight)+'px',pin:stage,pinSpacing:false,invalidateOnRefresh:true});
     const focus=e=>{const n=steps.findIndex(s=>s.contains(e.target));if(n>=0)select(n);};
     section.addEventListener('focusin',focus);sync();
-    return()=>{trigger.kill();tween?.kill();section.removeEventListener('focusin',focus);section.classList.remove('school-motion');steps.forEach(s=>gsap.set(s.querySelector('.school-step-copy'),{clearProps:'opacity,transform'}));setPlay(null);};
+    return()=>{pin.kill();trigger.kill();tween?.kill();section.removeEventListener('focusin',focus);section.classList.remove('school-motion');steps.forEach(s=>gsap.set(s.querySelector('.school-step-copy'),{clearProps:'opacity,transform'}));setPlay(null);};
   });
   return()=>mm.revert();
  },[]);

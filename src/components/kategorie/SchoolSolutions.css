@@ -37,7 +37,7 @@
   .school-solutions-enhanced .school-solutions-panel{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);column-gap:5%;row-gap:18px;align-content:center;min-height:calc(100vh - 96px);padding-block:clamp(20px,3.5vh,44px)}
   .school-solutions-enhanced header{grid-column:1;grid-row:1;align-self:end}
   .school-solutions-enhanced .school-solutions-layout{display:contents}
-  .school-solutions-enhanced .school-solutions-visuals{grid-column:2;grid-row:1/3;align-self:center}
+  .school-solutions-enhanced .school-solutions-visuals{grid-column:2;grid-row:1/3;align-self:center;overflow:hidden}
   .school-solutions-enhanced .school-solution-detail{grid-column:1;grid-row:2;align-self:start}
   .school-solutions-enhanced .school-solutions-track{overflow:visible;width:max-content;gap:24px;scroll-snap-type:none;will-change:transform}
   .school-solutions-enhanced .school-solution-frame{flex:0 0 auto;width:min(56vh,540px);opacity:.45}

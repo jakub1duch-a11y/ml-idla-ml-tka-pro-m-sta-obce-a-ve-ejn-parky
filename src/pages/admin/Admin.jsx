@@ -87,8 +87,8 @@ const TABS = [
 
 const TAB_GROUPS = [
   { label: 'Obchodní agenda', ids: ['dashboard', 'poptavky', 'offers', 'outreach-pilot', 'approvals', 'orders', 'crm', 'tasks', 'unified-pipeline', 'sales-hub'] },
-  { label: 'Správa webu', secondary: true, ids: ['products', 'references', 'blog', 'pages', 'media', 'marketing', 'instagram', 'analytics'] },
-  { label: 'Integrace a další nástroje', secondary: true, ids: ['integrations', 'hubspot', 'prospects', 'notifications', 'mobile-sales', 'chat', 'chatgpt', 'development', 'product-analytics', 'reference-analytics', 'ai-optimalizace', 'brand-visuals', 'ar', 'terminal', 'databricks'] },
+  { label: 'Správa webu', secondary: true, ids: ['products', 'references', 'blog', 'pages', 'media', 'marketing', 'instagram', 'analytics', 'product-analytics'] },
+  { label: 'Integrace a další nástroje', secondary: true, ids: ['integrations', 'hubspot', 'prospects', 'notifications', 'mobile-sales', 'chat', 'chatgpt', 'development', 'reference-analytics', 'ai-optimalizace', 'brand-visuals', 'ar', 'terminal', 'databricks'] },
 ];
 
 export default function Admin() {

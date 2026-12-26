@@ -346,6 +346,9 @@ export function trackRentalInquiry(productName, eventType, leadId = '') {
   return trackLead('pronájem GO', productName || 'nezvoleno', 85, leadId);
 }
 
+const submitDocumentRequest = createLeadTracker({canTrack,emit:(_,p)=>emit('document_request',{request_id:p.lead_id}),sendAds:()=>{},storage:()=>window.localStorage,prefix:'mlz-analytics-document:v1:'});
+export function trackDocumentRequest(id) { return submitDocumentRequest({id,properties:{},score:0}).catch(()=>false); }
+
 export function trackThankYouPageView(source) {
   void emit('thank_you_view', { lead_source: source || 'kontakt' });
 }

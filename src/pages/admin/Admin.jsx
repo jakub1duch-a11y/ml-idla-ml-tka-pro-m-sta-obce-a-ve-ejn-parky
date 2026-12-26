@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Package, ImageIcon, MessageSquare, BarChart3, LogOut, ChevronRight, Newspaper, Instagram, FileStack, FolderOpen, Megaphone, TrendingUp, LayoutDashboard, ScanLine, BriefcaseBusiness, Database, ListTodo, Activity, Users, Wand2, TerminalSquare, MessagesSquare, Sparkles, PlugZap, Bell, Send, ClipboardCheck } from 'lucide-react';
+import { Package, ImageIcon, MessageSquare, BarChart3, LogOut, ChevronRight, Newspaper, Instagram, FileStack, FolderOpen, Megaphone, TrendingUp, LayoutDashboard, ScanLine, BriefcaseBusiness, Database, ListTodo, Activity, Users, Wand2, TerminalSquare, MessagesSquare, Sparkles, PlugZap, Bell, Send, ClipboardCheck, CalendarDays } from 'lucide-react';
 import AdminTeamChat from './AdminTeamChat';
 import AdminMobileNav from '@/components/admin/AdminMobileNav';
 import InstallAppButton from '@/components/admin/team/InstallAppButton';
@@ -12,6 +12,7 @@ import Logo from '@/components/layout/Logo';
 import AdminProducts from './AdminProducts';
 import AdminReferences from './AdminReferences';
 import AdminPoptavky from './AdminPoptavky';
+import AdminConsultations from './AdminConsultations';
 import AdminAnalytics from './AdminAnalytics';
 import AdminBlog from './AdminBlog';
 import AdminInstagram from './AdminInstagram';
@@ -72,6 +73,7 @@ const TABS = [
   { id: 'crm', label: 'Kontakty a CRM', icon: BriefcaseBusiness },
   { id: 'hubspot', label: 'HubSpot CRM', icon: BriefcaseBusiness },
   { id: 'poptavky', label: 'Poptávky', icon: MessageSquare },
+  { id: 'consultations', label: 'Konzultace', icon: CalendarDays },
   { id: 'outreach-pilot', label: 'Akvizice ke schválení', icon: ClipboardCheck },
   { id: 'approvals', label: 'Schvalovací centrum', icon: ClipboardCheck },
   { id: 'offers', label: 'Nabídky', icon: Send },
@@ -86,7 +88,7 @@ const TABS = [
 ];
 
 const TAB_GROUPS = [
-  { label: 'Obchodní agenda', ids: ['dashboard', 'poptavky', 'offers', 'outreach-pilot', 'approvals', 'orders', 'crm', 'tasks', 'unified-pipeline', 'sales-hub'] },
+  { label: 'Obchodní agenda', ids: ['dashboard', 'poptavky', 'consultations', 'offers', 'outreach-pilot', 'approvals', 'orders', 'crm', 'tasks', 'unified-pipeline', 'sales-hub'] },
   { label: 'Správa webu', secondary: true, ids: ['products', 'references', 'blog', 'pages', 'media', 'marketing', 'instagram', 'analytics', 'product-analytics'] },
   { label: 'Integrace a další nástroje', secondary: true, ids: ['integrations', 'hubspot', 'prospects', 'notifications', 'mobile-sales', 'chat', 'chatgpt', 'development', 'reference-analytics', 'ai-optimalizace', 'brand-visuals', 'ar', 'terminal', 'databricks'] },
 ];
@@ -171,6 +173,7 @@ export default function Admin() {
     crm: AdminCRM,
     hubspot: AdminHubSpot,
     poptavky: AdminPoptavky,
+    consultations: AdminConsultations,
     approvals: AdminApprovals,
     offers: AdminOffers,
     'sales-hub': AdminSalesHub,

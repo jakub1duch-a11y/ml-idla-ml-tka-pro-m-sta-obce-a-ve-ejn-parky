@@ -1,0 +1,120 @@
+{
+  "name": "Consultation",
+  "type": "object",
+  "properties": {
+    "poptavka_id": {
+      "type": "string",
+      "description": "ID popt\u00e1vky, ke kter\u00e9 konzultace pat\u0159\u00ed"
+    },
+    "jmeno": {
+      "type": "string",
+      "description": "Jm\u00e9no a p\u0159\u00edjmen\u00ed \u00fa\u010dastn\u00edka"
+    },
+    "email": {
+      "type": "string",
+      "description": "E-mail \u00fa\u010dastn\u00edka (dostane pozv\u00e1nku z kalend\u00e1\u0159e)"
+    },
+    "telefon": {
+      "type": "string"
+    },
+    "firma": {
+      "type": "string",
+      "description": "Obec, firma nebo organizace"
+    },
+    "produkt": {
+      "type": "string",
+      "description": "Produkt nebo t\u00e9ma konzultace"
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Za\u010d\u00e1tek konzultace"
+    },
+    "duration_min": {
+      "type": "number",
+      "default": 30,
+      "description": "D\u00e9lka v minut\u00e1ch"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "telefon",
+        "online",
+        "osobne"
+      ],
+      "enumColors": [
+        "yellow",
+        "purple",
+        "blue"
+      ],
+      "default": "telefon"
+    },
+    "location": {
+      "type": "string",
+      "description": "M\u00edsto jedn\u00e1n\u00ed nebo odkaz na online sch\u016fzku"
+    },
+    "note": {
+      "type": "string",
+      "description": "Pozn\u00e1mka k jedn\u00e1n\u00ed"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planned",
+        "done",
+        "cancelled"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "red"
+      ],
+      "default": "planned"
+    },
+    "calendar_id": {
+      "type": "string",
+      "description": "ID kalend\u00e1\u0159e Google, do kter\u00e9ho byla ud\u00e1lost zaps\u00e1na"
+    },
+    "google_event_id": {
+      "type": "string",
+      "description": "ID ud\u00e1losti v Google Kalend\u00e1\u0159i"
+    },
+    "google_event_link": {
+      "type": "string",
+      "description": "Odkaz na ud\u00e1lost v Google Kalend\u00e1\u0159i"
+    },
+    "crm_activity_id": {
+      "type": "string",
+      "description": "Navazuj\u00edc\u00ed z\u00e1znam v CRM aktivit\u00e1ch"
+    },
+    "created_by_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "jmeno",
+    "starts_at"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

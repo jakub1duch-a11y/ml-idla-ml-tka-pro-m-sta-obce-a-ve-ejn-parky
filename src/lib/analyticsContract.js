@@ -1,6 +1,6 @@
 // R26. Analytics must never count previews, private routes or unconfirmed writes.
 const HOSTS = new Set(['mlzidla.cz', 'www.mlzidla.cz']);
-const PRIVATE_ROUTE = /^\/(?:admin(?:\/|$)|portal(?:\/|$)|oauth(?:\/|$)|auth(?:\/|$)|login(?:\/|$)|reset(?:\/|$)|account(?:\/|$))/i;
+const PRIVATE_ROUTE = /^\/(?:admin(?:[-\/]|$)|portal(?:[-\/]|$)|oauth(?:[-\/]|$)|auth(?:[-\/]|$)|login(?:[-\/]|$)|reset(?:[-\/]|$)|account(?:[-\/]|$)|klient-prihlaseni(?:\/|$)|klientsky-portal(?:\/|$)|forgot-password(?:\/|$)|register(?:\/|$))/i;
 const CAMPAIGN = /^(?:utm_(?:source|medium|campaign|id|term|content)|gclid|dclid|gbraid|wbraid|fbclid)$/i;
 const ROUTE_KEYS = new Set(['produkt','reseni','model','pouziti','varianta','sestava','pocet','roztec','rozmisteni','prostor','delka','sirka','supla','voda','kotveni','trysky_na_kus','trysky_celkem','prutok_l_h_tryska','cena_vody_m3','zdroj','page','category','tema','topic']);
 const SAFE_VALUE = /^[a-z0-9._~-]{1,150}$/i;
@@ -26,8 +26,8 @@ export function validLeadId(value) {
   return /^(?:[a-f0-9]{24}|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/i.test(id) ? id.toLowerCase() : '';
 }
 // Same browser, document/reload; a backend/GA4 comparison remains necessary for cross-device and delivery failures.
-export function createLeadTracker({canTrack,emit,sendAds,storage,now=Date.now}) {
-  const pending=new Set(), sent=new Map(), prefix='mlz-analytics-lead:v1:', ttl=24*60*60*1000;
+export function createLeadTracker({canTrack,emit,sendAds,storage,now=Date.now,prefix='mlz-analytics-lead:v1:'}) {
+  const pending=new Set(), sent=new Map(), ttl=24*60*60*1000;
   return async function track({id,properties,score=0}) {
     const key=validLeadId(id);
     if (!key || !canTrack() || pending.has(key)) return false;
@@ -43,7 +43,7 @@ export function createLeadTracker({canTrack,emit,sendAds,storage,now=Date.now}) 
       sent.set(key,time);
       if(canTrack()){
         try{const st=storage?.(); if(st){for(let i=st.length-1;i>=0;i--){const k=st.key(i);if(k?.startsWith(prefix)&&time-Number(st.getItem(k)||0)>=ttl)st.removeItem(k);}st.setItem(prefix+key,String(time));}}catch{}
-        if(score>=75) sendAds({transactionId:key,value:1});
+        if(score>=75) { try { sendAds({transactionId:key,value:1}); } catch {} }
       }
       return true;
     } finally {pending.delete(key);}

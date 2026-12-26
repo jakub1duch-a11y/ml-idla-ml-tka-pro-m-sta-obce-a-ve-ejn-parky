@@ -1,0 +1,90 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Loader } from 'lucide-react';
+import { base44 } from '@/api/base44Client';
+import { setSEO } from '@/lib/seo';
+import { trackFunnelStep } from '@/lib/ga4';
+import { preparePublicCatalogProducts } from '@/lib/publicCatalogProducts';
+import { SPACE_RECOMMENDATIONS, rankProductsForSpace } from '@/lib/catalogSpaceRecommendations';
+import { GUIDE_SPACES } from '@/components/pruvodce/guideSpaces';
+import SpaceOptionCard from '@/components/pruvodce/SpaceOptionCard';
+import CatalogCard from '@/components/kolekce/CatalogCard';
+
+export default function PruvodceVyberem() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const space = SPACE_RECOMMENDATIONS[searchParams.get('prostor')] ? searchParams.get('prostor') : null;
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const resultsRef = useRef(null);
+
+  useEffect(() => {
+    setSEO({
+      title: 'Průvodce výběrem mlžítka podle prostoru | MLŽIDLA®',
+      description: 'Vyberte typ prostoru a doporučíme tři nejvhodnější modely mlžítek z naší nabídky — pro město, zahradu, školu, sportoviště, gastro i akce.',
+      canonicalPath: '/pruvodce-vyberem',
+    });
+    base44.entities.Product.list('name', 200)
+      .then((list) => setProducts(preparePublicCatalogProducts(list || [])))
+      .catch(() => setLoadError(true))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const picks = useMemo(() => (space ? rankProductsForSpace([...products], space).slice(0, 3) : []), [products, space]);
+  const selected = GUIDE_SPACES.find((item) => item.value === space);
+
+  const select = (value) => {
+    setSearchParams({ prostor: value }, { replace: true });
+    trackFunnelStep('pruvodce', 'space_selected', value);
+    requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+
+  const inquiryUrl = selected && `/poptavka?${new URLSearchParams({
+    produkt: picks[0]?.slug || '',
+    zprava: `Průvodce výběrem · typ prostoru: ${selected.title}. Doporučené modely: ${picks.map((p) => p.name).join(', ')}.`,
+  }).toString()}`;
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <section className="bg-secondary px-5 pb-12 pt-32 text-secondary-foreground sm:px-8 lg:px-10 lg:pt-40">
+        <div className="mx-auto max-w-6xl">
+          <p className="font-mono text-xs uppercase text-accent">// Průvodce výběrem</p>
+          <h1 className="mt-3 max-w-3xl font-bold text-secondary-foreground">Které mlžítko se hodí do vašeho prostoru?</h1>
+          <p className="mt-4 max-w-2xl text-lg text-secondary-foreground/80">Stačí jedna odpověď. Podle typu místa vám ukážeme tři modely, které doporučujeme jako první.</p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 lg:px-10">
+        <h2 id="pruvodce-prostor" className="font-bold text-foreground">Kam mlžítko plánujete?</h2>
+        <div role="group" aria-labelledby="pruvodce-prostor" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {GUIDE_SPACES.map((option) => (
+            <SpaceOptionCard key={option.value} option={option} active={space === option.value} onSelect={select} />
+          ))}
+        </div>
+
+        <div ref={resultsRef} className="scroll-mt-28 pt-12" aria-live="polite">
+          {!selected ? (
+            <p className="border-l-2 border-accent pl-4 text-sm text-muted-foreground">Vyberte typ prostoru a zobrazíme doporučené modely.</p>
+          ) : loading ? (
+            <div className="flex justify-center py-16"><Loader size={24} className="animate-spin text-muted-foreground" aria-label="Načítám doporučení" /></div>
+          ) : picks.length === 0 ? (
+            <p className="text-sm text-muted-foreground" role="status">{loadError ? 'Doporučení se nepodařilo načíst. Obnovte stránku nebo nám napište.' : 'Pro tento prostor teď nemáme doporučení. Napište nám a navrhneme řešení na míru.'}</p>
+          ) : (
+            <>
+              <p className="font-mono text-xs uppercase text-[var(--brand-cyan-dark)]">// Doporučení · {selected.title}</p>
+              <h2 className="mt-3 font-bold text-foreground">Tyto modely doporučujeme jako první</h2>
+              <p className="mt-4 max-w-3xl text-muted-foreground">{SPACE_RECOMMENDATIONS[space].text} Vhodnost instalace potvrdíme podle konkrétního místa.</p>
+              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {picks.map((product, index) => <CatalogCard key={product.slug} product={product} recommended={index === 0} />)}
+              </div>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                <Link to={inquiryUrl} className="ds-btn-primary inline-flex items-center justify-center">Nezávazně poptat doporučení</Link>
+                <Link to="/katalog-mlzitek" className="ds-btn-outline inline-flex items-center justify-center">Zobrazit celý katalog</Link>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

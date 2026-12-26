@@ -25,6 +25,7 @@ import SearchAnalytics from '@/pages/SearchAnalytics';
 
 import '@/components/portal/googleAdsPortal';
 import Poradce from '@/pages/Poradce';
+import PruvodceVyberem from '@/pages/PruvodceVyberem';
 import Kalkulacka from '@/pages/Kalkulacka';
 import ONas from '@/pages/ONas';
 import Reference from '@/pages/Reference';
@@ -285,6 +286,7 @@ const AuthenticatedApp = () => {
         <Route path="/klient" element={<Navigate to="/kontakt" replace />} />
         <Route path="/klient-prihlaseni" element={<Navigate to="/kontakt" replace />} />
         <Route path="/poradce" element={<Poradce />} />
+        <Route path="/pruvodce-vyberem" element={<PruvodceVyberem />} />
         <Route path="/ai-vizualizace" element={<Navigate to="/poptavka" replace />} />
         <Route path="/ar/bendy-single" element={<BendyARPrototype />} />
         <Route path="/ar/gate" element={<GateARPrototype />} />

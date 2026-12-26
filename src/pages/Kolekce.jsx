@@ -72,7 +72,10 @@ export default function Kolekce() {
           <p className="mt-4 max-w-2xl text-lg text-secondary-foreground/80">
             {selectedCategory?.description || 'Nerezová mlžítka z vlastní výroby. Vyberte model podle prostoru, cenu připravíme podle konfigurace a rozsahu instalace.'}
           </p>
-          <Link to="/poptavka" className="ds-btn-primary-dark mt-7 inline-flex">Rychlá poptávka</Link>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link to="/poptavka" className="ds-btn-primary-dark inline-flex">Rychlá poptávka</Link>
+            <Link to="/pruvodce-vyberem" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">Nevíte si rady? Průvodce výběrem →</Link>
+          </div>
         </div>
       </section>
 

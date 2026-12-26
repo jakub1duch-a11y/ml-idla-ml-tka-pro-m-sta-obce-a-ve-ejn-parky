@@ -8,7 +8,7 @@ let sentForDocument = false;
 
 export function hasMetricoolConsent() {
   try {
-    return !!publicAnalyticsUrl(window.location.href) && window.localStorage.getItem(CONSENT_STORAGE_KEY) === 'accepted'
+    return window.localStorage.getItem(CONSENT_STORAGE_KEY) === 'accepted'
       && window.localStorage.getItem(SCOPE_STORAGE_KEY) === 'accepted';
   } catch {
     return false;
@@ -25,7 +25,7 @@ export function storeMetricoolConsent(value) {
 }
 
 function updatePixel() {
-  if (!hasMetricoolConsent()) {
+  if (!hasMetricoolConsent() || !publicAnalyticsUrl(window.location.href)) {
     const existing = document.getElementById(PIXEL_ID);
     if (existing) { existing.removeAttribute('src'); existing.remove(); }
     return;

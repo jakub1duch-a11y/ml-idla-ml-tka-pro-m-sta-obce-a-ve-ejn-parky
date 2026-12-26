@@ -45,9 +45,9 @@ export default function HomeSimpleHero() {
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-secondary-foreground">Česká nerezová mlžítka pro náměstí, parky i zahrady. Jemná vodní mlha, promyšlený tvar a řešení podle vašeho místa.</p>
         <Link
           to="/poptavka"
-          className="ds-btn-primary-dark mt-8 inline-flex items-center gap-2"
+          className="ds-btn-primary-dark mt-8 inline-flex max-w-full items-center gap-2 !whitespace-normal"
         >
-          Navrhnout řešení pro mé místo <ArrowRight size={18} aria-hidden="true" />
+          Navrhnout řešení pro mé místo <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
         </Link>
         <a href="#ml-home26-products" className="ml-0 mt-4 inline-flex min-h-12 items-center gap-2 font-semibold text-secondary-foreground underline underline-offset-4 sm:ml-6">Prohlédnout mlžítka <ArrowRight size={16} aria-hidden="true" /></a>
         <button type="button" className="ml-4 inline-flex min-h-12 items-center text-xs text-secondary-foreground underline underline-offset-4" onClick={()=>setPaused(v=>!v)}>{paused?'Spustit video':'Pozastavit video'}</button>

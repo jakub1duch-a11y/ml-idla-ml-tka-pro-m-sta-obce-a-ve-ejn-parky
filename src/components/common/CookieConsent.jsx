@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Cookie, Settings } from 'lucide-react';
 import NotificationPrompt from './NotificationPrompt';
 
@@ -17,6 +17,7 @@ const COPY = {
 
 export default function CookieConsent({ locale = 'cs' }) {
   const [visible, setVisible] = useState(false);
+  const reducedMotion = useReducedMotion();
   const [preferences, setPreferences] = useState(false);
 
   useEffect(() => {
@@ -39,10 +40,11 @@ export default function CookieConsent({ locale = 'cs' }) {
     <AnimatePresence>
       {visible &&
       <motion.div
-        initial={{ opacity: 0, y: 40 }}
+        role="region" aria-label={copy.details}
+        initial={reducedMotion ? false : { opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 40 }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
+        exit={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+        transition={{ duration: reducedMotion ? 0 : 0.3, ease: 'easeOut' }}
         className="mlz-cookie-notice fixed bottom-4 max-h-[calc(100dvh-2rem)] overflow-y-auto inset-x-4 sm:inset-x-auto sm:right-4 sm:max-w-sm z-[60] bg-slate-900/95 backdrop-blur-xl text-white rounded-2xl border border-white/10 shadow-2xl shadow-black/30 p-5">
         <button onClick={() => setPreferences((v) => !v)} aria-label={copy.details} aria-expanded={preferences} aria-controls={preferences ? 'mlz-cookie-preferences' : undefined} type="button" className="absolute top-2 right-2 grid h-11 w-11 place-items-center rounded-lg text-white/85 hover:bg-white/10 hover:text-white transition-colors">
           <Settings size={16} />

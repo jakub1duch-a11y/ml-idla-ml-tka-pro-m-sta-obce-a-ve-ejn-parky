@@ -24,7 +24,7 @@ export default function ReferenceCards() {
             <h2 className="mt-4 max-w-3xl font-heading text-3xl leading-tight tracking-[-.035em] text-[#0D2F4F] lg:text-4xl">
               Skutečné projekty místo katalogových slibů.
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#0D2F4F]/60">
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#0D2F4F]/75">
               Fotografie a video z hotových realizací pomáhají rychle posoudit měřítko, charakter produktu i jeho zapojení do veřejného prostoru.
             </p>
           </div>
@@ -82,7 +82,7 @@ export default function ReferenceCards() {
                   </div>
                   <div className="p-5">
                     <h3 className="font-heading text-lg font-semibold text-[#0D2F4F]">{r.name}</h3>
-                    <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#0D2F4F]/55">
+                    <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[#0D2F4F]/75">
                       {r.client && <span>{r.client}</span>}
                       {r.location && <span>· {r.location}</span>}
                       {r.product_used && <span>· {r.product_used}</span>}

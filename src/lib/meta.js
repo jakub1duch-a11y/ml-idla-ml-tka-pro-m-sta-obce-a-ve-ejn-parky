@@ -1,4 +1,6 @@
+import {hasPublicAnalyticsConsent, validLeadId} from '@/lib/analyticsContract';
 const CONSENT_STORAGE_KEY = 'cookie_consent';
+function canTrack(){try{return typeof window!=='undefined' && hasPublicAnalyticsConsent(window.localStorage,window.location.href);}catch{return false;}}
 
 let pixelId = '';
 let loadPromise = null;
@@ -61,7 +63,7 @@ function loadMetaScript() {
 }
 
 async function initMetaPixel() {
-  if (typeof window === 'undefined' || !pixelId || getStoredConsent() !== 'accepted') return false;
+  if (typeof window === 'undefined' || !pixelId || !canTrack()) return false;
   if (initialized) return true;
 
   try {
@@ -70,6 +72,7 @@ async function initMetaPixel() {
     fbq('consent', 'grant');
     fbq('init', pixelId);
     await loadMetaScript();
+    if (!canTrack()) { fbq('consent','revoke'); return false; }
     initialized = true;
     return true;
   } catch (error) {
@@ -81,24 +84,22 @@ async function initMetaPixel() {
 
 export async function configureMetaPixel(id) {
   pixelId = String(id || '').trim();
-  if (!pixelId || getStoredConsent() !== 'accepted') return false;
+  if (!pixelId || !canTrack()) return false;
   return initMetaPixel();
 }
 
 export function updateMetaConsent(value) {
   if (typeof window === 'undefined') return;
 
-  if (value !== 'accepted') {
+  if (value !== 'accepted' || !canTrack()) {
     if (typeof window.fbq === 'function') window.fbq('consent', 'revoke');
     return;
   }
 
   void initMetaPixel().then((ready) => {
-    if (!ready || typeof window.fbq !== 'function') return;
+    if (!ready || !canTrack() || typeof window.fbq !== 'function') return;
     window.fbq('consent', 'grant');
-    // A visitor can accept cookies after the SPA route page_view already fired.
-    // Record the current page once consent is granted so attribution is not lost.
-    window.fbq('track', 'PageView');
+    // GA4 route tracking emits a single PageView to both vendors.
   });
 }
 
@@ -122,13 +123,16 @@ const CUSTOM_EVENT_MAP = {
 };
 
 export async function trackMetaEvent(eventName, properties = {}) {
-  if (!pixelId || getStoredConsent() !== 'accepted') return;
+  if (!pixelId || !canTrack()) return;
   const ready = await initMetaPixel();
-  if (!ready || typeof window.fbq !== 'function') return;
+  if (!ready || !canTrack() || typeof window.fbq !== 'function') return;
 
   const standardName = STANDARD_EVENT_MAP[eventName];
   if (standardName) {
-    window.fbq('track', standardName, properties);
+    const eventId = eventName === 'generate_lead' ? validLeadId(properties.lead_id) : '';
+    if (eventName === 'generate_lead' && !eventId) return;
+    if (eventId) window.fbq('track', standardName, properties, {eventID:eventId});
+    else window.fbq('track', standardName, properties);
     return;
   }
 

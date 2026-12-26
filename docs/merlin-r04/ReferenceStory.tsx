@@ -38,14 +38,14 @@ const isSafeHref = (href: string, verified: boolean): boolean => {
 import {initR25ReferenceStory} from "./motion";
 import "./story.css";
 export const copy:ReferenceChapter[]=[
- ["Místo","Stín u cesty v Nemojově","Na okraji cesty se mezi travinami sklání mlžítko BENDY. Kolem zůstává místo k průchodu i k zastavení ve stínu.","Nemojov  /  BENDY","Oblouk BENDY v záhonu vedle cesty v Nemojově","Prohlédnout realizace","#realizace","Příběh z Nemojova","/reference/bendy-nemojov"],
- ["Výroba","Od trubky k oblouku","V dílně je dobře vidět, jak ohyb nerezové trubky mění směr jejího konce. Právě ten určuje, kam až oblouk nad cestu zasáhne.","Dílna HolmTec  /  ohyb BENDY","Ohnutá trubka BENDY v dílně před dokončením","Prohlédnout BENDY","/produkt/mlzitko-bendy"],
- ["Nízkotlaké mlžení","Kam vítr nese mlhu","Na zahradě MŠ Šiškova je ve světle vidět, jak se drobné kapky rozptylují. Zkuste v simulátoru změnit směr větru. Pro vlastní návrh nám stačí popsat místo.","Praha  /  MŠ Šiškova  ·  záběr z videa","Vodní mlha u mlžítka na zahradě MŠ Šiškova","Vyzkoušet simulátor","/mlha-ve-vetru","Poptat vlastní řešení","/poptavka"]
+ ["Místo","Mlžítko BENDY v Nemojově","Mlžítko BENDY je umístěné při okraji pěší cesty. Detail realizace ukazuje jeho osazení v prostoru.","Nemojov  /  BENDY","Oblouk BENDY v záhonu vedle cesty v Nemojově","Prohlédnout realizace","#realizace","Příběh z Nemojova","/reference/bendy-nemojov"],
+ ["Výroba","Tvar z naší dílny","V HolmTec ohýbáme nerezové trubky. Tvar, výška a orientace trysek se volí podle konkrétního výrobku a místa.","Dílna HolmTec  /  ohyb BENDY","Ohnutá trubka BENDY v dílně před dokončením","Prohlédnout BENDY","/produkt/mlzitko-bendy"],
+ ["Nízkotlaké mlžení","Nízkotlaké mlžení v praxi","Jemná vodní mlha vychází z trysek. Její rozptyl se mění s větrem; v simulátoru si můžete vyzkoušet různé podmínky.","Nízkotlaké mlžení / podklad ke kontrole","Rozptyl jemné vodní mlhy z mlžítka","Vyzkoušet simulátor","/mlha-ve-vetru","Poptat vlastní řešení","/poptavka"]
 ].map(([eyebrow,title,body,proofNote,mediaAlt,ctaText,ctaHref,secondaryCtaText,secondaryCtaHref],i)=>({
  index:"0"+(i+1),eyebrow,title,body,proofNote,mediaAlt,ctaText,ctaHref,secondaryCtaText,secondaryCtaHref,
- mediaBadge:i===1?"VÝROBA · DOLOŽENO":"REALIZACE · DOLOŽENO",sourceRevision:"R25",mediaApproved:false,mediaSrc:"",targetVerified:true
+ mediaBadge:i===1?"VÝROBA · DOLOŽENO":"REALIZACE · DOLOŽENO",sourceRevision:"R25.1 / COPY R04.1",mediaApproved:false,mediaSrc:"",targetVerified:true
 }));
-export default function ReferenceStory({chapters=copy,headline="Skutečná místa. Skutečné řešení.",variant="A",style,preview=false,subtitle}:Partial<ReferenceStoryProps>&{preview?:boolean}){
+export default function ReferenceStory({chapters=copy,headline="Ochlazujeme veřejný prostor.",variant="A",style,preview=false,subtitle="Nízkotlaké mlžení pro města, parky a místa, kde lidé tráví čas venku."}:Partial<ReferenceStoryProps>&{preview?:boolean}){
  const root=React.useRef<HTMLElement>(null);
  React.useEffect(()=>{if(variant==="A")return initR25ReferenceStory(root.current)},[chapters,variant]);
  const link=(c:ReferenceChapter,t?:string,h?:string,alt=false)=>t&&h&&isSafeHref(h,c.targetVerified)&&<a className={"rs-btn"+(alt?" rs-light":"")} href={h}>{t}<span aria-hidden="true">→</span></a>;

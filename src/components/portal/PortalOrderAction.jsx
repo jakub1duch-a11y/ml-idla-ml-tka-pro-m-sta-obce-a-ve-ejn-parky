@@ -14,7 +14,7 @@ export default function PortalOrderAction({ project }) {
       const {data}=await base44.functions.invoke('approveProjectOrder',{project_id:project.id,session_token:session.data.session_token,accept_terms:true,acceptance_name:project.client_name,acceptance_user_agent:navigator.userAgent});
       if(!data.ok || !data.project?.approved_at) throw new Error('not_confirmed');
       setDone(true);
-      if(window.gtag) window.gtag('event','conversion',{send_to:'AW-18399688870/xbC2CKygyeQcEKbx08VE',value:Number(data.project.total_price||0),currency:'CZK',transaction_id:data.project.id});
+      // Approved order is recorded in CRM; no external conversion from the private portal until the secondary Ads account and consent mapping are verified.
       await cache.invalidateQueries({queryKey:['registered-portal']});
     } catch(e) { setError(e?.response?.data?.error==='offer_expired'?'Platnost nabídky skončila. Požádejte tým o aktualizaci.':'Objednání se nepodařilo potvrdit. Obnovte přehled a ověřte stav nabídky před dalším pokusem.'); }
     finally {setBusy(false);}

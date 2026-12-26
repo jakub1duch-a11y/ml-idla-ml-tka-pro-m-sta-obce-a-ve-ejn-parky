@@ -20,14 +20,17 @@
 /* Shared navigation/floating UI: keep dialog priority and mobile actions reachable. */
 .mlz-site-header { font-family: var(--font-body,'Nunito',system-ui,sans-serif); }
 .mlz-site-header:focus-within { transform: translateY(0); }
-.mlz-site-header :is(a,button):focus-visible,
-.mlz-cookie-notice :is(a,button):focus-visible { outline: 2px solid #EAF7FA; outline-offset: 3px; }
-.mlz-cookie-notice { bottom: max(1rem,env(safe-area-inset-bottom)); max-height: calc(100dvh - 2rem); overflow-y: auto; overscroll-behavior: contain; }
-body:has(.mobile-nav-panel[data-state=open]) :is(.mlz-cookie-notice,.mlz-install-notice,.mlz-home-mobile-actions,.whatsapp-side-trigger,.whatsapp-contact-panel),
-body:has(.mlz-cookie-notice) .mlz-install-notice { visibility: hidden; pointer-events: none; }
+.mlz-site-header :is(a,button):focus-visible { outline: 2px solid #EAF7FA; outline-offset: 3px; }
+.mlz-cookie-inline :is(a,button):focus-visible,.mlz-cookie-inline:focus-visible { outline: 2px solid #006C82; outline-offset: 3px; }
+.mlz-cookie-inline { position:relative; min-width:0; max-height:none; overflow:visible; scroll-margin-top:100px; }
+.mlz-cookie-in-hero { margin-top:1.25rem; max-width:58rem; }
+.mlz-cookie-in-layout { padding:calc(var(--site-header-height,76px) + 1rem) 1rem .75rem; background:#fff; }
+.mlz-cookie-in-layout .mlz-cookie-inner { max-width:68rem; margin-inline:auto; }
+@media (max-width:639px) { .mlz-cookie-in-hero { margin-top:1rem; } .mlz-cookie-in-layout { padding-inline:.75rem; } }
+body:has(.mobile-nav-panel[data-state=open]) :is(.mlz-install-notice,.mlz-home-mobile-actions,.whatsapp-side-trigger,.whatsapp-contact-panel) { visibility: hidden; pointer-events: none; }
 @media(max-width:1023px) {
   .mlz-home-mobile-actions { padding-bottom: env(safe-area-inset-bottom); }
-  body:has(.mlz-cookie-notice,.mlz-install-notice) :is(.mlz-home-mobile-actions,.whatsapp-side-trigger,.whatsapp-contact-panel),
+  body:has(.mlz-install-notice) :is(.mlz-home-mobile-actions,.whatsapp-side-trigger,.whatsapp-contact-panel),
   body:has(main :is(input:not([type=checkbox],[type=radio]),select,textarea):focus) :is(.mlz-home-mobile-actions,.whatsapp-side-trigger) { visibility: hidden; pointer-events: none; }
 }
 /* Home-only sizing; reference detail retains its own cinematic layout. */

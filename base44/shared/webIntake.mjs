@@ -1,6 +1,6 @@
 import { BUSINESS_EMAIL, assertBusinessAccount, getVerifiedGoogleAccount } from './businessWorkflowGuard.mjs';
 
-const book='1HTy5d4oSHsJNrTC2p9gjBwkVPnia4X1VJkcS0ZzFtNM';
+export const book='1HTy5d4oSHsJNrTC2p9gjBwkVPnia4X1VJkcS0ZzFtNM';
 const tab=1016092963;
 export const validAddress=s=>typeof s==='string' && s.length<=254 && /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(s);
 export function sheetRow(x,entity,source,internal,customer){

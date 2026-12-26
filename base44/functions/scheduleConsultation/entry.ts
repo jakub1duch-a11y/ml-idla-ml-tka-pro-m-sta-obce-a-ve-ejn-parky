@@ -1,4 +1,16 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { recordConsultation } from '../../shared/consultationRegister.ts';
+
+// Evidence nesmí zablokovat už vytvořenou událost v kalendáři: chybu jen vrátíme jako příznak.
+async function writeRegister(base44, consultation) {
+  try {
+    await recordConsultation(base44, consultation);
+    return true;
+  } catch (error) {
+    console.warn('consultation-register-failed', consultation.id, error.message);
+    return false;
+  }
+}
 
 const CALENDAR_ID = 'holmtec.cz_ta80p6kfdl9ne1hhh163j6gqv4@group.calendar.google.com';
 const TIME_ZONE = 'Europe/Prague';
@@ -65,7 +77,8 @@ export default async function (req) {
         await base44.entities.CrmActivity.update(record.crm_activity_id, { status: 'cancelled' })
           .catch(() => null);
       }
-      return Response.json({ consultation: updated });
+      const registered = await writeRegister(base44, { ...record, status: 'cancelled' });
+      return Response.json({ consultation: updated, registered });
     }
 
     const data = {
@@ -130,7 +143,8 @@ export default async function (req) {
       created_by_name: user.full_name || user.email,
     });
 
-    return Response.json({ consultation, eventLink: event.htmlLink || '' });
+    const registered = await writeRegister(base44, consultation);
+    return Response.json({ consultation, eventLink: event.htmlLink || '', registered });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }

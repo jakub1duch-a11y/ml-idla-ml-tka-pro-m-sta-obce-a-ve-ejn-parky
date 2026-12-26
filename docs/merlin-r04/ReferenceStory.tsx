@@ -8,7 +8,7 @@ export interface ReferenceChapter {
   proofNote: string;
   mediaSrc: string;
   mediaAlt: string;
-  mediaBadge: "REALIZACE · DOLOŽENO" | "VÝROBA · DOLOŽENO" | "VIZUALIZACE · NÁVRH";
+  mediaBadge: "REALIZACE · DOLOŽENO" | "VÝROBA · DOLOŽENO" | "VIZUALIZACE · NÁVRH" | "PODKLAD · K OVĚŘENÍ";
   sourceRevision: string;
   mediaApproved: boolean;
   ctaText: string;
@@ -38,12 +38,12 @@ const isSafeHref = (href: string, verified: boolean): boolean => {
 import {initR25ReferenceStory} from "./motion";
 import "./story.css";
 export const copy:ReferenceChapter[]=[
- ["Místo","Mlžítko BENDY v Nemojově","Mlžítko BENDY je umístěné při okraji pěší cesty. Detail realizace ukazuje jeho osazení v prostoru.","Nemojov  /  BENDY","Oblouk BENDY v záhonu vedle cesty v Nemojově","Prohlédnout realizace","#realizace","Příběh z Nemojova","/reference/bendy-nemojov"],
+ ["Místo","Mlžítko BENDY v Nemojově","Mlžítko BENDY je umístěné při okraji pěší cesty. Detail realizace ukazuje jeho osazení v prostoru.","Nemojov  /  BENDY","Oblouk BENDY v záhonu vedle cesty v Nemojově","Prohlédnout realizaci","/reference/bendy-nemojov"],
  ["Výroba","Tvar z naší dílny","V HolmTec ohýbáme nerezové trubky. Tvar, výška a orientace trysek se volí podle konkrétního výrobku a místa.","Dílna HolmTec  /  ohyb BENDY","Ohnutá trubka BENDY v dílně před dokončením","Prohlédnout BENDY","/produkt/mlzitko-bendy"],
  ["Nízkotlaké mlžení","Nízkotlaké mlžení v praxi","Jemná vodní mlha vychází z trysek. Její rozptyl se mění s větrem; v simulátoru si můžete vyzkoušet různé podmínky.","Nízkotlaké mlžení / podklad ke kontrole","Rozptyl jemné vodní mlhy z mlžítka","Vyzkoušet simulátor","/mlha-ve-vetru","Poptat vlastní řešení","/poptavka"]
 ].map(([eyebrow,title,body,proofNote,mediaAlt,ctaText,ctaHref,secondaryCtaText,secondaryCtaHref],i)=>({
  index:"0"+(i+1),eyebrow,title,body,proofNote,mediaAlt,ctaText,ctaHref,secondaryCtaText,secondaryCtaHref,
- mediaBadge:i===1?"VÝROBA · DOLOŽENO":"REALIZACE · DOLOŽENO",sourceRevision:"R25.1 / COPY R04.1",mediaApproved:false,mediaSrc:"",targetVerified:true
+ mediaBadge:i===2?"PODKLAD · K OVĚŘENÍ":i===1?"VÝROBA · DOLOŽENO":"REALIZACE · DOLOŽENO",sourceRevision:"R25.1 / COPY R04.1",mediaApproved:false,mediaSrc:"",targetVerified:true
 }));
 export default function ReferenceStory({chapters=copy,headline="Ochlazujeme veřejný prostor.",variant="A",style,preview=false,subtitle="Nízkotlaké mlžení pro města, parky a místa, kde lidé tráví čas venku."}:Partial<ReferenceStoryProps>&{preview?:boolean}){
  const root=React.useRef<HTMLElement>(null);

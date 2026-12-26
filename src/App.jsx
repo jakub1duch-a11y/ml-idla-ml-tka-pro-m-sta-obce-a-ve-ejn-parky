@@ -23,7 +23,7 @@ import Connect from '@/pages/Connect';
 import ProduktDetail from '@/pages/ProduktDetail';
 import SearchAnalytics from '@/pages/SearchAnalytics';
 
-import '@/components/portal/googleAdsPortal';
+// R26: legacy secondary Ads bootstrap is not imported globally; verify its account/actions before re-enabling.
 import Poradce from '@/pages/Poradce';
 import Kalkulacka from '@/pages/Kalkulacka';
 import ONas from '@/pages/ONas';

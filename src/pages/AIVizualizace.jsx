@@ -348,7 +348,7 @@ ZÁKAZY: Bez reklamních textů, CTA a dalších grafických overlayů; bez změ
         zprava: text,
         status: 'nova',
       });
-      trackInquirySubmitted('navrh-umisteni', selectedProduct?.name || requestedConcept || 'Návrh projektu', created?.id || '');
+      trackInquirySubmitted('navrh-umisteni', selectedProduct?.name || 'Návrh projektu', created?.id || '');
       if (leadProfile?.leadId) {
         try {
           await base44.entities.VisualizerLead.update(leadProfile.leadId, { inquiry_sent: true, last_visualization_url: resultUrl });

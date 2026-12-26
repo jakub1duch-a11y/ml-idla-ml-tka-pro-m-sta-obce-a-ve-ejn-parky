@@ -34,7 +34,7 @@ Dále automaticky shromažďujeme technická data prostřednictvím souborů coo
 
 1. Odpověď na poptávku nebo dotaz (čl. 6 odst. 1 písm. b GDPR — plnění smlouvy nebo kroky před uzavřením smlouvy)
 2. Zasílání obchodních sdělení — pouze se souhlasem (čl. 6 odst. 1 písm. a GDPR)
-3. Analytika a marketingové měření (Google Analytics, Google Ads, Meta) — pouze na základě souhlasu (čl. 6 odst. 1 písm. a GDPR)
+3. Analytika a marketingové měření (Google Analytics, Metricool, Google Ads, Meta) — pouze na základě souhlasu (čl. 6 odst. 1 písm. a GDPR)
 4. Plnění zákonných povinností (čl. 6 odst. 1 písm. c GDPR)`,
   },
   {
@@ -87,6 +87,7 @@ NEZBYTNÉ COOKIES (nelze odmítnout):
 
 ANALYTICKÉ COOKIES (se souhlasem):
 • Google Analytics 4 — sledování návštěvnosti (anonymizovaná IP)
+• Metricool — sledovací obrázek pro statistiku návštěvnosti se načítá pouze po souhlasu. Odvoláním souhlasu zabráníte dalšímu načítání.
 • Google Ads a Meta — měření konverzí a marketingových kampaní
 • Platnost: 14 měsíců
 

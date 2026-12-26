@@ -30,7 +30,7 @@ export default function ReferencesStrip() {
       <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[.2em] text-[#0B83BC]">Realizace</p>
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[.2em] text-[color:var(--brand-cyan-dark)]">Realizace</p>
             <h2 id="refs-title" className="mt-2 max-w-2xl font-heading text-2xl font-semibold tracking-[-.03em] text-[#0A2342] sm:text-3xl">Řešení, která už ochlazují konkrétní místa.</h2>
           </div>
           <Link to="/reference" className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-[#0B5EA8] transition hover:gap-3">Všechny realizace <ArrowRight size={17} /></Link>

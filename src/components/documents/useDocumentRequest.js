@@ -1,6 +1,7 @@
 import {intake} from '@/components/forms/webIntake';
 import { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import { useRef, useState } from 'react';
+import { trackDocumentRequest } from '@/lib/ga4';
 
 
 export default function useDocumentRequest(initialValues) {
@@ -44,6 +45,7 @@ export default function useDocumentRequest(initialValues) {
       });
       if (!record?.id) throw new Error('Žádost nebyla potvrzena.');
       setSent(true);
+      void trackDocumentRequest(record.id);
     } catch {
       setError('Žádost se nepodařilo uložit. Zkuste ji prosím odeslat znovu.');
       return;
@@ -51,9 +53,7 @@ export default function useDocumentRequest(initialValues) {
       pending.current = false;
       setSending(false);
     }
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', 'conversion', { send_to: 'AW-18399688870/HiIQCMXhxuQcEKbx08VE' });
-    }
+    // Secondary Ads mapping is deliberately not emitted until the account and microconversion goal are verified.
   };
   return { attachments, values, change, submit, sending, sent, error };
 }

@@ -1,0 +1,3 @@
+# Fable 5.2 – MLŽIDLA R04 handoff
+
+Interní soubory v neveřejné větvi. MASTER-R04.md obsahuje tři realizační dávky. Zdrojové dokumenty a kód jsou lokálně čitelné i bez Google Drive. R25.1 software je referenční pracovní zdroj, nikoli nasazený kód. Nepoužívej neschválená média z manifestu; nic v tomto adresáři nevystavuj veřejně. Před implementací přenes potřebné soubory do nové neveřejné release větve nad současným main; žádný plošný rollback main. P01/P05 a další obrazové přílohy přilož pouze se schválením. Vyžádej první stručné potvrzení přečtení MASTER-R04.md a konkrétních příloh v editoru, nikoliv nový audit.

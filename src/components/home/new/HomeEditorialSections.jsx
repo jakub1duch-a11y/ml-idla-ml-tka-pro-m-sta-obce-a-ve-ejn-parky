@@ -76,7 +76,7 @@ export function HomeTechnology() {
     <section className="bg-[#F4F8FB] py-20 text-[#0D2F4F] sm:py-24" aria-labelledby="home-technology-title">
       <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-20 lg:px-10">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#087EAA]">Jak mlžení funguje</p>
+          <p className="text-xs font-semibold uppercase tracking-[.2em] text-[color:var(--brand-cyan-dark)]">Jak mlžení funguje</p>
           <MotionHeading id="home-technology-title" className="mt-4 font-heading text-3xl font-bold tracking-[-.04em] sm:text-4xl">Jednoduchý princip. Promyšlená technologie.</MotionHeading>
           <p className="mt-6 max-w-lg text-base leading-8 text-[#526B7D]">Voda prochází rozvodem k mlžným tryskám, které ji rozptylují na jemné kapky. Konkrétní tlak, spotřeba, počet trysek i způsob řízení závisí na zvoleném modelu a podmínkách instalace.</p>
           <div className="mt-7 flex flex-wrap gap-4"><Link to="/mlha-ve-vetru" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#0D2F4F] px-4 py-2 text-sm font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700">Vyzkoušet proudění mlhy <ArrowRight size={17} /></Link><Link to="/smart-ovladani" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0A6795] hover:underline">Vybrat způsob řízení <ArrowRight size={17} /></Link></div>
@@ -99,11 +99,11 @@ export function HomeHolmTec() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div className="grid grid-cols-2 gap-3 rounded-[24px] bg-[#F4F8FB] p-4 sm:gap-5 sm:p-6">
-            <div className="flex min-h-[185px] flex-col justify-between rounded-xl bg-white p-5"><Factory className="text-[#0B83BC]" size={30} /><div><strong className="block font-heading text-lg">Česká výroba</strong><span className="mt-2 block text-sm text-[#587285]">Trutnov · HolmTec</span></div></div>
-            <div className="flex min-h-[185px] flex-col justify-between rounded-xl bg-white p-5"><Wrench className="text-[#0B83BC]" size={30} /><div><strong className="block font-heading text-lg">Vlastní zpracování</strong><span className="mt-2 block text-sm text-[#587285]">Ohýbání a výroba nerezových prvků</span></div></div>
+            <div className="flex min-h-[185px] flex-col justify-between rounded-xl bg-white p-5"><Factory className="text-[color:var(--brand-cyan-dark)]" size={30} /><div><strong className="block font-heading text-lg">Česká výroba</strong><span className="mt-2 block text-sm text-[#587285]">Trutnov · HolmTec</span></div></div>
+            <div className="flex min-h-[185px] flex-col justify-between rounded-xl bg-white p-5"><Wrench className="text-[color:var(--brand-cyan-dark)]" size={30} /><div><strong className="block font-heading text-lg">Vlastní zpracování</strong><span className="mt-2 block text-sm text-[#587285]">Ohýbání a výroba nerezových prvků</span></div></div>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[.2em] text-[#087EAA]">Za značkou Mlžidla.cz</p>
+            <p className="text-xs font-semibold uppercase tracking-[.2em] text-[color:var(--brand-cyan-dark)]">Za značkou Mlžidla.cz</p>
             <MotionHeading id="home-holmtec-title" className="mt-4 font-heading text-3xl font-bold tracking-[-.04em] sm:text-4xl">Design s technickým zázemím HolmTec.</MotionHeading>
             <p className="mt-6 max-w-xl text-base leading-8 text-[#526B7D]">Naše zkušenosti se zpracováním nerezových trubek promítáme do návrhu a výroby mlžítek. Od prvního nápadu přes konstrukční řešení až po instalaci a údržbu.</p>
             <div className="mt-7 flex flex-wrap gap-5">

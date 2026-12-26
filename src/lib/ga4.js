@@ -1,5 +1,6 @@
 import { base44 } from '@/api/base44Client';
 import { configureMetaPixel, trackMetaEvent, updateMetaConsent } from '@/lib/meta';
+import { publicAnalyticsUrl, hasPublicAnalyticsConsent, createLeadTracker } from '@/lib/analyticsContract';
 
 const GOOGLE_ADS_ID = 'AW-18276263329';
 // Google Ads conversion action label must come from the concrete Google Ads conversion action.
@@ -11,6 +12,12 @@ const CONSENT_STORAGE_KEY = 'cookie_consent';
 let initPromise = null;
 let measurementId = '';
 let listenersInstalled = false;
+let lastPageView = '';
+let routeConsent = null;
+const pendingPageViews = new Set();
+function canTrack() {
+  try { return typeof window !== 'undefined' && hasPublicAnalyticsConsent(window.localStorage, window.location.href); } catch { return false; }
+}
 
 function defineGtag() {
   if (typeof window === 'undefined') return;
@@ -89,8 +96,7 @@ function installGlobalListeners() {
     if (!anchor) return;
     const href = anchor.getAttribute('href') || '';
     if (href.startsWith('tel:')) {
-      void emit('phone_click', { contact_type: 'phone', page_path: window.location.pathname });
-      sendToGoogleAdsPhone();
+      void emit('phone_click', { contact_type: 'phone', page_path: window.location.pathname }).then((sent) => { if (sent && canTrack()) sendToGoogleAdsPhone(); });
       return;
     }
     if (href.startsWith('mailto:')) {
@@ -241,7 +247,7 @@ function loadScript(id) {
 export function initGoogleAnalytics() {
   if (typeof window === 'undefined') return Promise.resolve(false);
   // Do not request analytics configuration or load third-party scripts before consent.
-  if (localStorage.getItem(CONSENT_STORAGE_KEY) !== 'accepted') {
+  if (!canTrack()) {
     installGlobalListeners();
     return Promise.resolve(false);
   }
@@ -256,15 +262,19 @@ export function initGoogleAnalytics() {
       measurementId = response?.data?.measurementId || '';
       if (!measurementId) throw new Error(response?.data?.error || 'Missing GA4 Measurement ID');
 
+      if (!canTrack()) { initPromise = null; return false; }
       await configureMetaPixel(response?.data?.metaPixelId || '');
+      if (!canTrack()) { initPromise = null; return false; }
       defineGtag();
       await loadScript(measurementId);
+      if (!canTrack()) { initPromise = null; return false; }
       safeGtag('js', new Date());
       safeGtag('config', measurementId, {
         send_page_view: false,
         anonymize_ip: true,
+        page_location: publicAnalyticsUrl(window.location.href)?.href,
       });
-      safeGtag('config', GOOGLE_ADS_ID, { send_page_view: false });
+      safeGtag('config', GOOGLE_ADS_ID, { send_page_view: false, page_location: publicAnalyticsUrl(window.location.href)?.href });
       return true;
     } catch (error) {
       console.warn('GA4 initialization failed:', error);
@@ -277,14 +287,18 @@ export function initGoogleAnalytics() {
 }
 
 async function emit(eventName, properties = {}) {
+  if (!canTrack()) return false;
   const ready = await initGoogleAnalytics();
-  if (!ready) return;
-  safeGtag('event', eventName, properties);
-  void trackMetaEvent(eventName, properties);
+  const page = typeof window !== 'undefined' ? publicAnalyticsUrl(window.location.href) : null;
+  if (!ready || !canTrack() || !page) return false;
+  const clean = { ...properties, page_location: page.href, page_path: page.path };
+  safeGtag('event', eventName, clean);
+  void trackMetaEvent(eventName, clean).catch(() => {});
+  return true;
 }
 
 function sendToGoogleAds({ transactionId = '', value = 1 } = {}) {
-  if (!GOOGLE_ADS_CONVERSION_LABEL) return;
+  if (!GOOGLE_ADS_CONVERSION_LABEL || !transactionId || !canTrack()) return;
   safeGtag('event', 'conversion', {
     send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_CONVERSION_LABEL}`,
     value,
@@ -294,7 +308,7 @@ function sendToGoogleAds({ transactionId = '', value = 1 } = {}) {
 }
 
 function sendToGoogleAdsPhone() {
-  if (!GOOGLE_ADS_PHONE_CONVERSION_LABEL) return;
+  if (!GOOGLE_ADS_PHONE_CONVERSION_LABEL || !canTrack()) return;
   safeGtag('event', 'conversion', {
     send_to: `${GOOGLE_ADS_ID}/${GOOGLE_ADS_PHONE_CONVERSION_LABEL}`,
     value: 1,
@@ -302,53 +316,41 @@ function sendToGoogleAdsPhone() {
   });
 }
 
-function trackLead(leadType, productName, leadScore, leadId = '') {
-  const normalizedLeadId = String(leadId || '').trim();
-  void emit('generate_lead', {
-    lead_type: leadType || 'kontakt',
-    product_name: productName || 'nezadáno',
-    lead_score: leadScore,
-    ...(normalizedLeadId ? { lead_id: normalizedLeadId } : {}),
-  }).then(() => {
-    // Direct Google Ads conversion is the primary Ads source. The same lead ID is
-    // passed as transaction_id so accidental retries can be deduplicated by Ads.
-    if (Number(leadScore || 0) >= 75) {
-      sendToGoogleAds({ transactionId: normalizedLeadId, value: 1 });
-    }
-  });
+const submitLead = createLeadTracker({canTrack,emit,sendAds:sendToGoogleAds,storage:()=>window.localStorage});
+function trackLead(leadType, productName, leadScore, leadId = '', extra = {}) {
+  const properties = { lead_type: leadType || 'kontakt', product_name: productName || 'nezadáno', ...extra };
+  // ID comes only from the successful storage response. Never synthesize one for a click.
+  return submitLead({id:leadId,properties,score:leadScore}).catch(() => false);
 }
 
 export function trackPageView(path, title) {
-  if (typeof window === 'undefined') return;
-  void emit('page_view', {
-    page_location: window.location.href,
-    page_path: path || `${window.location.pathname}${window.location.search}`,
-    page_title: title || document.title,
-  });
+  const allowed=canTrack();
+  if(routeConsent!==allowed){routeConsent=allowed; if(typeof window!=='undefined' && typeof window.gtag==='function') updateGoogleConsent(allowed?'accepted':'essential'); updateMetaConsent(allowed?'accepted':'essential');}
+  if (!allowed) {lastPageView='';return;}
+  const page=publicAnalyticsUrl(window.location.href);
+  if(!page || lastPageView===page.href || pendingPageViews.has(page.href)) return;
+  pendingPageViews.add(page.href);
+  void emit('page_view',{page_location:page.href,page_path:page.path,page_title:title||document.title}).then(sent=>{if(sent)lastPageView=page.href;}).finally(()=>pendingPageViews.delete(page.href)).catch(()=>{});
 }
 
-export function trackCooperationFormSubmit() {
-  trackLead('spolupráce', '', 60);
+export function trackCooperationFormSubmit(leadId = '') {
+  return trackLead('spolupráce', '', 60, leadId);
 }
 
 export function trackContactFormSubmit(formType, productName, leadId = '') {
-  trackLead(formType || 'kontakt', productName, 75, leadId);
+  return trackLead(formType || 'kontakt', productName, 75, leadId);
 }
 
 export function trackInquirySubmitted(requestType, productInterest, leadId = '') {
-  trackLead(requestType || 'poptávka', productInterest, 100, leadId);
+  return trackLead(requestType || 'poptávka', productInterest, 100, leadId);
 }
 
 export function trackRentalInquiry(productName, eventType, leadId = '') {
-  const normalizedLeadId = String(leadId || '').trim();
-  void emit('generate_lead', {
-    lead_type: 'pronájem GO',
-    product_name: productName || 'nezvoleno',
-    event_type: eventType || 'event',
-    lead_score: 85,
-    ...(normalizedLeadId ? { lead_id: normalizedLeadId } : {}),
-  }).then(() => sendToGoogleAds({ transactionId: normalizedLeadId, value: 1 }));
+  return trackLead('pronájem GO', productName || 'nezvoleno', 85, leadId);
 }
+
+const submitDocumentRequest = createLeadTracker({canTrack,emit:(_,p)=>emit('document_request',{request_id:p.lead_id}),sendAds:()=>{},storage:()=>window.localStorage,prefix:'mlz-analytics-document:v1:'});
+export function trackDocumentRequest(id) { return submitDocumentRequest({id,properties:{},score:0}).catch(()=>false); }
 
 export function trackThankYouPageView(source) {
   void emit('thank_you_view', { lead_source: source || 'kontakt' });

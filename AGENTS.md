@@ -44,7 +44,7 @@ npx skills add base44/skills
 - Reuse the existing SDK client and Vite plugin patterns before adding new Base44 integration paths.
 - **NON-NEGOTIABLE VISUAL QUALITY GATE:** Before any MLŽIDLA product visual, animated product, 3D, Canva offer, Google Stitch design handoff or ChatGPT Sites dashboard image is created or reused, read `docs/MLZIDLA_VERIFIED_PRODUCT_BRAND_WORKFLOW.md`. Use the exact product MASTER referenced by the Base44 admin record and approved MLŽNÝ DISK technical source. Never invent/bend/replace geometry, nozzles, profile, anchors or product family. A missing or unverified MASTER must block product-accurate image generation and client publication, not trigger a lookalike. Reuse the real on-site `MlzidlaLogoSvg`/brand assets; never AI-redraw the logo. Apply the same requirements to automated sync. Never approve or publish unreviewed AI product assets.
 - Run the relevant checks from `package.json` before finishing code changes.
-- Deployment policy for MLŽIDLA.cz: this repository is edited through the Base44 cloud sandbox. Completed Base44 code, UI, content, entity, workflow, or related production changes should be treated as publishable by default unless the user explicitly requests a draft/preview-only change.
+- Deployment policy: NO DEFAULT PUBLISH. Private branch and verified exact revision; separate human approval before production publish.
 - For any public MLŽIDLA.cz web-design, UX, navigation, hero, footer, product-presentation, Smart Cooling or motion-graphics work, read and apply `skills/mlzidla-scrollcraft-astra/SKILL.md` before editing. Prioritize readability, navigation clarity, mobile ergonomics and product truth before decorative motion.
 - For Figma webdesign, animated sections, blur/focus transitions, scroll-triggered content, sliders, interactive media, 3D/Spline concepts, prototyping or Figma-to-Base44 conversion, also read and apply `skills/mlzidla-figma-motion-design/SKILL.md`.
 - Keep both MLŽIDLA design skills synchronized for agent runtimes in `.claude/skills/`, `.agents/skills/` and `agent/skills/` whenever their rules change.
@@ -67,3 +67,7 @@ npx skills add base44/skills
 ## ChatGPT MCP a projektové prostředí Codexu
 
 - Pro připojení a ověření firemních MCP nástrojů, dostupnost projektových dovedností a subagentů použij `docs/MLZIDLA_CHATGPT_MCP_CODEX.md`.
+
+
+## MERLIN/Fable R03
+Read skills/mlzidla-merlin-fable-workflow/SKILL.md and docs/MLZIDLA_MERLIN_FABLE_UPGRADE_R03.md before editor work. R03 has priority over contradictory historical rules. One small batch; A1 #9 then R24.1 retest then ReferenceStory.

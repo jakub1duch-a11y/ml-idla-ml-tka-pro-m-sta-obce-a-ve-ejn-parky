@@ -66,6 +66,7 @@ export default function SiteLayout() {
       <Header />
       <main className="flex-1 site-footer-page-cover">
         <ScrollMotionController />
+        <CookieConsent locale={locale} pathname={location.pathname} />
         <Outlet />
         {locale === 'cs' && journeyFor(location.pathname).length > 0 && <ContextLinks eyebrow="Pokračujte v projektu" title="Vše, co potřebujete k dalšímu kroku." items={journeyFor(location.pathname).map(key=>JOURNEY_LINKS[key])}/>}
       </main>
@@ -77,7 +78,6 @@ export default function SiteLayout() {
         {locale === 'cs' ? <Footer /> : <LocalizedFooter locale={locale} />}
       </div>
       {locale === 'cs' && <WhatsAppContactWidget />}
-      <CookieConsent locale={locale} />
     </div>
   );
 }

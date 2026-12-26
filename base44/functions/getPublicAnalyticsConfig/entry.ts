@@ -11,17 +11,19 @@ async function resolveGa4WebStream(accessToken: string) {
   if (!summariesResponse.ok) throw new Error(summaries?.error?.message || 'Unable to list GA4 properties.');
 
   const properties = (summaries.accountSummaries || []).flatMap((account: any) => account.propertySummaries || []);
+  const matches: any[] = [];
   for (const property of properties) {
     const streamsResponse = await fetch(`https://analyticsadmin.googleapis.com/v1beta/${property.property}/dataStreams?pageSize=100`, { headers });
     if (!streamsResponse.ok) continue;
     const streams = await streamsResponse.json().catch(() => ({}));
-    const selected = (streams.dataStreams || []).find((stream: any) =>
-      stream.type === 'WEB_DATA_STREAM' &&
-      String(stream.webStreamData?.defaultUri || '').toLowerCase().includes(SITE_HOST)
-    );
-    if (selected) return { propertyId: property.property, propertyName: property.displayName || '', stream: selected };
+    const selected = (streams.dataStreams || []).filter((stream: any) => {
+      if(stream.type!=='WEB_DATA_STREAM') return false;
+      try {const host=new URL(String(stream.webStreamData?.defaultUri || '')).hostname.toLowerCase();return host===SITE_HOST||host===`www.${SITE_HOST}`;}catch{return false;}
+    });
+    for (const stream of selected) matches.push({ propertyId: property.property, propertyName: property.displayName || '', stream });
   }
-
+  if(matches.length===1)return matches[0];
+  if(matches.length>1)throw new Error(`Multiple GA4 web streams match ${SITE_HOST}; select the verified property before measuring.`);
   throw new Error(`GA4 property with a WEB stream for ${SITE_HOST} was not found for the connected Google account.`);
 }
 

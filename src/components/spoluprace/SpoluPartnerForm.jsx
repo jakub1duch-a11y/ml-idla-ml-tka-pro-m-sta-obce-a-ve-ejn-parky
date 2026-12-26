@@ -3,6 +3,7 @@ import {intake} from '@/components/forms/webIntake';
 import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useState } from 'react';
 import { ArrowRight, Check, Loader, Mail, Phone } from 'lucide-react';
+import { trackCooperationFormSubmit } from '@/lib/ga4';
 
 
 const TYPES = [
@@ -26,12 +27,13 @@ export default function SpoluPartnerForm() {
     const typeLabel = TYPES.find((t) => t.value === form.partner_type)?.label;
     try {
     const uploaded = await uploadInquiryAttachments(attachments.files);
-    await intake('cooperation', { ...uploaded,
+    const created = await intake('cooperation', { ...uploaded,
       name: form.name,
       email: form.email, phone: form.phone.trim(),
       service_type: `partnerstvi-${form.partner_type}`,
       message: `Zájem o partnerskou spolupráci (${typeLabel}).\n\n${form.message}`,
     });
+    try { trackCooperationFormSubmit(created?.id || ''); } catch { /* Saved already. */ }
     setState('done');
     } catch { setState('error'); }
   };

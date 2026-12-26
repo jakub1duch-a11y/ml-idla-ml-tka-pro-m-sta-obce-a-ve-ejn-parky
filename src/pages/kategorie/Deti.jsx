@@ -1,12 +1,11 @@
-import SpaceScrollStory from '@/components/kategorie/SpaceScrollStory';
-import HeroAtmosphere from '@/components/ui/HeroAtmosphere';
+import SchoolStory, { SchoolHero } from '@/components/kategorie/SchoolStory';
+import SchoolSolutions from '@/components/kategorie/SchoolSolutions';
 import AllProductsCatalog from '@/components/kategorie/AllProductsCatalog';
-import HeroBackgroundVideo from '@/components/ui/HeroBackgroundVideo';
 import ProductExperience from '@/components/ui/ProductExperience';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
-import { ArrowRight, Baby, Loader, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Loader, ShieldCheck } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { sortByStructure } from '@/lib/productFamilies';
 import { setSEO, SEO_PAGES } from '@/lib/seo';
@@ -35,53 +34,26 @@ export default function Deti() {
   useEffect(() => {
     setSEO(SEO_PAGES.deti);
     base44.entities.Product.list().catch(() => []).then(p => {
-      setProducts(sortByStructure(p || []).slice(0, 6));
+      setProducts(sortByStructure(p || []).filter(product => product.slug === 'mlzitko-mrak').slice(0, 1));
     }).finally(() => setLoading(false));
   }, []);
 
   return (
     <div className="min-h-screen bg-white">
       <MotionConfig reducedMotion="user">
-<section className="hero-motion-surface hero-category relative h-[82svh] min-h-[600px] w-full overflow-hidden bg-slate-900">
-        <HeroAtmosphere />
-        <HeroBackgroundVideo src="/media/optimized/e557b652c_generated_video.webm" poster="/media/hero-posters/deti.webp" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-slate-900/20" />
-        <div className="relative flex h-full items-end pt-28">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-7xl mx-auto px-6 lg:px-10 pb-16 w-full">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-                <Baby size={18} className="text-white" />
-              </div>
-              <p className="text-xs font-mono tracking-widest uppercase text-white/70">Školy, školky a děti</p>
-            </div>
-            <h1 className="font-heading text-4xl lg:text-6xl text-white mb-6" style={{ fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.05 }}>
-              Mlžítka pro školky a školy<br /><span style={{ fontStyle: 'italic' }}>do venkovních prostor.</span>
-            </h1>
-            <p className="text-white/70 text-lg max-w-2xl leading-relaxed font-light mb-8">
-              Navrhujeme nerezová mlžítka a mlžné prvky pro mateřské školy, školní zahrady a pobytové zóny. Nabízíme odolné antivandal konstrukční řešení, kotvení podle místa a ověřené nerezové materiály. Vodu umíme filtrovat a upravovat podle její kvality; provozní hygienu stanovíme pro konkrétní instalaci. Mlžítka nejsou herními prvky.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a href="#poptavka" className="btn-metallic-mist px-7 py-3.5 text-sm font-bold">
-                Probrat záměr <ArrowRight size={15} />
-              </a>
-              <a href="tel:+420774700390" className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/30 text-white text-sm rounded-full hover:bg-white/10 transition-all">
-                Zavolat (+420774700390)
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+<SchoolHero />
 </MotionConfig>
 
-      <SpaceScrollStory variant="schools" />
+      <SchoolStory />
+      <SchoolSolutions />
 
-      <section className="bg-slate-50 border-y border-slate-200 py-16">
+      <section id="podminky-instalace" className="bg-slate-50 border-y border-slate-200 py-16 scroll-mt-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-xs font-mono tracking-widest uppercase text-slate-500 mb-4">Bezpečnost na prvním místě</p>
+              <p className="text-xs font-mono tracking-widest uppercase text-slate-500 mb-4">Podmínky návrhu</p>
               <h2 className="text-slate-900 text-3xl mb-6" style={{ fontWeight: 700, letterSpacing: '-0.04em' }}>
-                Mlžné prvky pro<br /><span style={{ fontStyle: 'italic' }}>školní zahrady.</span>
+                Co potřebujeme ověřit před instalací.
               </h2>
               <ul className="space-y-3">
                 {SAFETY.map(s => (
@@ -95,7 +67,7 @@ export default function Deti() {
               {USE_CASES.map((u, i) => (
                 <motion.div key={u.title} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}
                   className="p-5 rounded-2xl bg-white border border-slate-200 sm:col-span-1 lg:col-span-2">
-                  <span className="text-2xl mb-2 block">{u.emoji}</span>
+                  <span className="mb-2 block font-mono text-xs font-semibold tracking-widest text-slate-500">0{i + 1}</span>
                   <h3 className="text-slate-900 font-medium text-sm mb-1.5">{u.title}</h3>
                   <p className="text-xs text-slate-500 leading-relaxed font-light">{u.desc}</p>
                 </motion.div>
@@ -106,26 +78,8 @@ export default function Deti() {
       </section>
 
       <section className="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-        <p className="text-xs font-mono tracking-widest uppercase text-slate-400 mb-4">Radost na fotkách</p>
-        <h2 className="text-slate-900 text-3xl mb-8" style={{ fontWeight: 700, letterSpacing: '-0.04em' }}>Děti u mlžítka.</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            '/media/optimized/d851d598c_mlznehriste-mlzitkohvezda.webp',
-            '/media/optimized/503ff73d9_mlznehriste-kopie.webp',
-            '/media/optimized/03417fa65_mlznehriste.webp',
-            'https://media.base44.com/images/public/69d723859ec0e3321c6b8bb6/94d1e1f92_Mlzitko-pro-deti-na-hadici-kvet-VDMA.webp',
-          ].map((src, i) => (
-            <motion.div key={src} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-              className="aspect-square rounded-2xl overflow-hidden group">
-              <img src={src} alt="Děti u mlžítka" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-        <p className="text-xs font-mono tracking-widest uppercase text-slate-400 mb-3">Vhodné modely</p>
-        <h2 className="text-slate-900 text-3xl mb-8" style={{ fontWeight: 700, letterSpacing: '-0.04em' }}>Pro školy a hřiště.</h2>
+        <p className="text-xs font-mono tracking-widest uppercase text-slate-400 mb-3">Produkt v realizaci</p>
+        <h2 className="text-slate-900 text-3xl mb-8" style={{ fontWeight: 700, letterSpacing: '-0.04em' }}>Mlžítko MRAK.</h2>
         {loading ? (
           <div className="flex justify-center py-12"><Loader size={24} className="animate-spin text-slate-300" /></div>
         ) : (

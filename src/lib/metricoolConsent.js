@@ -1,4 +1,5 @@
 // Metricool is a non-essential analytics vendor. Never load its pixel in raw HTML.
+import {publicAnalyticsUrl} from '@/lib/analyticsContract';
 const CONSENT_STORAGE_KEY = 'cookie_consent';
 const SCOPE_STORAGE_KEY = 'metricool_consent_v1';
 const PIXEL_ID = 'mlzidla-metricool-pixel';
@@ -7,7 +8,7 @@ let sentForDocument = false;
 
 export function hasMetricoolConsent() {
   try {
-    return window.localStorage.getItem(CONSENT_STORAGE_KEY) === 'accepted'
+    return !!publicAnalyticsUrl(window.location.href) && window.localStorage.getItem(CONSENT_STORAGE_KEY) === 'accepted'
       && window.localStorage.getItem(SCOPE_STORAGE_KEY) === 'accepted';
   } catch {
     return false;

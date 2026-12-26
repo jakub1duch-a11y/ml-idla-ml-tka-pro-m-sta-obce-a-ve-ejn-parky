@@ -1,0 +1,20 @@
+--- a/src/pages/Reference.jsx
++++ b/src/pages/Reference.jsx
+@@ -2,7 +2,7 @@
+ import { ArrowRight, Building2, Trees, Hotel, Utensils, ShieldCheck, MapPin, Sparkles } from 'lucide-react';
+ import { Link } from 'react-router-dom';
+ import { setSEO } from '@/lib/seo';
+-import ReferenceMetrics from '@/components/premium/ReferenceMetrics';
++import ReferenceStory from '@/components/premium/ReferenceStory';
+ import ReferenceShowcase from '@/components/premium/ReferenceShowcase';
+ 
+ const sectors = [
+@@ -55,7 +55,7 @@
+         </div>
+       </section>
+ 
+-      <ReferenceMetrics />
++      <ReferenceStory />
+ 
+       <section id="realizace" className="scroll-mt-20 bg-[#F5F8F9] pt-16 lg:pt-24" aria-labelledby="reference-realizace-title">
+         <div className="mx-auto max-w-7xl px-6 pb-10 lg:px-8">

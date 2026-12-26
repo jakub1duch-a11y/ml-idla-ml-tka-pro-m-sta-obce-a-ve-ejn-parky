@@ -1,0 +1,22 @@
+[
+  {
+    "url": "/poptavka?pouziti=mesta&model=mrak-1414",
+    "product": "",
+    "message": ""
+  },
+  {
+    "url": "/poptavka?produkt=mlzny-mrak-1414&zprava=M%C4%9Bsto+nebo+obec+%E2%80%A2+MRAK+1414",
+    "product": "mlzny-mrak-1414",
+    "message": "Město nebo obec • MRAK 1414"
+  },
+  {
+    "url": "/poptavka?pouziti=hotely&model=linea-jekl",
+    "product": "",
+    "message": ""
+  },
+  {
+    "url": "/poptavka?produkt=linea-mlzitko&zprava=Hotel+%E2%80%A2+LINEA+jekl",
+    "product": "linea-mlzitko",
+    "message": "Hotel • LINEA jekl"
+  }
+]

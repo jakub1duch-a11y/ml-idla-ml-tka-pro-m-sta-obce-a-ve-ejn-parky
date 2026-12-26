@@ -1,0 +1,207 @@
+{
+  "page": "R25 Reference Story",
+  "type": "specification-only",
+  "project": "existing project key unavailable",
+  "revision": "R25.1",
+  "approved": false,
+  "frames": [
+    {
+      "width": 390,
+      "height": 844,
+      "state": "01",
+      "source": "P08-390-01.png",
+      "flow": "vertical",
+      "overflow": "vertical",
+      "autoLayout": {
+        "gap": 12,
+        "buttonHeight": 48
+      },
+      "layers": [
+        "Media/Photo",
+        "Media/Caption",
+        "Chapter/Index",
+        "Chapter/Heading",
+        "Chapter/Body",
+        "Actions/Primary",
+        "Actions/Secondary"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "02",
+      "source": "P08-390-02.png",
+      "flow": "vertical",
+      "overflow": "vertical",
+      "autoLayout": {
+        "gap": 12,
+        "buttonHeight": 48
+      },
+      "layers": [
+        "Media/Photo",
+        "Media/Caption",
+        "Chapter/Index",
+        "Chapter/Heading",
+        "Chapter/Body",
+        "Actions/Primary",
+        "Actions/Secondary"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "03",
+      "source": "P08-390-03.png",
+      "flow": "vertical",
+      "overflow": "vertical",
+      "autoLayout": {
+        "gap": 12,
+        "buttonHeight": 48
+      },
+      "layers": [
+        "Media/Photo",
+        "Media/Caption",
+        "Chapter/Index",
+        "Chapter/Heading",
+        "Chapter/Body",
+        "Actions/Primary",
+        "Actions/Secondary"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "reduced",
+      "source": "P08-390-reduced.png",
+      "flow": "vertical",
+      "overflow": "vertical",
+      "autoLayout": {
+        "gap": 12,
+        "buttonHeight": 48
+      },
+      "layers": [
+        "Media/Photo",
+        "Media/Caption",
+        "Chapter/Index",
+        "Chapter/Heading",
+        "Chapter/Body",
+        "Actions/Primary",
+        "Actions/Secondary"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "01",
+      "source": "P08-1440-01.png",
+      "flow": "sticky left 45%",
+      "overflow": "vertical",
+      "autoLayout": {
+        "gap": 12,
+        "buttonHeight": 48
+      },
+      "layers": [
+        "Media/Photo",
+        "Media/Caption",
+        "Chapter/Index",
+        "Chapter/Heading",
+        "Chapter/Body",
+        "Actions/Primary",
+        "Actions/Secondary"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "02",
+      "source": "P08-1440-02.png",
+      "flow": "sticky left 45%",
+      "overflow": "vertical",
+      "autoLayout": {
+        "gap": 12,
+        "buttonHeight": 48
+      },
+      "layers": [
+        "Media/Photo",
+        "Media/Caption",
+        "Chapter/Index",
+        "Chapter/Heading",
+        "Chapter/Body",
+        "Actions/Primary",
+        "Actions/Secondary"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "03",
+      "source": "P08-1440-03.png",
+      "flow": "sticky left 45%",
+      "overflow": "vertical",
+      "autoLayout": {
+        "gap": 12,
+        "buttonHeight": 48
+      },
+      "layers": [
+        "Media/Photo",
+        "Media/Caption",
+        "Chapter/Index",
+        "Chapter/Heading",
+        "Chapter/Body",
+        "Actions/Primary",
+        "Actions/Secondary"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "reduced",
+      "source": "P08-1440-reduced.png",
+      "flow": "alternating rows",
+      "overflow": "vertical",
+      "autoLayout": {
+        "gap": 12,
+        "buttonHeight": 48
+      },
+      "layers": [
+        "Media/Photo",
+        "Media/Caption",
+        "Chapter/Index",
+        "Chapter/Heading",
+        "Chapter/Body",
+        "Actions/Primary",
+        "Actions/Secondary"
+      ]
+    }
+  ],
+  "tokens": {
+    "ink": "#0A1628",
+    "primary": "#153863",
+    "accent": "#06667A",
+    "line": "#CCDDE2",
+    "background": "#FFFFFF",
+    "type": "Arial, Helvetica, sans-serif"
+  },
+  "motion": {
+    "desktopMinWidth": 1024,
+    "minHeight": 580,
+    "start": "top 75%",
+    "end": "bottom 45%",
+    "text": {
+      "opacity": [
+        0.6,
+        1
+      ],
+      "y": [
+        16,
+        0
+      ],
+      "ms": 420,
+      "ease": "power2.out"
+    },
+    "media": "crossfade 350ms, contain",
+    "reduced": "all visible; no animation",
+    "mobile": "normal flow",
+    "figma": "Smart Animate for simulation only"
+  }
+}

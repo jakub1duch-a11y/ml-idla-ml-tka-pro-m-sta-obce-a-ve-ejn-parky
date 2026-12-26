@@ -1,0 +1,2 @@
+# R27 — Školy a školky, první vzor
+Google Search Console: 23.9.–23.12.2026, 22 kliknutí / 471 zobrazení, Reference pouze 1/40. Jedna existující stránka, bez změny adresy a SEO. Skutečné podklady MŠ Šiškova z registrovaných médií R02; žádné nové generované modely. Hero, 3 kapitoly GSAP, podmínky instalace, MRAK, poptávka, FAQ. Desktop sticky fotografie a postupný text, mobil statická čitelná skladba; snížený pohyb respektován. Bez publikace a bez použití Fable.

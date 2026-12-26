@@ -90,6 +90,26 @@
         "description": null
       }
     },
-    "functions": []
+    "functions": [
+      {
+        "name": "evidence_bt",
+        "title": "Evidence BT",
+        "description": "Čte a zapisuje evidenci poptávek MERLIN a BT (Google Tabulka). action=read vrátí všechna podání s číslem BT, stavem zpracování a dalším krokem. action=write zapíše k podání (key ve tvaru Poptavka:<id> nebo ContactInquiry:<id>) pole bt, processing, next_step nebo merlin; pošli jen pole, která se mění. Číslo BT nesmí být přiděleno dvěma podáním, jinak vrátí chybu 409.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "action": { "type": "string", "enum": ["read", "write"], "description": "read = přehled, write = zápis k jednomu podání" },
+            "key": { "type": "string", "description": "Klíč podání, povinný pro write" },
+            "bt": { "type": "string", "description": "Číslo BT, např. BT260 911" },
+            "processing": { "type": "string", "description": "Stav zpracování" },
+            "next_step": { "type": "string", "description": "Další krok" },
+            "merlin": { "type": "string", "description": "Stav v Merlinovi" }
+          },
+          "required": ["action"]
+        },
+        "handler": "merlinRegister",
+        "annotations": { "read_only_hint": false, "destructive_hint": true, "idempotent_hint": true }
+      }
+    ]
   }
 }

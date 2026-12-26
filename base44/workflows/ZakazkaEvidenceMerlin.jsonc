@@ -1,0 +1,43 @@
+{
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "zakazka_evidence_merlin",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "zapsat_zakazku": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "merlinRegister",
+            "args": {
+              "action": "sync",
+              "entity_name": "ProjectOrder",
+              "entity_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Zapsat zak\u00e1zku do evidence",
+            "description": "List Zak\u00e1zky"
+          }
+        }
+      }
+    ]
+  },
+  "name": "Zak\u00e1zka \u2192 evidence MERLIN",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create",
+        "update"
+      ],
+      "entity_name": "ProjectOrder"
+    }
+  },
+  "description": "Ka\u017edou novou nebo zm\u011bn\u011bnou zak\u00e1zku zap\u00ed\u0161e do se\u0161itu evidence MERLIN a BT (list Zak\u00e1zky)."
+}

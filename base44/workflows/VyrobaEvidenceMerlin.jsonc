@@ -1,0 +1,43 @@
+{
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "vyroba_evidence_merlin",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "zapsat_vyrobu": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "merlinRegister",
+            "args": {
+              "action": "sync",
+              "entity_name": "ProductionOrder",
+              "entity_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Zapsat v\u00fdrobu do evidence",
+            "description": "List V\u00fdroba"
+          }
+        }
+      }
+    ]
+  },
+  "name": "V\u00fdroba \u2192 evidence MERLIN",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create",
+        "update"
+      ],
+      "entity_name": "ProductionOrder"
+    }
+  },
+  "description": "Ka\u017edou novou nebo zm\u011bn\u011bnou v\u00fdrobn\u00ed zak\u00e1zku zap\u00ed\u0161e do se\u0161itu evidence MERLIN a BT (list V\u00fdroba)."
+}

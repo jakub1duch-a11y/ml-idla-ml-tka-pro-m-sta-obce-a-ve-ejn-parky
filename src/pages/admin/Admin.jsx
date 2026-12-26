@@ -13,6 +13,8 @@ import AdminProducts from './AdminProducts';
 import AdminReferences from './AdminReferences';
 import AdminPoptavky from './AdminPoptavky';
 import AdminConsultations from './AdminConsultations';
+import AdminBtRegister from './AdminBtRegister';
+import { Table2 } from 'lucide-react';
 import AdminAnalytics from './AdminAnalytics';
 import AdminBlog from './AdminBlog';
 import AdminInstagram from './AdminInstagram';
@@ -73,6 +75,7 @@ const TABS = [
   { id: 'crm', label: 'Kontakty a CRM', icon: BriefcaseBusiness },
   { id: 'hubspot', label: 'HubSpot CRM', icon: BriefcaseBusiness },
   { id: 'poptavky', label: 'Poptávky', icon: MessageSquare },
+  { id: 'bt-register', label: 'Evidence BT', icon: Table2 },
   { id: 'consultations', label: 'Konzultace', icon: CalendarDays },
   { id: 'outreach-pilot', label: 'Akvizice ke schválení', icon: ClipboardCheck },
   { id: 'approvals', label: 'Schvalovací centrum', icon: ClipboardCheck },
@@ -88,7 +91,7 @@ const TABS = [
 ];
 
 const TAB_GROUPS = [
-  { label: 'Obchodní agenda', ids: ['dashboard', 'poptavky', 'consultations', 'offers', 'outreach-pilot', 'approvals', 'orders', 'crm', 'tasks', 'unified-pipeline', 'sales-hub'] },
+  { label: 'Obchodní agenda', ids: ['dashboard', 'poptavky', 'bt-register', 'consultations', 'offers', 'outreach-pilot', 'approvals', 'orders', 'crm', 'tasks', 'unified-pipeline', 'sales-hub'] },
   { label: 'Správa webu', secondary: true, ids: ['products', 'references', 'blog', 'pages', 'media', 'marketing', 'instagram', 'analytics', 'product-analytics'] },
   { label: 'Integrace a další nástroje', secondary: true, ids: ['integrations', 'hubspot', 'prospects', 'notifications', 'mobile-sales', 'chat', 'chatgpt', 'development', 'reference-analytics', 'ai-optimalizace', 'brand-visuals', 'ar', 'terminal', 'databricks'] },
 ];
@@ -174,6 +177,7 @@ export default function Admin() {
     hubspot: AdminHubSpot,
     poptavky: AdminPoptavky,
     consultations: AdminConsultations,
+    'bt-register': AdminBtRegister,
     approvals: AdminApprovals,
     offers: AdminOffers,
     'sales-hub': AdminSalesHub,

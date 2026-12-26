@@ -43,3 +43,7 @@ version: 1.0
 - Intro 700–1200 ms, reveal 420–700 ms, karta hover 180–300 ms.
 - Transform a opacity před nákladným filter blur; pohyby do 20–48 px, scale max cca 1.05.
 - Brand používá navy, cyan, mist, white, skutečné logo MLŽIDLA a fotografický přístup.
+
+
+## R03 – poslední schválený provozní směr
+Před prací načti skills/mlzidla-merlin-fable-workflow/SKILL.md; R03 je novější než historické ukázky. Nepoužívej nepotvrzené produktové renderování ani hromadné změny; Fable 5.2 ověř v pickeru a pracuj po jedné dávce.

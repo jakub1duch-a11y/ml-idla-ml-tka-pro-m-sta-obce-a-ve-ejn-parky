@@ -3,7 +3,8 @@
 .automation-story{margin:0;color:var(--ink);font:16px/1.6 var(--font);background:var(--paper)}
 .automation-story button,.automation-story a,.automation-story input{font:inherit}
 .automation-story button{cursor:pointer}
-.automation-story a:not([aria-current="location"]){color:inherit}
+.automation-story a{color:inherit}
+.automation-story a[aria-current="location"]{color:var(--brand-on-primary)}
 .automation-story a:focus-visible,.automation-story button:focus-visible,.automation-story input:focus-visible{outline:3px solid #009eb2;outline-offset:4px}
 .automation-story button:disabled{opacity:.5;cursor:default}
 .automation-story .wrap{max-width:1280px;margin:auto;padding:0 32px}

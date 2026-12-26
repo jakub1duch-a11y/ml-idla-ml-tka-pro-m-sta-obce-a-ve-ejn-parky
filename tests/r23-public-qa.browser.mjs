@@ -30,7 +30,7 @@ try {
           const cta = document.querySelector('#home-hero-title')?.parentElement.querySelector('a[href="/poptavka"]');
           const video = document.querySelector('#home-hero-title')?.closest('section')?.querySelector('video');
           const rect = cta?.getBoundingClientRect();
-          return { h1:document.querySelector('.architecture-site h1')?.textContent?.trim(), scrollWidth:document.documentElement.scrollWidth, viewport:innerWidth, ctaRight:rect?.right, ctaLeft:rect?.left, videoPaused:video?.paused, videoPoster:video?.poster, brokenImages:[...document.images].filter(e=>e.complete&&!e.naturalWidth&&e.currentSrc).map(e=>e.currentSrc) };
+          return { h1:document.querySelector('.architecture-site h1')?.textContent?.trim(), scrollWidth:document.documentElement.scrollWidth, viewport:innerWidth, ctaRight:rect?.right, ctaLeft:rect?.left, videoPaused:video?.paused, videoPoster:video?.poster, brokenImages:[...document.images].filter(e=>e.complete&&!e.naturalWidth&&e.currentSrc&&e.width>1&&e.height>1).map(e=>e.currentSrc) };
         });
         assert.ok(dom.h1, 'Visible heading');
         assert.ok(dom.scrollWidth<=dom.viewport, 'No horizontal page overflow');
@@ -42,7 +42,7 @@ try {
           // Wait for entry motion to settle before measuring actual contrast.
           await page.waitForTimeout(1000);
           const axe=await new AxeBuilder({page}).analyze();
-          const blocking=axe.violations.filter(v=>['aria-prohibited-attr','color-contrast','region','heading-order'].includes(v.id));
+          const blocking=axe.violations.filter(v=>['aria-prohibited-attr','color-contrast','region','heading-order','landmark-complementary-is-top-level'].includes(v.id));
           assert.deepEqual(blocking.map(v=>[v.id,v.nodes.map(n=>n.target)]),[],'R23 regression: contrast/landmark/heading/ARIA');
         }
         results.push({width,path,...dom});

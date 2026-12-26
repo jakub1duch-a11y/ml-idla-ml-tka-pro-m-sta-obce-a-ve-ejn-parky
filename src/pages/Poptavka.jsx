@@ -154,7 +154,7 @@ export default function Poptavka() {
     <div className="bg-background">
       <section className="mx-auto max-w-7xl px-6 pb-14 pt-32 lg:px-8 lg:pb-20 lg:pt-36">
         <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
-          <aside>
+          <div>
             <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-700">Bezplatná konzultace · bez závazků</p>
             <h1 className="font-heading text-4xl font-bold text-foreground">Poptat mlžítko</h1>
             <p className="mt-5 leading-relaxed text-slate-600">Napište, co chcete osvěžit. Pokud máte fotku místa, přiložte ji. Technické detaily s vámi dořešíme.</p>
@@ -163,7 +163,7 @@ export default function Poptavka() {
               <a href="mailto:obchod1@holmtec.cz" className="flex items-center gap-3"><Mail size={17} className="text-teal-700" />obchod1@holmtec.cz</a>
               <p className="flex items-start gap-3"><MapPin size={17} className="mt-0.5 text-teal-700" />Trutnov, Česká republika</p>
             </div>
-          </aside>
+          </div>
 
           <div>
             <ReviewForm onSubmit={submit} className="border border-border bg-card p-6 lg:p-10">

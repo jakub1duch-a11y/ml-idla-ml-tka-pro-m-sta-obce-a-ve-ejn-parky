@@ -1,0 +1,41 @@
+{
+  "name": "Kontakt \u2192 Google Sheets",
+  "description": "Ka\u017ed\u00fd nov\u00fd kontakt z webu zap\u00ed\u0161e do Google Tabulky (list Popt\u00e1vky) a aktualizuje p\u0159ehled klient\u016f.",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "kontakt_google_sheets",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "zapsat_kontakt": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "syncInquiryToSheets",
+            "args": {
+              "entity_name": "${ .trigger.entity_name }",
+              "entity_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Zapsat kontakt do Tabulky",
+            "description": "List Popt\u00e1vky + Klienti"
+          }
+        }
+      }
+    ]
+  },
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "ContactInquiry"
+    }
+  }
+}

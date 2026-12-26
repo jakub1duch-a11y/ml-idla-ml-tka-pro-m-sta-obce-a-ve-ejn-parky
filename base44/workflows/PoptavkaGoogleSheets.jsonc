@@ -1,0 +1,41 @@
+{
+  "name": "Popt\u00e1vka \u2192 Google Sheets",
+  "description": "Ka\u017edou novou popt\u00e1vku zap\u00ed\u0161e do Google Tabulky (list Popt\u00e1vky) a aktualizuje p\u0159ehled klient\u016f.",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "poptavka_google_sheets",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "zapsat_poptavku": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "syncInquiryToSheets",
+            "args": {
+              "entity_name": "${ .trigger.entity_name }",
+              "entity_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Zapsat popt\u00e1vku do Tabulky",
+            "description": "List Popt\u00e1vky + Klienti"
+          }
+        }
+      }
+    ]
+  },
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "Poptavka"
+    }
+  }
+}

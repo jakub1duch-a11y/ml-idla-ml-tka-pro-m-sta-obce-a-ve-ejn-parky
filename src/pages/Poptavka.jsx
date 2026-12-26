@@ -1,4 +1,5 @@
 import ReviewForm from '@/components/forms/ReviewForm';
+import { INQUIRY_QUICK_OPTIONS, resolveInquiryIntent } from '@/lib/inquiryIntent';
 import {intake} from '@/components/forms/webIntake';
 import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useEffect, useState } from 'react';
@@ -22,7 +23,8 @@ export default function Poptavka() {
   const [contactConfirmed, setContactConfirmed] = useState(false);
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const arSession = searchParams.get('ar_session') || '';
-  const initialProduct = searchParams.get('produkt') || '';
+  const intent = resolveInquiryIntent(searchParams);
+  const initialProduct = intent.product;
   const mrakVariantId = initialProduct === 'mlzitko-mrak' ? searchParams.get('varianta') : null;
   const mrakVariantName = mrakVariantId === 'velky'
     ? 'MLŽNÝ MRAK — Velký, h 2 400 mm (MRAK 13R 2424)'
@@ -69,7 +71,7 @@ export default function Poptavka() {
     telefon: searchParams.get('telefon') || '',
     firma: '',
     produkt: initialProduct,
-    zprava: searchParams.get('zprava') || '',
+    zprava: intent.message,
   }));
 
   useEffect(() => {
@@ -80,6 +82,12 @@ export default function Poptavka() {
     });
   }, []);
 
+  useEffect(() => {
+    if (window.location.hash === '#prilohy') {
+      const id = requestAnimationFrame(() => document.getElementById('prilohy')?.scrollIntoView({block:'start',behavior:'instant'}));
+      return () => cancelAnimationFrame(id);
+    }
+  }, []);
   const change = (name) => (event) => setForm((values) => ({ ...values, [name]: event.target.value }));
 
   const applyGoogleContact = (contact) => {
@@ -107,7 +115,7 @@ export default function Poptavka() {
         google_profile_image_url: googleContact.imageUrl,
         contact_confirmed_by_user: contactConfirmed,
         privacy_contact_consent: privacyConsent,
-        service_type: initialProduct || 'general_inquiry',
+        service_type: form.produkt || 'general_inquiry',
         zprava: [
           form.zprava,
           mrakVariantName ? `Vybraná varianta: ${mrakVariantName}` : '',
@@ -172,13 +180,20 @@ export default function Poptavka() {
                   <input type="tel" autoComplete="tel" value={form.telefon} onChange={change('telefon')} placeholder="+420 000 000 000" className={input} />
                 </label>
               </div>
+              <label className="mt-7 block font-mono text-xs uppercase tracking-wider text-slate-500">Zvolené řešení (nepovinné)
+                <select value={form.produkt} onChange={change('produkt')} className={input} disabled={Boolean(assembly || mrakVariantName)}>
+                  <option value="">Nechat si poradit / jiný projekt</option>
+                  {INQUIRY_QUICK_OPTIONS.map(([value,label])=><option key={value} value={value}>{label}</option>)}
+                  {initialProduct && !INQUIRY_QUICK_OPTIONS.some(([v])=>v===initialProduct) && <option value={initialProduct}>{initialProduct}</option>}
+                </select>
+              </label>
               {mrakVariantName && <p className="mt-4 rounded-xl bg-teal-50 px-4 py-3 text-sm text-teal-900">Vybraná varianta: <strong>{mrakVariantName}</strong></p>}
               {assembly && !mrakVariantName && <p className="mt-4 text-sm text-slate-600">Vybraná sestava je připojená k poptávce.</p>}
               <label className="mt-7 block font-mono text-xs uppercase tracking-wider text-slate-500">Popis poptávky *
                 <textarea required value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Například: Chceme v létě osvěžit školní zahradu." className={`${input} resize-none`} />
               </label>
 
-              <InquiryAttachments attachments={attachments} disabled={sending}/>
+              <div id="prilohy" className="scroll-mt-24"><InquiryAttachments attachments={attachments} disabled={sending}/></div>
               <div className="mt-7 space-y-3 border-t border-slate-100 pt-6">
                 <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-slate-600">
                   <input required type="checkbox" checked={contactConfirmed} onChange={(event) => setContactConfirmed(event.target.checked)} className="mt-0.5 h-4 w-4 rounded border-slate-300" />

@@ -51,6 +51,7 @@ export default function HomeSimpleHero() {
         </Link>
         <a href="#ml-home26-products" className="ml-0 mt-4 inline-flex min-h-12 items-center gap-2 font-semibold text-secondary-foreground underline underline-offset-4 sm:ml-6">Prohlédnout mlžítka <ArrowRight size={16} aria-hidden="true" /></a>
         <button type="button" className="ml-4 inline-flex min-h-12 items-center text-xs text-secondary-foreground underline underline-offset-4" onClick={()=>setPaused(v=>!v)}>{paused?'Spustit video':'Pozastavit video'}</button>
+        <div id="mlz-cookie-hero-slot" data-no-scroll-motion />
         <dl className="mt-10 grid max-w-3xl gap-y-4 sm:grid-cols-3">
           {[['Vlastní výroba', 'HolmTec, Trutnov'], ['Nerezová ocel', 'provedení podle sestavy'], ['Realizace', 'Zoo Praha, Jičín, Polná']].map(([term, detail]) => (
             <div key={term} className="border-l border-accent pl-4">

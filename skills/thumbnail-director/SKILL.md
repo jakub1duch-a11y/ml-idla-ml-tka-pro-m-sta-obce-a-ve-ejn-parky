@@ -36,7 +36,7 @@ Vytvářet náhledy, které rychle sdělí hodnotu, vzbudí konkrétní otázku 
 - Neměnit proporce, geometrii, počet ani polohu ramen, trubek, trysek, patku, ukotvení nebo materiál produktu.
 - Nevymýšlet nové konstrukční prvky ani neexistující varianty.
 - Používat nerez AISI 316L pouze tehdy, když to potvrzuje produktový záznam nebo schválená pravidla.
-- Zobrazovat jemnou průsvitnou mlhu přibližně 50–100 μm jen tam, kde dává technický a scénický smysl.
+- Zobrazovat jemnou průsvitnou nízkotlakou mlhu dle ověřeného konkrétního výrobku; velikost kapek uvádět pouze z doloženého měření.
 - U vizualizace prostředí zachovat reálný kontakt se zemí, měřítko a bezpečný prostor kolem produktu.
 - Pokud reference nestačí, vytvořit pouze koncept prostředí a výslovně označit produktovou vrstvu k ověření.
 
@@ -73,3 +73,7 @@ Pro každou variantu vrátit:
 - doporučení A, B nebo C pro první test
 
 Vždy jasně uvést, že publikace vyžaduje lidské schválení.
+
+
+## MERLIN R03 (přednost před původními příklady)
+Načti skills/mlzidla-merlin-fable-workflow/SKILL.md. Žádné automatické zveřejnění, odeslání ani neověřené technické hodnoty. Mobilní přirozený scroll, žádný povinný pin či dlouhé 180–220vh hero. Text a CTA čitelné ihned, reduced motion/statické všechny kapitoly; jeden skutečný controller. Pracuj s aktuálním R02/R25, schválenou produktovou geometrií a existujícími komponentami.

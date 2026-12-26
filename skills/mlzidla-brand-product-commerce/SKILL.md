@@ -18,7 +18,7 @@ Používej tento skill pouze pro úkoly značek MLŽIDLA.cz a HolmTec, jejich ka
 ## Produktová pravdivost
 - Při úpravě produktu vždy nejprve ověř aktuální data z produktového katalogu Base44, případně výrobní dokumentace nebo schváleného Google Disku.
 - Nesmí se svévolně měnit profil, průměr, ohybový rádius, výška, počet trysek, směr rozprašování, typ patky nebo kotvení.
-- Parametry TR42×3, TR60 či vyšší/nižší tlak nejsou univerzální pro všechna mlžítka. Rozlišuj nízkotlaká řešení a případné samostatně specifikované vysokotlaké systémy.
+- Parametry TR42×3, TR60 či vyšší/nižší tlak nejsou univerzální pro všechna mlžítka. MLŽIDLA prezentuj pouze jako nízkotlaká řešení; konkrétní parametry dolož pro SKU.
 - Netvrď, že každá sestava obsahuje SUPLA, senzory, chytrý ventil či čerpadlo. Vždy rozlišuj základní systém a volitelné řízení.
 - Neuváděj bez podkladu zaručené úspory vody, ochlazení v °C, výkon, tlaky, počty trysek, doby výroby nebo životnost.
 - U objektů pro děti vždy respektuj skutečné určení; mlžná socha sama o sobě není deklarovaným herním prvkem ČSN EN 1176.
@@ -42,3 +42,7 @@ Používej tento skill pouze pro úkoly značek MLŽIDLA.cz a HolmTec, jejich ka
 - GitHub branch → konkrétní commit → CI → PR → preview / kontrola mobilu → schválený merge main → Base44 synchronizace → produkční deploy → ověření.
 - Měň pouze skutečně relevantní soubory. Při úpravě `/o-nas` zachovej kontaktní fakta, právní identifikaci, odkazy na katalog, reference, poptávku a HolmTec.
 - Nepřidávej sekret, OAuth token nebo privátní osobní data do zdrojových souborů.
+
+
+## MERLIN R03 (přednost před původními příklady)
+Načti skills/mlzidla-merlin-fable-workflow/SKILL.md. Žádné automatické zveřejnění, odeslání ani neověřené technické hodnoty. Mobilní přirozený scroll, žádný povinný pin či dlouhé 180–220vh hero. Text a CTA čitelné ihned, reduced motion/statické všechny kapitoly; jeden skutečný controller. Pracuj s aktuálním R02/R25, schválenou produktovou geometrií a existujícími komponentami.

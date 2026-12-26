@@ -139,3 +139,7 @@ Principy byly odvozeny z workflow prezentovaného ve videu „GPT-6 Astra Kills 
 - **Use null when unknown; do not infer.** Neodvozuj z fotografie ani ilustrace počet a směr trysek, rozměry, tlak, průtok, dosah mlhy ani míru ochlazení. V interním návrhu označ údaj „k ověření“; v zákaznickém výstupu neuváděj nedoložené hodnoty a nepoužívej neověřenou geometrii jako produktový MASTER.
 - Dekorativní přechod nebo abstraktní mlha technické vstupy nepotřebují, pokud nic netvrdí o skutečném produktu. Proudění označ jako vizualizaci, nikoli měření. Bez doložených trysek neukazuj ilustrační emisi jako skutečný výstup výrobku.
 - Hodnoty časování animace jsou designové parametry, ne parametry výrobku. FPS a Core Web Vitals uváděj jako naměřené jen s doloženým testem.
+
+
+## MERLIN R03 (přednost před původními příklady)
+Načti skills/mlzidla-merlin-fable-workflow/SKILL.md. Žádné automatické zveřejnění, odeslání ani neověřené technické hodnoty. Mobilní přirozený scroll, žádný povinný pin či dlouhé 180–220vh hero. Text a CTA čitelné ihned, reduced motion/statické všechny kapitoly; jeden skutečný controller. Pracuj s aktuálním R02/R25, schválenou produktovou geometrií a existujícími komponentami.

@@ -43,3 +43,7 @@ version: 1.0
 - Intro 700–1200 ms, reveal 420–700 ms, karta hover 180–300 ms.
 - Transform a opacity před nákladným filter blur; pohyby do 20–48 px, scale max cca 1.05.
 - Brand používá navy, cyan, mist, white, skutečné logo MLŽIDLA a fotografický přístup.
+
+
+## MERLIN R03 (přednost před původními příklady)
+Načti skills/mlzidla-merlin-fable-workflow/SKILL.md. Žádné automatické zveřejnění, odeslání ani neověřené technické hodnoty. Mobilní přirozený scroll, žádný povinný pin či dlouhé 180–220vh hero. Text a CTA čitelné ihned, reduced motion/statické všechny kapitoly; jeden skutečný controller. Pracuj s aktuálním R02/R25, schválenou produktovou geometrií a existujícími komponentami.

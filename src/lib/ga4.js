@@ -13,6 +13,7 @@ let initPromise = null;
 let measurementId = '';
 let listenersInstalled = false;
 let lastPageView = '';
+let routeConsent = null;
 const pendingPageViews = new Set();
 function canTrack() {
   try { return typeof window !== 'undefined' && hasPublicAnalyticsConsent(window.localStorage, window.location.href); } catch { return false; }
@@ -323,7 +324,9 @@ function trackLead(leadType, productName, leadScore, leadId = '', extra = {}) {
 }
 
 export function trackPageView(path, title) {
-  if (!canTrack()) return;
+  const allowed=canTrack();
+  if(routeConsent!==allowed){routeConsent=allowed; if(typeof window!=='undefined' && typeof window.gtag==='function') updateGoogleConsent(allowed?'accepted':'essential'); updateMetaConsent(allowed?'accepted':'essential');}
+  if (!allowed) {lastPageView='';return;}
   const page=publicAnalyticsUrl(window.location.href);
   if(!page || lastPageView===page.href || pendingPageViews.has(page.href)) return;
   pendingPageViews.add(page.href);

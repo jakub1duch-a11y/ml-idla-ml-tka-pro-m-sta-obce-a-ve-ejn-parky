@@ -4,7 +4,7 @@ import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } f
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-import { trackFunnelStep } from '@/lib/ga4';
+import { trackFunnelStep, trackInquirySubmitted } from '@/lib/ga4';
 import { Loader2, CheckCircle2 } from 'lucide-react';
 
 export default function HomeInquiryForm() {
@@ -33,7 +33,7 @@ export default function HomeInquiryForm() {
         zprava: form.zprava
       });
       setReference(created.id);
-      try { trackFunnelStep('home', 'inquiry_submit', 'Homepage form'); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
+      try { trackInquirySubmitted('home', 'Návrh řešení', created?.id || ''); trackFunnelStep('home', 'inquiry_submit', 'Homepage form'); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
       setSent(true);
     } catch (err) {
       setError(err?.response?.status===429 ? 'Přijali jsme několik požadavků. Zkuste to prosím později.' : 'Uložení se nepodařilo potvrdit. Údaje zůstaly ve formuláři. Zkuste to prosím znovu.');

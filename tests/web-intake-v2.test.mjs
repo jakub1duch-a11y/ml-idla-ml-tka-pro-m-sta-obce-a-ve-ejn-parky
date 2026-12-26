@@ -1,3 +1,7 @@
+// Characterization only: documents behavior already introduced by 25f99d88.
+// This does not approve automatic internal e-mail. The owner preference to disable
+// unnecessary internal mail needs its own explicitly approved backend change.
+// All Gmail and Sheets calls in these tests are mocked; no messages or data are sent.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {sheetRow,validAddress,registerWeb,syncWeb,reserveWeb} from '../base44/shared/webIntake.mjs';

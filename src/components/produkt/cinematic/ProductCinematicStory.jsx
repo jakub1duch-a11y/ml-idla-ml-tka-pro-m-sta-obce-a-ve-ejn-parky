@@ -59,7 +59,7 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
                     <>
                       <p className="pcine-kicker">{String(index + 1).padStart(2, '0')} / {chapter.kicker}</p>
                       <h2>{chapter.title}</h2>
-                      <p>{chapter.text}</p>
+                      <p>{chapter.text}{chapter.caption?.toLowerCase().includes("návrh") && !chapter.text?.toLowerCase().includes("návrh") ? " Jde o návrhové řešení." : ""}</p>
                       {(chapter.cta || chapter.link) && (
                         <div className="pcine-actions">
                           {chapter.cta && <button type="button" onClick={onConfigure || onInquiry} className="ds-btn-primary-dark">{chapter.cta}</button>}

@@ -74,3 +74,6 @@ Read skills/mlzidla-merlin-fable-workflow/SKILL.md and docs/MLZIDLA_MERLIN_FABLE
 
 ## MLŽIDLA cinematic standard R29
 Před úpravou produktových detailů, hero, motion, simulátoru, obrazového průvodce nebo magazínu načti skills/mlzidla-cinematic-product-previs/SKILL.md. Ověřená geometrie, skutečné podklady, přístupnost a schválení přesné revize mají přednost před staršími konfliktními marketingovými tvrzeními.
+
+## Filmový web / GSAP / 3D
+Při návrhu a realizaci motion načti skills/cinematic-web-production/SKILL.md spolu s brand a produktovými skills a respektuj revize a schvalování.

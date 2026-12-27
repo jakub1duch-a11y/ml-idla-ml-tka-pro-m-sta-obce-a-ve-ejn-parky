@@ -21,7 +21,7 @@ export default function BendyFamilyChoice({product,onInquiry}) {
       </article>
     </div>
     <div className="bf-arm">
-      <figure><img src="/media/products/bendy-family/long-arm-study-r01.jpg" alt="BENDY s delším vodorovným ramenem jako možnost projektového návrhu" width="1024" height="1024" loading="lazy" decoding="async" /></figure>
+      <figure><img src="/media/products/bendy-family/long-arm-study-no-mist-r01.webp" alt="BENDY s delším vodorovným ramenem jako možnost projektového návrhu" width="1152" height="864" loading="lazy" decoding="async" /></figure>
       <div><p className="bf-kicker">Městské provedení na míru</p><h3>Rameno podle místa.</h3><p>Delší horní část může být vhodná pro konkrétní prostor. Délku, kotvení a provedení posoudíme společně s ohledem na stabilitu, průchod a bezpečnost. Nejde o třetí katalogový model.</p><button className="bf-cta" onClick={()=>onInquiry?.()}>Poptat cenu mlžítka <ArrowRight size={17} aria-hidden="true" /></button></div>
     </div>
   </section>;

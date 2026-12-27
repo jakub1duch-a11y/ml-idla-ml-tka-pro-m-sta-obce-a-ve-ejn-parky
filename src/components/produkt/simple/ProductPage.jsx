@@ -3,6 +3,7 @@ import { useReducedMotion } from 'framer-motion';
 import ProductSceneHero from '@/components/produkt/simple/ProductSceneHero';
 import ProductCinematicStory, { hasCinematicStory } from '@/components/produkt/cinematic/ProductCinematicStory';
 import { CINEMATIC_RELATED } from '@/components/produkt/cinematic/cinematicStories';
+import ProductFilmLibrary from '@/components/produkt/cinematic/ProductFilmLibrary';
 import ProductViewer from '@/components/produkt/viewer/ProductViewer';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
@@ -29,6 +30,7 @@ export default function ProductPage({ product }) {
           : <ProductSceneHero product={product} image={scene} photos={photos} onInquiry={toConfigurator} />}
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
+      <ProductFilmLibrary product={product} />
       <AvenueConfigurator product={product} />
 
       {product.water_consumption && (

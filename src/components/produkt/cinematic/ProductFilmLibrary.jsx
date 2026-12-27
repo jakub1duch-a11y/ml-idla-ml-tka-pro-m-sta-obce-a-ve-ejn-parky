@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Play } from 'lucide-react';
-import { CINEMATIC_STORIES } from '@/components/produkt/cinematic/cinematicStories';
 
 const clip=(name,title)=>({title,video:'/media/reference-videos/r02/'+name+'.mp4',poster:'/media/reference-stills/r02/'+name+'.webp'});
 // Verified references, not a generic gallery of media assets.

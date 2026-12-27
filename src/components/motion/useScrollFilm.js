@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import usePresentationStill from './usePresentationStill';
@@ -10,7 +10,7 @@ export function useScrollFilm(root, count) {
   const [index, setIndex] = useState(0);
   const progress = useRef(0);
   const video = useRef(null);
-  const update = () => {
+  const update = useCallback(() => {
     const node = video.current;
     if (!node || node.readyState < 1 || !Number.isFinite(node.duration)) return;
     if (!node.paused) node.pause();
@@ -18,7 +18,12 @@ export function useScrollFilm(root, count) {
     if (node.seeking) return;
     const target = filmTime(progress.current, node.duration, {start:Number(node.dataset.shotStart),end:Number(node.dataset.shotEnd)});
     if (Math.abs(node.currentTime - target) > 0.035) node.currentTime = target;
-  };
+  }, []);
+  // Shared-video chapters reuse the decoded element. React applies the new
+  // data-shot range after sync selects its index; seek again after that commit.
+  useEffect(() => {
+    if (enabled) update();
+  }, [enabled, index, update]);
   useEffect(() => {
     if (!root.current || still) { setEnabled(false); return; }
     gsap.registerPlugin(ScrollTrigger);

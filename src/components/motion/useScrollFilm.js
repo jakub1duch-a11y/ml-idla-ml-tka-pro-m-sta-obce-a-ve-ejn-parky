@@ -35,10 +35,15 @@ export function useScrollFilm(root, count) {
         invalidateOnRefresh: true, onUpdate: sync, onRefresh: sync,
       });
       sync(trigger);
-      return () => { trigger.kill(); };
+      return () => { trigger.kill(); setEnabled(false); };
     });
     return () => { mm.revert(); setEnabled(false); };
   }, [root, count, still]);
+  useEffect(() => {
+    if (!enabled) return;
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(frame);
+  }, [enabled]);
   return { enabled, index, video, update };
 }
 

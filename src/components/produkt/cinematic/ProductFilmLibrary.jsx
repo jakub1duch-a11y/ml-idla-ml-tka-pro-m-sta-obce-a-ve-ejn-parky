@@ -4,6 +4,10 @@ import { Play } from 'lucide-react';
 const clip=(name,title)=>({title,video:'/media/reference-videos/r02/'+name+'.mp4',poster:'/media/reference-stills/r02/'+name+'.webp'});
 // Verified references, not a generic gallery of media assets.
 export const PRODUCT_FILMS = {
+  'aura-mlzitko': [{title:'AURA · detail kruhového mlžení',video:'/media/optimized/feff82d99_Aura-mlzitko-video-01.webm',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/3659b34c251c38ea35dd254bff878177_feff82d99_Aura-mlzitko-video-01.webp'}],
+  'ostrev-city': [{title:'OSTREV · ukázka v dílně HolmTec',video:'/media/optimized/30dac59df_Mlzitkaostev-zivaukazkamlznystrom.webm',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/aa333bba433b3ad03e2b349c45330eaa_30dac59df_Mlzitkaostev-zivaukazkamlznystrom.webp'}],
+  'mlzna-brana-gate': [{title:'GATE · mlžení v protisvětle',video:'/media/optimized/0d9a4e147_mlznabranaGATE70-video.webm',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1a55cce21f4115664a2b95edb6fefe03_0d9a4e147_mlznabranaGATE70-video.webp'}],
+  'linea-mlzitko': [clip('bendy-linea-zahrada','LINEA a BENDY v zahradě')],
   teepee: [{ title:'Nové Město na Moravě · TEEPEE v provozu',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/3aa81e2b80362e8702136cf2ab847e65_TeePee_Nov_Msto_na_Morav.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp' }],
   'mlzitko-bendy': [
     { title:'BENDY · Valdštejnovo náměstí',video:'/media/reference-videos/bendy-jicin-hero.mp4',poster:'/media/reference-stills/r02/jicin-namesti.webp' },

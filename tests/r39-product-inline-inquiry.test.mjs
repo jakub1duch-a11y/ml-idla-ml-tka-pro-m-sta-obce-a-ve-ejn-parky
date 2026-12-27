@@ -28,3 +28,8 @@ test('every product FAQ presents optional sunlight sensing without guaranteeing 
  assert.match(read('src/pages/Podpora.jsx'),/SUNLIGHT_MIST_FAQ/);
  assert.match(read('src/components/smart-ovladani/SmartSensorsSection.jsx'),/slunečního svitu/);
 });
+
+test('scroll film resynchronizes the reused decoded video after active chapter changes',()=>{
+ const s=read('src/components/motion/useScrollFilm.js');
+ assert.match(s,/useEffect\(\(\) => \{\s*if \(enabled\) update\(\);\s*\}, \[enabled, index, update\]\)/);
+});

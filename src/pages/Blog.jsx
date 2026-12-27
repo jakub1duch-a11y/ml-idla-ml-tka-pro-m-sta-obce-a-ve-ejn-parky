@@ -1,3 +1,4 @@
+import ExploreNews from '@/components/blog/ExploreNews';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -154,7 +155,7 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-[#FCFDFD] pt-[var(--site-header-height,82px)]">
-      {editorial && <MagazineEditorialOpening />}
+      {editorial && <><MagazineEditorialOpening /><ExploreNews /></>}
       <section id="interaktivni-clanky" className="mx-auto max-w-7xl px-5 pb-8 pt-8 sm:px-7 lg:px-10 lg:pt-12">
         {editorial ? <h2 className="font-heading text-3xl font-bold tracking-[-.045em] text-[#112f3b] sm:text-5xl">Průvodce mlžením</h2> : <h1 className="font-heading text-4xl font-bold tracking-[-.045em] text-[#112f3b] sm:text-6xl">Blog o mlžení</h1>}
         <p className="mt-3 text-base leading-7 text-slate-600">Vyzkoušejte si postupy z článků přímo v simulátoru nebo prozkoumejte realizace a novinky.</p>
@@ -185,7 +186,7 @@ export default function Blog() {
         {!guides.length && <p role="status" className="text-slate-700">Žádný interaktivní článek neodpovídá výběru. <button className="underline" onClick={() => {setSearch(''); setGuideCategory('Vše');}}>Zrušit filtry</button></p>}
       </section>
 
-      {!term && <section className="mx-auto max-w-7xl px-5 py-10 sm:px-7 lg:px-10"><Link to="/blog/zazimovani-mlzitek" className="group grid overflow-hidden rounded-[28px] border border-cyan-100 bg-[#EAF5F7] md:grid-cols-[.9fr_1.1fr]"><div className="flex flex-col justify-center p-7 sm:p-10"><span className="text-xs font-bold uppercase tracking-[.18em] text-cyan-800">Aktuálně · servis a údržba</span><h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-[#0A1628] sm:text-4xl">Zazimování mlžítek: připravte své mlžítko na zimu</h2><p className="mt-4 leading-7 text-slate-600">Jak bezpečně vypustit vodu, profouknout rozvody a ochránit technologii před mrazem. Odborný servis nebo vlastní údržba podle manuálu.</p><span className="mt-6 inline-flex items-center gap-2 font-semibold text-cyan-800">Přečíst článek <ArrowRight size={17}/></span></div><div className="relative grid min-h-[260px] place-items-center overflow-hidden bg-[#082B44]"><img className="h-[360px] w-full object-cover object-[50%_43%] md:h-full md:max-h-[450px]" src="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/16f916538a3d1e816d152859dd59dc0e_nano-winter.webp" alt="Návrhová studie mlžítka v zimní zahradě" loading="lazy"/><span className="absolute bottom-3 right-3 rounded-full bg-[#082B44]/90 px-3 py-1 text-xs text-white">Návrhová studie</span></div></Link></section>}
+      {!term && <section className="mx-auto max-w-7xl px-5 py-10 sm:px-7 lg:px-10"><Link to="/blog/zazimovani-mlzitek" className="group grid overflow-hidden rounded-[28px] border border-cyan-100 bg-[#EAF5F7] md:grid-cols-[.9fr_1.1fr]"><div className="flex flex-col justify-center p-7 sm:p-10"><span className="text-xs font-bold uppercase tracking-[.18em] text-cyan-800">Aktuálně · servis a údržba</span><h2 className="mt-4 font-heading text-3xl font-bold leading-tight text-[#0A1628] sm:text-4xl">Zazimování mlžítek: připravte své mlžítko na zimu</h2><p className="mt-4 leading-7 text-slate-600">Jak bezpečně vypustit vodu, profouknout rozvody a ochránit technologii před mrazem. Odborný servis nebo vlastní údržba podle manuálu.</p><span className="mt-6 inline-flex items-center gap-2 font-semibold text-cyan-800">Přečíst článek <ArrowRight size={17}/></span></div><div className="relative grid min-h-[260px] place-items-center overflow-hidden bg-[#082B44]"><img className="h-[360px] w-full object-cover object-[50%_43%] md:h-full md:max-h-[450px]" src="/media/editorial/bendy-jinovatka-r393.webp" alt="Návrhová studie mlžítka v zimní zahradě" loading="lazy"/></div></Link></section>}
 
       {!term && <BlogMagazinePortals />}
 

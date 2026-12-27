@@ -5,7 +5,7 @@ import {ArrowDown,ArrowRight} from 'lucide-react';
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/dist/ScrollTrigger';
 import {REFERENCE_MEDIA} from '@/lib/reference-media-r02';
-import HeroBackgroundVideo from '@/components/ui/HeroBackgroundVideo';
+import usePresentationStill from '@/components/motion/usePresentationStill';
 import './SchoolStory.css';
 
 const media=REFERENCE_MEDIA['6a480e05664f948152611f5f'];
@@ -17,28 +17,28 @@ const chapters=[
 
 export function SchoolHero(){
  const hero=useRef(null);
+ const still=usePresentationStill();
  // Jemný nástup textu a průběžný posun záběru při odchodu z úvodu; jen s povoleným pohybem.
  useEffect(()=>{
-  if(!hero.current||navigator.connection?.saveData)return;
+  if(!hero.current||still||navigator.connection?.saveData)return;
   gsap.registerPlugin(ScrollTrigger);
   const mm=gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)',()=>{
    const el=hero.current;
    const intro=gsap.from(el.querySelectorAll('.school-hero-copy > *'),{y:18,opacity:0,duration:.6,stagger:.08,ease:'power2.out',clearProps:'opacity,transform'});
-   const drift=gsap.to(el.querySelector('.school-hero-scene'),{yPercent:-5,ease:'none',scrollTrigger:{trigger:el,start:'top top',end:'bottom top',scrub:true}});
-   return()=>{intro.kill();drift.scrollTrigger?.kill();drift.kill();gsap.set(el.querySelector('.school-hero-scene'),{clearProps:'transform'});};
+   const drift=gsap.to(el,{ '--school-fade':.40,ease:'none',scrollTrigger:{trigger:el,start:'top top',end:'bottom top',scrub:true}});
+   return()=>{intro.kill();drift.scrollTrigger?.kill();drift.kill();el.style.removeProperty('--school-fade');};
   });
   return()=>mm.revert();
- },[]);
- return <section ref={hero} className="school-hero" aria-labelledby="school-hero-title">
+ },[still]);
+ return <section ref={hero} className="school-hero school-hero-editorial" aria-labelledby="school-hero-title">
  <div className="school-hero-copy">
  <p className="school-kicker">MLŽIDLA / Školy a školky</p>
  <h1 id="school-hero-title">Mlžítka pro školy a školky.</h1>
- <p className="school-lead">Nízkotlaké mlžení pro školní zahrady a venkovní pobyt. Návrh podle místa, skutečných výrobků a provozních podmínek.</p>
+ <p className="school-lead">Příjemnější letní dny venku. Mlha pro chvíle pohybu, odpočinku a objevování. Navržená podle zahrady, bezpečného umístění a skutečného provozu školy.</p>
  <div className="school-actions"><a className="school-primary" href="#poptavka">Probrat záměr <ArrowRight size={18}/></a><a className="school-secondary" href="#skolni-pribeh">Podívat se na realizaci <ArrowDown size={18}/></a></div>
  </div>
- <figure className="school-hero-scene"><div className="school-hero-film"><img src={media[0].poster} className="school-film-poster" alt={media[0].title} fetchPriority="high"/><HeroBackgroundVideo src={media[0].src} poster={media[0].poster} className="absolute inset-0 w-full h-full object-cover"/></div>
- </figure>
+ <figure className="school-hero-scene"><img src="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/637f954ba138d54e3f5ff565556f6fda_MLZIDLA_WEB_R05_Hero_04_Parky_Skoly_GDPR_16x9_FHD_1920x1080_NAVRH_2_.jpg" alt="Návrh mlžítka ve školním dvoře" fetchPriority="high" decoding="async"/></figure>
  </section>;
 }
 export default function SchoolStory(){

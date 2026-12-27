@@ -1,5 +1,5 @@
 import usePresentationStill from '@/components/motion/usePresentationStill';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { FILM_PRODUCTS } from '@/components/home/r35/homeFilmData';
@@ -7,11 +7,14 @@ import { FILM_PRODUCTS } from '@/components/home/r35/homeFilmData';
 // Produkty z úvodního filmu: aktivní pás se rozšíří a na velké obrazovce přehraje svůj záběr.
 export default function HomeFilmProducts() {
   const [active, setActive] = useState(0);
+  const root=useRef(null);
+  const [visible,setVisible]=useState(false);
+  useEffect(()=>{if(!root.current||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(([e])=>setVisible(e.isIntersecting),{threshold:.35});io.observe(root.current);return ()=>io.disconnect();},[]);
   const still = usePresentationStill();
-  const motion = !still && window.matchMedia('(min-width: 900px) and (hover: hover)').matches;
+  const motion = !still && visible && window.matchMedia('(min-width: 900px) and (hover: hover)').matches;
 
   return (
-    <section className="h35-products" id="h35-produkty" aria-labelledby="h35-products-title" data-no-scroll-motion>
+    <section ref={root} className="h35-products" id="h35-produkty" aria-labelledby="h35-products-title" data-no-scroll-motion>
       <div className="h35-head">
         <p className="h35-kicker">Produkty z filmu</p>
         <h2 id="h35-products-title">Pět tvarů. Každý pro jiné místo.</h2>

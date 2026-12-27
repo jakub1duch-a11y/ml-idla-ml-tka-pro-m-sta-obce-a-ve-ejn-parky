@@ -39,3 +39,11 @@
 .gs-end{padding:clamp(72px,10vw,140px) clamp(20px,5vw,72px);background:radial-gradient(ellipse at 50% 120%,rgba(34,211,238,.28),transparent 60%),var(--g-deep);border-top:1px solid var(--g-line)}
 .gs-end h2{font-size:clamp(2.4rem,6vw,5.2rem);letter-spacing:-.045em;line-height:1}
 .gs-end>p:not(.gs-kicker){max-width:44ch;margin:18px 0 0;font-size:clamp(1.05rem,1.4vw,1.2rem)}
+/* Zimní kapitola: fotografie je samotným prostředím příběhu, bez popisku přes snímek. */
+.gs-chapter.gs-winter{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(580px,78svh,840px);display:flex;align-items:flex-end;background:#0c2230}
+.gs-winter .gs-media{position:absolute;inset:0;z-index:-2}
+.gs-winter .gs-main{height:100%;aspect-ratio:auto}
+.gs-winter .gs-main img{object-position:center 31%}
+.gs-winter:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#071f29f7 0%,#071f29df 24%,#071f2966 53%,transparent 80%)}
+.gs-winter .gs-copy{max-width:560px;position:relative}
+@media(min-width:900px){.gs-chapter.gs-winter{align-items:center;padding-block:clamp(90px,11vw,180px)}.gs-winter .gs-media{left:36%}.gs-winter:before{background:linear-gradient(90deg,#071f29 23%,#071f29ea 40%,#071f2966 65%,transparent 94%)}.gs-winter .gs-main img{object-position:50% 29%}}

@@ -1,6 +1,10 @@
 // Shared public product FAQs for visible copy and structured data.
 const water = 'Jedna tryska M2 má orientační průtok 6,4–17,7 l/h podle tlaku. Průtok vynásobte počtem aktivních trysek. Při intervalovém provozu počítejte jen dobu, kdy mlžítko skutečně mlží.';
-const wet = 'Dlažba může zvlhnout, zejména za bezvětří, vyšší vlhkosti nebo při dlouhém mlžení. Kratší intervaly a správný směr trysek omezují množství vody na povrchu.';
+const wet = 'Dlažba může zvlhnout, zejména při vyšší vlhkosti nebo dlouhém mlžení. Kratší intervaly, správný směr trysek a volitelné řízení podle slunečního svitu pomáhají omezit množství vody na povrchu.';
+export const SUNLIGHT_MIST_FAQ = {
+  question: 'Pomůže čidlo slunečního svitu omezit zvlhčení povrchu?',
+  answer: 'Ano. U SMART SUPLA lze podle technického návrhu doplnit čidlo slunečního svitu, které při poklesu intenzity světla může automaticky přerušit mlžení. Z naší zkušenosti se za teplého slunečného počasí při vhodném intervalovém režimu jemné kapky převážně odpaří a případné drobné zvlhčení po vypnutí rychle vysychá. Tím lze snížit riziko vzniku louží. Úplně suchý povrch nelze zaručit za všech podmínek; nastavení závisí na teplotě, vlhkosti, větru a místě.'
+};
 const lead = 'Vyrábíme na zakázku v Trutnově. Termín dodání uvedeme v nabídce podle varianty a aktuální výrobní kapacity.';
 const steel = ['mlzitko-kruh','mlzitko-kapr','mlzitko-bendy'];
 export function getPublicProductMaterial(product) {
@@ -33,5 +37,6 @@ export function getPublicProductFaq(product) {
     return [{question:q,answer:a.replace('rozkvetlho','rozkvetlého').replace('mlžiste','mlhoviště')}];
   });
   if (items.length < 3) for (const x of defaults) if (!items.some(y => y.question === x.question)) items.push(x);
+  if (!items.some(x => x.question === SUNLIGHT_MIST_FAQ.question)) items.push(SUNLIGHT_MIST_FAQ);
   return items;
 }

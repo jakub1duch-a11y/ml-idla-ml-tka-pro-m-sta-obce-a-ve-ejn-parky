@@ -125,3 +125,13 @@
 .automation-story .metric-strip{flex-wrap:wrap}
 @media(max-width:850px){.automation-story .hero{padding-top:calc(26px + var(--site-header-height,72px))}.automation-story .tag{white-space:normal}}
 @media(max-width:350px){.automation-story h1{font-size:clamp(35px,10.5vw,47px)}.automation-story .wrap{padding:0 16px}.automation-story .visual{padding:12px}.automation-story .node{grid-template-columns:37px minmax(0,1fr)}.automation-story .node-state{grid-column:2}}
+
+/* Real outdoor context first; the rule diagram is the interactive second chapter. */
+.automation-story .auto-editorial-hero{position:relative;isolation:isolate;overflow:hidden;min-height:85svh;align-items:flex-end;background:#102b3a}
+.automation-story .auto-editorial-hero>.wrap{display:block;position:relative;max-width:1500px;padding-inline:clamp(20px,6vw,90px);padding-bottom:22px}
+.automation-story .auto-editorial-hero>.wrap>div{max-width:670px;position:relative;z-index:1}
+.automation-story .auto-editorial-hero h1{font-size:clamp(2.7rem,6.3vw,6rem)!important}
+.automation-story .auto-hero-scene{position:absolute;inset:-25vh -5vw -20vh 34%;z-index:-3;margin:0;overflow:hidden}
+.automation-story .auto-hero-scene img{width:100%;height:100%;object-fit:cover;object-position:50% 43%}
+.automation-story .auto-editorial-hero::before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#102b3a 13%,#102b3ad9 34%,#102b3a4d 76%),linear-gradient(0deg,#102b3ab3,transparent 65%)}
+@media(max-width:850px){.automation-story .auto-editorial-hero{min-height:76svh}.automation-story .auto-hero-scene{inset:-12vh -5vw -17vh 0}.automation-story .auto-editorial-hero::before{background:linear-gradient(0deg,#102b3a 10%,#102b3acc 40%,#102b3a33)}}

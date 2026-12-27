@@ -1,3 +1,5 @@
+import BendyFamilyChoice from '@/components/produkt/simple/BendyFamilyChoice';
+import BendyDayNightFilm from '@/components/produkt/cinematic/BendyDayNightFilm';
 import ProductInspirationGallery from '@/components/produkt/simple/ProductInspirationGallery';
 import React, { useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
@@ -14,12 +16,13 @@ import PdSpecs from '@/components/produkt/new/PdSpecs';
 import PdFaq from '@/components/produkt/new/PdFaq';
 import ProductNextStep from '@/components/produkt/simple/ProductNextStep';
 import { getProductPageMedia } from '@/lib/productPageMedia';
+import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
 import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 
 // Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, podrobná konfigurace a jedna cesta k poptávce.
 export default function ProductPage({ product }) {
   const reduced = useReducedMotion();
-  const variants = [...new Set((Array.isArray(product.variants) ? product.variants : []).map(v => String(v?.name || '').trim()).filter(Boolean))];
+  const variants = product.slug === 'mlzitko-bendy' ? ['BENDY 60 – zahradní', 'BENDY 76 – městské'] : [...new Set((Array.isArray(product.variants) ? product.variants : []).map(v => String(v?.name || '').trim()).filter(Boolean))];
   const [quantity, setQuantity] = useState(1);
   const [control, setControl] = useState('Poradit s výběrem');
   const [variant, setVariant] = useState(variants.length === 1 ? variants[0] : '');
@@ -39,8 +42,13 @@ export default function ProductPage({ product }) {
         : hasCinematicStory(product.slug)
           ? <ProductCinematicStory product={product} onInquiry={openInquiry} onConfigure={toConfigurator} />
           : <ProductSceneHero product={product} image={scene} photos={photos} onInquiry={openInquiry} onConfigure={toConfigurator} />}
+      <BendyFamilyChoice product={product} onInquiry={openInquiry} />
+      <BendyDayNightFilm product={product} />
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
+      <KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity}
+        control={control} onControl={setControl} onInquiry={openInquiry}
+        variants={variants} variant={variant} onVariant={setVariant} />
       <ProductFilmLibrary product={product} />
       <ProductInspirationGallery product={product} />
       <AvenueConfigurator product={product} />

@@ -46,7 +46,7 @@ export default function GuideStory() {
       </section>
 
       {GUIDE_CHAPTERS.map((chapter, index) => (
-        <section key={chapter.id} id={chapter.id} className={'gs-chapter' + (index % 2 ? ' gs-flip' : '')} aria-labelledby={'gs-' + chapter.id}>
+        <section key={chapter.id} id={chapter.id} className={'gs-chapter' + (index % 2 ? ' gs-flip' : '') + (chapter.id === 'zima' ? ' gs-winter' : '')} aria-labelledby={'gs-' + chapter.id}>
           <div className="gs-media">
             <FilmClip className="gs-main" cam {...chapter.media[0]} />
             {chapter.media[1] && <div className="gs-second" data-gs-drift><FilmClip {...chapter.media[1]} /></div>}

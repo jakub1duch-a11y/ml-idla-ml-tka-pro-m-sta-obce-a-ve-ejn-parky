@@ -2,14 +2,16 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, Droplets, Palette, Ruler, Sparkles, Trees } from 'lucide-react';
 import { setSEO } from '@/lib/seo';
+import ColumnEditorial, { AtelierEditorial } from '@/components/produkt/ColumnEditorial';
+import { EDITORIAL_MEDIA as E } from '@/lib/editorialMedia';
 
 const PAGE_DATA = {
   sloupky: {
     eyebrow: 'SLOUPKOVÁ MLŽÍTKA · VEŘEJNÝ PROSTOR',
     title: 'Sloupková mlžítka pro města, parky a promenády',
     description: 'Štíhlé nerezové mlžicí prvky pro promenády, parky, předprostory budov i odpočinkové zóny. Řadu, počet prvků a umístění navrhujeme podle konkrétního prostoru.',
-    image: '/media/categories/columns.webp',
-    imageAlt: 'Sloupková mlžítka LINEA v zahradním prostoru',
+    image: E.park,
+    imageAlt: 'Sloupková mlžítka LINEA v pobytovém parku',
     canonicalPath: '/sloupkova-mlzitka',
     seoTitle: 'Sloupková mlžítka pro města a parky',
     seoDescription: 'Nerezová sloupková mlžítka pro města, obce, parky, promenády a veřejné prostory. Návrh rozmístění, napojení i provozu podle konkrétní lokality.',
@@ -115,18 +117,18 @@ export default function CategoryLanding({ variant }) {
 
   return (
     <main className="bg-white">
-      <section className="bg-slate-950 text-white">
-        <div className="mx-auto max-w-7xl px-5 pb-14 pt-28 sm:px-8 lg:pb-20 lg:pt-36">
+      <section className="relative isolate flex min-h-[min(760px,85svh)] items-end overflow-hidden bg-slate-950 text-white">
+        <img src={page.image} alt={page.imageAlt} fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071f29] via-[#071f29]/65 to-[#071f29]/10 lg:bg-gradient-to-r lg:from-[#071f29]/95 lg:via-[#071f29]/55 lg:to-transparent" aria-hidden="true"/>
+        <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-28 sm:px-8 lg:pb-20 lg:pt-36">
           <nav aria-label="Drobečková navigace" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-slate-200"><Link to="/">Úvod</Link><span aria-hidden="true">/</span><Link to="/katalog-mlzitek">Katalog</Link><span aria-hidden="true">/</span><span aria-current="page">{variant === 'atelier' ? 'Ateliérové prvky' : 'Sloupková mlžítka'}</span></nav>
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <div><p className="font-mono text-xs uppercase tracking-[.18em] text-cyan-200">{page.eyebrow}</p>
-              <h1 className="mt-5">{page.title}</h1><p className="mt-6 max-w-xl text-base leading-8 text-slate-200">{page.description}</p>
-              <div className="mt-8 flex flex-wrap gap-3"><Link to={`/poptavka?produkt=${encodeURIComponent(page.serviceName)}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cyan-100 px-6 py-3 text-sm font-semibold text-slate-950">{page.primaryCta} <ArrowRight size={16} /></Link><Link to="/katalog-mlzitek#catalog" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold">Prohlédnout produkty <ArrowRight size={16} /></Link></div>
-            </div>
-            <img src={page.image} alt={page.imageAlt} width="900" height="1000" fetchPriority="high" className="aspect-[4/3] w-full rounded-2xl object-cover lg:aspect-[4/5]" />
+          <div className="max-w-3xl"><p className="font-mono text-xs uppercase tracking-[.18em] text-cyan-200">{page.eyebrow}</p>
+            <h1 className="mt-5 text-balance">{page.title}</h1><p className="mt-6 max-w-xl text-base leading-7 text-slate-100">{page.description}</p>
+            <div className="mt-8 flex flex-wrap gap-3"><Link to={`/poptavka?produkt=${encodeURIComponent(page.serviceName)}`} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-cyan-100 px-6 py-3 text-sm font-semibold text-slate-950">{page.primaryCta} <ArrowRight size={16}/></Link><a href={variant === 'atelier' ? '/katalog-mlzitek#catalog' : '#ce-linea'} className="inline-flex min-h-12 items-center gap-2 rounded-full border border-white/60 px-6 py-3 text-sm font-semibold text-white">Prohlédnout produkty <ArrowRight size={16}/></a></div>
           </div>
         </div>
       </section>
+      {variant === 'atelier' ? <AtelierEditorial/> : <ColumnEditorial/>}
 
       <section className="border-b border-border bg-white">
         <div className="mx-auto grid max-w-7xl gap-px bg-border md:grid-cols-3">
@@ -140,7 +142,7 @@ export default function CategoryLanding({ variant }) {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
+      {variant === 'atelier' && <section className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
         <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[.18em] text-secondary">KDE DÁVÁ ŘEŠENÍ SMYSL</p>
@@ -157,7 +159,7 @@ export default function CategoryLanding({ variant }) {
             </article>
           ))}
         </div>
-      </section>
+      </section>}
 
       <section className="border-y border-border bg-slate-50">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 lg:grid-cols-[.9fr_1.1fr] lg:px-10 lg:py-20">

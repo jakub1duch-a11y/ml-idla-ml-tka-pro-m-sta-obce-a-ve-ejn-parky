@@ -46,6 +46,7 @@ const SHARED_MEDIA_ALLOWLIST = Object.freeze({
   'd790e0f10_img_4406.jpg': [],
   // Studio náhledy dodané pro konkrétní produkt (název souboru neodpovídá produktu).
   'bb73ffc27_lizatko.png': ['mlzitko-kruh'],
+  '900c9a30a88cb01936fc6841bf0ff2bd_STBLO_GATE.jpg': ['mlzna-brana-steblo'],
   '968a42ce1_mrak2.jpg': ['mlzitko-kvet-4'],
   // General BENDY photos are kept on the main BENDY card, not copied to size variants.
   'ae3874c7c_img_5068.jpg': ['mlzitko-bendy'],

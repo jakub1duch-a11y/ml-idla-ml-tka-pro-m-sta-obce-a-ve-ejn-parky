@@ -22,6 +22,7 @@ export function rankProductsForSpace(products, space) {
   if (!config) return products;
   const order = [...new Set(config.slugs.map(normalized))];
   const rank = new Map(order.map((slug, index) => [slug, index]));
+  rank.set('mlzitko-kapr', order.length + 1); // KAPR vždy na konci výběru
   // All other public misting products remain visible as alternatives, never accessories.
   return products.filter(p => p.slug !== 'mlzici-tryska').sort((a,b) =>
     (rank.get(normalized(a.slug)) ?? order.length) - (rank.get(normalized(b.slug)) ?? order.length));

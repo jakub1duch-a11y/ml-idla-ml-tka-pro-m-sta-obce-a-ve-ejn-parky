@@ -17,7 +17,7 @@ import { getProductPageMedia } from '@/lib/productPageMedia';
 // Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, podrobná konfigurace a jedna cesta k poptávce.
 export default function ProductPage({ product }) {
   const reduced = useReducedMotion();
-  const isGate = product.slug === 'mlzna-brana-gate';
+  const isGate = product.slug === 'mlzna-brana-gate' && (Boolean(product.visual_master_verified && product.visual_master_reference_url) || (Array.isArray(product.variants) && product.variants.some(v => v?.name)));
   const { scene, photos } = getProductPageMedia(product);
   const toConfigurator = () => document.getElementById('konfigurator-aleje')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 

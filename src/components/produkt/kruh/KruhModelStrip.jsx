@@ -46,7 +46,7 @@ const PRODUCT_CARD_MEDIA = {
 function ModelImage({ src, fit }) {
   const [unavailable, setUnavailable] = useState(false);
   if (!src || unavailable) return <div className="grid h-full place-items-center text-slate-400" aria-label="Bez fotografie"><ImageOff size={25} aria-hidden="true" /></div>;
-  return <img src={src} alt="" loading="lazy" decoding="async" onError={() => setUnavailable(true)} className={`h-full w-full ${fit === 'cover' ? 'object-cover object-top' : 'object-contain p-2'}`} />;
+  return <img src={src} alt="" loading="lazy" decoding="async" onError={() => setUnavailable(true)} className="h-full w-full object-contain p-3" />;
 }
 
 const SLUGS = ['mlzitko-kruh', 'mlzitko-steblo', 'mlzitko-bendy', 'mlzny-mrak-1414', 'ostrev-city', 'teepee'];

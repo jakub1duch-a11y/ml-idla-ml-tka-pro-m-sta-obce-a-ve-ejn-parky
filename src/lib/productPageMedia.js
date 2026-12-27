@@ -1,6 +1,8 @@
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
+import { getProductDesignHero } from '@/lib/productDesignHero';
 
 const HERO_IMAGES = {
+  'mlzitko-mrkev': 'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/d80c3f786_8522c6430_mlzitko-mrkev-mesto-polna2.webp',
   'teepee': 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp',
   'mlzitko-bendy': '/media/reference-stills/r02/jicin-namesti.webp',
   'mlzitko-mrak': '/media/reference-stills/r02/siskova-confirmed.webp',
@@ -18,6 +20,10 @@ export function isAvenueDesignPhoto(url) {
 }
 
 const REVIEWED_PRODUCT_IMAGES = {
+  'mlzitko-mrkev': [
+    'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/9387427a9_596fefdec_MlnsochaMRKEV-mstoPoln.webp',
+    'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/dc31988c8_b18ee5397_mlznesochy---mlzutko---mestsky-vodni-prvek.webp',
+  ],
   'teepee': [
     'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp',
     'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp',
@@ -31,6 +37,8 @@ const isImageUrl = (url) => typeof url === 'string' && !/^\/media\/(studio|produ
 
 function usable(product, url) {
   if (!isImageUrl(url) || !isProductMediaAllowed(product, url)) return false;
+  // MRKEV: starší generovaný návrh se neukazuje, jen skutečné záběry z Polné.
+  if (product.slug === 'mlzitko-mrkev' && /523484f2d/.test(url)) return false;
   if (['mlzitko-kapr', 'mlzitko-volavka'].includes(product.slug) &&
       /7f20e80e-d704|329b2a1b-647c|4cb1155f-000e|d790e0f10|hotel-volavka/i.test(url)) {
     return product.slug === 'mlzitko-volavka' && /hotel-volavka/i.test(url);
@@ -49,6 +57,9 @@ export function getProductPageMedia(product) {
   const gallery = Array.isArray(product.gallery_urls) ? product.gallery_urls : [];
   const designs = product.slug === 'linea-avenue' ? AVENUE_DESIGN_PHOTOS : [];
   const all = [...new Set([...(REVIEWED_PRODUCT_IMAGES[product.slug] || []), product.image_url, ...designs, ...gallery].filter((url) => usable(product, url)))];
-  const scene = getProductPreview(product) || all[0] || '';
-  return { scene, photos: all.filter((url) => url !== scene) };
+  const design = getProductDesignHero(product.slug);
+  const actual = getProductPreview(product) || all[0] || '';
+  const scene = usable(product, design) ? design : actual;
+  // Původní produktový pohled zachováme jako další snímek, i když má návrhový hero.
+  return { scene, photos: [...new Set([actual, ...all].filter(Boolean))].filter((url) => url !== scene) };
 }

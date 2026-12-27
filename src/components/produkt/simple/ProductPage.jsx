@@ -2,6 +2,7 @@ import React from 'react';
 import { useReducedMotion } from 'framer-motion';
 import ProductSceneHero from '@/components/produkt/simple/ProductSceneHero';
 import ProductCinematicStory, { hasCinematicStory } from '@/components/produkt/cinematic/ProductCinematicStory';
+import { CINEMATIC_RELATED } from '@/components/produkt/cinematic/cinematicStories';
 import ProductViewer from '@/components/produkt/viewer/ProductViewer';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
@@ -48,7 +49,7 @@ export default function ProductPage({ product }) {
         <div id="parametry" className="scroll-mt-28"><PdSpecs product={product} /></div>
         <PdFaq product={product} />
       </div>
-      <ProductNextStep product={product} onInquiry={toConfigurator} actionLabel="Pokračovat ke konfiguraci" />
+      <ProductNextStep product={product} onInquiry={toConfigurator} actionLabel="Pokračovat ke konfiguraci" related={CINEMATIC_RELATED[product.slug]} />
     </div>
   );
 }

@@ -15,6 +15,7 @@ export default function useCinematicScroll(rootRef) {
       root.classList.add('is-cine');
       const ctx = gsap.context(() => {
         const chapters = gsap.utils.toArray('[data-pcine-ch]');
+        const flash = root.querySelector('[data-pcine-flash]');
         const timeline = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: root, pin: root.firstElementChild, start: 'top top', end: () => '+=' + (chapters.length - 1) * window.innerHeight, scrub: 0.5, invalidateOnRefresh: true, refreshPriority: 1 } });
         chapters.forEach((chapter, index) => {
           const camera = chapter.querySelector('[data-pcine-cam]');
@@ -27,6 +28,10 @@ export default function useCinematicScroll(rootRef) {
             .to(chapters[index - 1], { autoAlpha: 0, duration: 0.35 }, index - 0.7)
             .to(chapter, { autoAlpha: 1, duration: 0.35 }, index - 0.65)
             .from(chapter.querySelector('[data-pcine-copy]'), { y: 40, duration: 0.4, ease: 'power2.out' }, index - 0.6);
+          // Jednorázový světelný střih: řídí ho scroll, takže nebliká.
+          if (flash && chapter.hasAttribute('data-pcine-cut')) {
+            timeline.fromTo(flash, { autoAlpha: 0 }, { autoAlpha: 0.5, duration: 0.14 }, index - 0.74).to(flash, { autoAlpha: 0, duration: 0.3 }, index - 0.6);
+          }
         });
       }, root);
       return () => { ctx.revert(); root.classList.remove('is-cine'); };
@@ -43,4 +48,33 @@ export default function useCinematicScroll(rootRef) {
 
     return () => media.revert();
   }, [rootRef]);
+}
+
+// Videa hrají jen ve viditelné kapitole, bez omezení pohybu a dokud je návštěvník nezastaví.
+export function useCinematicVideos(rootRef, paused) {
+  useEffect(() => {
+    const root = rootRef.current;
+    const videos = root ? [...root.querySelectorAll('video[data-pcine-video]')] : [];
+    if (!videos.length) return undefined;
+    const still = paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      videos.forEach((video) => {
+        const chapter = video.closest('[data-pcine-ch]');
+        const box = chapter.getBoundingClientRect();
+        const visible = !still && window.getComputedStyle(chapter).visibility !== 'hidden' && box.bottom > window.innerHeight * 0.2 && box.top < window.innerHeight * 0.8;
+        if (visible) video.play().catch(() => {});
+        else video.pause();
+      });
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(sync); };
+    sync();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+      videos.forEach((video) => video.pause());
+    };
+  }, [rootRef, paused]);
 }

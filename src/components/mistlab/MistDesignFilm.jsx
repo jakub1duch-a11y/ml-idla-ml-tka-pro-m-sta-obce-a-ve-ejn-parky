@@ -23,7 +23,7 @@ export default function MistDesignFilm({ children }) {
 
   return <div className="mist-film-head">
     {reduced
-      ? <img className="mist-film-bg" src={POSTER} alt="" loading="lazy" decoding="async" />
+      ? <img className="mist-film-bg" src={POSTER} alt="Návrhový film sestavy STÉBLO" loading="lazy" decoding="async" />
       : <video ref={video} className="mist-film-bg" src={FILM} poster={POSTER} muted loop playsInline preload="none" aria-label="Návrhový film sestavy STÉBLO" />}
     <div className="mist-shell mist-film-copy">{children}</div>
   </div>;

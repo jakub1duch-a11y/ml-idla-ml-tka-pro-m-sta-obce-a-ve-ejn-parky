@@ -9,19 +9,17 @@ export default function SpiralEditorialSections({ product }) {
   const videoRef = useRef(null);
   const sectionRef = useRef(null);
   const reducedMotion = usePresentationStill();
-  const [playing, setPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
   useEffect(() => {
     const video = videoRef.current;
     const section = sectionRef.current;
-    if (!video || !section || reducedMotion || videoFailed) return undefined;
+    if (!video || !section || reducedMotion || videoFailed || !('IntersectionObserver' in window)) return undefined;
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        video.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+        video.play().catch(() => {});
       } else {
         video.pause();
-        setPlaying(false);
       }
     }, { threshold: 0.25 });
     observer.observe(section);
@@ -31,7 +29,7 @@ export default function SpiralEditorialSections({ product }) {
   const toggleVideo = () => {
     const video = videoRef.current;
     if (!video) return;
-    if (video.paused) video.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+    if (video.paused) video.play().catch(() => {});
     else { video.pause(); setPlaying(false); }
   };
 

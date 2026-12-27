@@ -1,7 +1,7 @@
 import usePresentationStill from '@/components/motion/usePresentationStill';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowLeft, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowLeft } from 'lucide-react';
 import { nextPlayableScene } from '@/lib/reference-media-r02';
 
 export default function ReferenceGalleryHero({ title, description, location, scenes = [], storyAnchor = 'reference-story', id }) {
@@ -9,7 +9,6 @@ export default function ReferenceGalleryHero({ title, description, location, sce
   const videoRef = useRef(null);
   const [active, setActive] = useState(0);
   const [autoAllowed, setAutoAllowed] = useState(false);
-  const [intent, setIntent] = useState(null);
   const [visible, setVisible] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
   const [playing, setPlaying] = useState(false);
@@ -60,21 +59,9 @@ export default function ReferenceGalleryHero({ title, description, location, sce
     setActive(next);
   };
 
-  const togglePlayback = () => {
-    if (playing) {
-      setIntent(false);
-      videoRef.current?.pause();
-    } else {
-      setError(false);
-      setIntent(true);
-      videoRef.current?.play().catch(() => setPlaying(false));
-    }
-  };
-
   const onEnded = () => {
     // Keep motion opt-in for reduced-motion and data-saving visitors.
-    if (!autoAllowed) {
-      setIntent(false);
+    if (still || !autoAllowed) {
       setPlaying(false);
       return;
     }

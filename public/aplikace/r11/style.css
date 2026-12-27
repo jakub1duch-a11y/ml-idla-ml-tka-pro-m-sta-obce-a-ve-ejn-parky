@@ -16,4 +16,35 @@ aside,.timeline{background:white;border:1px solid var(--line);border-radius:24px
 /* R02 – direct way back from the standalone simulator */
 .sim-back{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:650;font-size:.95rem;background:white}.sim-back:hover{text-decoration:underline;color:var(--a)}#sim>.sim-return+.intro{margin-top:14px}
 
+/* R32 – značka MLŽIDLA, filmový HUD, Auto České léto, důkazy */
+body{--ink:#0A1628;--muted:#4d6170;--a:#06667a;--teal:#22D3EE;--line:#D3E2E8;--light:#E7F4F8;background:#F4FAFC}
+header *,#sim *,#proof *,#journal *,dialog,dialog *{border-radius:0}
+.dial,.round,#compass,#compass button,.led{border-radius:50%!important}
+.primary,a.primary{background:#0A1628;color:#fff;border-radius:0}.primary:hover,a.primary:hover{background:#153863;color:#fff}
+.mist,a.mist{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#22D3EE,#7de8f6);color:#0A1628;border:1px solid #ffffff8c;box-shadow:inset 0 1px 0 #ffffffb3,0 10px 24px -14px #06667a;font-weight:700}
+.mist:hover,a.mist:hover{background:linear-gradient(135deg,#22D3EE,#a5f0fa);color:#0A1628}
+.mist:before{content:'';position:absolute;inset:-40% 0;z-index:-1;opacity:0;pointer-events:none;background:radial-gradient(circle,#ffffffd9 0 1.5px,transparent 2.5px) 0 0/26px 22px,radial-gradient(circle,#ffffff99 0 1px,transparent 2px) 11px 9px/19px 17px}
+.mist[aria-pressed=true]{background:#0A1628;color:#fff;border-color:#22D3EE}
+@media(prefers-reduced-motion:no-preference){.mist:hover:before,.mist:focus-visible:before{animation:mistDrops .9s ease-out 1}}
+@keyframes mistDrops{0%{opacity:0;transform:translateY(30%)}35%{opacity:.75}100%{opacity:0;transform:translateY(-30%)}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline-color:#06667a}#stage :focus-visible{outline-color:#fff}
+@media(min-width:1111px){#stage{aspect-ratio:16/9}}
+#stage{background-color:#0A1628;box-shadow:0 30px 60px -40px #0A1628}
+#stage:after{background:linear-gradient(180deg,#0A1628b3,transparent 28%,transparent 60%,#0A1628e6)}
+.glass{background:#0A1628cc;border-color:#22d3ee66}
+.switch button[aria-pressed=true],.round[aria-pressed=true],.autoPill[aria-pressed=true]{background:#22D3EE;color:#0A1628}
+.dial{border-color:#22D3EE;background:#0A1628b8;color:#22D3EE}.hud b{font-variant-numeric:tabular-nums}
+.hud small,#phase{text-transform:uppercase;letter-spacing:.08em}
+.autoPill{position:absolute;z-index:1;top:78px;left:22px;min-height:44px;padding:0 14px;font-size:.85rem}.autoPill i{width:17px}
+.chip{position:absolute;z-index:1;left:22px;bottom:88px;display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:0 13px;background:#0A1628e0;border:1px solid #ffffff40;border-left:4px solid var(--c,#22D3EE);color:#fff;font-weight:700;font-size:.875rem}
+.led{width:10px;height:10px;background:var(--c,#22D3EE)}
+[data-s=ok]{--c:#34d399}[data-s=hold]{--c:#fbbf24}[data-s=off]{--c:#94a3b8}[data-s=pause]{--c:#22D3EE}[data-s=stop]{--c:#cbd5e1}
+.summer{border-top:1px solid var(--line);padding:18px 0 4px}.summer p{margin:10px 0 0}
+aside p.gateSide{font-weight:700;color:var(--ink);border-left:4px solid var(--c,#22D3EE);padding:4px 0 4px 10px}
+.seg>*[aria-pressed=true],.seg a[aria-current]{border-color:#22D3EE;color:#06667a}
+#proof{margin-top:44px;padding:36px 0 8px;border-top:1px solid var(--line)}
+.proofGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:24px 0}
+.proofGrid article{background:#fff;border:1px solid var(--line);padding:20px}.proofGrid small{margin-top:0}.proofGrid h3{font-size:1.1rem}.proofGrid p{font-size:.9rem;margin-bottom:8px}
+@media(max-width:1110px){.proofGrid{grid-template-columns:1fr 1fr}.autoPill{top:66px;left:12px}.chip{left:12px;bottom:74px}}
+@media(max-width:550px){.proofGrid{grid-template-columns:1fr}.navx{display:none}.autoPill{top:52px;left:9px;min-height:38px;padding:0 10px;font-size:.78rem}.chip{left:9px;bottom:56px;min-height:30px;font-size:.75rem;padding:0 9px}}
 .sim-return{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.sim-return .sim-back{margin-top:0}.sim-breadcrumb{display:flex;gap:8px;min-height:44px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.875rem}.sim-breadcrumb a{display:inline-flex;font-size:.875rem;min-height:40px;height:auto}.sim-breadcrumb a:after{display:none}.sim-breadcrumb [aria-current=page]{font-weight:650;color:var(--ink)}

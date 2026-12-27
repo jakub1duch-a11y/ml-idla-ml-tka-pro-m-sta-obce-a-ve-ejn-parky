@@ -9,8 +9,8 @@
 </head><body>
 <header><div class="wrap bar">
 <a class="brand" href="/" title="Zpět na web MLŽIDLA.cz"><img src="/brand/mlzidla-2026-petrol.png" alt="MLŽIDLA.cz"></a>
-<nav><a href="#vitr">Mlha ve větru</a><a href="#cyklus">Chytré mlžení</a><a href="/blog">Blog</a></nav>
-<button class="primary" data-quote><i data-i="mail"></i>Poptat nabídku</button>
+<nav><a href="#vitr">Mlha ve větru</a><a href="#cyklus">Chytré mlžení</a><a href="/katalog-mlzitek">Produkty</a><a class="navx" href="/reference">Reference</a><a class="navx" href="/blog">Blog</a></nav>
+<button class="primary mist" data-quote><i data-i="mail"></i>Poptat řešení</button>
 </div></header>
 <main class="wrap">
 <section id="sim">
@@ -25,6 +25,8 @@
 <div class="glass switch" id="views"><button data-view="0" aria-pressed="true">V prostoru</button><button data-view="1">Půdorys</button><button data-view="2">3D</button></div>
 <div class="row"><button id="soundToggle" class="glass round" aria-label="Hudba" title="Hudba reagující na vítr" aria-pressed="false"><i data-i="mute"></i><span id="soundName" class="sr"></span></button>
 <button id="expand" class="glass round" aria-label="Zvětšit scénu" title="Zvětšit scénu"><i data-i="expand"></i></button></div></div>
+<button class="glass autoPill" data-auto aria-pressed="false" title="Ukázka: horký den, vítr, mraky a déšť"><i data-i="sun"></i>České léto</button>
+<span id="gate" class="chip" role="status" hidden><span class="led"></span><span></span></span>
 <div id="audioControls" class="glass" hidden><label>Hlasitost<input type="range" id="soundVolume" value="28" aria-label="Hlasitost hudby"></label></div><div class="sr" id="soundStatus" role="status"></div>
 <div class="stageBottom row"><div class="row hud"><span class="dial"><i data-i="pointer" id="bearing"></i></span><div><b id="readSpeed"></b><small id="readDir"></small></div></div>
 <div id="orbit" class="glass" hidden><button aria-label="Otočit doleva" id="turnL"><i data-i="reset"></i></button><button aria-label="Otočit doprava" id="turnR"><i data-i="reset"></i></button></div>
@@ -39,6 +41,7 @@
 <aside>
 <section id="wind">
 <div class="row between"><h2>Vítr a počasí</h2><button class="link" id="shuffle"><i data-i="shuffle"></i>Náhodně</button></div>
+<div class="summer"><button class="primary mist fill" id="autoMain" data-auto aria-pressed="false"><i data-i="sun"></i>Auto · České léto</button><p>Horký slunečný den kolem 28–29 °C a vítr okolo 2 m/s. Postupně přijde poryv, mraky a déšť. Ukázka čidla mlžení vypne a po návratu slunce znovu povolí interval.</p><p id="gateSide" class="gateSide" hidden></p><p id="autoNote" hidden>Ukázka doporučené konfigurace, ne data ze skutečných čidel. Ručním zásahem do větru nebo počasí ji ukončíte.</p></div>
 <div class="block"><label for="speed">Rychlost větru <output id="speedOut"></output></label><input id="speed" type="range" min="0" max="8" step=".1" value="1.8"><div class="row between ticks"><small>Bezvětří</small><small>4 m/s</small><small>8 m/s</small></div></div>
 <div class="block direction"><div><h3>Kam vítr fouká</h3><b id="toward"></b><p>Otočte šipku nebo klepněte na světovou stranu.</p></div><div id="compass" role="group" aria-label="Směr proudění"><i data-i="pointer" id="hand"></i></div></div>
 <div class="block">
@@ -74,9 +77,19 @@
 <label class="check"><input type="checkbox" id="filter">Posouzení filtrace vody</label>
 <label class="check"><input type="checkbox" id="flow">Měření spotřeby vody</label>
 </details><p>Rozsah výbavy a vhodnost zvolené varianty ověří technik.</p>
-</div><button class="primary fill" data-quote>Požádat o cenovou nabídku</button>
+</div><button class="primary mist fill" data-quote>Požádat o cenovou nabídku</button>
 </div></section>
 </aside></div>
+</section>
+<section id="proof" aria-labelledby="proofTitle">
+<h2 id="proofTitle">Co je model a co víme z praxe</h2><p>Mlžení přináší osvěžení návštěvníkům i kolemjdoucím a příjemnější pobyt v horkém dni. Simulátor ukazuje směr a rozptyl mlhy, ne změřené ochlazení.</p>
+<div class="proofGrid">
+<article><small>Orientační model</small><h3>Vítr a počasí v ukázce</h3><p>Bezvětří, lehký vítr kolem 2 m/s a poryv 4–5 m/s jsou ukázkové scénáře. Dlouhodobý letní průměr rychlosti větru v Česku je podle ČHMÚ zhruba 2 m/s, měřeno obvykle 10 m nad zemí. U země může být jiný.</p><a class="link" href="https://www.chmi.cz/documents/42501/444208/Klimatologicka_rocenka_CR_2024.pdf/?download=true&amp;t=1763545643923&amp;version=1.0#page=67" target="_blank" rel="noopener noreferrer">Klimatologická ročenka ČHMÚ 2024</a></article>
+<article><small>Ukázka řízení</small><h3>Čidlo v ukázce není vaše čidlo</h3><p>Stavy slunce, zataženo a déšť simulují doporučenou konfiguraci. Dodávané čidlo THW-01 měří teplotu a vlhkost. Sluneční nebo dešťové čidlo se řeší v konkrétním projektu.</p><a class="link" href="/smart-ovladani">Možnosti řízení</a></article>
+<article><small>Vlastní pozorování</small><h3>Nemojov, slunečné poledne</h3><p>Při vlastní orientační zkoušce v Nemojově kolem 13:00 ukazoval teploměr za slunečného počasí 28–29 °C a u mlžítka přibližně 25 °C. Nešlo o kalibrované měření, vítr ani vlhkost jsme nezaznamenali. Není to zaručený výsledek.</p><a class="link" href="/reference/bendy-nemojov">Realizace v Nemojově</a></article>
+<article><small>Externí studie</small><h3>Terasy v Tempe</h3><p>Studie pěti teras s mlžením v arizonském Tempe uvádí průměrné snížení indexu tepelné zátěže UTCI o 4,4 °C. Jde o index, ne o teplotu vzduchu, a o tamní podmínky, ne o výkon našich mlžítek.</p><a class="link" href="https://pubmed.ncbi.nlm.nih.gov/33244662/" target="_blank" rel="noopener noreferrer">Studie na PubMed</a></article>
+</div>
+<button class="primary mist" data-quote><i data-i="mail"></i>Poptat řešení</button>
 </section>
 <section id="journal">
 <div class="intro"><div><h2 id="blogTitle">Z praxe</h2><p id="blogSub">Vyzkoušejte si postupy z článků přímo v simulátoru.</p></div><a class="link" href="/blog" id="more">Všechny články</a></div>

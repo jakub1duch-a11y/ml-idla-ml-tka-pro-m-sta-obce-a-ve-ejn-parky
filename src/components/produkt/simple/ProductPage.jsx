@@ -1,6 +1,7 @@
 import React from 'react';
 import { useReducedMotion } from 'framer-motion';
 import ProductSceneHero from '@/components/produkt/simple/ProductSceneHero';
+import ProductCinematicStory, { hasCinematicStory } from '@/components/produkt/cinematic/ProductCinematicStory';
 import ProductViewer from '@/components/produkt/viewer/ProductViewer';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
@@ -22,9 +23,11 @@ export default function ProductPage({ product }) {
     <div className="min-h-screen bg-background text-foreground">
       {isGate
         ? <GateVariantHero product={product} />
-        : <ProductSceneHero product={product} image={scene} photos={photos} onInquiry={toConfigurator} />}
+        : hasCinematicStory(product.slug)
+          ? <ProductCinematicStory product={product} onInquiry={toConfigurator} />
+          : <ProductSceneHero product={product} image={scene} photos={photos} onInquiry={toConfigurator} />}
       <KruhModelStrip product={product} />
-      {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} />}
+      {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
       <AvenueConfigurator product={product} />
 
       {product.water_consumption && (

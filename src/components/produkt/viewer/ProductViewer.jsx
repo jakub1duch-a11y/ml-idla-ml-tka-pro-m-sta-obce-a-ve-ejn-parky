@@ -1,4 +1,6 @@
 import React, { useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize, Pause, Play } from 'lucide-react';
 import { isAvenueDesignPhoto } from '@/lib/productPageMedia';
 import { getProductSketch } from '@/lib/productSketches';
@@ -9,7 +11,9 @@ const range = 'mt-1 block h-11 w-full cursor-pointer accent-[hsl(var(--accent))]
 
 // Jednotný náhled výrobku: orientační 3D skica se simulací mlhy (kde je tvar zpracovaný) a snímky.
 // Bez automatického otáčení; otáčí se tahem nebo posuvníkem.
-export default function ProductViewer({ slug, name, photos }) {
+// autoMist (pilot LINEA): mlha se pustí sama, jakmile je model vidět; zůstává jen decentní zastavení pohybu.
+export default function ProductViewer({ slug, name, photos, autoMist = false }) {
+  const reduced = useReducedMotion();
   const sketch = getProductSketch(slug);
   const hasMist = Boolean(sketch?.nozzles?.length);
   const id = useId();
@@ -22,7 +26,7 @@ export default function ProductViewer({ slug, name, photos }) {
   const [index, setIndex] = useState(0);
   const [angle, setAngle] = useState(16);
   const [wind, setWind] = useState(0);
-  const [mist, setMist] = useState(false);
+  const [mist, setMist] = useState(autoMist && !reduced);
   const is3d = mode === '3d';
   const ready = useSketchScene({ sketch, wrapRef, glRef, mistRef, angle, wind, mist: hasMist && mist && is3d });
 
@@ -46,6 +50,7 @@ export default function ProductViewer({ slug, name, photos }) {
   const step = (delta) => setIndex((value) => (value + delta + photos.length) % photos.length);
   const caption = !is3d
     ? `${isAvenueDesignPhoto(photos[index]) ? 'Návrhová vizualizace sestavy · konkrétní provedení dle projektu · ' : ''}snímek ${index + 1}/${photos.length}`
+    : autoMist ? 'Orientační 3D skica, ne výrobní model. Znázorňuje šest poloh trysek; vyráběná provedení mají podle tabulky variant tři nebo čtyři.'
     : hasMist ? 'Orientační 3D skica a simulace mlhy. Počet a polohy trysek potvrdíme podle provedení.' : 'Orientační 3D skica bez osazení trysek';
 
   return (
@@ -58,7 +63,7 @@ export default function ProductViewer({ slug, name, photos }) {
                 {is3d ? 'Fotografie' : '3D skica'}
               </button>
             )}
-            {is3d && hasMist && (
+            {is3d && hasMist && !autoMist && (
               <button type="button" onClick={() => setMist((value) => !value)} aria-pressed={mist} className={`${chip} border-[#D6D0C7] bg-white text-[#123748] hover:bg-[#F2EFE9]`}>
                 {mist ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />} {mist ? 'Pozastavit mlžení' : 'Pustit mlžení'}
               </button>
@@ -96,6 +101,14 @@ export default function ProductViewer({ slug, name, photos }) {
                     Vítr <strong className="text-base font-bold text-[#123748]">{wind.toLocaleString('cs-CZ')} m/s</strong>
                   </label>
                   <input id={`${id}-wind`} type="range" min={0} max={4} step={0.5} value={wind} onChange={(event) => setWind(Number(event.target.value))} aria-valuetext={`${wind} metrů za sekundu`} className={range} />
+                </div>
+              )}
+              {autoMist && hasMist && (
+                <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
+                  <button type="button" onClick={() => setMist((value) => !value)} className="inline-flex min-h-11 items-center gap-2 text-sm text-[#486477] underline-offset-4 hover:underline">
+                    {mist ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />} {mist ? 'Zastavit pohyb mlhy' : 'Spustit pohyb mlhy'}
+                  </button>
+                  <Link to="/mlha-ve-vetru" className="ds-btn-secondary inline-flex items-center">Vyzkoušet simulátor mlhy</Link>
                 </div>
               )}
             </div>

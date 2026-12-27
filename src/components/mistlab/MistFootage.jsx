@@ -13,7 +13,7 @@ export default function MistFootage() {
   return <section className="mist-band mist-band-deep" data-no-scroll-motion aria-labelledby="mist-footage-title">
     <div className="mist-drops" data-mist-drift aria-hidden="true" />
     <div className="mist-shell">
-      <p className="mist-kicker" data-mist-reveal>03 / Reálné záběry</p>
+      <p className="mist-kicker" data-mist-reveal>04 / Reálné záběry</p>
       <h2 id="mist-footage-title" data-mist-reveal>Mlha ve skutečném prostoru.</h2>
       <p className="mist-lede" data-mist-reveal>Každé místo má jiné proudění vzduchu. Podívejte se, jak se mlha chová na skutečných realizacích.</p>
       <div className="mist-footage-grid">

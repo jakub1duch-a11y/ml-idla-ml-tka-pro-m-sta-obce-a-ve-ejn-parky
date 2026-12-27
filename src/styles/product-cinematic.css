@@ -1,0 +1,50 @@
+/* R29 – filmový příběh produktu (pilot LINEA, TEEPEE). Vše pod .pcine. */
+.pcine{--pc-deep:#0A1628;--pc-cyan:#22D3EE;position:relative;background:var(--pc-deep);color:#fff}
+.pcine-ch{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:100svh;background:var(--pc-deep)}
+.pcine-ch-split{align-items:center}
+.pcine-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.pcine-ch-split .pcine-bg{inset:-8%;width:116%;height:116%;filter:blur(30px) saturate(.7)}
+.pcine-shade{position:absolute;inset:0;z-index:-1}
+.pcine-tone-full .pcine-shade{background:linear-gradient(90deg,rgba(10,22,40,.9),rgba(10,22,40,.55) 50%,rgba(10,22,40,.05)),linear-gradient(0deg,rgba(10,22,40,.9),transparent 45%)}
+.pcine-tone-steel .pcine-shade{background:linear-gradient(120deg,rgba(18,48,61,.92),rgba(10,22,40,.84))}
+.pcine-tone-dusk .pcine-shade{background:linear-gradient(120deg,rgba(10,22,40,.92),rgba(14,76,92,.8))}
+.pcine-tone-day .pcine-shade{background:linear-gradient(120deg,rgba(14,76,92,.84),rgba(18,48,61,.78))}
+.pcine-shell{width:100%;max-width:1320px;margin-inline:auto;padding:calc(var(--site-header-height,82px) + 24px) clamp(20px,5vw,68px) clamp(56px,8vh,96px)}
+.pcine-ch-split .pcine-shell{display:grid;gap:clamp(24px,5vw,80px);align-items:center}
+.pcine-frame{display:flex;flex-direction:column;align-items:center;margin:0;min-width:0}
+.pcine-frame>div{overflow:hidden;height:min(62svh,660px);aspect-ratio:var(--pc-ratio,3/4);max-width:100%;background:#0b1d2c;outline:1px solid rgba(255,255,255,.16);box-shadow:0 50px 100px -50px #000}
+.pcine-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.pcine-frame figcaption,.pcine-caption{font-size:13px;color:#cfe3e8}
+.pcine-frame figcaption{margin-top:12px;text-align:center}
+.pcine-caption{position:absolute;right:20px;bottom:14px}
+.pcine-kicker{margin:0;font-family:var(--font-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--pc-cyan)}
+section.pcine .pcine-copy h1{margin:14px 0 16px;font-size:clamp(3rem,9vw,7.5rem);line-height:1;color:#fff;overflow-wrap:break-word}
+section.pcine .pcine-copy h2{max-width:14ch;margin:14px 0 18px;font-size:clamp(2rem,4.6vw,4rem);color:#fff;text-wrap:balance}
+.pcine-copy{min-width:0}
+.pcine-copy>p:not(.pcine-kicker,.pcine-scroll){max-width:46ch;margin:0;color:#e2eff2;font-size:clamp(1.05rem,1.4vw,1.25rem)}
+.pcine-features{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0;padding:0;list-style:none;color:#e2eff2;font-size:14px}
+.pcine-features li{display:flex;align-items:center;gap:8px}
+.pcine-features svg{flex-shrink:0;color:var(--pc-cyan)}
+.pcine-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pcine-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:1px solid rgba(255,255,255,.4);color:#fff;font-size:15px;font-weight:600;text-decoration:none;transition:border-color .2s ease,color .2s ease}
+.pcine-link:hover{border-color:var(--pc-cyan);color:var(--pc-cyan)}
+.pcine :is(a,button):focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pcine-scroll{display:none;align-items:center;gap:8px;margin:28px 0 0;color:#cfe3e8;font-size:14px}
+
+@media(min-width:900px){
+  .pcine-ch-split .pcine-shell{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pcine-flip .pcine-frame{order:2}
+}
+/* Režim řízený scrollem zapíná jen skript (velká obrazovka, bez omezení pohybu). */
+.pcine.is-cine .pcine-stage{position:relative;height:100svh;overflow:hidden}
+.pcine.is-cine .pcine-ch{position:absolute;inset:0;min-height:0}
+.pcine.is-cine .pcine-scroll{display:inline-flex}
+@media(max-width:899px){
+  .pcine-ch-split{min-height:0}
+  .pcine-ch-split .pcine-shell{padding-top:clamp(40px,8vw,64px)}
+  .pcine-ch-split:first-child .pcine-shell{padding-top:calc(var(--site-header-height,82px) + 16px)}
+  .pcine-frame>div{height:min(52svh,440px)}
+  .pcine-actions>*{flex:1 1 100%}
+  .pcine-caption{position:static;display:block;padding:0 20px 14px}
+  .pcine-ch-full{flex-direction:column;justify-content:flex-end;align-items:stretch}
+}

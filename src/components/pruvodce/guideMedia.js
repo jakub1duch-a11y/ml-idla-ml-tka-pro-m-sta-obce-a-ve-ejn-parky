@@ -4,7 +4,8 @@ const norm = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u
 const isImage = (url) => /\.(jpe?g|png|webp)(\?|$)/i.test(String(url || ''));
 
 // Produktová řada: fotografie realizace se přiřadí jen modelům stejné řady.
-const FAMILIES = ['gate', 'kruh', 'steblo', 'bendy', 'mrak', 'teepee', 'aura', 'linea', 'mrkev', 'kvet', 'lizatko', 'ostrev', 'armist', 'spirala', 'volavka', 'kapr'];
+// „steblo“ a „linea“ jsou před „gate“: STÉBLO GATE a LINEA CE GATE nejsou tvarem BRÁNA GATE.
+const FAMILIES = ['kruh', 'steblo', 'linea', 'gate', 'bendy', 'mrak', 'teepee', 'aura', 'mrkev', 'kvet', 'lizatko', 'ostrev', 'armist', 'spirala', 'volavka', 'kapr'];
 
 // Které realizace odpovídají zvolenému typu prostoru (zobrazí se jako první).
 const SPACE_REAL = {
@@ -31,13 +32,16 @@ const ENVIRONMENT_LABELS = {
 
 const uniqueByUrl = (items) => [...new Map(items.map((item) => [item.url, item])).values()];
 
-export function getRealPhotos(product, realizace, space) {
+// Zveřejněné realizace stejné produktové řady; odpovídající zvolenému prostoru jdou první.
+export function getReferences(product, realizace, space) {
   const family = FAMILIES.find((key) => norm(`${product.slug} ${product.name}`).includes(key));
   if (!family) return [];
   const fits = SPACE_REAL[space] || (() => false);
-  const photos = realizace
-    .filter((r) => norm(r.product_used).includes(family))
-    .sort((a, b) => fits(b) - fits(a))
+  return realizace.filter((r) => norm(r.product_used).includes(family)).sort((a, b) => fits(b) - fits(a));
+}
+
+export function getRealPhotos(references) {
+  const photos = references
     .flatMap((r) => [...new Set([r.image_url, ...(r.gallery_urls || [])])].filter(isImage).slice(0, 4)
       .map((url) => ({ url, label: r.location || r.name })));
   return uniqueByUrl(photos).slice(0, 8);

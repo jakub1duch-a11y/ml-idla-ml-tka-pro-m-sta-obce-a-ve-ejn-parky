@@ -2,9 +2,12 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import GalleryLightbox from '@/components/GalleryLightbox';
 import GuideGalleryStrip from '@/components/pruvodce/GuideGalleryStrip';
+import GuideReferences from '@/components/pruvodce/GuideReferences';
+import GuideVariants from '@/components/pruvodce/GuideVariants';
 
 // Galerie jednoho doporučeného modelu: skutečné instalace a zvlášť označené vizualizace.
-export default function GuideModelGallery({ product, photos, visuals }) {
+export default function GuideModelGallery({ product, photos, visuals, references }) {
+  const variants = (product.variants || []).filter((variant) => variant?.name);
   const [lightbox, setLightbox] = useState(null);
   const open = (items, title, subtitle) => (index) => setLightbox({ images: items.map((item) => item.url), title, subtitle, index });
 
@@ -26,6 +29,8 @@ export default function GuideModelGallery({ product, photos, visuals }) {
         ) : (
           <p className="border-l-2 border-accent pl-4 text-sm text-muted-foreground">Fotografie z realizace tohoto modelu zatím připravujeme. Níže najdete vizualizace návrhu.</p>
         )}
+        {references.length > 0 && <GuideReferences references={references} />}
+        {variants.length > 0 && <GuideVariants variants={variants} />}
         {visuals.length > 0 && (
           <GuideGalleryStrip
             title="Inspirace pro váš prostor"

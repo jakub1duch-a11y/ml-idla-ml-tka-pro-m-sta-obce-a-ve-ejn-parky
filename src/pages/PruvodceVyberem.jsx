@@ -11,7 +11,7 @@ import SpaceOptionCard from '@/components/pruvodce/SpaceOptionCard';
 import CatalogCard from '@/components/kolekce/CatalogCard';
 import GuideModelGallery from '@/components/pruvodce/GuideModelGallery';
 import { useGuideMedia } from '@/components/pruvodce/useGuideMedia';
-import { getRealPhotos, getVisuals } from '@/components/pruvodce/guideMedia';
+import { getReferences, getRealPhotos, getVisuals } from '@/components/pruvodce/guideMedia';
 
 export default function PruvodceVyberem() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -37,7 +37,10 @@ export default function PruvodceVyberem() {
   const selected = GUIDE_SPACES.find((item) => item.value === space);
   const { realizace, renders } = useGuideMedia(picks);
   const galleries = useMemo(() => picks
-    .map((product) => ({ product, photos: getRealPhotos(product, realizace, space), visuals: getVisuals(product, renders, space) }))
+    .map((product) => {
+      const references = getReferences(product, realizace, space);
+      return { product, references, photos: getRealPhotos(references), visuals: getVisuals(product, renders, space) };
+    })
     .filter((item) => item.photos.length || item.visuals.length), [picks, realizace, renders, space]);
 
   const select = (value) => {

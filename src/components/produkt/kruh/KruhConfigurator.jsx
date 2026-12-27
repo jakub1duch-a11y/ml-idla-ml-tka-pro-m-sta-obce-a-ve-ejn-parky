@@ -4,7 +4,7 @@ import { FileText, Minus, Plus } from 'lucide-react';
 export const CONTROLS = [
   { label: 'Ruční', displayLabel: 'Pouze mlžítko (řízení si zajistíme sami)', note: 'Dodáme mlžítko bez systému řízení; vlastní spínání si zajistí zákazník.' },
   { label: 'Časovač', note: 'Mlžení běží v nastavených časech. Časovač je volitelný doplněk.' },
-  { label: 'SMART SUPLA', displayLabel: 'SMART SUPLA – automatické řízení', note: 'Doporučeno pro města, komerční a veřejné prostory. Podle nastavených intervalů a připojených čidel spíná a vypíná mlžení automaticky, s možností vzdáleného ovládání a menší potřebou každodenní obsluhy. Rozsah čidel a řízení potvrdíme podle technického řešení.' },
+  { label: 'SMART SUPLA', displayLabel: 'SMART SUPLA – automatické řízení', note: 'Doporučeno pro města, komerční a veřejné prostory. Podle nastavených intervalů a připojených čidel spíná a vypíná mlžení automaticky, s možností vzdáleného ovládání a menší potřebou každodenní obsluhy. Volitelné čidlo slunečního svitu může při zatažení mlžení vypnout a omezit zvlhčení povrchu. Rozsah čidel a řízení potvrdíme podle technického řešení.' },
   { label: 'Poradit s výběrem', note: 'Vhodné ovládání doporučíme podle místa a provozu.' },
 ];
 

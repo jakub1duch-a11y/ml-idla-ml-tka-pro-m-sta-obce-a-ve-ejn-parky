@@ -1,11 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
+import { SUNLIGHT_MIST_FAQ } from '@/lib/publicProductFaq';
 
 const SENSORS = [
 'Teplotní senzor — spustí mlžení po dosažení nastavené teploty',
 'Volitelný senzor vlhkosti — může vstupovat do automatizační logiky',
 'Volitelný PIR senzor — může podmínit provoz přítomností osob v prostoru',
+'Volitelné čidlo slunečního svitu — při zatažení může automaticky přerušit mlžení',
 'Volitelná integrace počasí — podle konfigurace lze provoz blokovat při nevhodných podmínkách',
 'Manuální tlačítko jako spolehlivá záloha'];
 
@@ -32,6 +34,7 @@ export default function SmartSensorsSection() {
               </li>
             )}
           </ul>
+          <details className="mt-6 border-t border-slate-200 pt-4"><summary className="cursor-pointer font-semibold text-slate-900">{SUNLIGHT_MIST_FAQ.question}</summary><p className="mt-3 text-sm leading-7 text-slate-600">{SUNLIGHT_MIST_FAQ.answer}</p></details>
         </motion.div>
       </div>
     </section>);

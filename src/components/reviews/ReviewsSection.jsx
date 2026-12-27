@@ -9,7 +9,7 @@ export default function ReviewsSection() {
 
   useEffect(() => {
     base44.entities.Review.filter({ published: true }, '-created_date', 9).
-    then((items) => setReviews(items || [])).
+    then((items) => setReviews((items || []).filter(r => r.published === true && Number.isFinite(r.rating) && r.rating >= 1 && r.rating <= 5 && String(r.comment || "").trim()))).
     catch(() => {}).
     finally(() => setLoading(false));
   }, []);
@@ -31,7 +31,7 @@ export default function ReviewsSection() {
           <span className="text-3xl text-[hsl(var(--foreground))]" style={{ fontWeight: 800 }}>{avg.toFixed(1)}</span>
           <div>
             <StarRow rating={avg} size={16} />
-            <p className="text-xs font-mono mt-1 text-[hsl(var(--foreground))]">{reviews.length} {reviews.length === 1 ? 'recenze' : 'recenzí'}</p>
+            <p className="text-xs font-mono mt-1 text-[hsl(var(--foreground))]">{reviews.length} {reviews.length === 1 ? 'zobrazená recenze' : reviews.length < 5 ? 'zobrazené recenze' : 'zobrazených recenzí'}</p>
           </div>
         </div>
       </div>

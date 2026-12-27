@@ -12,6 +12,7 @@ import BlogMagazinePortals from '@/components/blog/BlogMagazinePortals';
 import BlogVisualInspiration from '@/components/blog/BlogVisualInspiration';
 import BlogSocialSection from '@/components/blog/BlogSocialSection';
 import MagazineEditorialOpening from '@/components/blog/MagazineEditorialOpening';
+import ReviewsSection from '@/components/reviews/ReviewsSection';
 
 const normalize = text => String(text || '').toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -244,6 +245,7 @@ export default function Blog() {
         </section>
       )}
 
+      {editorial && !term && <ReviewsSection />}
       <BlogSocialSection />
       <LeadMagnetPopup />
     </div>

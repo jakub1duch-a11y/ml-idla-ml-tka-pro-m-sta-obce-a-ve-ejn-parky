@@ -1,6 +1,10 @@
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
 
 const HERO_IMAGES = {
+  'teepee': 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp',
+  'mlzitko-bendy': '/media/reference-stills/r02/jicin-namesti.webp',
+  'mlzitko-mrak': '/media/reference-stills/r02/siskova-confirmed.webp',
+  'mlzny-mrak-1414': '/media/reference-stills/r02/mrak-related-1.webp',
   'mlzitko-steblo': '/media/optimized/486dbd1bb_mlzitko-steblo-katalog2.webp',
   'aura-mlzitko': '/media/optimized/3bd7f70e9_MlitkoAURA-zahradnimlzidlo.webp',
   'y-armist-tr60': '/media/optimized/3063e3653_MlzitkoY-ARMISTTR60_3.webp',
@@ -13,6 +17,15 @@ export function isAvenueDesignPhoto(url) {
   return AVENUE_DESIGN_PHOTOS.includes(url);
 }
 
+const REVIEWED_PRODUCT_IMAGES = {
+  'teepee': [
+    'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp',
+    'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp',
+  ],
+  'mlzitko-bendy': ['/media/reference-stills/r02/jicin-detail.webp','/media/reference-stills/r02/nemojov-detail.webp','https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/eab2827669040d79e42efa3e61d5e779_P08_KAP01_BENDY60-NEMOJOV-R25-REALIZACE_4x5-REAL.webp'],
+  'mlzitko-mrak': ['/media/reference-stills/r02/siskova-zahrada.webp','/media/reference-stills/r02/siskova-detail.webp'],
+  'mlzny-mrak-1414': ['/media/reference-stills/r02/mrak-1414-celek.webp','/media/reference-stills/r02/mrak-related-2.webp','/media/reference-stills/r02/mrak-related-3.webp'],
+};
 const IMAGE = /\.(avif|gif|jpe?g|png|webp)([?#]|$)/i;
 const isImageUrl = (url) => typeof url === 'string' && !/^\/media\/(studio|products)\//.test(url) && (IMAGE.test(url) || /drive\.google\.com\/thumbnail/i.test(url));
 
@@ -35,7 +48,7 @@ export function getProductPreview(product) {
 export function getProductPageMedia(product) {
   const gallery = Array.isArray(product.gallery_urls) ? product.gallery_urls : [];
   const designs = product.slug === 'linea-avenue' ? AVENUE_DESIGN_PHOTOS : [];
-  const all = [...new Set([product.image_url, ...designs, ...gallery].filter((url) => usable(product, url)))];
+  const all = [...new Set([...(REVIEWED_PRODUCT_IMAGES[product.slug] || []), product.image_url, ...designs, ...gallery].filter((url) => usable(product, url)))];
   const scene = getProductPreview(product) || all[0] || '';
   return { scene, photos: all.filter((url) => url !== scene) };
 }

@@ -1,0 +1,18 @@
+import { APPROVED_INSPIRATION } from './productInspirationCatalog.mjs';
+export const ENVIRONMENT_LABELS = {
+  rezidencni_zahrada:'zahrada', maly_mestsky_park:'menší městský park', mestsky_park:'městský park',
+  namesti:'náměstí', promenada:'promenáda', skola_skolka:'školní zahrada', sportoviste:'sportoviště',
+  hriste:'hřiště', gastro_terasa:'terasa', hotel_wellness:'hotel a wellness', koupaliste:'koupaliště',
+  event:'venkovní akce', custom:'návrh prostoru'
+};
+// Only exact public media still present and independently approved in admin.
+export function getProductInspirations(slug, mediaFiles) {
+  const available = new Set((mediaFiles || []).filter(r => r?.product_slug === slug).map(r => r.file_url));
+  const exact = APPROVED_INSPIRATION.filter(r => r.slug === slug && available.has(r.url));
+  const images = exact.filter(r=>r.kind==='image');
+  const seen = new Set();
+  const first = images.filter(r=>{if(seen.has(r.environment))return false; seen.add(r.environment);return true;});
+  const ordered = [...first, ...images.filter(r=>!first.includes(r))];
+  const video = exact.filter(r=>r.kind==='video').map(r=>({...r,poster:r.poster || images.find(x=>x.environment===r.environment)?.url || images[0]?.url}));
+  return [...ordered.slice(0,1), ...video, ...ordered.slice(1)];
+}

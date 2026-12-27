@@ -1,3 +1,4 @@
+import SmartInspirationGallery from '@/components/smart-ovladani/SmartInspirationGallery';
 import React, { useEffect, useState } from 'react';
 import { setSEO } from '@/lib/seo';
 import ClaberIntervalDemo from '@/components/smart-ovladani/ClaberIntervalDemo';
@@ -82,6 +83,7 @@ export default function SmartOvladani() {
   return (
     <div className="architecture-site smart-control-page min-h-screen bg-[#f5fafc]">
       <AutomationStory />
+      <SmartInspirationGallery />
       <details id="smart-tech" className="scroll-mt-28 bg-white border-t border-slate-200" open={techOpen} onToggle={e => setTechOpen(e.currentTarget.open)}>
         <summary className="cursor-pointer mx-auto max-w-7xl px-6 py-6 text-lg font-bold text-slate-900">Technické podrobnosti a konfigurace systému SUPLA</summary>
         {techOpen && <div>

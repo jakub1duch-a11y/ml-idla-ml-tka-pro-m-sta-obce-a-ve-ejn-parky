@@ -1,3 +1,4 @@
+import usePresentationStill from '@/components/motion/usePresentationStill';
 import React, { useEffect, useRef, useState } from 'react';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 
@@ -8,6 +9,7 @@ const controlsStyle = { position: 'absolute', top: 8, right: 8, display: 'flex',
 const buttonStyle = { minWidth: 44, minHeight: 44, display: 'inline-flex', alignItems: 'center', gap: 6, justifyContent: 'center', padding: '0 10px', borderRadius: 5, background: 'rgba(21,37,46,.92)', border: '1px solid rgba(255,255,255,.62)', color: '#fff', font: '700 .83rem/1.2 var(--font-body, system-ui, sans-serif)', cursor: 'pointer' };
 
 export default function BrandViewportVideo({ src, poster, label = 'Video MLŽIDLA.cz', hasAudio = false, loop = true, descriptionId }) {
+  const still = usePresentationStill();
   const box = useRef(null);
   const media = useRef(null);
   const manualPause = useRef(false);
@@ -41,7 +43,7 @@ export default function BrandViewportVideo({ src, poster, label = 'Video MLŽIDL
     if (!node || !v) return undefined;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const saver = navigator.connection;
-    const canPlay = () => visible.current && !document.hidden && !motion.matches
+    const canPlay = () => !still && visible.current && !document.hidden && !motion.matches
       && !saver?.saveData && !manualPause.current && !cancelledByOther.current;
     const sync = () => {
       if (canPlay()) start();
@@ -76,7 +78,7 @@ export default function BrandViewportVideo({ src, poster, label = 'Video MLŽIDL
       saver?.removeEventListener?.('change', sync);
       v.pause();
     };
-  }, [src, loop]);
+  }, [src, loop, still]);
 
   function managePlayback() {
     const v = media.current;
@@ -109,7 +111,7 @@ export default function BrandViewportVideo({ src, poster, label = 'Video MLŽIDL
       onError={() => { setFailed(true); setPlaying(false); }}
     />
     {failed && poster && <img src={poster} alt={label} style={videoStyle}/> }
-    {!failed && <div style={controlsStyle} role="group" aria-label="Ovládání videa">
+    {!failed && hasAudio && <div style={{...controlsStyle,position:"static"}} role="group" aria-label="Ovládání videa">
       <button type="button" className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" style={buttonStyle}
         onClick={managePlayback} aria-label={playing ? 'Pozastavit video' : 'Přehrát video'}>
         {playing ? <Pause size={17} aria-hidden="true"/> : <Play size={17} aria-hidden="true"/>}

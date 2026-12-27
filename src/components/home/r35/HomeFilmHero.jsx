@@ -1,18 +1,18 @@
+import usePresentationStill from '@/components/motion/usePresentationStill';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Pause, Play } from 'lucide-react';
-import { prefersStill } from '@/components/common/FilmClip';
+import { ArrowRight } from 'lucide-react';
 import { HOME_FILM } from '@/components/home/r35/homeFilmData';
 
 // Celoplošný film R35. Načítá se jen jedna verze podle šířky okna.
 export default function HomeFilmHero() {
   const videoRef = useRef(null);
   const [film] = useState(() => (window.matchMedia('(max-width: 767px) and (orientation: portrait)').matches ? HOME_FILM.tall : HOME_FILM.wide));
-  const [paused, setPaused] = useState(prefersStill);
+  const paused = usePresentationStill();
 
   useEffect(() => {
     const video = videoRef.current;
-    if (paused) { video.pause(); return undefined; }
+    if (paused || !('IntersectionObserver' in window)) { video.pause(); return undefined; }
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) video.play().catch(() => {});
       else video.pause();
@@ -34,12 +34,6 @@ export default function HomeFilmHero() {
           <a href="#h35-produkty" className="h35-link">Prohlédnout produkty <ArrowRight size={16} aria-hidden="true" /></a>
         </div>
         <div id="mlz-cookie-hero-slot" data-no-scroll-motion />
-      </div>
-      <div className="h35-hero-foot">
-        <span>Skutečné realizace a filmové návrhy MLŽIDLA</span>
-        <button type="button" onClick={() => setPaused((value) => !value)} aria-label={paused ? 'Spustit video' : 'Pozastavit video'}>
-          {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
-        </button>
       </div>
     </section>
   );

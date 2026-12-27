@@ -1,6 +1,7 @@
+import usePresentationStill from '@/components/motion/usePresentationStill';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowLeft, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowLeft } from 'lucide-react';
 import { nextPlayableScene } from '@/lib/reference-media-r02';
 
 export default function ReferenceGalleryHero({ title, description, location, scenes = [], storyAnchor = 'reference-story', id }) {
@@ -8,16 +9,16 @@ export default function ReferenceGalleryHero({ title, description, location, sce
   const videoRef = useRef(null);
   const [active, setActive] = useState(0);
   const [autoAllowed, setAutoAllowed] = useState(false);
-  const [intent, setIntent] = useState(null);
   const [visible, setVisible] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
   const scene = scenes[active];
   const canPlay = Boolean(scene?.src);
-  const wantsPlay = intent ?? autoAllowed;
+  const still = usePresentationStill();
+  const wantsPlay = !still && autoAllowed;
   const shouldPlay = canPlay && wantsPlay && visible && tabVisible && !error;
-  const canLoad = canPlay && (autoAllowed || intent === true) && !error;
+  const canLoad = canPlay && wantsPlay && !error;
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,21 +59,9 @@ export default function ReferenceGalleryHero({ title, description, location, sce
     setActive(next);
   };
 
-  const togglePlayback = () => {
-    if (playing) {
-      setIntent(false);
-      videoRef.current?.pause();
-    } else {
-      setError(false);
-      setIntent(true);
-      videoRef.current?.play().catch(() => setPlaying(false));
-    }
-  };
-
   const onEnded = () => {
     // Keep motion opt-in for reduced-motion and data-saving visitors.
-    if (!autoAllowed) {
-      setIntent(false);
+    if (still || !autoAllowed) {
       setPlaying(false);
       return;
     }
@@ -115,44 +104,6 @@ export default function ReferenceGalleryHero({ title, description, location, sce
           </a>
         </header>
 
-        {scene && (
-          <div className="min-w-0 rounded-2xl border border-white/20 bg-[#03151f]/85 p-3 sm:p-4" aria-label="Záběry z realizace">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="flex min-w-0 flex-wrap items-center gap-2 text-sm text-white">
-                <span className="font-bold tabular-nums text-cyan-200">{active + 1} / {scenes.length}</span>
-                <span>{scene.title} · {canPlay ? 'Video' : 'Fotografie'}</span>
-              </p>
-              <div className="flex shrink-0 items-center gap-2">
-                {canPlay && (
-                  <button type="button" onClick={togglePlayback} aria-label={playing ? 'Pozastavit video' : 'Přehrát video'}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-bold text-[#062c3c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                    {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
-                    {playing ? 'Pozastavit' : error ? 'Zkusit znovu' : 'Přehrát'}
-                  </button>
-                )}
-                {scenes.length > 1 && <>
-                  <button type="button" onClick={() => select(active - 1)} aria-label="Předchozí záběr" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/40 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ChevronLeft size={20} aria-hidden="true" /></button>
-                  <button type="button" onClick={() => select(active + 1)} aria-label="Další záběr" className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/40 hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><ChevronRight size={20} aria-hidden="true" /></button>
-                </>}
-              </div>
-            </div>
-            {error && <p role="status" className="mt-2 text-sm text-white">Video nelze načíst. Fotografie zůstává k dispozici.</p>}
-            {scenes.length > 1 && (
-              <div className="mt-3 flex max-w-full gap-2 overflow-x-auto pb-2 sm:gap-3" aria-label="Vybrat záběr">
-                {scenes.map((item, index) => (
-                  <button type="button" key={item.poster} aria-label={item.title} aria-pressed={active === index} onClick={() => select(index)}
-                    className={'min-w-[136px] max-w-[190px] flex-1 shrink-0 overflow-hidden rounded-lg border-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ' + (active === index ? 'border-cyan-200 bg-white/15' : 'border-white/20 bg-white/5 hover:border-white/60')}>
-                    <span className="relative block">
-                      <img src={item.poster} alt="" loading="lazy" decoding="async" className="h-16 w-full object-cover sm:h-20" />
-                      {item.src && <span className="absolute bottom-1 right-1 rounded bg-black/75 p-1"><Play size={12} aria-hidden="true" /></span>}
-                    </span>
-                    <span className="block px-2 py-1.5 text-xs leading-4 text-white">{String(index + 1).padStart(2, '0')} · {item.title}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
       </div>
     </section>
   );

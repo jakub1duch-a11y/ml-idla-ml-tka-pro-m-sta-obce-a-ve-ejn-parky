@@ -1,3 +1,4 @@
+import PresentationPreference from '@/components/motion/PresentationPreference';
 import React, { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import ContextLinks from '@/components/common/ContextLinks';
@@ -63,6 +64,7 @@ export default function SiteLayout() {
 
   return (
     <div className={`architecture-site min-h-screen flex flex-col ${revealEnabled ? 'site-footer-reveal-active' : ''}`}>
+      <PresentationPreference className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-slate-950 focus:p-3" />
       <Header />
       <main className="flex-1 site-footer-page-cover">
         <ScrollMotionController />

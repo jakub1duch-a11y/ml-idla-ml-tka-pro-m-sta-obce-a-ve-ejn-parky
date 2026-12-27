@@ -1,8 +1,11 @@
+import usePresentationStill from './usePresentationStill';
 import { useEffect, useRef, useState } from 'react';
 
 export default function useMotionPlayback() {
   const ref = useRef(null);
-  const [reduced, setReduced] = useState(true);
+  const [systemReduced, setReduced] = useState(true);
+  const presentationStill = usePresentationStill();
+  const reduced = systemReduced || presentationStill;
   const [visible, setVisible] = useState(false);
   const [documentVisible, setDocumentVisible] = useState(true);
   const [paused, setPaused] = useState(false);

@@ -58,7 +58,7 @@ test('static reference snapshots have unique direct paths and real local poster 
   assert.ok(routes.includes('/reference/6a480e05664f948152611f5f'));
 });
 
-test('reference hero uses full-bleed verified media with reduced-motion and manual playback controls', () => {
+test('reference hero uses full-bleed verified media with reduced-motion and no overlay playback controls', () => {
   const component = readFileSync('src/components/reference/ReferenceGalleryHero.jsx', 'utf8');
   assert.match(component, /data-reference-background-hero/);
   assert.match(component, /<video key=\{scene\.src\}/);
@@ -68,7 +68,8 @@ test('reference hero uses full-bleed verified media with reduced-motion and manu
   assert.match(component, /navigator\.connection\?\.saveData/);
   assert.match(component, /IntersectionObserver/);
   assert.match(component, /visibilitychange/);
-  assert.match(component, /aria-pressed=\{active === index\}/);
+  assert.doesNotMatch(component, /<button[^>]*onClick=\{togglePlayback\}/);
+  assert.match(component, /usePresentationStill/);
   assert.match(component, /scene\?\.poster/);
   assert.match(component, /nextPlayableScene\(scenes, active\)/);
   assert.ok(Object.values(REFERENCE_MEDIA).every(scenes => scenes[0].poster));

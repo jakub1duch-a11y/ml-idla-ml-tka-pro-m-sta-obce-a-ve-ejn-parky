@@ -1,3 +1,4 @@
+import FilmClip from '@/components/common/FilmClip';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Pause, Play, ZoomIn } from 'lucide-react';
@@ -7,73 +8,9 @@ const findImage = (images, marker, fallbackIndex) =>
   images.find((url) => url.includes(marker)) || images[fallbackIndex] || images[0];
 
 function BackgroundLoop({ src, poster, label }) {
-  const holderRef = useRef(null);
-  const videoRef = useRef(null);
-  const reducedMotion = useReducedMotion();
-  const inView = useInView(holderRef, { amount: 0.16, margin: '120px 0px 120px 0px' });
-  const [paused, setPaused] = useState(false);
-  const [explicitPlay, setExplicitPlay] = useState(false);
-  const [broken, setBroken] = useState(false);
-  const [saveData] = useState(() => typeof navigator !== 'undefined' && Boolean(navigator.connection?.saveData));
-  const [activated, setActivated] = useState(false);
-  const [tabVisible, setTabVisible] = useState(true);
-  const shouldPlay = Boolean(activated && inView && tabVisible && !paused && (!reducedMotion || explicitPlay) && (!saveData || explicitPlay) && !broken);
-
-  useEffect(() => { if (inView) setActivated(true); }, [inView]);
-  useEffect(() => {
-    const update = () => setTabVisible(!document.hidden);
-    document.addEventListener('visibilitychange', update);
-    update();
-    return () => document.removeEventListener('visibilitychange', update);
-  }, []);
-  useEffect(() => {
-    const node = videoRef.current;
-    if (!node) return;
-    if (shouldPlay) node.play().catch(() => setPaused(true));
-    else node.pause();
-  }, [shouldPlay, src]);
-
-  return (
-    <div ref={holderRef} className="group relative h-full min-h-[310px] overflow-hidden bg-[#17424d]">
-      {poster && <img src={poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
-      {!broken && (
-        <video
-          ref={videoRef}
-          src={activated || explicitPlay ? src : undefined}
-          muted
-          autoPlay={false}
-          loop
-          playsInline
-          preload="none"
-          poster={poster || undefined}
-          onError={() => setBroken(true)}
-          className="absolute inset-0 h-full w-full object-cover"
-          aria-label={label}
-        />
-      )}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#021e29]/75 via-transparent to-transparent" />
-      <span className="absolute left-5 top-5 rounded-full border border-white/40 bg-black/20 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[.16em] text-white backdrop-blur-md">
-        Video / skutečná realizace
-      </span>
-      {!broken && (
-        <button
-          type="button"
-          onClick={() => {
-            if (paused || (reducedMotion && !explicitPlay)) {
-              setExplicitPlay(true);
-              setPaused(false);
-            } else setPaused(true);
-          }}
-          className="absolute bottom-5 right-5 inline-flex min-h-12 items-center gap-2 rounded-full border border-white/45 bg-[#041f2b]/70 px-4 py-3 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white hover:text-[#052d3a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          aria-label={shouldPlay ? 'Pozastavit videosmyčku' : 'Přehrát videosmyčku'}
-        >
-          {shouldPlay ? <Pause size={17} /> : <Play size={17} />}
-          {shouldPlay ? 'Pozastavit' : 'Přehrát'}
-        </button>
-      )}
-      {broken && <span className="absolute bottom-5 left-5 text-xs text-white/85">Fotografie realizace</span>}
-    </div>
-  );
+  return <div className="relative min-h-[310px] h-full overflow-hidden bg-[#17424d]">
+    <FilmClip video={src} poster={poster} alt={label} className="absolute inset-0 w-full h-full" />
+  </div>;
 }
 
 function StoryChapter({ scene, index, total, openPhoto, projectName }) {

@@ -1,6 +1,7 @@
+import usePresentationStill from '@/components/motion/usePresentationStill';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Pause, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import '@/styles/catalog-video-hero.css';
 
 const VIDEO = '/media/reference-videos/mrak-zahrada-hero.mp4';
@@ -12,12 +13,12 @@ export default function KolekceHero() {
   const videoRef = useRef(null);
   const [visible, setVisible] = useState(false);
   const [autoAllowed, setAutoAllowed] = useState(false);
-  const [intent, setIntent] = useState('auto');
   const [armed, setArmed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const [tabVisible, setTabVisible] = useState(() => typeof document === 'undefined' || !document.hidden);
-  const wanted = intent === 'play' || (intent === 'auto' && autoAllowed);
+  const still = usePresentationStill();
+  const wanted = !still && autoAllowed;
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,12 +64,6 @@ export default function KolekceHero() {
     else video.pause();
   }, [wanted, visible, tabVisible, failed, armed]);
 
-  const toggle = () => {
-    if (playing) { setIntent('pause'); return; }
-    setIntent('play');
-    if (visible && tabVisible && videoRef.current) videoRef.current.play().catch(() => setPlaying(false));
-  };
-
   return <section ref={sectionRef} className="catalog-video-hero" aria-labelledby="catalog-hero-title">
     <div className="catalog-video-hero-media">
       <picture><source media="(max-width: 767px)" srcSet={POSTER} />
@@ -78,16 +73,13 @@ export default function KolekceHero() {
         className={playing ? 'is-playing' : ''} aria-label="Ukázka mlžení v zahradním prostoru"
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false); }}><source src={VIDEO_WEBM} type="video/webm"/><source src={VIDEO} type="video/mp4"/></video>}
       <div className="catalog-video-hero-shade" />
-      {!failed && <button type="button" className="catalog-video-toggle" aria-label={playing ? 'Pozastavit video' : 'Přehrát video mlžení'} onClick={toggle}>
-        {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}<span>{playing ? 'Pozastavit video' : 'Přehrát video'}</span>
-      </button>}
     </div>
     <div className="catalog-video-hero-copy">
       <p className="catalog-video-hero-eyebrow">Katalog / MLŽIDLA®</p>
       <h1 id="catalog-hero-title">Katalog mlžítek, mlžných bran a mlhovišť</h1>
       <p className="catalog-video-hero-description">Prohlédněte si nerezová mlžítka pro města, obce, parky, hřiště, sportoviště i zahrady. Vyberte produktovou řadu nebo filtrujte podle prostoru a záměru.</p>
       <div className="catalog-video-hero-actions"><a href="#catalog">Přehled všech produktů <ArrowRight size={18} aria-hidden="true" /></a><Link to="/poptavka">Poradit s výběrem <ArrowRight size={18} aria-hidden="true" /></Link></div>
-      <p className="catalog-video-hero-caption">Vodní mlha v pohybu · ukázka zahradní instalace</p>
+
     </div>
   </section>;
 }

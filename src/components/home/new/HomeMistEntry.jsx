@@ -18,6 +18,6 @@ export default function HomeMistEntry() {
         <Link className="mist-ghost" to="/smart-ovladani">Chytré ovládání SUPLA <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
     </div>
-    <span className="mist-home-caption">Skutečný záběr · MŠ Šiškova</span>
+
   </section>;
 }

@@ -1,3 +1,4 @@
+import usePresentationStill from '@/components/motion/usePresentationStill';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -17,7 +18,9 @@ const DISSOLVE_SECONDS = 0.7;
 export default function CinematicReferenceHero({
   project, videos = [], description, isTechnicalVisual = false, title, badge, homeMode = false, homeScenes,
 }) {
-  const reducedMotion = useReducedMotion();
+  const systemReducedMotion = useReducedMotion();
+  const presentationStill = usePresentationStill();
+  const reducedMotion = systemReducedMotion || presentationStill;
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const attemptedRef = useRef(new Set());
@@ -248,55 +251,6 @@ export default function CinematicReferenceHero({
 
         <div className={`flex flex-wrap items-center justify-between gap-4 border-t border-white/25 pt-4 text-xs sm:text-sm ${homeMode ? 'mlz-home-cinematic-actions' : ''}`}>
           {homeMode ? <Link to={shownHomeScene?.href || "/blog/zoo-praha-mlzitka-sest-nerezovych-soch"} className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat realizaci</Link> : <a href="#reference-story" className="inline-flex min-h-11 items-center gap-3 hover:text-cyan-200"><ArrowDown size={18} aria-hidden="true" /> Prozkoumat projekt</a>}
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Ovládání videa realizace">
-            {hasVideo && (
-              <>
-                {clips.length > 1 && (
-                  <div className="hidden items-center gap-1.5 sm:flex" aria-label={`Záběr ${activeIndex + 1} z ${clips.length}`}>
-                    {clips.map((clip, index) => (
-                      <span
-                        key={clip}
-                        className={`h-[3px] rounded-full transition-all duration-500 ${index === activeIndex ? 'w-9 bg-white' : 'w-3 bg-white/40'}`}
-                      />
-                    ))}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  onClick={togglePlayback}
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/35 bg-black/30 backdrop-blur-sm"
-                  aria-label={playing ? 'Pozastavit záběry' : 'Přehrát záběry'}
-                >
-                  {playing ? <Pause size={17} /> : <Play size={17} />}
-                </button>
-                {(!homeMode || audioByClip[activeClip] !== false) && <button
-                  type="button"
-                  onClick={toggleSound}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/35 bg-black/30 px-4 backdrop-blur-sm"
-                >
-                  {muted ? <VolumeX size={17} /> : <Volume2 size={17} />}
-                  {muted ? 'Zapnout zvuk' : 'Vypnout zvuk'}
-                </button>}
-                {clips.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={nextScene}
-                    className="min-h-11 rounded-full border border-white/35 bg-black/30 px-4 backdrop-blur-sm"
-                    aria-label="Zobrazit další záběr"
-                  >
-                    Další záběr
-                  </button>
-                )}
-              </>
-            )}
-            <button
-              type="button"
-              onClick={shareReference}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/35 bg-black/30 px-4 backdrop-blur-sm"
-            >
-              <Share2 size={16} aria-hidden="true" /> Sdílet
-            </button>
-          </div>
         </div>
       </div>
       {homeMode && !reducedMotion && (

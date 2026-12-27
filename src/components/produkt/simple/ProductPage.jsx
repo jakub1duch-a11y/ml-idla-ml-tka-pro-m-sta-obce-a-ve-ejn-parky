@@ -1,3 +1,4 @@
+import ProductInspirationGallery from '@/components/produkt/simple/ProductInspirationGallery';
 import React, { useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import ProductSceneHero from '@/components/produkt/simple/ProductSceneHero';
@@ -41,6 +42,7 @@ export default function ProductPage({ product }) {
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
       <ProductFilmLibrary product={product} />
+      <ProductInspirationGallery product={product} />
       <AvenueConfigurator product={product} />
 
       {product.water_consumption && (

@@ -1,6 +1,7 @@
+import FilmClip from '@/components/common/FilmClip';
 import React, {useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
-import {ArrowDown,ArrowRight,Play} from 'lucide-react';
+import {ArrowDown,ArrowRight} from 'lucide-react';
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/dist/ScrollTrigger';
 import {REFERENCE_MEDIA} from '@/lib/reference-media-r02';
@@ -37,11 +38,11 @@ export function SchoolHero(){
  <div className="school-actions"><a className="school-primary" href="#poptavka">Probrat záměr <ArrowRight size={18}/></a><a className="school-secondary" href="#skolni-pribeh">Podívat se na realizaci <ArrowDown size={18}/></a></div>
  </div>
  <figure className="school-hero-scene"><div className="school-hero-film"><img src={media[0].poster} className="school-film-poster" alt={media[0].title} fetchPriority="high"/><HeroBackgroundVideo src={media[0].src} poster={media[0].poster} className="absolute inset-0 w-full h-full object-cover"/></div>
- <figcaption>01 / MŠ Šiškova <span>Skutečná realizace · MRAK</span></figcaption></figure>
+ </figure>
  </section>;
 }
 export default function SchoolStory(){
- const root=useRef(null);const [active,setActive]=useState(0);const [play,setPlay]=useState(null);
+ const root=useRef(null);const [active,setActive]=useState(0);
  useEffect(()=>{
   if(!root.current||typeof window==='undefined')return;
   const section=root.current,steps=Array.from(section.querySelectorAll('[data-school-step]'));
@@ -51,7 +52,7 @@ export default function SchoolStory(){
   mm.add('(min-width: 1024px) and (min-height: 580px) and (prefers-reduced-motion: no-preference)',()=>{
     section.classList.add('school-motion');
     let last=-1, tween;
-    const select=(index)=>{if(index===last)return;setActive(index);setPlay(null);
+    const select=(index)=>{if(index===last)return;setActive(index);
      if(last!==-1){tween?.kill();tween=gsap.fromTo(steps[index].querySelector('.school-step-copy'),{opacity:.55,y:18},{opacity:1,y:0,duration:.46,ease:'power2.out',clearProps:'opacity,transform'});}
      last=index;
     };
@@ -63,20 +64,20 @@ export default function SchoolStory(){
     const pin=ScrollTrigger.create({trigger:flow,start:()=>'top '+top()+'px',end:()=>'bottom '+(top()+stage.offsetHeight)+'px',pin:stage,pinSpacing:false,invalidateOnRefresh:true});
     const focus=e=>{const n=steps.findIndex(s=>s.contains(e.target));if(n>=0)select(n);};
     section.addEventListener('focusin',focus);sync();
-    return()=>{pin.kill();trigger.kill();tween?.kill();section.removeEventListener('focusin',focus);section.classList.remove('school-motion');steps.forEach(s=>gsap.set(s.querySelector('.school-step-copy'),{clearProps:'opacity,transform'}));setPlay(null);};
+    return()=>{pin.kill();trigger.kill();tween?.kill();section.removeEventListener('focusin',focus);section.classList.remove('school-motion');steps.forEach(s=>gsap.set(s.querySelector('.school-step-copy'),{clearProps:'opacity,transform'}));};
   });
   return()=>mm.revert();
  },[]);
  return <section id="skolni-pribeh" ref={root} className="school-story" aria-labelledby="school-story-title">
  <header><p className="school-kicker">Skutečný projekt / 3 kapitoly</p><h2 id="school-story-title">Od místa k mlžení.</h2><p className="school-lead">MŠ Šiškova ukazuje, jak mlžítko MRAK zapadá do konkrétní školní zahrady.</p></header>
  <div className="school-flow">
- <div className="school-stage" aria-hidden="true">{chapters.map((c,i)=><figure key={c.title} className={i===active?'school-shot current':'school-shot'}><div className="school-shot-frame"><img src={c.image.poster} alt="" loading="lazy"/></div><figcaption>{c.label}</figcaption></figure>)}<div className="school-progress"><span>0{active+1} / 03</span><div>{chapters.map((c,i)=><i key={c.title} className={i===active?'on':''}/>)}</div></div></div>
+ <div className="school-stage" aria-hidden="true">{chapters.map((c,i)=><figure key={c.title} className={i===active?'school-shot current':'school-shot'}><div className="school-shot-frame">{i===active?<FilmClip video={c.image.src} poster={c.image.poster} alt={c.image.title} className="h-full w-full"/>:<img src={c.image.poster} alt="" loading="lazy"/>}</div></figure>)}</div>
  <div className="school-steps">{chapters.map((c,i)=><article data-school-step key={c.title} className={i===active?'school-step is-active':'school-step'}>
- <figure className="school-inline-media"><img src={c.image.poster} alt={c.image.title} loading="lazy"/><figcaption>{c.label}</figcaption></figure>
+ <div className="school-inline-media"><FilmClip video={c.image.src} poster={c.image.poster} alt={c.image.title}/></div>
  <div className="school-step-copy"><p className="school-kicker">0{i+1} / 03</p><h3>{c.title}</h3><p>{c.body}</p>
  <div className="school-actions">{c.link.startsWith('#')?<a className="school-primary" href={c.link}>{c.action}<ArrowRight size={18}/></a>:<Link className="school-secondary" to={c.link}>{c.action}<ArrowRight size={18}/></Link>}
- {c.image.src&&<button type="button" className="school-secondary" aria-expanded={play===i} onClick={()=>setPlay(play===i?null:i)}><Play size={16}/>{play===i?'Zavřít video':'Přehrát záběr'}</button>}</div>
- {play===i&&c.image.src&&<video controls muted autoPlay playsInline preload="none" poster={c.image.poster} src={c.image.src} aria-label={c.image.title} className="school-clip"/>}
+ </div>
+ 
  </div></article>)}</div></div>
  </section>;
 }

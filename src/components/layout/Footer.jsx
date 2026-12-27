@@ -1,3 +1,4 @@
+import PresentationPreference from '@/components/motion/PresentationPreference';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, ChevronDown, Instagram, Linkedin, Youtube, MapPin, Phone, Mail } from 'lucide-react';
@@ -129,6 +130,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link to="/obchodni-podminky" className="hover:text-white">Obchodní podmínky</Link>
             <Link to="/gdpr" className="hover:text-white">GDPR</Link>
+            <PresentationPreference className="hover:text-white underline-offset-4 hover:underline" />
             <Link to="/vraceni-zbozi" className="hover:text-white">Vrácení a reklamace</Link>
 
           </div>

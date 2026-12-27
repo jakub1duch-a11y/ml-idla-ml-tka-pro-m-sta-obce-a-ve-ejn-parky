@@ -63,7 +63,7 @@ export function useCinematicVideos(rootRef, paused) {
       videos.forEach((video) => {
         const chapter = video.closest('[data-pcine-ch]');
         const box = chapter.getBoundingClientRect();
-        const visible = !still && window.getComputedStyle(chapter).visibility !== 'hidden' && box.bottom > window.innerHeight * 0.2 && box.top < window.innerHeight * 0.8;
+        const visible = !still && !document.hidden && window.getComputedStyle(chapter).visibility !== 'hidden' && box.bottom > window.innerHeight * 0.2 && box.top < window.innerHeight * 0.8;
         if (visible) video.play().catch(() => {});
         else video.pause();
       });
@@ -71,8 +71,10 @@ export function useCinematicVideos(rootRef, paused) {
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(sync); };
     sync();
     window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('visibilitychange', onScroll);
     return () => {
       window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onScroll);
       cancelAnimationFrame(frame);
       videos.forEach((video) => video.pause());
     };

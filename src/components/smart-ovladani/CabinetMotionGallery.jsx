@@ -52,12 +52,6 @@ export default function CabinetMotionGallery() {
             <MotionHeading as="h3" className="mt-3 font-heading text-2xl font-semibold leading-tight tracking-[-.025em] text-[#082f3f] sm:text-3xl">Otevřete si přehled o celém řešení.</MotionHeading>
             <p className="mt-4 max-w-xl text-base leading-7 text-slate-600">Za zavřenými dveřmi s logem MLŽIDLA je prostor pro řízení, filtraci a napojení zón. Prohlédněte si otevřený box i jednotlivé části jeho výbavy.</p>
             <p className="mt-3 text-xs leading-5 text-slate-500">Ilustrační sestava a městský prostor. Výbava i způsob montáže se navrhují podle konkrétního místa.</p>
-            {reduceMotion === false && (
-              <button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused} className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#073142] px-5 text-sm font-semibold text-white transition hover:bg-cyan-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-700 focus-visible:ring-offset-2">
-                {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
-                {paused ? 'Přehrát ukázky' : 'Zastavit ukázky'}
-              </button>
-            )}
           </div>
         </div>
         <div className="mt-7 grid gap-5 sm:grid-cols-3">

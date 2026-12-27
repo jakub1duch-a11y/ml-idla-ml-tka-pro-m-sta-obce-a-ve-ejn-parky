@@ -34,12 +34,6 @@ export default function PevekoValveFlow({ theme = 'dark' }) {
       </div>
       <figcaption className={`mt-3 flex flex-wrap items-center justify-between gap-3 px-2 text-xs leading-5 ${dark ? 'text-slate-300' : 'text-slate-600'}`}>
         <span className="inline-flex items-center gap-2"><span className={playing ? 'h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,.9)]' : 'h-2 w-2 rounded-full bg-slate-400'} />Princip řízení · ilustrační proudění vody</span>
-        {reduced === false && (
-          <button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 ${dark ? 'bg-white/10 text-white hover:bg-white/15 focus-visible:ring-offset-[#071a2f]' : 'bg-white text-cyan-900 shadow-sm hover:bg-cyan-50'}`}>
-            {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-            {paused ? 'Přehrát ukázku' : 'Zastavit ukázku'}
-          </button>
-        )}
       </figcaption>
     </figure>
   );

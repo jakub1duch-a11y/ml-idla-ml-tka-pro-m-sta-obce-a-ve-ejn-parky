@@ -83,11 +83,11 @@ export default function SmartOvladani() {
   return (
     <div className="architecture-site smart-control-page min-h-screen bg-[#f5fafc]">
       <AutomationStory />
+      <SmartInspirationGallery />
       <details id="smart-tech" className="scroll-mt-28 bg-white border-t border-slate-200" open={techOpen} onToggle={e => setTechOpen(e.currentTarget.open)}>
         <summary className="cursor-pointer mx-auto max-w-7xl px-6 py-6 text-lg font-bold text-slate-900">Technické podrobnosti a konfigurace systému SUPLA</summary>
         {techOpen && <div>
       <SmartControlCabinetSection />
-      <SmartInspirationGallery />
       <div className="sticky top-16 z-30 mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-5xl rounded-[20px] border border-slate-200/80 bg-white/90 p-1.5 shadow-lg shadow-slate-900/5 backdrop-blur-xl">
           <nav className="flex flex-wrap gap-1" aria-label="Navigace automatizace">

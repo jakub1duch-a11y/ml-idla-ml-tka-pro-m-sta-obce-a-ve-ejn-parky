@@ -1,3 +1,4 @@
+import useMotionPlayback from '@/components/motion/useMotionPlayback';
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Pause, Play, Power, SlidersHorizontal, Droplets, Wrench } from 'lucide-react';
@@ -11,13 +12,11 @@ const features = [
 ];
 
 export default function SmartControlCabinetSection() {
-  const reduceMotion = useReducedMotion();
-  const [paused, setPaused] = useState(false);
-  const playing = reduceMotion === false && !paused;
+  const {ref, playing} = useMotionPlayback();
   const extension = playing ? '.gif' : '-poster.webp';
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#f3fafb] via-[#f8fcfd] to-white py-14 sm:py-20 lg:py-24" aria-labelledby="smart-cabinet-title">
+    <section ref={ref} className="relative overflow-hidden bg-gradient-to-b from-[#f3fafb] via-[#f8fcfd] to-white py-14 sm:py-20 lg:py-24" aria-labelledby="smart-cabinet-title">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(120deg,transparent_0_48%,rgba(60,160,180,.10)_48.2%,transparent_48.8%),linear-gradient(32deg,transparent_0_70%,rgba(122,225,239,.10)_70.2%,transparent_70.7%)] [background-size:620px_620px,760px_760px]" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[1fr_1fr] lg:gap-14 lg:px-10">
         <div>
@@ -56,14 +55,6 @@ export default function SmartControlCabinetSection() {
               <motion.span aria-hidden="true" animate={playing ? { scaleX: [0.2, 1, 0.35] } : false} transition={{ duration: 3.3, repeat: Infinity, ease: 'easeInOut' }} className="ml-auto h-1 w-10 origin-left rounded-full bg-cyan-400" />
             </div>
             <figcaption className="relative mt-3 text-center text-sm font-bold text-[#082f3f]">Mlžení, nastavení a voda. V jednom mobilu.</figcaption>
-            {reduceMotion === false && (
-              <div className="relative mt-4 flex justify-center">
-                <button type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#073142] px-5 text-xs font-semibold text-white transition hover:bg-cyan-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-700 focus-visible:ring-offset-2">
-                  {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-                  {paused ? 'Přehrát ukázku SUPLA' : 'Zastavit ukázku SUPLA'}
-                </button>
-              </div>
-            )}
           </figure>
           <figure className="mt-4 flex items-center gap-4 overflow-hidden rounded-2xl bg-white/70 p-3">
             <img src="/media/optimized/31478e4b3_bendymlzitko02.webp" alt="Nerezové mlžítko BENDY v prostoru s jemnou mlhou." width="112" height="112" className="h-24 w-24 shrink-0 rounded-xl object-cover" loading="lazy" decoding="async" />

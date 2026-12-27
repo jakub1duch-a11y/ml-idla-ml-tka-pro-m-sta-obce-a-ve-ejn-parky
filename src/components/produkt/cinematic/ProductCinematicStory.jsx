@@ -1,3 +1,4 @@
+import BendyScrollFilm from '@/components/produkt/cinematic/BendyScrollFilm';
 import usePresentationStill from '@/components/motion/usePresentationStill';
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -12,7 +13,8 @@ export const hasCinematicStory = (slug) => Boolean(CINEMATIC_STORIES[slug]);
 // Filmový úvod produktu: úvodní záběr s názvem a poptávkou, pak kapitoly řízené scrollem.
 export default function ProductCinematicStory({ product, onInquiry, onConfigure }) {
   const root = useRef(null);
-  const chapters = CINEMATIC_STORIES[product.slug];
+  const isBendy = product.slug === 'mlzitko-bendy';
+  const chapters = isBendy ? CINEMATIC_STORIES[product.slug].slice(0, 1) : CINEMATIC_STORIES[product.slug];
   const features = [product.material, product.pressure, product.micron_size].filter(Boolean);
   const paused = usePresentationStill();
   useCinematicScroll(root);
@@ -23,6 +25,7 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
     : <img src={chapter.image} alt={chapter.alt || ''} loading={index ? 'lazy' : 'eager'} decoding="async" {...props} />;
 
   return (
+    <>
     <section id="prehled" ref={root} className="pcine" style={{ '--pc-n': chapters.length }}>
       <div className="pcine-stage">
         {chapters.map((chapter, index) => {
@@ -77,5 +80,7 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
         <div className="pcine-flash" data-pcine-flash aria-hidden="true" />
       </div>
     </section>
+    {isBendy && <BendyScrollFilm onInquiry={onInquiry} />}
+    </>
   );
 }

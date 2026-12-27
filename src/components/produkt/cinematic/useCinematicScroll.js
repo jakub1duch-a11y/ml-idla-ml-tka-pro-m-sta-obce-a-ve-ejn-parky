@@ -7,7 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export default function useCinematicScroll(rootRef) {
   useEffect(() => {
     const root = rootRef.current;
-    if (!root) return undefined;
+    if (!root || root.querySelectorAll('[data-pcine-ch]').length < 2) return undefined;
     gsap.registerPlugin(ScrollTrigger);
     const media = gsap.matchMedia();
 

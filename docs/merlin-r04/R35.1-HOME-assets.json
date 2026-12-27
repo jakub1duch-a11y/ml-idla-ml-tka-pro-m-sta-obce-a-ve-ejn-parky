@@ -1,0 +1,513 @@
+{
+  "revision": "R35.1",
+  "base": "8f429b0643efc742477589149b5e1faee9b3e4f4",
+  "purpose": "Fable source library for one coherent HOME and visual guide; no paid run or publish authorized by this file",
+  "current": {
+    "HOME_FILM": {
+      "wide": {
+        "video": "https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/08d9b668ff918f25c6c1ee8c299df8ab_MLZIDLA_Home_Film_R35_1920_web.mp4",
+        "poster": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/b77a3c6787355e6bc3e57808b8310e2a_home-r35-1920.webp"
+      },
+      "tall": {
+        "video": "https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/ae76bd065e17f96b685e06193bf9151d_MLZIDLA_Home_Film_R35_720_web.mp4",
+        "poster": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/43d7717212d3a1d301860dd4efe34eec_home-r35-720.webp"
+      }
+    },
+    "FILM_PRODUCTS": [
+      {
+        "name": "BENDY",
+        "line": "Oblouk k cestě i na náměstí",
+        "to": "/produkt/mlzitko-bendy",
+        "origin": "Skutečný záběr · Jičín",
+        "poster": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp",
+        "video": "/media/reference-videos/r02/jicin-namesti.mp4"
+      },
+      {
+        "name": "STÉBLO",
+        "line": "Štíhlá nerezová linie v parku",
+        "to": "/produkt/mlzitko-steblo",
+        "origin": "Filmová vizualizace",
+        "poster": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/d4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg",
+        "video": "https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/d7aba6ef718d90a865ef7ac3ad0ead0b_MLZIDLA_WEB_Hero_Loop_Desktop_16x9_10s_Tichy_R04_NAVRH.webm"
+      },
+      {
+        "name": "TEEPEE",
+        "line": "Trojnožka uprostřed plochy",
+        "to": "/produkt/teepee",
+        "origin": "Skutečný záběr · Nové Město na Moravě",
+        "poster": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp",
+        "video": "https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/a13f227d0e858d62939e465de4c920c8_teepee-nmnm-side.mp4"
+      },
+      {
+        "name": "MRAK",
+        "line": "Mlžná socha pro školní zahradu",
+        "to": "/produkt/mlzitko-mrak",
+        "origin": "Skutečný záběr · MŠ Šiškova",
+        "poster": "/media/reference-stills/r02/siskova-confirmed.webp",
+        "video": "/media/reference-videos/r02/siskova-zahrada.mp4"
+      },
+      {
+        "name": "LINEA",
+        "line": "Rovný sloup pro zahradu a alej",
+        "to": "/produkt/linea-mlzitko",
+        "origin": "Katalogová scéna",
+        "poster": "/media/optimized/6af16b6a9_linea-rezidencni-mlzeni.webp"
+      }
+    ],
+    "SPACE_SLIDES": [
+      {
+        "title": "Školní dvůr",
+        "text": "Místo, kde se děti v horku na chvíli osvěží.",
+        "to": "/kategorie/skoly-skolky-deti",
+        "cta": "Školy a školky",
+        "poster": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d3fc970cee61fa4d528f5356c81e247_school-courtyard-design.webp",
+        "alt": "Návrh mlžítek na školním dvoře"
+      },
+      {
+        "title": "Školní zahrada",
+        "text": "Alej sloupů LINEA podél cesty.",
+        "to": "/produkt/linea-mlzitko",
+        "cta": "Sloup LINEA",
+        "poster": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7dc33255aee8e4fff84691aa205e18f8_linea-avenue-navrh-skolni-zahrada.webp",
+        "alt": "Návrh aleje LINEA ve školní zahradě"
+      },
+      {
+        "title": "Mlhoviště v parku",
+        "text": "Více prvků v jedné zóně osvěžení.",
+        "to": "/mlhoviste",
+        "cta": "Mlhoviště",
+        "poster": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/59e4c0ca4314da714003357b5adfb0d1_linea-avenue-v13-navrh-sportovni-park-nadhled.webp",
+        "alt": "Návrh mlhoviště ve sportovním parku, pohled shora"
+      },
+      {
+        "title": "Sportovní park",
+        "text": "Osvěžení u hřiště a pěší trasy.",
+        "to": "/kategorie/parky-hriste",
+        "cta": "Parky a hřiště",
+        "poster": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/fda772c3c87cfa4dce47fb8401208c58_linea-avenue-v13-navrh-sportovni-park-pohled.webp",
+        "alt": "Návrh mlžítek ve sportovním parku, pohled z úrovně chodce"
+      },
+      {
+        "title": "Zahrada",
+        "text": "BENDY a LINEA spolu v jedné zahradě.",
+        "to": "/reference/bendy-linea-rodinna-zahrada",
+        "cta": "Detail realizace",
+        "real": true,
+        "video": "/media/reference-videos/r02/bendy-linea-zahrada.mp4",
+        "poster": "/media/reference-stills/r02/bendy-linea-zahrada.webp",
+        "alt": "Mlžítka BENDY a LINEA v rodinné zahradě"
+      },
+      {
+        "title": "Průchod",
+        "text": "Mlžná brána STÉBLO GATE nad cestou.",
+        "to": "/produkt/mlzna-brana-steblo",
+        "cta": "STÉBLO GATE",
+        "poster": "/media/gates/steblo-gate-1.webp",
+        "alt": "Mlžná brána STÉBLO GATE"
+      }
+    ],
+    "HOW_FILM": {
+      "video": "/media/reference-videos/r02/nemojov-detail.mp4",
+      "poster": "/media/reference-stills/r02/nemojov-detail.webp",
+      "alt": "Detail trysek mlžítka BENDY v provozu v Nemojově"
+    },
+    "REAL_PLACES": [
+      {
+        "id": "zoo",
+        "place": "Zoo Praha",
+        "text": "Mlžné sochy mezi stromy a děti, které si k nim našly cestu.",
+        "to": "/blog/zoo-praha-mlzitka-sest-nerezovych-soch",
+        "video": "/media/reference-videos/r02/zoo-deti-hero.mp4",
+        "poster": "/media/reference-stills/r02/zoo-deti-hero.webp"
+      },
+      {
+        "id": "jicin",
+        "place": "Jičín",
+        "text": "BENDY v historickém centru, u cesty a ne na ní.",
+        "to": "/reference/bendy-jicinske-namesti",
+        "video": "/media/reference-videos/r02/jicin-namesti.mp4",
+        "poster": "/media/reference-stills/r02/jicin-namesti.webp"
+      },
+      {
+        "id": "siskova",
+        "place": "MŠ Šiškova",
+        "text": "Mlžný MRAK na zahradě mateřské školy.",
+        "to": "/reference/mlzitko-mrak-materska-skola-siskova",
+        "video": "/media/reference-videos/r02/siskova-zahrada.mp4",
+        "poster": "/media/reference-stills/r02/siskova-zahrada.webp"
+      },
+      {
+        "id": "nemojov",
+        "place": "Nemojov",
+        "text": "BENDY mezi zelení soukromé zahrady.",
+        "to": "/reference/bendy-nemojov",
+        "video": "/media/reference-videos/r02/nemojov-den.mp4",
+        "poster": "/media/reference-stills/r02/nemojov-den.webp"
+      }
+    ],
+    "GUIDE_HERO": {
+      "video": "/media/reference-videos/r02/zoo-detail.mp4",
+      "poster": "/media/reference-stills/r02/zoo-detail.webp",
+      "alt": "Detail nerezového mlžítka v Zoo Praha",
+      "caption": "Skutečný záběr · Zoo Praha"
+    },
+    "GUIDE_CHAPTERS": [
+      {
+        "id": "tvar",
+        "label": "Tvar",
+        "title": "Tvar podle místa.",
+        "text": "Oblouk BENDY doprovází cestu a náměstí. Trojnožka TEEPEE tvoří výrazný bod uprostřed plochy. Tvary porovnejte na skutečných záběrech, rozměry najdete u každého produktu.",
+        "media": [
+          {
+            "video": "/media/reference-videos/r02/jicin-namesti.mp4",
+            "poster": "/media/reference-stills/r02/jicin-namesti.webp",
+            "alt": "Mlžítko BENDY na náměstí v Jičíně",
+            "caption": "Skutečný záběr · BENDY, Jičín"
+          },
+          {
+            "video": "https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/a13f227d0e858d62939e465de4c920c8_teepee-nmnm-side.mp4",
+            "poster": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp",
+            "alt": "Mlžítko TEEPEE v Novém Městě na Moravě",
+            "caption": "Skutečný záběr · TEEPEE"
+          }
+        ],
+        "links": [
+          {
+            "to": "/produkt/mlzitko-bendy",
+            "label": "BENDY"
+          },
+          {
+            "to": "/produkt/teepee",
+            "label": "TEEPEE"
+          },
+          {
+            "to": "/katalog-mlzitek",
+            "label": "Celý katalog"
+          }
+        ]
+      },
+      {
+        "id": "mlha",
+        "label": "Mlha",
+        "title": "Jak vzniká mlha.",
+        "text": "Voda z vodovodního řadu vede k tryskám a nízký tlak ji rozptýlí do jemné mlhy. Kam se mlha ponese, určuje vítr a okolí.",
+        "media": [
+          {
+            "video": "/media/reference-videos/r02/siskova-detail.mp4",
+            "poster": "/media/reference-stills/r02/siskova-detail.webp",
+            "alt": "Detail vodní mlhy z mlžítka MRAK na zahradě MŠ Šiškova",
+            "caption": "Skutečný záběr · MRAK, MŠ Šiškova"
+          }
+        ],
+        "links": [
+          {
+            "to": "/mlha-ve-vetru",
+            "label": "Mlha ve větru"
+          },
+          {
+            "to": "/jak-to-funguje",
+            "label": "Technologie"
+          }
+        ]
+      },
+      {
+        "id": "kotveni",
+        "label": "Kotvení",
+        "title": "Kotvení a přívod vody.",
+        "text": "Způsob kotvení se volí podle povrchu a podloží, například zemní vrut nebo patka. Přívod vody vede skrytě. Tento přehled není montážní návod.",
+        "media": [
+          {
+            "poster": "/media/reference-stills/r02/nemojov-zemni-vrut.webp",
+            "alt": "Zemní vrut pro kotvení mlžítka v Nemojově",
+            "caption": "Skutečný záběr · zemní vrut, Nemojov"
+          },
+          {
+            "poster": "/media/optimized/6fed4704e_06_Detail_skryte_patky_a_privodu_vody.webp",
+            "alt": "Návrhový detail skryté patky a přívodu vody",
+            "caption": "Návrhový detail · skrytá patka"
+          }
+        ],
+        "links": [
+          {
+            "to": "/ke-stazeni",
+            "label": "Technické podklady"
+          }
+        ]
+      },
+      {
+        "id": "rizeni",
+        "label": "Řízení",
+        "title": "Intervaly a chytré řízení.",
+        "text": "Mlžení běží v intervalech. Volitelné řízení SUPLA přidá časové plány a ovládání z telefonu; rozsah funkcí závisí na zvolené sestavě. Chování v různém počasí si vyzkoušejte v simulátoru.",
+        "media": [
+          {
+            "poster": "/media/smart/smart-control-system.webp",
+            "alt": "Názorná ukázka sestavy chytrého řízení mlžení",
+            "caption": "Názorná ukázka řízení"
+          }
+        ],
+        "links": [
+          {
+            "href": "/aplikace/mlha-ve-vetru.html?ukazka=ceske-leto",
+            "label": "Simulátor: České léto"
+          },
+          {
+            "to": "/smart-ovladani",
+            "label": "Chytré ovládání"
+          }
+        ]
+      },
+      {
+        "id": "zima",
+        "label": "Zima",
+        "title": "Zazimování.",
+        "text": "Před zimou se mlžítko odstaví podle návodu konkrétní sestavy. Postup krok za krokem shrnuje článek o zazimování.",
+        "media": [
+          {
+            "poster": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/16f916538a3d1e816d152859dd59dc0e_nano-winter.webp",
+            "alt": "Návrhová studie nerezového mlžítka v zimní zahradě",
+            "caption": "Návrhová studie · zima"
+          }
+        ],
+        "links": [
+          {
+            "to": "/blog/zazimovani-mlzitek",
+            "label": "Článek o zazimování"
+          },
+          {
+            "to": "/servis-udrzba",
+            "label": "Servis a údržba"
+          }
+        ]
+      }
+    ]
+  },
+  "referenceArchive": [
+    {
+      "video": "/media/reference-videos/r02/bendy-linea-zahrada.mp4",
+      "poster": "/media/reference-stills/r02/bendy-linea-zahrada.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/jicin-detail.mp4",
+      "poster": "/media/reference-stills/r02/jicin-detail.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/jicin-namesti.mp4",
+      "poster": "/media/reference-stills/r02/jicin-namesti.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/mrak-1414-celek.mp4",
+      "poster": "/media/reference-stills/r02/mrak-1414-celek.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/mrak-related-zahrada.mp4",
+      "poster": "/media/reference-stills/r02/mrak-related-zahrada.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/nemojov-den.mp4",
+      "poster": "/media/reference-stills/r02/nemojov-den.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/nemojov-detail.mp4",
+      "poster": "/media/reference-stills/r02/nemojov-detail.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/nemojov-slunce.mp4",
+      "poster": "/media/reference-stills/r02/nemojov-slunce.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/nemojov-vecer-detail.mp4",
+      "poster": "/media/reference-stills/r02/nemojov-vecer-detail.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/nemojov-vecer.mp4",
+      "poster": "/media/reference-stills/r02/nemojov-vecer.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/siskova-detail.mp4",
+      "poster": "/media/reference-stills/r02/siskova-detail.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/siskova-zahrada.mp4",
+      "poster": "/media/reference-stills/r02/siskova-zahrada.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/zoo-detail.mp4",
+      "poster": "/media/reference-stills/r02/zoo-detail.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/zoo-deti-hero.mp4",
+      "poster": "/media/reference-stills/r02/zoo-deti-hero.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/zoo-mlha.mp4",
+      "poster": "/media/reference-stills/r02/zoo-mlha.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/zoo-mrak.mp4",
+      "poster": "/media/reference-stills/r02/zoo-mrak.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    },
+    {
+      "video": "/media/reference-videos/r02/zoo-prostor.mp4",
+      "poster": "/media/reference-stills/r02/zoo-prostor.webp",
+      "origin": "existing curated reference footage",
+      "use": "select only for correct named realization or product"
+    }
+  ],
+  "additionalExistingProductMedia": [
+    "/media/optimized/feff82d99_Aura-mlzitko-video-01.webm",
+    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/3659b34c251c38ea35dd254bff878177_feff82d99_Aura-mlzitko-video-01.webp",
+    "/media/optimized/30dac59df_Mlzitkaostev-zivaukazkamlznystrom.webm",
+    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/aa333bba433b3ad03e2b349c45330eaa_30dac59df_Mlzitkaostev-zivaukazkamlznystrom.webp",
+    "/media/optimized/0d9a4e147_mlznabranaGATE70-video.webm",
+    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1a55cce21f4115664a2b95edb6fefe03_0d9a4e147_mlznabranaGATE70-video.webp",
+    "https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/3aa81e2b80362e8702136cf2ab847e65_TeePee_Nov_Msto_na_Morav.mp4",
+    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp",
+    "https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/ed3776b15fe2a555c7a5f6291943409e_teepee-nmnm-front.mp4",
+    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp",
+    "https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/a13f227d0e858d62939e465de4c920c8_teepee-nmnm-side.mp4",
+    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp",
+    "/media/reference-videos/bendy-jicin-hero.mp4",
+    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp",
+    "/media/reference-videos/bendy-jicin-content.mp4",
+    "/media/reference-stills/r02/jicin-namesti.webp",
+    "https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/d7aba6ef718d90a865ef7ac3ad0ead0b_MLZIDLA_WEB_Hero_Loop_Desktop_16x9_10s_Tichy_R04_NAVRH.webm",
+    "/media/optimized/486dbd1bb_mlzitko-steblo-katalog2.webp",
+    "/media/reference-stills/r02/siskova-confirmed.webp",
+    "/media/reference-stills/r02/mrak-related-1.webp",
+    "https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/005fb6f0765c4d95471d78879727a96d_bendy-jicin-hero-short.mp4",
+    "/media/optimized/3bd7f70e9_MlitkoAURA-zahradnimlzidlo.webp",
+    "/media/optimized/3063e3653_MlzitkoY-ARMISTTR60_3.webp",
+    "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/2b8874af0_aa648f3c2_ostev_foto_05.webp",
+    "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/41989ec0e_e4bd8d877_kapr-edraw.webp",
+    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7dc33255aee8e4fff84691aa205e18f8_linea-avenue-navrh-skolni-zahrada.webp",
+    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/59e4c0ca4314da714003357b5adfb0d1_linea-avenue-v13-navrh-sportovni-park-nadhled.webp",
+    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/fda772c3c87cfa4dce47fb8401208c58_linea-avenue-v13-navrh-sportovni-park-pohled.webp",
+    "/media/reference-stills/r02/jicin-detail.webp",
+    "/media/reference-stills/r02/nemojov-detail.webp",
+    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/eab2827669040d79e42efa3e61d5e779_P08_KAP01_BENDY60-NEMOJOV-R25-REALIZACE_4x5-REAL.webp",
+    "/media/reference-stills/r02/siskova-zahrada.webp",
+    "/media/reference-stills/r02/siskova-detail.webp",
+    "/media/reference-stills/r02/mrak-1414-celek.webp",
+    "/media/reference-stills/r02/mrak-related-2.webp",
+    "/media/reference-stills/r02/mrak-related-3.webp"
+  ],
+  "additionalLocalCandidates": [
+    {
+      "file": "/media/gates/steblo-gate-3.webp",
+      "use": "candidate replacement for weak GATE image; check geometry and sharpness before use"
+    },
+    {
+      "file": "/media/optimized/eb80e8486_IMG_1789934399993.webp",
+      "use": "BENDY urban design; not a realization"
+    },
+    {
+      "file": "/media/optimized/e7593e68f_realizace-IMG_5072.webp",
+      "use": "BENDY + LINEA use-case, existing real photo"
+    },
+    {
+      "file": "/media/optimized/81c84ca33_Mrakmlzitko-skolnizahrada.webp",
+      "use": "MRAK school context; use only with right metadata"
+    },
+    {
+      "file": "/media/installation/mlzidla-hidden-anchor-installation-v1-desktop.gif",
+      "use": "existing illustrative anchor sequence, guide not installation promise"
+    },
+    {
+      "file": "/media/installation/mlzidla-hidden-anchor-installation-v1-desktop-poster.webp",
+      "use": "poster"
+    },
+    {
+      "file": "/media/installation/mlzidla-hidden-anchor-installation-v1-mobile.gif",
+      "use": "existing mobile anchor sequence"
+    },
+    {
+      "file": "/media/installation/mlzidla-hidden-anchor-installation-v1-mobile-poster.webp",
+      "use": "mobile poster"
+    },
+    {
+      "file": "/media/brand/textures/mist-droplets.svg",
+      "use": "subtle contrast texture only"
+    },
+    {
+      "file": "/media/brand/textures/mist-flow.svg",
+      "use": "subtle mist movement"
+    },
+    {
+      "file": "/media/brand/textures/steel-grid.svg",
+      "use": "technical detail accent"
+    },
+    {
+      "file": "/media/hero-posters/parkyhriste.webp",
+      "use": "existing parks fallback"
+    },
+    {
+      "file": "/media/hero-posters/deti.webp",
+      "use": "existing schools fallback"
+    },
+    {
+      "file": "/media/hero-posters/koupaliste.webp",
+      "use": "existing pools fallback"
+    },
+    {
+      "file": "/media/hero-posters/eventy.webp",
+      "use": "existing events fallback"
+    },
+    {
+      "file": "/media/hero-posters/outdoor.webp",
+      "use": "existing outdoor fallback"
+    }
+  ],
+  "authoritativeRegistries": [
+    "src/components/produkt/cinematic/ProductFilmLibrary.jsx",
+    "src/components/produkt/cinematic/cinematicStories.js",
+    "src/lib/productPageMedia.js",
+    "src/lib/curatedProductMedia.js",
+    "src/lib/reference-media-r02.js",
+    "data/product-detail-photos.json",
+    "src/lib/gateMedia.js",
+    "docs/merlin-r04/R35-Homepage-Guides-Fable.md",
+    "docs/merlin-r04/R27.1-media-manifest.md"
+  ],
+  "limitations": [
+    "Do not assert that candidate files are verified at pixel level; validate source, exact product, rights, resolution and link.",
+    "No approved realistic Blender MASTER exists; use R32 simulator and authentic film, not an AR prototype as production model.",
+    "No restricted customer offer media or private Drive links copied."
+  ],
+  "localCheck": {
+    "checked": 67,
+    "missing": []
+  }
+}

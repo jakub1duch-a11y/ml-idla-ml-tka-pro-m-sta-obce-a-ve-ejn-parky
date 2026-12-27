@@ -80,7 +80,7 @@ export default function Mlhoviste() {
   }, []);
   return (
     <div data-no-scroll-motion className="mist-field-page min-w-0 bg-white">
-      <section className="relative isolate overflow-hidden bg-slate-950 text-white"><div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(34,211,238,0.15),transparent_45%),linear-gradient(120deg,#020617,#0f2531_60%,#0c3340)]" /><div aria-hidden="true" className="absolute inset-0 opacity-20 [background-image:linear-gradient(rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.07)_1px,transparent_1px)] [background-size:52px_52px]" /><div className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-8 lg:pb-24 lg:pt-36">
+      <section className="relative isolate overflow-hidden bg-slate-950 text-white"><img src="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/59e4c0ca4314da714003357b5adfb0d1_linea-avenue-v13-navrh-sportovni-park-nadhled.webp" alt="Návrh mlhoviště ve sportovním parku, pohled shora" fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover" /><div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/30 lg:bg-gradient-to-r lg:from-slate-950/95 lg:via-slate-950/70 lg:to-slate-950/20" /><span className="absolute bottom-3 right-4 z-10 bg-slate-950/70 px-3 py-1.5 text-sm text-white">Návrhová řešení</span><div className="relative mx-auto max-w-7xl px-5 pb-16 pt-28 sm:px-8 lg:pb-24 lg:pt-36">
         <nav
           aria-label="Drobečková navigace"
           className="mb-8 flex flex-wrap gap-2 text-sm text-slate-300">

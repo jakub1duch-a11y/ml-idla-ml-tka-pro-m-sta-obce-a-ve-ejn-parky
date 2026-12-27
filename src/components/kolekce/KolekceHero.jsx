@@ -4,6 +4,7 @@ import { ArrowRight, Pause, Play } from 'lucide-react';
 import '@/styles/catalog-video-hero.css';
 
 const VIDEO = '/media/reference-videos/mrak-zahrada-hero.mp4';
+const VIDEO_WEBM = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/c41b027eeb8240c87d7df0fa81ad858b_mrak-zahrada-hero.webm';
 const POSTER = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/bfa8ae002_mlznymrak.jpg';
 
 export default function KolekceHero() {
@@ -73,9 +74,9 @@ export default function KolekceHero() {
       <picture><source media="(max-width: 767px)" srcSet={POSTER} />
         <img src={POSTER} alt="Nerezový tvarový mlžicí prvek v zahradě s jemnou vodní mlhou" width="1280" height="720" fetchpriority="high" decoding="async" />
       </picture>
-      {armed && !failed && <video ref={videoRef} src={VIDEO} poster={POSTER} muted loop playsInline preload="none"
+      {armed && !failed && <video ref={videoRef} poster={POSTER} muted loop playsInline preload="none"
         className={playing ? 'is-playing' : ''} aria-label="Ukázka mlžení v zahradním prostoru"
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false); }} />}
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false); }}><source src={VIDEO_WEBM} type="video/webm"/><source src={VIDEO} type="video/mp4"/></video>}
       <div className="catalog-video-hero-shade" />
       {!failed && <button type="button" className="catalog-video-toggle" aria-label={playing ? 'Pozastavit video' : 'Přehrát video mlžení'} onClick={toggle}>
         {playing ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}<span>{playing ? 'Pozastavit video' : 'Přehrát video'}</span>

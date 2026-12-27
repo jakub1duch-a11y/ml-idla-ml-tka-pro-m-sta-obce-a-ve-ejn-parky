@@ -71,3 +71,6 @@ npx skills add base44/skills
 
 ## MERLIN/Fable R03
 Read skills/mlzidla-merlin-fable-workflow/SKILL.md and docs/MLZIDLA_MERLIN_FABLE_UPGRADE_R03.md before editor work. R03 has priority over contradictory historical rules. One small batch; A1 #9 then R24.1 retest then ReferenceStory.
+
+## MLŽIDLA cinematic standard R29
+Před úpravou produktových detailů, hero, motion, simulátoru, obrazového průvodce nebo magazínu načti skills/mlzidla-cinematic-product-previs/SKILL.md. Ověřená geometrie, skutečné podklady, přístupnost a schválení přesné revize mají přednost před staršími konfliktními marketingovými tvrzeními.

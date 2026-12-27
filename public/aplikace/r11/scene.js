@@ -2,9 +2,12 @@
 const canvas=$('scene'),ctx=canvas.getContext('2d'),cache=document.createElement('canvas'),bg=cache.getContext('2d'),photo=new Image()
 photo.src='/aplikace/r11/park.webp'
 const PI=Math.PI,rad=PI/180, sin=Math.sin,cos=Math.cos,rand=Math.random
-const initial={wind:1.8,bearing:2,weather:0,temp:32,rh:40,counter:false,count:1,view:0,tab:'vitr',on:5,off:2,sensor:false,threshold:25,from:9,to:17,rate:30,theta:-.48}
+const initial={wind:1.8,bearing:2,weather:0,temp:32,rh:40,counter:false,count:1,view:0,tab:'vitr',on:5,off:2,sensor:false,threshold:25,from:9,to:17,rate:30,theta:-.48,auto:false,sky:0}
+// R32 – Auto České léto: ukázkové počasí a demo čidlo (gate). Nejde o data ze skutečných čidel.
+const SUMMER=[[0,0,2,2,29,40],[14,0,2.2,2,29,40],[22,0,3.4,3,28,44],[26,1,4.6,3,26,58],[34,2,3.2,4,23,82],[46,1,1.6,4,24,72],[52,0,.4,2,27,55],[58,0,1.4,2,28,46],[64,0,2,2,29,40]]
+let gate=true,sunFor=9,autoT=0,autoHudAt=0,dim=0,rain=0
 let state={...initial},running=!matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=0,active=true,needsDraw=true,t=0,last=0,carry=0,particles=[],W,H,P,ox,oy,models=[],wind=0,dragX=null
-const pad=v=>String(v).padStart(2,'0'),fmt=v=>v.toFixed(1).replace('.',','),smart=()=>['sestava','cyklus'].includes(state.tab),allowed=()=>!state.sensor||state.temp>=state.threshold,period=()=>60*(state.on+state.off)
+const pad=v=>String(v).padStart(2,'0'),fmt=v=>v.toFixed(1).replace('.',','),smart=()=>['sestava','cyklus'].includes(state.tab),cyc=()=>smart()||state.auto,allowed=()=>(!state.sensor||state.temp>=state.threshold)&&(!state.auto||gate),period=()=>60*(state.on+state.off)
 const bearings=['Na sever','Na severovýchod','Na východ','Na jihovýchod','Na jih','Na jihozápad','Na západ','Na severozápad']
 const array=(s,T)=>new T(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer)
 function rotate([x,y,z],[i,j,k,w]){
@@ -54,14 +57,16 @@ function line(points,color,width){
 }
 function build(){
  W=canvas.width;H=canvas.height;cache.width=W;cache.height=H;ox=W*.5;oy=H*.49;P=Math.min(H*.304,W*.32)
- models=Array.from({length:state.count},(_,i)=>[-.52+(i-(state.count-1)/2)*1.13,-i*.73])
+ // Alej podél cesty: znatelně větší, pouze názorné rozestupy. V půdorysu a 3D je alej vystředěná.
+ const mid=(state.count-1)/2
+ models=Array.from({length:state.count},(_,i)=>[(state.view?-.3:-.52)+(i-mid)*1.7,state.view?(mid-i)*1.9:-i*1.9])
  if(!state.view){
  let k=Math.max(W/1536,H/1024);oy=H*.43
- if(W/H<1.1&&state.count===3)P=W*.26
+ P=Math.min(P,.47*W/Math.max(...models.flatMap(([x,z])=>{let f=4.4/(4.4-z);return [(.25-x)*f,(x+.85)*f]})))
  if(photo.naturalWidth){bg.filter=state.weather===1?'saturate(.75) brightness(.9)':state.weather===2?'saturate(.82) brightness(.83)':'none';bg.drawImage(photo,(W-1536*k)/2,(H-1024*k)/2,1536*k,1024*k);bg.filter='none'}
  else {bg.fillStyle='#24434b';bg.fillRect(0,0,W,H)}
  }else{
- P=state.view===1?Math.min(W,H)/10.7:Math.min(W,H)*(state.count>1?.215:.245);oy=.54*H;ox=W*.5
+ P=state.view===1?Math.min(W,H)/10.7:Math.min(W,H)*[.245,.19,.15][state.count-1];oy=.54*H;ox=W*.5
  let g=bg.createRadialGradient(ox,oy,0,ox,oy,W*.75);g.addColorStop(0,'#235361');g.addColorStop(1,'#081e2f');bg.fillStyle=g;bg.fillRect(0,0,W,H)
  for(let i=-16;i<=16;i++){line([[-16,0,i],[16,0,i]],'#8ac6cc35',1.3);line([[i,0,-16],[i,0,16]],'#8ac6cc35',1.3)}
  if(state.view===1){
@@ -86,8 +91,25 @@ function sprite(){
  }return c
 }
 const textures=Array.from({length:9},sprite)
+function autoStep(sec){
+ autoT=(autoT+sec)%64
+ const i=SUMMER.findIndex(k=>k[0]>autoT)-1,a=SUMMER[i],b=SUMMER[i+1],f=(autoT-a[0])/(b[0]-a[0]),mix=j=>a[j]+(b[j]-a[j])*f,before=state.sky+'/'+state.bearing+gate
+ state.sky=a[1];state.bearing=a[3];state.wind=Math.round(mix(2)*10)/10;state.temp=Math.round(mix(4));state.rh=Math.round(mix(5))
+ // Krátká hystereze: ventil se povolí až po několika sekundách souvislého slunce.
+ sunFor=state.sky?0:sunFor+sec
+ if(state.sky)gate=false;else if(!gate&&sunFor>=4){gate=true;elapsed=0}
+ if(before!==state.sky+'/'+state.bearing+gate||t-autoHudAt>.6){autoHudAt=t;update()}
+}
+function gateHud(){
+ const el=$('gate'),side=$('gateSide');el.hidden=!state.auto;if(!state.auto)return
+ const s=!running?['stop','Ukázka zastavena']:state.sky===2?['off','Déšť · vypnuto']:state.sky===1?['hold','Zataženo · pozastaveno']:!gate?['hold','Slunce · ověřuji']:!allowed()?['hold','Pod teplotním limitem']:active?['ok','Slunce · povoleno']:['pause','Pauza cyklu']
+ if(el.lastChild.textContent===s[1])return
+ el.dataset.s=side.dataset.s=s[0];el.lastChild.textContent=s[1]
+ side.textContent=s[1]+(s[0]==='ok'?' · ventil otevřen, mlží se':s[0]==='stop'?'':' · ventil zavřen, nemlží se')
+}
 function advance(dt){
  t+=dt
+ const sky=state.auto?state.sky:0;dim+=((sky?sky===2?.42:.26:0)-dim)*Math.min(1,dt*1.6);rain+=((sky===2?1:0)-rain)*Math.min(1,dt*1.4)
  wind=Math.max(0,state.wind*(state.weather===2?1+.6*sin(2*t)+.18*sin(5*t):1))
  const angle=state.bearing*PI/4+(state.weather===2?.35*sin(t):0),ux=sin(angle),uz=-cos(angle)
  scoreWind={speed:wind,angle:angle/rad,vertical:0,clash:state.counter}
@@ -138,14 +160,22 @@ function paint(){
  }
  }
  ctx.restore();ctx.drawImage(layer,0,0,W,H)
+ if(dim>.004){ctx.fillStyle='rgba(12,26,40,'+dim.toFixed(3)+')';ctx.fillRect(0,0,W,H)}
+ if(rain>.02&&state.view!==1){
+ const slant=Math.min(.5,.12+wind*.07)*(sin(state.bearing*PI/4)<0?-1:1),len=H*.05
+ ctx.save();ctx.strokeStyle='rgba(214,236,246,'+(.4*rain).toFixed(3)+')';ctx.lineWidth=Math.max(1,W/900);ctx.beginPath()
+ for(let n=0;n<90;n++){let x=(n*137.5+t*W*.3*slant)%W,y=(n*71.3+t*H*(1.2+(n%7)*.08))%H;if(x<0)x+=W;ctx.moveTo(x,y);ctx.lineTo(x+len*slant,y+len)}
+ ctx.stroke();ctx.restore()
+ }
  if(state.view===1&&wind>.02){
  ctx.save();ctx.translate(ox,oy);ctx.rotate(state.bearing*PI/4);ctx.strokeStyle='#61f9ff';ctx.lineWidth=4
  let len=P*(1.4+Math.min(1.6,wind*.28));ctx.beginPath();ctx.moveTo(0,-P*.35);ctx.lineTo(0,-len);ctx.moveTo(-14,-len+20);ctx.lineTo(0,-len);ctx.lineTo(14,-len+20);ctx.stroke();ctx.restore()
  }
 }
 function phase(){
- active=!smart()||(allowed()&&elapsed<state.on*60)
- $('phase').textContent=!running?'Zastaveno':active?'Mlžení':allowed()?'Pauza':'Čeká na teplo'
+ active=!cyc()||(allowed()&&elapsed<state.on*60)
+ $('phase').textContent=!running?'Zastaveno':active?'Mlžení':allowed()?'Pauza':state.auto&&!gate?'Ventil zavřen':'Čeká na teplo'
+ gateHud()
  $('readSpeed').textContent=fmt(wind)+' m/s'
  if(!smart())return
  let left=Math.ceil((elapsed<state.on*60?state.on*60:period())-elapsed)
@@ -169,8 +199,9 @@ function frame(now){
  if(now-last<30){requestAnimationFrame(frame);return}
  const durationSec=Math.min(1,(now-last)/1000),dt=Math.min(.12,durationSec);last=now
  if(running&&!$('sim').hidden&&!document.hidden&&!$('modal').open&&canvas.getBoundingClientRect().bottom>0){
- if(smart()&&allowed())elapsed=(elapsed+durationSec*state.rate)%period()
- active=!smart()||(allowed()&&elapsed<state.on*60)
+ if(state.auto)autoStep(durationSec)
+ if(cyc()&&allowed())elapsed=(elapsed+durationSec*state.rate)%period()
+ active=!cyc()||(allowed()&&elapsed<state.on*60)
  advance(dt);paint()
  if(now-hudTime>110){phase();hudTime=now}
  }

@@ -1,4 +1,3 @@
-import HeroAtmosphere from '@/components/ui/HeroAtmosphere';
 import AllProductsCatalog from '@/components/kategorie/AllProductsCatalog';
 import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
@@ -51,14 +50,16 @@ export default function Architekti() {
     <div className="min-h-screen bg-white">
       {/* Hero */}
       <MotionConfig reducedMotion="user">
-<section className="hero-motion-surface bg-[#0D2F4F] pb-20 pt-28 text-white lg:pb-28 lg:pt-36">
-        <HeroAtmosphere />
-        <div className="hero-content relative mx-auto max-w-7xl px-6 lg:px-10">
+<section className="relative isolate flex min-h-[82svh] items-end overflow-hidden bg-secondary pb-20 pt-28 text-white lg:pb-28 lg:pt-36">
+        <img src="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/fda772c3c87cfa4dce47fb8401208c58_linea-avenue-v13-navrh-sportovni-park-pohled.webp" alt="Návrh sestavy mlžítek LINEA ve sportovním parku" fetchPriority="high" decoding="async" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-secondary via-secondary/70 to-secondary/20 lg:bg-gradient-to-r lg:from-secondary/90 lg:via-secondary/55 lg:to-transparent" />
+        <span className="absolute bottom-3 right-4 bg-secondary/70 px-3 py-1.5 text-sm text-white">Návrhová řešení · LINEA</span>
+        <div className="hero-content relative mx-auto w-full max-w-7xl px-6 lg:px-10">
           <p className="font-mono text-[11px] tracking-[.18em] uppercase text-[#7FC4E8]">Podklady pro projektanty</p>
           <h1 className="mt-5 max-w-4xl font-heading text-4xl leading-[1.08] lg:text-5xl xl:text-6xl">
             Nástroj pro návrh veřejného prostoru s mlhou.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/65 lg:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white lg:text-lg">
             Katalog geometrií, technické listy, kotvení a zakázkové tvary. Vše, co potřebujete od studie po realizační dokumentaci.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

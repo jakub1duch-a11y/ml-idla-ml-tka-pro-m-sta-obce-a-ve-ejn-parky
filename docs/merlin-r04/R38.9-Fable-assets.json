@@ -1,0 +1,283 @@
+{
+  "revision": "R38.9 handoff",
+  "state": "PRIVATE WORKING DRAFT / NOT PUBLISHED",
+  "originalHandoff": "https://drive.google.com/file/d/1tKaJ3s9Je7ieDQxbfG823V8Wy5gb2Lyw/view",
+  "audit": "https://docs.google.com/spreadsheets/d/1vv2CZyWEx5OuuNtJDGs8FNl4tMQCVpeJeFZBG1mieuE/edit",
+  "sourceFolders": [
+    "https://drive.google.com/drive/folders/1I2PEzJ2hjE9MjMNtUsAnNAmPjClUbiMS",
+    "https://drive.google.com/drive/folders/1lS-G-gIxLi-g3-gjzqvIRTYmdYCJj5cN"
+  ],
+  "files": [
+    {
+      "id": "1Mc31k4MZ-co_HOM7EdsNo38UhQLq9FnB",
+      "title": "MLZ_R383_SCROLL_HERO_AURA_700_KOLMA_5trysek_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "size": 3555958,
+      "path": "docs/merlin-r04/r38-media/MLZ_R383_SCROLL_HERO_AURA_700_KOLMA_5trysek_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "url": "https://drive.google.com/file/d/1Mc31k4MZ-co_HOM7EdsNo38UhQLq9FnB/view",
+      "sha256": "331eb577cb4355dcff7909f0b54ec650d95f786e507bbfd14665e7d1398bd322",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "11RbXPOz3R2ATsiIpkltGdwKdSEGg_t8s",
+      "title": "MLZ_R383_BENDY_60_KOLMA_3trysky_Zahrada_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 455464,
+      "path": "docs/merlin-r04/r38-media/MLZ_R383_BENDY_60_KOLMA_3trysky_Zahrada_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/11RbXPOz3R2ATsiIpkltGdwKdSEGg_t8s/view",
+      "sha256": "13511b7bfc3b03b15d051c88a401a20fce2adc01e384d51e2f22130763ac3f2d",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1wFf9CKhesh3mH0vHTPirPctgyC5YTXoI",
+      "title": "MLZ_R383_AURA_900_KOLMA_6trysek_HotelLounge_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 334196,
+      "path": "docs/merlin-r04/r38-media/MLZ_R383_AURA_900_KOLMA_6trysek_HotelLounge_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1wFf9CKhesh3mH0vHTPirPctgyC5YTXoI/view",
+      "sha256": "d95d735ead3a60bb7dc9b3b3f06113b17b0c00935d75bf46d60b49f62e4cb4ec",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1H5K64NUGNvJUyUkmsU9wXPxSgbVzU5fz",
+      "title": "MLZ_R383_AURA_700_KOLMA_5trysek_GastroTerasa_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 410596,
+      "path": "docs/merlin-r04/r38-media/MLZ_R383_AURA_700_KOLMA_5trysek_GastroTerasa_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1H5K64NUGNvJUyUkmsU9wXPxSgbVzU5fz/view",
+      "sha256": "37e573c6a0e358caba1b044d7069f7ceed6b96e5d59b905d4e92c55ec5ae70ec",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1CCBnTm72fm3UakB3KxNIcIUqEBfAiPfl",
+      "title": "MLZ_R382_SCROLL_HERO_MRAK_1480_MS_Siskova_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "size": 3560561,
+      "path": "docs/merlin-r04/r38-media/MLZ_R382_SCROLL_HERO_MRAK_1480_MS_Siskova_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "url": "https://drive.google.com/file/d/1CCBnTm72fm3UakB3KxNIcIUqEBfAiPfl/view",
+      "sha256": "67362bcf4d74dd99f5bf8a6e001b04da37a45789a035eb645dcbd26a007aac22",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1BSMdi9It8kd3hFYUQ9pU9XKwEIT_wcKM",
+      "title": "MLZ_R382_MRAK_1480_MS_Siskova_UzavrenaSmycka_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 543718,
+      "path": "docs/merlin-r04/r38-media/MLZ_R382_MRAK_1480_MS_Siskova_UzavrenaSmycka_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1BSMdi9It8kd3hFYUQ9pU9XKwEIT_wcKM/view",
+      "sha256": "47a2d477a97d5c4efda087a3c073f0efe5b7417144e206d5a7ab32445552f834",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1kPG0AX8DOfT4U66_ATksqfQys5rL_AoY",
+      "title": "MLZ_R381_VIZ04_Social_BENDY_TEEPEE_Namesti_4x5_VIZUALIZACE_NAVRH.webp",
+      "size": 366758,
+      "path": "docs/merlin-r04/r38-media/MLZ_R381_VIZ04_Social_BENDY_TEEPEE_Namesti_4x5_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1kPG0AX8DOfT4U66_ATksqfQys5rL_AoY/view",
+      "sha256": "7d1c59e394ed6ab7f5df5d8e280fcc1f7de3719cc7f7f0037d157dcf2e0f0542",
+      "status": "editorial reference only"
+    },
+    {
+      "id": "1Z1Bl07jfOLbQbRQ39S-csoYhRwppfmHu",
+      "title": "00_MLZIDLA_R381_SCROLL_HERO_POC_A_PRISPEVKY_NAVRH.html",
+      "size": 1919448,
+      "path": "docs/merlin-r04/r38-media/00_MLZIDLA_R381_SCROLL_HERO_POC_A_PRISPEVKY_NAVRH.html",
+      "url": "https://drive.google.com/file/d/1Z1Bl07jfOLbQbRQ39S-csoYhRwppfmHu/view",
+      "sha256": "58c9a2fba63c24b4bd5d6d2a68b9ced43795f1d5c780d826b113a9d6aabdd3e8",
+      "status": "editorial reference only"
+    },
+    {
+      "id": "1zOlsJLEi_fBh9B4luuDMKeHB7ziEoSAl",
+      "title": "MLZ_R381_VIZ01_Skoly_MS_Siskova_WebHero_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 547664,
+      "path": "docs/merlin-r04/r38-media/MLZ_R381_VIZ01_Skoly_MS_Siskova_WebHero_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1zOlsJLEi_fBh9B4luuDMKeHB7ziEoSAl/view",
+      "sha256": "1812e31228ca0f1da02efd61b15c855ee2043c7bb1b2b8b097d285f0cce0b06c",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1C0oWeXyBZKdUiBOSYmJPB4JzXZX3xqbB",
+      "title": "MLZ_R384_SCROLL_HERO_AURA_700_KOLMA_Morava_Vinarstvi_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "size": 3526710,
+      "path": "docs/merlin-r04/r38-media/MLZ_R384_SCROLL_HERO_AURA_700_KOLMA_Morava_Vinarstvi_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "url": "https://drive.google.com/file/d/1C0oWeXyBZKdUiBOSYmJPB4JzXZX3xqbB/view",
+      "sha256": "04e30c57ed611e1478b7d464cd7e25261c956e2bcd767b38bce01950eb6d0b42",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1GShHPSfcnml0C28TTuIN52Fof4P1_wP-",
+      "title": "MLZ_R384_BG02_Scroll_Pozadi_Slunecni_Park_Aerosol_16x9_NAVRH.webp",
+      "size": 42066,
+      "path": "docs/merlin-r04/r38-media/MLZ_R384_BG02_Scroll_Pozadi_Slunecni_Park_Aerosol_16x9_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1GShHPSfcnml0C28TTuIN52Fof4P1_wP-/view",
+      "sha256": "c7e6be69b26911d9fdb6ae3f8a1dfd0e7a753ef81f4332029fe9b907e94d9093",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1FtB-EvO1LFC454Jf27oy1-_hDNMsauLo",
+      "title": "MLZ_R384_BG01_Scroll_Pozadi_Brouseny_Nerez_Mlha_16x9_NAVRH.webp",
+      "size": 11280,
+      "path": "docs/merlin-r04/r38-media/MLZ_R384_BG01_Scroll_Pozadi_Brouseny_Nerez_Mlha_16x9_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1FtB-EvO1LFC454Jf27oy1-_hDNMsauLo/view",
+      "sha256": "fd99206b0fa265eff998fd0ec4a7a9c6b15547bd026dfb7053b89c2a5ff65341",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "16gIFmYsCbrA3hBBaRGCA5MM8qisg-up_",
+      "title": "MLZ_R384_AURA_900_KOLMA_6trysek_Lazenska_Kolonada_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 394466,
+      "path": "docs/merlin-r04/r38-media/MLZ_R384_AURA_900_KOLMA_6trysek_Lazenska_Kolonada_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/16gIFmYsCbrA3hBBaRGCA5MM8qisg-up_/view",
+      "sha256": "aa9981c9933f3e9ca54b2db05e815d1247a78722a19470df0ffa3e31b07fbcfa",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1nhY8oC180qVShvcHVPk_eMZgLaqh2QEH",
+      "title": "MLZ_R384_AURA_700_KOLMA_5trysek_Morava_Vinarstvi_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 233352,
+      "path": "docs/merlin-r04/r38-media/MLZ_R384_AURA_700_KOLMA_5trysek_Morava_Vinarstvi_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1nhY8oC180qVShvcHVPk_eMZgLaqh2QEH/view",
+      "sha256": "284c4be0f0fe831da3cd299b8dacd4e81cde9168701b5be696f33a501012f048",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1qoAYqbjEVGZvDRDMuEdAMdUNMj--zsqL",
+      "title": "MLZ_R385_Skolka_MRAK_1480_Deti_Emoce_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 488544,
+      "path": "docs/merlin-r04/r38-media/MLZ_R385_Skolka_MRAK_1480_Deti_Emoce_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1qoAYqbjEVGZvDRDMuEdAMdUNMj--zsqL/view",
+      "sha256": "f4128a62bd227ffd27ef64d915491df80127d6b419b182c3fcbb1f9436ad05e2",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1ETkChDtZ2q9-pRotSSTy0ur73Wcas6fJ",
+      "title": "MLZ_R385_SCROLL_HERO_Skolka_MRAK_1480_Deti_Emoce_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "size": 3545394,
+      "path": "docs/merlin-r04/r38-media/MLZ_R385_SCROLL_HERO_Skolka_MRAK_1480_Deti_Emoce_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "url": "https://drive.google.com/file/d/1ETkChDtZ2q9-pRotSSTy0ur73Wcas6fJ/view",
+      "sha256": "f73fef3dfca452a79e61b380b476a926587c0ef179853640f30aabadc9ab84ad",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1glmUjj6UY0dgkYmkmyfwxLRakTb-cMgM",
+      "title": "MLZ_R385_SCROLL_HERO_Skolka_AURA_700_KOLMA_Deti_Emoce_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "size": 3521959,
+      "path": "docs/merlin-r04/r38-media/MLZ_R385_SCROLL_HERO_Skolka_AURA_700_KOLMA_Deti_Emoce_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "url": "https://drive.google.com/file/d/1glmUjj6UY0dgkYmkmyfwxLRakTb-cMgM/view",
+      "sha256": "6ec25268921d30c8970de428fc0f857524feb6bc2703899bfe9d6851073dea57",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1J8B5xmz8WLqC6-phhnhaHaXsiEWiNKae",
+      "title": "MLZ_R385_Skolka_AURA_700_KOLMA_Deti_Emoce_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 375950,
+      "path": "docs/merlin-r04/r38-media/MLZ_R385_Skolka_AURA_700_KOLMA_Deti_Emoce_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1J8B5xmz8WLqC6-phhnhaHaXsiEWiNKae/view",
+      "sha256": "6b215639a0db5f724eb76c007db1642e0d99d049a34d8a1bbeca5c093e95529f",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1SgnxV2IRpRzyoC8dS5wfM9UUj9IVDO0O",
+      "title": "MLZ_R388_SCROLL_TRANSITION_Den_na_Soumrak_BENDY76_TR76_R213_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "size": 3013479,
+      "path": "docs/merlin-r04/r38-media/MLZ_R388_SCROLL_TRANSITION_Den_na_Soumrak_BENDY76_TR76_R213_16x9_30fps_VIZUALIZACE_NAVRH.mp4",
+      "url": "https://drive.google.com/file/d/1SgnxV2IRpRzyoC8dS5wfM9UUj9IVDO0O/view",
+      "sha256": "0e9549024bef1c67341d0d9edd9bea3da2afc6f2df9b2b8eabf645e9ce53ed10",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "16CMi8ltF56RLwniyDwVrKkOSbU0odIqX",
+      "title": "MLZ_R388_BENDY_76_Jicin_TR76_R213_Soumrak_Oddaleni_Namesti_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 172958,
+      "path": "docs/merlin-r04/r38-media/MLZ_R388_BENDY_76_Jicin_TR76_R213_Soumrak_Oddaleni_Namesti_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/16CMi8ltF56RLwniyDwVrKkOSbU0odIqX/view",
+      "sha256": "6244ceef34d68a2c3605942a1f869621635a30a7bb9b7d26da85f5165bf1c603",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "17j4ou_0_sopq_PWZPf7iyGvJtSHW_aGH",
+      "title": "MLZ_R388_BENDY_76_Jicin_TR76_R213_Park_Lavicka_Den_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 334940,
+      "path": "docs/merlin-r04/r38-media/MLZ_R388_BENDY_76_Jicin_TR76_R213_Park_Lavicka_Den_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/17j4ou_0_sopq_PWZPf7iyGvJtSHW_aGH/view",
+      "sha256": "d2c8a262500884afa4c731f706b56905292b8d429a6f200cf3971b0dc83cc0d0",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1_uoEJDUcRgy25TqiRE95Xt6l0j0shHXP",
+      "title": "MLZ_R387_TEEPEE_Soumrak_Osvetleni_Park_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 200862,
+      "path": "docs/merlin-r04/r38-media/MLZ_R387_TEEPEE_Soumrak_Osvetleni_Park_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1_uoEJDUcRgy25TqiRE95Xt6l0j0shHXP/view",
+      "sha256": "b982dce02d6ec05a5c5626c8ecc1192c58342f53ff6df778d93357fc3863ae80",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "10AnFvB2RPttIjznnerHXcUaQWjpn56Ip",
+      "title": "MLZ_R387_AURA_700_KOLMA_Soumrak_Osvetleni_Terasa_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 179080,
+      "path": "docs/merlin-r04/r38-media/MLZ_R387_AURA_700_KOLMA_Soumrak_Osvetleni_Terasa_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/10AnFvB2RPttIjznnerHXcUaQWjpn56Ip/view",
+      "sha256": "cf0e8b4fb71da59d6fd32647d626ed7ae18b06faccae9cad174470afdb3c79a9",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "18X07WkZqE4Bkg8UgRPdnIn1J2NGMfbWb",
+      "title": "MLZ_R386_BG03_Scroll_Pozadi_Architektura_Dlazba_16x9_NAVRH.webp",
+      "size": 168228,
+      "path": "docs/merlin-r04/r38-media/MLZ_R386_BG03_Scroll_Pozadi_Architektura_Dlazba_16x9_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/18X07WkZqE4Bkg8UgRPdnIn1J2NGMfbWb/view",
+      "sha256": "5021321c7473635b70342b90f3e6cd03f0310cf32fd5eb435afcf4936d63da85",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1KOFgULDJee6lX2IR4zDcn8QSr3oJQsbZ",
+      "title": "MLZ_R386_SMART_BENDY_60_ZmenaPocasi_Uspora_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 320260,
+      "path": "docs/merlin-r04/r38-media/MLZ_R386_SMART_BENDY_60_ZmenaPocasi_Uspora_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1KOFgULDJee6lX2IR4zDcn8QSr3oJQsbZ/view",
+      "sha256": "e238a06bcf37e35d0b08643723be0b4b0b97adccd1b815ad6bddbd3d9212d9fb",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "17x_INCFiutYqVOh01MOXoqCf6kkHjCm9",
+      "title": "MLZ_R386_TEEPEE_CeskyPark_Lide_Emoce_16x9_VIZUALIZACE_NAVRH.webp",
+      "size": 317872,
+      "path": "docs/merlin-r04/r38-media/MLZ_R386_TEEPEE_CeskyPark_Lide_Emoce_16x9_VIZUALIZACE_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/17x_INCFiutYqVOh01MOXoqCf6kkHjCm9/view",
+      "sha256": "ba0425c07b0b8655a4b8116fed710b47af86f1643a684906e3d03ca52c947a8e",
+      "status": "design proposal; geometry, aerosol and rights QA before public release"
+    },
+    {
+      "id": "1VAt2Myv1wqgAj37WLZUyqr1Wd1Eq4il1",
+      "title": "MLZ_HOME_R380_MOBILE_POSTER_9x16_720x1280_NAVRH.webp",
+      "size": 234694,
+      "path": "docs/merlin-r04/r38-media/MLZ_HOME_R380_MOBILE_POSTER_9x16_720x1280_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1VAt2Myv1wqgAj37WLZUyqr1Wd1Eq4il1/view",
+      "sha256": "bc5bf9d7a09b92cab076b5f2b5b8b6f55e9b283e6bf9e4b184a1aea74384755a",
+      "status": "technical comparator only"
+    },
+    {
+      "id": "1U9E3Z-Fvr9Tw5_9PVp64ZTQEI5VVRR9c",
+      "title": "MLZ_HOME_R380_MOBILE_9x16_720x1280_30fps_NAVRH.mp4",
+      "size": 2473545,
+      "path": "docs/merlin-r04/r38-media/MLZ_HOME_R380_MOBILE_9x16_720x1280_30fps_NAVRH.mp4",
+      "url": "https://drive.google.com/file/d/1U9E3Z-Fvr9Tw5_9PVp64ZTQEI5VVRR9c/view",
+      "sha256": "8bf3fbb01501ba1345d18da174b850a4c8205ff92776da5fa78a7b8182f54530",
+      "status": "technical comparator only"
+    },
+    {
+      "id": "1JZw0nP35yFk2IGNsz9VtTqy4RGXdKkdP",
+      "title": "MLZ_HOME_R380_DESKTOP_POSTER_16x9_1920x1080_NAVRH.webp",
+      "size": 83280,
+      "path": "docs/merlin-r04/r38-media/MLZ_HOME_R380_DESKTOP_POSTER_16x9_1920x1080_NAVRH.webp",
+      "url": "https://drive.google.com/file/d/1JZw0nP35yFk2IGNsz9VtTqy4RGXdKkdP/view",
+      "sha256": "99605efd2fec2a7a54216a1f0f9da4a100a35c4381ee476f9174ed1280650806",
+      "status": "technical comparator only"
+    },
+    {
+      "id": "1-Aw-t2_-sP3B_0zh8tUMnuKWTbI6fbl2",
+      "title": "MLZ_HOME_R380_DESKTOP_16x9_1920x1080_30fps_NAVRH.mp4",
+      "size": 5260832,
+      "path": "docs/merlin-r04/r38-media/MLZ_HOME_R380_DESKTOP_16x9_1920x1080_30fps_NAVRH.mp4",
+      "url": "https://drive.google.com/file/d/1-Aw-t2_-sP3B_0zh8tUMnuKWTbI6fbl2/view",
+      "sha256": "4730761713196d78e967f5ab08604dfe65aed482f65e2c9ff09ff393177ef710",
+      "status": "technical comparator only"
+    }
+  ],
+  "excluded": "Original identifiable ZOO footage GDPR HOLD; duplicate JPGs remain on Drive; archived tilted AURA and pre-R388 city BENDY, older unverified R381 AURA/SMART/scroll omitted from active set. No source deletion."
+}

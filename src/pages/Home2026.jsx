@@ -7,6 +7,7 @@ import { MotionConfig } from 'framer-motion';
 import { setSEO } from '@/lib/seo';
 import '@/styles/home-2026-redesign.css';
 import HomeGsapMotion from '@/components/home/new/HomeGsapMotion';
+import HomeMistEntry from '@/components/home/new/HomeMistEntry';
 import '@/styles/darwin-editorial-2027.css';
 
 const ReferencesStrip = lazy(() => import('@/components/home/new/ReferencesStrip'));
@@ -88,12 +89,7 @@ export default function Home2026() {
     <Suspense fallback={null}><ReferencesStrip /></Suspense>
     <HomeCollections />
     <Suspense fallback={null}><HomeProofStory /></Suspense>
-    <HomeLinkSection
-      label="Jak fungují"
-      title="Vítr mění příběh mlhy."
-      text="Prozkoumejte vliv počasí a vyberte způsob řízení mlžení podle skutečných podmínek vašeho místa."
-      links={[[ '/mlha-ve-vetru', 'Vyzkoušet simulátor mlhy' ], [ '/smart-ovladani', 'Prozkoumat chytré ovládání SUPLA' ]]}
-    />
+    <HomeMistEntry />
     <HomeLinkSection
       label="Magazín MLŽIDLA"
       title="Novinky a inspirace"

@@ -8,7 +8,12 @@ import {setSEO} from '@/lib/seo';
 import {JOURNEY_SEO,JOURNEY_LINKS} from '@/lib/editorialJourney';
 import ContextLinks from '@/components/common/ContextLinks';
 import StoryWaypoints from '@/components/common/StoryWaypoints';
-const MIST_CHAPTERS=[{id:'mist-model',label:'Podmínky prostředí'},{id:'mist-next',label:'Návrh pro vaše místo'}];
+import MistHero from '@/components/mistlab/MistHero';
+import MistWindStory from '@/components/mistlab/MistWindStory';
+import MistBenefits from '@/components/mistlab/MistBenefits';
+import MistFootage from '@/components/mistlab/MistFootage';
+import useMistMotion from '@/components/mistlab/useMistMotion';
+const MIST_CHAPTERS=[{id:'mist-wind',label:'Vítr a rozptyl'},{id:'mist-benefits',label:'Nízkotlaké mlžení'},{id:'mist-model',label:'Model proudění'},{id:'mist-next',label:'Návrh pro vaše místo'}];
 import '@/styles/editorial-journey.css';
 
 const MEDIA='https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
@@ -75,12 +80,12 @@ export function MistLab(){
   const windName=['Bezvětří','Slabý vítr','Mírný vítr','Silnější vítr'][wind];
   const angle=direction*Math.PI/180;
   const active=play&&!reduced;
-  return <div className="journey-page">
-    <Hero eyebrow="MLŽIDLA / Virtuální laboratoř" title="Vítr mění příběh mlhy." description="Jemná mlha se nese vzduchem, mění směr a postupně se rozptyluje. Podívejte se na skutečný detail mlžení a vyzkoušejte, co s oblakem udělá vítr, teplota a vlhkost." image="/media/reference-stills/r02/siskova-detail.webp" photoCaption="Skutečný záběr z provozu MRAKU · MŠ Šiškova">
-      <a className="journey-cta" href="/aplikace/mlha-ve-vetru.html#vitr">Otevřít interaktivní simulátor<ArrowRight size={17} aria-hidden="true"/></a>
-      <a className="journey-cta journey-cta-secondary" href="#mist-model">Vyzkoušet model proudění <ArrowRight size={17} aria-hidden="true"/></a>
-    </Hero>
-    <StoryWaypoints items={MIST_CHAPTERS} label="Cesta od modelu k návrhu" />
+  const root=useRef(null);useMistMotion(root);
+  return <div className="journey-page mistlab" ref={root}>
+    <MistHero/>
+    <div className="mist-waypoints"><StoryWaypoints items={MIST_CHAPTERS} label="Cesta od větru k návrhu" /></div>
+    <MistWindStory/>
+    <MistBenefits/>
     <section id="mist-model" className="journey-shell journey-section scroll-mt-24" data-no-scroll-motion><div className="journey-lab-intro"><p className="journey-kicker">Virtuální laboratoř / interaktivní model</p><h2>Jak číst proudění mlhy v prostoru</h2><p>Jemné kapky vodní mlhy se ve vzduchu částečně odpařují a odebírají z něj teplo. Tečky a světlé proudnice znázorňují pohyb mlhy. Změňte sílu a směr větru, teplotu a vlhkost a sledujte, jak se oblak rozptyluje. Jde o názornou ilustraci, nikoli výpočet ochlazení či dimenzování.</p></div><div className="journey-grid journey-lab">
       <div className="journey-lab-stage"><div className="journey-toolbar"><span>Ilustrační model · bez připojení k zařízení</span><button type="button" aria-pressed={view==='top'} onClick={()=>setView('top')}>Shora</button><button type="button" aria-pressed={view==='side'} onClick={()=>setView('side')}>Z boku</button></div>
       <svg viewBox="0 0 480 340" role="img" aria-label={'Schematické proudění mlhy: '+windName+', pohled '+(view==='top'?'shora':'z boku')}>
@@ -102,7 +107,7 @@ export function MistLab(){
       <label>Relativní vlhkost: {humidity} %<input type="range" min="20" max="90" value={humidity} onChange={e=>setHumidity(+e.target.value)}/></label>
       <p className="journey-brief" aria-live="polite">{wind===0?'Bez větru se mlha rozptyluje kolem zdroje podle místního proudění.':'Vítr odnáší kapky ve směru proudění.'} {humidity>=65?'Vyšší vlhkost omezuje odpar.':'V sušším vzduchu je větší potenciál odparu.'} Výsledek závisí také na tryskách, tlaku a místě.</p>
       <button className="journey-reset" type="button" onClick={()=>{setWind(1);setDirection(0);setHumidity(45);setTemp(30);setView('top');setPlay(false)}}>Obnovit výchozí podmínky</button><Cta to="/jak-to-funguje" secondary>Princip nízkotlakého mlžení</Cta></div></div>
-    </section><section className="journey-shell journey-section" aria-labelledby="mist-next"><p className="journey-kicker">Od simulace k vašemu prostoru</p><h2 id="mist-next">Jak bude mlha fungovat u vás?</h2><p>Pošlete snímek místa a popis, kde se lidé pohybují nebo odpočívají. Pomůžeme navrhnout vhodné rozmístění, trysky a režim.</p><Cta to={'/poptavka?'+new URLSearchParams({zprava:'Mám zájem o návrh mlžení pro konkrétní prostor. Vyzkoušel/a jsem simulátor proudění mlhy.'}).toString()}>Navrhnout řešení pro mé místo</Cta></section><ContextLinks title="Od modelu k reálnému projektu." items={links(['plan','controls','catalog'])}/>
+    </section><MistFootage/><section className="journey-section mist-final" aria-labelledby="mist-next" data-no-scroll-motion style={{backgroundImage:"url('/media/reference-stills/r02/zoo-prostor.webp')"}}><div className="mist-shell"><p className="journey-kicker">Od simulace k vašemu prostoru</p><h2 id="mist-next">Jak bude mlha fungovat u vás?</h2><p>Pošlete snímek místa a popis, kde se lidé pohybují nebo odpočívají. Pomůžeme navrhnout vhodné rozmístění, trysky a režim.</p><Cta to={'/poptavka?'+new URLSearchParams({zprava:'Mám zájem o návrh mlžení pro konkrétní prostor. Vyzkoušel/a jsem simulátor proudění mlhy.'}).toString()}>Navrhnout řešení pro mé místo</Cta></div></section><ContextLinks title="Od modelu k reálnému projektu." items={links(['plan','controls','catalog'])}/>
   </div>;
 }
 

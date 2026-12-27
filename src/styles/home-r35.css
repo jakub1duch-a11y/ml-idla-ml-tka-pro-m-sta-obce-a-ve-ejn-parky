@@ -97,3 +97,54 @@
 .h35-real-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;max-width:1500px;margin:clamp(36px,5vw,64px) auto 0;padding:28px clamp(20px,5vw,72px) 0;border-top:1px solid var(--h-line)}
 .h35-real-cta p{max-width:44ch;margin:0;font-size:clamp(1.1rem,1.6vw,1.4rem);color:#fff}
 @media(min-width:900px){.h35-real-stage{grid-template-columns:1.7fr 1fr;align-items:start}}
+
+/* R36.1 · Sestřih skutečných záběrů */
+.h36-cut{position:relative;isolation:isolate;display:flex;align-items:flex-end;height:clamp(520px,86svh,880px);overflow:hidden;background:var(--h-deep)}
+.h36-cut-media{position:absolute;inset:0;z-index:-2}
+.h36-cut-media :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h36-cut-media img{opacity:0;transition:opacity .45s ease}
+.h36-cut-media img.is-on{opacity:1}
+.h36-cut-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,22,40,.94),rgba(10,22,40,.35) 46%,rgba(10,22,40,.25))}
+.h36-cut-copy{width:100%;max-width:1500px;margin-inline:auto;padding:0 clamp(20px,5vw,72px) clamp(92px,12vh,120px)}
+.h36-cut h2{font-size:clamp(1.15rem,1.6vw,1.5rem);font-weight:600;letter-spacing:0;color:var(--h-text)}
+.h36-cut-word{margin:10px 0 0;font-family:var(--font-heading);font-weight:700;font-size:clamp(2.6rem,9vw,8rem);letter-spacing:-.05em;line-height:.95;color:#fff;text-wrap:balance;animation:h36-in .5s cubic-bezier(.22,1,.36,1)}
+.h36-cut-line{margin:14px 0 0;font-size:clamp(1.05rem,1.5vw,1.3rem);color:#fff}
+.h36-cut-nav{position:absolute;inset:auto clamp(20px,5vw,72px) 22px;display:flex;align-items:center;gap:6px}
+.h36-cut-tick{flex:1 1 0;display:flex;align-items:center;height:44px;padding:0;border:0;background:none;cursor:pointer;user-select:none}
+.h36-cut-tick span{position:relative;display:block;width:100%;height:3px;overflow:hidden;background:rgba(255,255,255,.3)}
+.h36-cut-tick[aria-pressed="true"] span{background:rgba(255,255,255,.55)}
+.h36-cut-tick span::after{content:"";position:absolute;inset:0;background:var(--h-cyan);transform:scaleX(0);transform-origin:left}
+.h36-cut-tick[aria-pressed="true"] span::after{transform:scaleX(1)}
+.h36-cut-tick span.is-running::after{animation:h36-fill 3.4s linear}
+.h36-cut-toggle{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-left:10px;border:1px solid rgba(255,255,255,.4);background:rgba(10,22,40,.6);color:#fff;cursor:pointer;user-select:none}
+.h36-cut-toggle:hover{background:var(--h-cyan);color:var(--h-deep)}
+.h36-cut :is(.h36-cut-tick,.h36-cut-toggle):focus-visible{outline:2px solid #fff;outline-offset:2px}
+@keyframes h36-in{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+@keyframes h36-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* R36.1 · Kolekce podle místa */
+.h36-col{background:var(--h-slate)}
+.h36-col-head{padding-block:clamp(56px,7vw,96px) clamp(28px,4vw,48px)}
+.h36-chapter{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(540px,92svh,960px);overflow:hidden;background:var(--h-deep)}
+.h36-chapter>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.h36-chapter-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(10,22,40,.92),rgba(10,22,40,.4) 44%,transparent 70%)}
+.h36-chapter-origin{position:absolute;right:clamp(12px,3vw,40px);top:calc(var(--site-header-height) + 12px);padding:6px 10px;background:rgba(10,22,40,.7);color:var(--h-text);font-size:14px}
+.h36-chapter-copy{width:100%;max-width:1500px;margin-inline:auto;padding:0 clamp(20px,5vw,72px) clamp(44px,7vh,84px)}
+.architecture-site .h36-chapter h3,.h36-chapter h3{max-width:16ch;font-size:clamp(2rem,4.6vw,4rem)!important;letter-spacing:-.04em;line-height:1.04}
+.h35-steps p{margin:0}
+@media(max-width:899px){.h35-steps li p{grid-column:2}}
+.h36-chapter-copy>p:not(.h35-kicker){margin:16px 0 26px;color:#fff;font-size:clamp(1.05rem,1.5vw,1.3rem)}
+@media(min-width:900px) and (min-height:560px) and (prefers-reduced-motion:no-preference){
+  .h36-chapter{position:sticky;top:0;height:100svh;min-height:0;box-shadow:0 -24px 60px rgba(4,12,22,.55)}
+}
+
+/* R36.1 · jemná vodní textura a tmavá lišta souhlasu v úvodním filmu */
+.h35-products,.h35-real{position:relative;isolation:isolate}
+.h35-products::before,.h35-real::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:url('/media/brand/textures/mist-flow.svg') center/560px repeat}
+.h35-real-links{display:flex;flex-wrap:wrap;gap:6px 28px;flex-basis:100%}
+.h35-hero .mlz-cookie-in-hero{max-width:760px}
+.h35-hero .mlz-cookie-in-hero .mlz-cookie-inner{border-radius:0!important;border-color:rgba(255,255,255,.22)!important;background:rgba(10,22,40,.78)!important;color:#fff!important;box-shadow:none!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.h35-hero .mlz-cookie-in-hero .mlz-cookie-inner :is(p,a,button[aria-controls]){color:#e2eff2!important}
+.h35-hero .mlz-cookie-in-hero #mlz-cookie-preferences>div :is(p,a,span,li,label){color:#0D2F4F!important}
+.h35-hero .mlz-cookie-in-hero [role="group"] button{border-radius:0!important}
+@media(prefers-reduced-motion:reduce){.h36-cut-word,.h36-cut-tick span.is-running::after{animation:none}.h36-cut-media img{transition:none}}

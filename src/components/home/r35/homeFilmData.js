@@ -8,6 +8,23 @@ export const HOME_FILM = {
   tall: { video: VID + 'ae76bd065e17f96b685e06193bf9151d_MLZIDLA_Home_Film_R35_720_web.mp4', poster: IMG + '43d7717212d3a1d301860dd4efe34eec_home-r35-720.webp' },
 };
 
+// R36.1: rychlý sestřih skutečných záběrů hned pod úvodním filmem.
+export const REAL_CUTS = [
+  { place: 'Zoo Praha', line: 'Děti u mlžných soch', ...r02('zoo-deti-hero') },
+  { place: 'Rodinná zahrada', line: 'BENDY a LINEA vedle sebe', ...r02('bendy-linea-zahrada') },
+  { place: 'MŠ Šiškova', line: 'MRAK na školní zahradě', ...r02('siskova-detail') },
+  { place: 'Nemojov', line: 'BENDY za slunečného dne', ...r02('nemojov-slunce') },
+  { place: 'Nové Město na Moravě', line: 'TEEPEE v provozu', video: VID + 'ed3776b15fe2a555c7a5f6291943409e_teepee-nmnm-front.mp4', poster: IMG + '7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp' },
+  { place: 'Zoo Praha', line: 'Mlha mezi stromy', ...r02('zoo-mlha') },
+];
+
+// R36.1: kolekce podle místa. Nové obrazy z knihovny jsou návrhy, ne realizace.
+export const PLACE_CHAPTERS = [
+  { label: 'Města a náměstí', title: 'Náměstí, kde se dá v létě zastavit.', text: 'Mlžítka u cesty, lavičky a stromu.', to: '/mlzitka-pro-mesta-obce', cta: 'Mlžítka pro města', image: IMG + '7bae15ddd995b22a037992ce1c237052_MLZIDLA_WEB_R05_Hero_01_Mesta_Namesti_16x9_FHD_1920x1080_NAVRH.jpg', alt: 'Návrh mlžítek na městském náměstí' },
+  { label: 'Parky a školy', title: 'Mlha tam, kde si děti hrají.', text: 'Školní zahrady, hřiště a parkové cesty.', to: '/kategorie/skoly-skolky-deti', cta: 'Školy a školky', more: ['/kategorie/parky-hriste', 'Parky a hřiště'], image: IMG + '637f954ba138d54e3f5ff565556f6fda_MLZIDLA_WEB_R05_Hero_04_Parky_Skoly_GDPR_16x9_FHD_1920x1080_NAVRH_2_.jpg', alt: 'Návrh mlžítek v parku u školy' },
+  { label: 'Hotely a zahrady', title: 'Osvěžení k terase i do zahrady.', text: 'Klidný tvar, který patří k místu.', to: '/kategorie/hotely-resorty', cta: 'Hotely a resorty', more: ['/rezidencni-mlzeni', 'Zahrady'], image: IMG + 'f8e94391eddad11eb1f45f963b03bc05_MLZIDLA_WEB_R05_Hero_06_Hotely_Zahrady_16x9_FHD_1920x1080_NAVRH_2_.jpg', alt: 'Návrh mlžítek v hotelové zahradě' },
+];
+
 export const FILM_PRODUCTS = [
   { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín', poster: IMG + 'f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp', video: r02('jicin-namesti').video },
   { name: 'STÉBLO', line: 'Štíhlá nerezová linie v parku', to: '/produkt/mlzitko-steblo', origin: 'Filmová vizualizace', poster: IMG + 'd4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg', video: VID + 'd7aba6ef718d90a865ef7ac3ad0ead0b_MLZIDLA_WEB_Hero_Loop_Desktop_16x9_10s_Tichy_R04_NAVRH.webm' },

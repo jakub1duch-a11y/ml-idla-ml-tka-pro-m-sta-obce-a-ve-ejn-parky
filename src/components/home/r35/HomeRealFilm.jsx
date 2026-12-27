@@ -33,6 +33,10 @@ export default function HomeRealFilm() {
       <div className="h35-real-cta">
         <p>Máte vlastní místo? Pošlete fotografii a pár slov. Navrhneme tvar i umístění.</p>
         <Link to="/poptavka" className="ds-btn-primary-dark h35-cta">Navrhnout řešení pro mé místo <ArrowRight size={18} aria-hidden="true" /></Link>
+        <div className="h35-real-links">
+          <a className="h35-link" href="/aplikace/mlha-ve-vetru.html#vitr">Simulátor mlhy <ArrowRight size={16} aria-hidden="true" /></a>
+          <Link className="h35-link" to="/obrazove-navody">Obrazový průvodce <ArrowRight size={16} aria-hidden="true" /></Link>
+        </div>
       </div>
     </section>
   );

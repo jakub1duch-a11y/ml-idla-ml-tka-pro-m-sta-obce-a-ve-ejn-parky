@@ -23,7 +23,7 @@ export default function HomeHowScene() {
         <p className="h35-kicker">Jak to funguje</p>
         <h2 id="h35-how-title">Z vody mlha. Z horka úleva.</h2>
         <ol className="h35-steps">
-          {STEPS.map(([name, text], index) => <li key={name}><span>0{index + 1}</span><strong>{name}</strong>{text}</li>)}
+          {STEPS.map(([name, text], index) => <li key={name}><span>0{index + 1}</span><strong>{name}</strong><p>{text}</p></li>)}
         </ol>
         <p className="h35-note">Při orientační terénní zkoušce v Nemojově za slunečného počasí klesl po zapnutí mlžení údaj na teploměru z přibližně 28–29 °C na 25 °C. Výsledek závisí na podmínkách místa.</p>
         <div className="h35-actions">

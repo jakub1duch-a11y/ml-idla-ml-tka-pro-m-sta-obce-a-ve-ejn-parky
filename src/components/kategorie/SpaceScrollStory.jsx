@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import usePresentationStill from '@/components/motion/usePresentationStill';
+import React, { useEffect, useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 const stories = {
@@ -32,7 +33,7 @@ export default function SpaceScrollStory({ variant = 'schools' }) {
   const data = stories[variant] || stories.schools;
   const ref = useRef(null);
   const videoRef = useRef(null);
-  const [motionEnabled, setMotionEnabled] = useState(true);
+  const motionEnabled = !usePresentationStill();
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
@@ -70,7 +71,7 @@ export default function SpaceScrollStory({ variant = 'schools' }) {
               </motion.div>
             ))}
           </div>
-          {!reduced && <button type="button" onClick={() => setMotionEnabled(value => !value)} className="mt-6 w-fit rounded-full border border-white/50 px-5 py-2 text-sm text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" aria-pressed={!motionEnabled}>{motionEnabled ? "Pozastavit animaci" : "Spustit animaci"}</button>}
+
           <a href="#poptavka" className="mt-8 inline-flex w-fit items-center rounded-full bg-cyan-200 px-7 py-3.5 font-semibold text-slate-950 transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Navrhnout řešení pro tento prostor</a>
         </div>
       </div>

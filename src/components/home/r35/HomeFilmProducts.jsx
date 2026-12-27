@@ -1,13 +1,14 @@
+import usePresentationStill from '@/components/motion/usePresentationStill';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { prefersStill } from '@/components/common/FilmClip';
 import { FILM_PRODUCTS } from '@/components/home/r35/homeFilmData';
 
 // Produkty z úvodního filmu: aktivní pás se rozšíří a na velké obrazovce přehraje svůj záběr.
 export default function HomeFilmProducts() {
   const [active, setActive] = useState(0);
-  const [motion] = useState(() => !prefersStill() && window.matchMedia('(min-width: 900px) and (hover: hover)').matches);
+  const still = usePresentationStill();
+  const motion = !still && window.matchMedia('(min-width: 900px) and (hover: hover)').matches;
 
   return (
     <section className="h35-products" id="h35-produkty" aria-labelledby="h35-products-title" data-no-scroll-motion>
@@ -23,7 +24,7 @@ export default function HomeFilmProducts() {
             <img src={product.poster} alt="" loading="lazy" decoding="async" />
             {motion && index === active && product.video && <video src={product.video} poster={product.poster} autoPlay muted loop playsInline aria-hidden="true" />}
             <span className="h35-panel-shade" aria-hidden="true" />
-            <span className="h35-panel-origin">{product.origin}</span>
+            
             <span className="h35-panel-copy">
               <strong>{product.name}</strong>
               <span>{product.line}</span>

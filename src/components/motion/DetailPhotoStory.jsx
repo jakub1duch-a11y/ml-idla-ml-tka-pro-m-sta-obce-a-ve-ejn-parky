@@ -1,12 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Pause, Play } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import useMotionPlayback from './useMotionPlayback';
 import MotionHeading from './MotionHeading';
 import '@/styles/content-motion.css';
 
 export default function DetailPhotoStory({ variant = 'detail' }) {
-  const { ref, playing, paused, reduced, setPaused } = useMotionPlayback();
+  const { ref, playing } = useMotionPlayback();
   const spaces = variant === 'spaces';
   const name = spaces ? 'public-spaces' : 'misting-details';
   const asset = `/media/motion/${name}`;

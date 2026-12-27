@@ -1,6 +1,7 @@
-import React, { useRef, useState } from 'react';
+import usePresentationStill from '@/components/motion/usePresentationStill';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, CircleCheck, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowRight, CircleCheck } from 'lucide-react';
 import { getLine } from '@/lib/productFamilies';
 import { CINEMATIC_STORIES } from '@/components/produkt/cinematic/cinematicStories';
 import useCinematicScroll, { useCinematicVideos } from '@/components/produkt/cinematic/useCinematicScroll';
@@ -13,13 +14,12 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
   const root = useRef(null);
   const chapters = CINEMATIC_STORIES[product.slug];
   const features = [product.material, product.pressure, product.micron_size].filter(Boolean);
-  const [paused, setPaused] = useState(false);
-  const hasVideo = chapters.some((chapter) => chapter.video);
+  const paused = usePresentationStill();
   useCinematicScroll(root);
   useCinematicVideos(root, paused);
   // Skutečný záběr se přehrává jen ve viditelné kapitole; jinak zůstává poster.
   const media = (chapter, index, props) => chapter.video
-    ? <video data-pcine-video src={chapter.video} poster={chapter.image} aria-label={chapter.alt} muted loop playsInline preload="none" {...props} />
+    ? <video data-pcine-video src={chapter.video} poster={chapter.image} aria-label={chapter.alt || chapter.caption} muted loop playsInline preload="none" {...props} />
     : <img src={chapter.image} alt={chapter.alt || ''} loading={index ? 'lazy' : 'eager'} decoding="async" {...props} />;
 
   return (
@@ -38,7 +38,7 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
                 {split && (
                   <figure className="pcine-frame">
                     <div style={{ '--pc-ratio': chapter.ratio }}>{media(chapter, index, camera)}</div>
-                    <figcaption>{chapter.caption}</figcaption>
+                    
                   </figure>
                 )}
                 <div className="pcine-copy" data-pcine-copy>
@@ -70,16 +70,11 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
                   )}
                 </div>
               </div>
-              {!split && <span className="pcine-caption">{chapter.caption}</span>}
+              
             </div>
           );
         })}
         <div className="pcine-flash" data-pcine-flash aria-hidden="true" />
-        {hasVideo && (
-          <button type="button" className="pcine-pause" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>
-            {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />} {paused ? 'Přehrát záběry' : 'Zastavit záběry'}
-          </button>
-        )}
       </div>
     </section>
   );

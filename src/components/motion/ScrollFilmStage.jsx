@@ -7,7 +7,7 @@ function ScrollFilmViewport({ chapter, index, video, update }) {
   const [failed, setFailed] = useState(false);
   return <figure className={'scroll-film-view'+(chapter.portrait?' is-portrait':'')} data-scroll-film-index={index}>
     <img src={chapter.poster} alt={chapter.alt || ''} loading="lazy" decoding="async" />
-    {!failed && <video ref={video} data-chapter={index} data-scroll-film-video
+    {!failed && <video ref={video} data-chapter={index} data-scroll-film-video data-shot-start={chapter.shot?.start} data-shot-end={chapter.shot?.end}
       src={chapter.video} muted playsInline preload="auto" tabIndex={-1}
       aria-hidden="true" className={ready ? 'scroll-film-ready' : ''}
       onLoadedData={()=>{update();setReady(true);}}

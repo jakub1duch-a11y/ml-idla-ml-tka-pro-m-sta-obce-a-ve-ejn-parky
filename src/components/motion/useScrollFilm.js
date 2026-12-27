@@ -14,7 +14,7 @@ export function useScrollFilm(root, count) {
     const node = video.current;
     if (!node || node.readyState < 1 || !Number.isFinite(node.duration)) return;
     if (!node.paused) node.pause();
-    const target = filmTime(progress.current, Math.min(node.duration, 6));
+    const target = filmTime(progress.current, node.duration, {start:Number(node.dataset.shotStart),end:Number(node.dataset.shotEnd)});
     if (Math.abs(node.currentTime - target) > 0.035) node.currentTime = target;
   };
   useEffect(() => {

@@ -1,3 +1,4 @@
+import TeepeeScrollFilm from '@/components/produkt/cinematic/TeepeeScrollFilm';
 import BendyScrollFilm from '@/components/produkt/cinematic/BendyScrollFilm';
 import usePresentationStill from '@/components/motion/usePresentationStill';
 import React, { useRef } from 'react';
@@ -14,7 +15,8 @@ export const hasCinematicStory = (slug) => Boolean(CINEMATIC_STORIES[slug]);
 export default function ProductCinematicStory({ product, onInquiry, onConfigure }) {
   const root = useRef(null);
   const isBendy = product.slug === 'mlzitko-bendy';
-  const chapters = isBendy ? CINEMATIC_STORIES[product.slug].slice(0, 1) : CINEMATIC_STORIES[product.slug];
+  const isTeepee = product.slug === 'teepee';
+  const chapters = (isBendy || isTeepee) ? CINEMATIC_STORIES[product.slug].slice(0, 1) : CINEMATIC_STORIES[product.slug];
   const features = [product.material, product.pressure, product.micron_size].filter(Boolean);
   const paused = usePresentationStill();
   useCinematicScroll(root);
@@ -81,6 +83,7 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
       </div>
     </section>
     {isBendy && <BendyScrollFilm onInquiry={onInquiry} />}
+    {isTeepee && <TeepeeScrollFilm onInquiry={onInquiry} onConfigure={onConfigure} />}
     </>
   );
 }

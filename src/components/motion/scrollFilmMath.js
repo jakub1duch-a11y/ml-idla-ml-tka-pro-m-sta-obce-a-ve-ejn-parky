@@ -5,8 +5,16 @@ export function filmChapter(progress, count) {
   const index = Math.min(count - 1, Math.floor(n));
   return { index, progress: clampProgress(n - index) };
 }
-export function filmTime(progress, duration) {
+// A Blender shot can provide source-time boundaries in seconds; invalid or missing
+// ranges retain the original six-second presentation window.
+export function filmTime(progress, duration, range) {
   if (!Number.isFinite(duration) || duration <= 0) return 0;
-  return clampProgress(progress) * Math.max(0, duration - Math.min(0.06, duration / 10));
+  let start = 0, end = Math.min(duration, 6);
+  if (Number.isFinite(range?.start) && Number.isFinite(range?.end) &&
+      range.start >= 0 && range.end > range.start && range.start < duration) {
+    start = range.start;
+    end = Math.min(range.end, duration);
+  }
+  const span = end - start;
+  return start + clampProgress(progress) * Math.max(0, span - Math.min(0.06, span / 10));
 }
-

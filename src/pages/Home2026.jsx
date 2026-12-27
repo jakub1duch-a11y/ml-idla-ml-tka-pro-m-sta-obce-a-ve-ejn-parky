@@ -1,17 +1,19 @@
-import React, { Suspense, lazy, useEffect } from 'react';
-import HomeSimpleHero from '@/components/home/new/HomeSimpleHero';
-import MotionHeading from '@/components/MotionHeading';
+import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import HomeFilmHero from '@/components/home/r35/HomeFilmHero';
+import HomeFilmProducts from '@/components/home/r35/HomeFilmProducts';
+import HomeSpaceReel from '@/components/home/r35/HomeSpaceReel';
+import HomeHowScene from '@/components/home/r35/HomeHowScene';
+import HomeRealFilm from '@/components/home/r35/HomeRealFilm';
+import useHomeFilmMotion from '@/components/home/r35/useHomeFilmMotion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
 import { setSEO } from '@/lib/seo';
 import '@/styles/home-2026-redesign.css';
 import HomeGsapMotion from '@/components/home/new/HomeGsapMotion';
-import HomeMistEntry from '@/components/home/new/HomeMistEntry';
+import '@/styles/home-r35.css';
 import '@/styles/darwin-editorial-2027.css';
 
-const ReferencesStrip = lazy(() => import('@/components/home/new/ReferencesStrip'));
-const HomeProofStory = lazy(() => import('@/components/home/new/HomeProofStory'));
 const HomeInquiryForm = lazy(() => import('@/components/home/new/HomeInquiryForm'));
 
 const MEDIA = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
@@ -45,25 +47,6 @@ export function HomeProjectStudio() {
   </section>;
 }
 
-function HomeCollections() {
-  return (
-    <section className="ml-home26-products" id="ml-home26-products" aria-labelledby="ml-home26-products-title">
-      <div className="ml-home26-container">
-        <div className="ml-home26-section-header"><div><p className="ml-home26-eyebrow">PRODUKTY</p><MotionHeading id="ml-home26-products-title" className="ml-home26-heading">Mlžítka, mlžné brány<br /><span>a mlžné sochy.</span></MotionHeading></div><p>Vyberte tvar, který se hodí k vašemu místu.</p></div>
-        <div className="ml-home26-product-grid">
-          {collections.map((p) => <Link key={p.index} to={p.path} className={`ml-home26-product-card ml-home26-product-card-${p.className}`} aria-label={`Prohlédnout produkt ${p.name}`}>
-            <img src={p.image} alt="" loading="lazy" decoding="async" /><span className="ml-home26-product-vignette" aria-hidden="true" />
-            <span className="ml-home26-product-index">{p.index} / {p.kicker}</span>
-            <span className="ml-home26-product-copy"><strong>{p.name}</strong><span>{p.description}</span></span>
-            <span className="ml-home26-product-arrow" aria-hidden="true"><ArrowRight size={24} /></span>
-          </Link>)}
-        </div>
-        <div className="ml-home26-center-link"><Link className="ml-home26-btn ml-home26-btn-dark" to="/katalog-mlzitek">Všechny produkty <ArrowRight size={17} aria-hidden="true" /></Link></div>
-      </div>
-    </section>
-  );
-}
-
 function HomeLinkSection({ label, title, text, links }) {
   return (
     <section className="darwin-home-journal">
@@ -74,6 +57,8 @@ function HomeLinkSection({ label, title, text, links }) {
 }
 
 export default function Home2026() {
+  const film = useRef(null);
+  useHomeFilmMotion(film);
   useEffect(() => {
     setSEO({
       title: 'Designová mlžítka, mlžné brány a mlžné sochy | MLŽIDLA.cz',
@@ -85,11 +70,13 @@ export default function Home2026() {
 
   return <div className="ml-home26 darwin-home"><MotionConfig reducedMotion="user">
     <HomeGsapMotion />
-    <HomeSimpleHero />
-    <Suspense fallback={null}><ReferencesStrip /></Suspense>
-    <HomeCollections />
-    <Suspense fallback={null}><HomeProofStory /></Suspense>
-    <HomeMistEntry />
+    <div ref={film} className="h35">
+      <HomeFilmHero />
+      <HomeFilmProducts />
+      <HomeSpaceReel />
+      <HomeHowScene />
+      <HomeRealFilm />
+    </div>
     <HomeLinkSection
       label="Magazín MLŽIDLA"
       title="Novinky a inspirace"

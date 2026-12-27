@@ -1,0 +1,35 @@
+// R35: pouze hotová média z briefu a z webu. Nic se negeneruje; návrhy jsou označené jako návrhy.
+const IMG = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
+const VID = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/';
+const r02 = (name) => ({ video: `/media/reference-videos/r02/${name}.mp4`, poster: `/media/reference-stills/r02/${name}.webp` });
+
+export const HOME_FILM = {
+  wide: { video: VID + '08d9b668ff918f25c6c1ee8c299df8ab_MLZIDLA_Home_Film_R35_1920_web.mp4', poster: IMG + 'b77a3c6787355e6bc3e57808b8310e2a_home-r35-1920.webp' },
+  tall: { video: VID + 'ae76bd065e17f96b685e06193bf9151d_MLZIDLA_Home_Film_R35_720_web.mp4', poster: IMG + '43d7717212d3a1d301860dd4efe34eec_home-r35-720.webp' },
+};
+
+export const FILM_PRODUCTS = [
+  { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín', poster: IMG + 'f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp', video: r02('jicin-namesti').video },
+  { name: 'STÉBLO', line: 'Štíhlá nerezová linie v parku', to: '/produkt/mlzitko-steblo', origin: 'Filmová vizualizace', poster: IMG + 'd4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg', video: VID + 'd7aba6ef718d90a865ef7ac3ad0ead0b_MLZIDLA_WEB_Hero_Loop_Desktop_16x9_10s_Tichy_R04_NAVRH.webm' },
+  { name: 'TEEPEE', line: 'Trojnožka uprostřed plochy', to: '/produkt/teepee', origin: 'Skutečný záběr · Nové Město na Moravě', poster: IMG + '8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp', video: VID + 'a13f227d0e858d62939e465de4c920c8_teepee-nmnm-side.mp4' },
+  { name: 'MRAK', line: 'Mlžná socha pro školní zahradu', to: '/produkt/mlzitko-mrak', origin: 'Skutečný záběr · MŠ Šiškova', poster: '/media/reference-stills/r02/siskova-confirmed.webp', video: r02('siskova-zahrada').video },
+  { name: 'LINEA', line: 'Rovný sloup pro zahradu a alej', to: '/produkt/linea-mlzitko', origin: 'Katalogová scéna', poster: '/media/optimized/6af16b6a9_linea-rezidencni-mlzeni.webp' },
+];
+
+export const SPACE_SLIDES = [
+  { title: 'Školní dvůr', text: 'Místo, kde se děti v horku na chvíli osvěží.', to: '/kategorie/skoly-skolky-deti', cta: 'Školy a školky', poster: IMG + '1d3fc970cee61fa4d528f5356c81e247_school-courtyard-design.webp', alt: 'Návrh mlžítek na školním dvoře' },
+  { title: 'Školní zahrada', text: 'Alej sloupů LINEA podél cesty.', to: '/produkt/linea-mlzitko', cta: 'Sloup LINEA', poster: IMG + '7dc33255aee8e4fff84691aa205e18f8_linea-avenue-navrh-skolni-zahrada.webp', alt: 'Návrh aleje LINEA ve školní zahradě' },
+  { title: 'Mlhoviště v parku', text: 'Více prvků v jedné zóně osvěžení.', to: '/mlhoviste', cta: 'Mlhoviště', poster: IMG + '59e4c0ca4314da714003357b5adfb0d1_linea-avenue-v13-navrh-sportovni-park-nadhled.webp', alt: 'Návrh mlhoviště ve sportovním parku, pohled shora' },
+  { title: 'Sportovní park', text: 'Osvěžení u hřiště a pěší trasy.', to: '/kategorie/parky-hriste', cta: 'Parky a hřiště', poster: IMG + 'fda772c3c87cfa4dce47fb8401208c58_linea-avenue-v13-navrh-sportovni-park-pohled.webp', alt: 'Návrh mlžítek ve sportovním parku, pohled z úrovně chodce' },
+  { title: 'Zahrada', text: 'BENDY a LINEA spolu v jedné zahradě.', to: '/reference/bendy-linea-rodinna-zahrada', cta: 'Detail realizace', real: true, ...r02('bendy-linea-zahrada'), alt: 'Mlžítka BENDY a LINEA v rodinné zahradě' },
+  { title: 'Průchod', text: 'Mlžná brána STÉBLO GATE nad cestou.', to: '/produkt/mlzna-brana-steblo', cta: 'STÉBLO GATE', poster: '/media/gates/steblo-gate-1.webp', alt: 'Mlžná brána STÉBLO GATE' },
+];
+
+export const HOW_FILM = { ...r02('nemojov-detail'), alt: 'Detail trysek mlžítka BENDY v provozu v Nemojově' };
+
+export const REAL_PLACES = [
+  { id: 'zoo', place: 'Zoo Praha', text: 'Mlžné sochy mezi stromy a děti, které si k nim našly cestu.', to: '/blog/zoo-praha-mlzitka-sest-nerezovych-soch', ...r02('zoo-deti-hero') },
+  { id: 'jicin', place: 'Jičín', text: 'BENDY v historickém centru, u cesty a ne na ní.', to: '/reference/bendy-jicinske-namesti', ...r02('jicin-namesti') },
+  { id: 'siskova', place: 'MŠ Šiškova', text: 'Mlžný MRAK na zahradě mateřské školy.', to: '/reference/mlzitko-mrak-materska-skola-siskova', ...r02('siskova-zahrada') },
+  { id: 'nemojov', place: 'Nemojov', text: 'BENDY mezi zelení soukromé zahrady.', to: '/reference/bendy-nemojov', ...r02('nemojov-den') },
+];

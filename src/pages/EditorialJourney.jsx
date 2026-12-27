@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
-import {ArrowRight,ChevronLeft,ChevronRight} from 'lucide-react';
+import {ArrowRight} from 'lucide-react';
+import GuideStory from '@/components/guides/GuideStory';
 import {useReducedMotion} from 'framer-motion';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
@@ -82,17 +83,10 @@ export function MistLab(){
   </div>;
 }
 
-const guides=[
-  {title:'Vyberte mlžítko podle prostoru',image:IMAGES.gate,copy:'Porovnejte kolekce a odpovídající modely. Ověřené rozměry a varianty hledejte v technickém listu.',path:'/katalog-mlzitek',cta:'Katalog'},
-  {title:'Poznejte cestu vody a mlhy',image:IMAGES.mrak,copy:'Voda, filtrace, řízení a trysky tvoří jeden systém. Seznamte se s principem nízkotlakého mlžení.',path:'/jak-to-funguje',cta:'Technologie'},
-  {title:'Příprava a kotvení',image:IMAGES.circle,copy:'Podklady pro konkrétní místo a model musí posoudit odborná realizační firma. Obrazový přehled nenahrazuje výrobní ani montážní dokumentaci.',path:'/ke-stazeni',cta:'Technické podklady'},
-  {title:'Intervaly a chytré řízení',image:IMAGES.gate,copy:'Porovnejte názorné ukázky časovače a vlastního řízení HolmTec s volitelnou integrací SUPLA.',path:'/smart-ovladani',cta:'Ukázky řízení'},
-  {title:'Péče během sezóny a po ní',image:IMAGES.mrak,copy:'Řiďte se schváleným návodem konkrétní sestavy. Podpora zahrnuje dokumenty k provozu, údržbě a zazimování.',path:'/servis-udrzba',cta:'Servis a údržba'}
-];
+
 export function VisualGuides(){
-  usePageSEO('visualGuides');const [step,setStep]=useState(0);const guide=guides[step];
-  return <div className="journey-page"><Hero eyebrow="MLŽIDLA / Obrazový průvodce" title="Technologie názorně." description="Od prvního výběru až po sezónní péči. Projděte témata a otevřete odpovídající technické podklady." image={IMAGES.mrak}/>
-    <section className="journey-shell journey-section" data-no-scroll-motion aria-label="Obrazový průvodce"><p className="journey-kicker">Téma {step+1} / {guides.length}</p><div className="journey-grid"><figure className="journey-figure"><img src={guide.image} alt="Ilustrační produktová vizualizace" loading="lazy"/><figcaption>Ilustrační produktové médium, nikoli fotografie montážního kroku.</figcaption></figure><div className="journey-panel"><div aria-live="polite"><h2>{guide.title}</h2><p>{guide.copy}</p></div><div className="journey-toolbar"><button type="button" disabled={step===0} onClick={()=>setStep(s=>s-1)}><ChevronLeft size={17}/> Zpět</button><button type="button" disabled={step===guides.length-1} onClick={()=>setStep(s=>s+1)}>Další <ChevronRight size={17}/></button></div><div className="journey-options" role="group" aria-label="Téma průvodce">{guides.map((g,i)=><button type="button" key={g.path} aria-pressed={step===i} onClick={()=>setStep(i)}>{i+1}. {g.title}</button>)}</div><Cta to={guide.path}>{guide.cta}</Cta><small>Podrobný postup se vždy řídí schváleným manuálem konkrétního výrobku.</small></div></div></section>
+  usePageSEO('visualGuides');
+  return <div className="journey-page"><GuideStory/>
     <ContextLinks title="Podklady pro váš projekt." items={links(['downloads','controls','plan'])}/>
   </div>;
 }

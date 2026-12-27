@@ -4,8 +4,10 @@ import { Play } from 'lucide-react';
 const clip=(name,title)=>({title,video:'/media/reference-videos/r02/'+name+'.mp4',poster:'/media/reference-stills/r02/'+name+'.webp'});
 // Verified references, not a generic gallery of media assets.
 export const PRODUCT_FILMS = {
+  teepee: [{ title:'Nové Město na Moravě · TEEPEE v provozu',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/3aa81e2b80362e8702136cf2ab847e65_TeePee_Nov_Msto_na_Morav.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp' }],
   'mlzitko-bendy': [
     { title:'BENDY · Valdštejnovo náměstí',video:'/media/reference-videos/bendy-jicin-hero.mp4',poster:'/media/reference-stills/r02/jicin-namesti.webp' },
+    {title:'BENDY · delší záběr z Jičína',video:'/media/reference-videos/bendy-jicin-content.mp4',poster:'/media/reference-stills/r02/jicin-namesti.webp'},
     clip('jicin-namesti','Jičín · celkový pohled'),
     clip('jicin-detail','Jičín · detail mlhy'),
     clip('nemojov-den','Nemojov · denní světlo'),

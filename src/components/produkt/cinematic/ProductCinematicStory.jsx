@@ -29,7 +29,7 @@ export default function ProductCinematicStory({ product, onInquiry }) {
           const split = chapter.layout === 'split';
           const camera = { 'data-pcine-cam': true, 'data-from': chapter.from, 'data-to': chapter.to, style: { transformOrigin: chapter.origin } };
           return (
-            <div key={index} data-pcine-ch data-pcine-cut={chapter.cut ? '' : undefined} data-no-scroll-motion className={`pcine-ch pcine-ch-${chapter.layout} pcine-tone-${chapter.tone || 'full'}${index % 2 ? '' : ' pcine-flip'}`}>
+            <div key={index} data-pcine-ch data-pcine-cut={chapter.cut ? '' : undefined} data-pcine-mobile-contain={chapter.mobileContain ? '' : undefined} data-no-scroll-motion className={`pcine-ch pcine-ch-${chapter.layout} pcine-tone-${chapter.tone || 'full'}${index % 2 ? '' : ' pcine-flip'}`}>
               {split
                 ? <img className="pcine-bg" src={chapter.image} alt="" loading={index ? 'lazy' : 'eager'} decoding="async" />
                 : media({ ...chapter, alt: '' }, index, { className: 'pcine-bg', fetchPriority: index || chapter.video ? undefined : 'high', ...camera })}

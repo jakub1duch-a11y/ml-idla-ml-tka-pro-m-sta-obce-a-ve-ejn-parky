@@ -1,11 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
+import { SUNLIGHT_MIST_FAQ } from '@/lib/publicProductFaq';
 
 const SENSORS = [
 'Teplotní senzor — spustí mlžení po dosažení nastavené teploty',
 'Volitelný senzor vlhkosti — může vstupovat do automatizační logiky',
 'Volitelný PIR senzor — může podmínit provoz přítomností osob v prostoru',
+'Volitelné čidlo slunečního svitu — při zatažení může automaticky přerušit mlžení',
 'Volitelná integrace počasí — podle konfigurace lze provoz blokovat při nevhodných podmínkách',
 'Manuální tlačítko jako spolehlivá záloha'];
 
@@ -25,6 +27,7 @@ export default function SmartSensorsSection() {
             Systém reaguje na skutečné provozní podmínky.
           </h2>
           <p className="mb-6 text-sm leading-7 text-slate-500">Podle projektu propojujeme řídicí logiku se senzorikou a ovládáním jednotlivých vodních zón. U variant s PEVEKO / SUPLA vždy vycházíme z konkrétního technického návrhu a kompatibility použitých komponent.</p><div className="mb-6 flex flex-wrap gap-2"><span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600">SUPLA · vzdálené řízení dle konfigurace</span><span className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-600">PEVEKO · ventilová část dle projektu</span></div>
+          <p className="mb-6 text-sm leading-7 text-slate-600">V HolmTecu spojujeme vlastní vývoj a výrobu MLŽIDLA s chytrým řízením. AI nám pomáhá rychleji porozumět zadání, připravit návrhy a porovnat varianty pro konkrétní místo. Nastavení a technické provedení posuzuje náš tým. Průběžně hledáme nové způsoby, jak zpříjemnit česká města, parky a další místa s menšími nároky na každodenní obsluhu.</p>
           <ul className="space-y-3">
             {SENSORS.map((s) =>
             <li key={s} className="flex items-start gap-3 text-sm leading-6 text-slate-600">
@@ -32,6 +35,7 @@ export default function SmartSensorsSection() {
               </li>
             )}
           </ul>
+          <details className="mt-6 border-t border-slate-200 pt-4"><summary className="cursor-pointer font-semibold text-slate-900">{SUNLIGHT_MIST_FAQ.question}</summary><p className="mt-3 text-sm leading-7 text-slate-600">{SUNLIGHT_MIST_FAQ.answer}</p></details>
         </motion.div>
       </div>
     </section>);

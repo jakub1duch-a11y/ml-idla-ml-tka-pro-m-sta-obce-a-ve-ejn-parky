@@ -46,8 +46,8 @@ export default function MagazineEditorialOpening() {
     <div className="mag36-story">
       <div className="mag36-story-copy">
         <p className="mag36-kicker">Návrh · výroba · místo</p>
-        <h2>Inovace, které dávají tvar prostoru.</h2>
-        <p>Od prvního ohybu nerezové trubky až po jemnou mlhu ve veřejném prostoru. Každý prvek vzniká s ohledem na charakter místa, architekturu a každodenní provoz.</p>
+        <h2>Inovace pro místa, která mají smysl.</h2>
+        <p>Neustále hledáme nové cesty, jak spojit vlastní výrobu, materiály, design a chytré řízení. Od prvního ohybu trubky po jemnou mlhu: pomáháme vytvářet příjemná místa pro lidi.</p>
         <Link to="/obrazove-navody" className="mag36-outline">Jak naše mlžítka fungují <ArrowRight size={17}/></Link>
       </div>
       <figure><img src={PHOTO+'nemojov-detail.webp'} alt="BENDY – detail nerezového prvku a vodní mlhy v Nemojově" loading="lazy"/><figcaption>Nemojov · detail mlžení</figcaption></figure>
@@ -58,17 +58,18 @@ export default function MagazineEditorialOpening() {
       <img src={FAMILY_IMAGE} alt="Návrhová studie osvěžujícího prostoru pro rodinu na náměstí" loading="lazy"/>
     </div>
     <div className="mag36-human">
-      <figure><img src={RADEK_IMAGE} alt="Radek Meduna u nerezového mlžítka TÝPÍ" loading="lazy" decoding="async"/><figcaption>Radek Meduna · TÝPÍ</figcaption></figure>
+      <figure><img src={RADEK_IMAGE} alt="Samostojné nerezové mlžítko TÝPÍ na náměstí" loading="lazy" decoding="async"/></figure>
       <div>
         <p className="mag36-kicker">Lidé za designem · HolmTec</p>
-        <h2>Od přesného ohybu k živému místu.</h2>
-        <p>Za každým tvarem stojí lidé, kteří hledají vhodné umístění a technické provedení. Zkušenosti z výroby nerezových prvků propojujeme s návrhem veřejných prostor a ověřováním v praxi.</p>
-        <Link to="/o-nas" className="mag36-outline">Poznat naši práci <ArrowRight size={17}/></Link>
+        <h2>TÝPÍ. Samostojné řešení s vlastním charakterem.</h2>
+        <p>Tři nerezové nohy vytvářejí stabilní samostojný prvek, který se hodí pro sezónní akce i pobytová místa. Podle charakteru plochy a provozu lze navrhnout také kotvení. Způsob umístění a bezpečné provedení posuzujeme pro každou instalaci.</p>
+        <Link to="/produkt/teepee" className="mag36-outline">Prohlédnout TÝPÍ <ArrowRight size={17}/></Link>
       </div>
     </div>
+    <div className="mag36-teepee-scene"><img src="/media/editorial/teepee-park-soumrak-r387.webp" alt="TÝPÍ a jemná mlha v návrhu večerního parku" loading="lazy" decoding="async"/><p>Inspirace pro pobytové místo i po setmění.</p></div>
     <div className="mag36-ai">
-      <div><p className="mag36-kicker">Technologie · tvůrčí dialog</p><h2>AI a česká krajina: od nápadu k realizaci.</h2><p>Digitální návrhy pomáhají představit si varianty prostoru dřív, než vzniknou. Skutečné rozměry, materiál, technické provedení a možnosti místa ale kontrolují lidé.</p><Link to="/planovani-projektu" className="mag36-outline">Prozkoumat plánování projektu <ArrowRight size={17}/></Link></div>
-      <figure><img src={PROMENADE_IMAGE} alt="Návrhová studie mlžítka na městské promenádě" loading="lazy"/><figcaption>Návrhová studie městského prostoru</figcaption></figure>
+      <div><p className="mag36-kicker">Lidé · design · technologie</p><h2>Lepší návrhy začínají porozuměním.</h2><p>Umělá inteligence nám pomáhá rychleji porozumět vašemu zadání, představit různé možnosti přímo v prostoru a společně vyjasnit detaily. Místo dlouhého popisování můžeme společně pracovat s konkrétním obrazem budoucího místa.</p><p>V HolmTecu, kde MLŽIDLA navrhujeme a vyrábíme, využíváme digitální nástroje také při přípravě podkladů pro výrobu. Odborné posouzení, materiál, konstrukci a kvalitu vždy drží v rukou lidé.</p><Link to="/planovani-projektu" className="mag36-outline">Společně navrhnout prostor <ArrowRight size={17}/></Link> <Link to="/o-nas" className="mag36-outline">Od návrhu k výrobě <ArrowRight size={17}/></Link></div>
+      <figure><img src={PROMENADE_IMAGE} alt="Návrhová studie mlžítka na městské promenádě" loading="lazy"/></figure>
     </div>
     <div className="mag36-future">
       <p className="mag36-kicker">Společný prostor pro nápady</p>

@@ -27,7 +27,7 @@
 .journey-panel h2,.journey-panel h3{margin:0}.journey-panel label{display:grid;gap:9px;font-size:14px;font-weight:600;min-width:0}
 .journey-panel select{min-width:0;width:100%;min-height:46px;background:#fff;color:var(--j-ink);border:1px solid #75979e;padding:8px;border-radius:6px;font-size:16px}
 .journey-panel input[type=range]{width:100%;accent-color:#007181;min-height:30px}
-.journey-figure{margin:0;min-width:0}.journey-figure>img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eef4f4;border-radius:12px}
+.journey-figure{margin:0;min-width:0}.journey-figure>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eef4f4;border-radius:12px}
 .journey-figure figcaption,.journey-panel small{font-size:12px;line-height:1.6;color:#476570}.journey-figure figcaption{margin:12px 0 16px}
 .journey-brief{white-space:pre-line;border-top:1px solid var(--j-line);padding-top:12px;line-height:1.65;font-size:14px;overflow-wrap:anywhere}
 .journey-lab-stage{min-width:0;background:#071f29;color:#e1f4f4;border-radius:12px;overflow:hidden}

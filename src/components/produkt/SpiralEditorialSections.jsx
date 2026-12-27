@@ -30,7 +30,7 @@ export default function SpiralEditorialSections({ product }) {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) video.play().catch(() => {});
-    else { video.pause(); setPlaying(false); }
+    else video.pause();
   };
 
   return (

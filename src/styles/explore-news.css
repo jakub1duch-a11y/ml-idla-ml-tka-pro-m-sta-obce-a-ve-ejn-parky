@@ -1,0 +1,18 @@
+.en-section{max-width:1440px;margin:auto;padding:clamp(54px,8vw,112px) clamp(20px,5vw,68px);color:#12333d;scroll-margin-top:calc(var(--site-header-height,82px) + 18px);background:#fff}
+.en-heading{display:grid;grid-template-columns:1fr .75fr;align-items:end;gap:24px;padding-bottom:24px;border-bottom:1px solid #90acb1;margin-bottom:clamp(24px,4vw,48px)}
+.en-kicker{font-size:12px;line-height:1.5;letter-spacing:.13em;text-transform:uppercase;color:#08798a;font-weight:700}
+.en-heading h2{color:#12333d!important;font-size:clamp(2rem,4.2vw,4.15rem)!important;letter-spacing:-.045em;line-height:1.04!important;margin:12px 0 0}
+.en-heading>p{font-size:1rem;line-height:1.65;color:#415b63;max-width:46ch}
+.en-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.en-card{min-width:0;border-bottom:1px solid #d5e0e1;padding-bottom:24px;scroll-margin-top:calc(var(--site-header-height,82px) + 20px)}
+.en-feature{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(25px,5vw,65px);align-items:center}
+.en-card>img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.en-feature>img{aspect-ratio:3/2}
+.en-copy{padding-top:18px}.en-copy h3{margin:10px 0 14px;font-size:clamp(1.55rem,2.7vw,2.8rem)!important;line-height:1.12!important;letter-spacing:-.035em;color:#12333d!important}.en-copy>p:not(.en-kicker){line-height:1.65;color:#415b63;font-size:1rem}
+.en-copy a,.en-cta a{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 0;color:#006e7c;font-weight:650;border-bottom:1px solid #90acb1;text-decoration:none}
+.en-follow{margin-top:14px;font-weight:550}
+.en-detail{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr;gap:4px}
+.en-detail img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.en-cta{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:15px}
+@media(max-width:750px){.en-heading,.en-grid,.en-feature{grid-template-columns:1fr}.en-feature{gap:0}.en-detail{margin-top:18px}.en-card>img{aspect-ratio:4/3}.en-detail img{aspect-ratio:3/4}.en-heading{gap:8px}.en-copy{padding-top:14px}}
+
+.en-detail-single{grid-template-columns:1fr;max-width:740px;margin-inline:auto}.en-detail-single img{aspect-ratio:4/5;object-fit:contain;background:#f0f3f2}

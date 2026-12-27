@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { setSEO, SEO_PAGES } from '@/lib/seo';
 import { Link } from 'react-router-dom';
+import { SUNLIGHT_MIST_FAQ } from '@/lib/publicProductFaq';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ArrowRight, Wrench, Droplets, Package, Phone, Mail, MessageCircle, Sparkles, ShieldCheck } from 'lucide-react';
 import '@/styles/darwin-editorial-2027.css';
@@ -115,6 +116,7 @@ const FAQ_SECTIONS = [
   title: 'Řízení mlžení',
   navTitle: 'Intervaly a chytré ovládání',
   items: [
+    { q: SUNLIGHT_MIST_FAQ.question, a: SUNLIGHT_MIST_FAQ.answer },
     { q: 'Musí mlžítko běžet nepřetržitě?', a: 'Nemusí. U sestavy s časovým řízením lze střídat mlžení a pauzu. Vhodné nastavení závisí na místě, počtu trysek a požadovaném způsobu provozu.' },
     { q: 'Co mám uvést do rychlé poptávky?', a: 'Napište, co chcete osvěžit, a přidejte kontakt. Fotografie místa pomůže, ale není povinná. Rozměry ani kotvení do první poptávky zadávat nemusíte.' },
   ],

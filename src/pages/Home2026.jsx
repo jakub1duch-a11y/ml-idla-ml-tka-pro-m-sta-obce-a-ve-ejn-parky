@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import ExploreNews from '@/components/blog/ExploreNews';
 import HomeFilmHero from '@/components/home/r35/HomeFilmHero';
 import HomeCutReel from '@/components/home/r35/HomeCutReel';
 import HomeCollections from '@/components/home/r35/HomeCollections';
@@ -81,12 +82,7 @@ export default function Home2026() {
       <HomeHowScene />
       <HomeRealFilm />
     </div>
-    <HomeLinkSection
-      label="Magazín MLŽIDLA"
-      title="Novinky a inspirace"
-      text="Realizace, produkty, vlastní technologie a péče o mlžítka."
-      links={[['/blog', 'Číst magazín'], ['/reference', 'Skutečné realizace']]}
-    />
+    <ExploreNews compact/>
     <HomeLinkSection
       label="Podpora"
       title="Poradíme s výběrem i provozem"

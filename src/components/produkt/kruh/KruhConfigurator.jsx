@@ -2,9 +2,9 @@ import React from 'react';
 import { FileText, Minus, Plus } from 'lucide-react';
 
 export const CONTROLS = [
-  { label: 'Ruční', note: 'Mlžení spouští a zastavuje obsluha.' },
+  { label: 'Ruční', displayLabel: 'Pouze mlžítko (řízení si zajistíme sami)', note: 'Dodáme mlžítko bez systému řízení; vlastní spínání si zajistí zákazník.' },
   { label: 'Časovač', note: 'Mlžení běží v nastavených časech. Časovač je volitelný doplněk.' },
-  { label: 'SMART SUPLA', note: 'Ovládání na dálku a podle zvolených podmínek. Rozsah potvrdíme podle technického řešení.' },
+  { label: 'SMART SUPLA', displayLabel: 'SMART SUPLA – automatické řízení', note: 'Doporučeno pro města, komerční a veřejné prostory. Podle nastavených intervalů a připojených čidel spíná a vypíná mlžení automaticky, s možností vzdáleného ovládání a menší potřebou každodenní obsluhy. Volitelné čidlo slunečního svitu může při zatažení mlžení vypnout a omezit zvlhčení povrchu. Rozsah čidel a řízení potvrdíme podle technického řešení.' },
   { label: 'Poradit s výběrem', note: 'Vhodné ovládání doporučíme podle místa a provozu.' },
 ];
 
@@ -26,7 +26,7 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-border pt-6">
           <div>
-            <p id="kruh-pocet" className="text-base font-bold text-foreground">Počet sestav</p>
+            <p id="kruh-pocet" className="text-base font-bold text-foreground">Počet kusů</p>
             <div role="group" aria-labelledby="kruh-pocet" className="mt-3 inline-flex items-center border border-border">
               <button type="button" onClick={() => onQuantity(quantity - 1)} disabled={quantity <= 1} aria-label="Ubrat sestavu" className={stepButton}><Minus size={16} aria-hidden="true" /></button>
               <span aria-live="polite" className="w-10 text-center text-lg font-bold text-foreground">{quantity}</span>
@@ -52,7 +52,7 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
         <div className="mt-6 border-t border-border pt-6">
           <p id="kruh-ovladani" className="text-base font-bold text-foreground">Ovládání</p>
           <div role="group" aria-labelledby="kruh-ovladani" className="mt-3 flex flex-wrap gap-2">
-            {CONTROLS.map(({ label }) => (
+            {CONTROLS.map(({ label, displayLabel }) => (
               <button
                 key={label}
                 type="button"
@@ -60,7 +60,7 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
                 onClick={() => onControl(label)}
                 className={`min-h-11 border px-4 text-sm font-medium transition-colors ${control === label ? 'border-[var(--brand-cyan-dark)] bg-accent/15 text-foreground' : 'border-border text-foreground hover:border-foreground'}`}
               >
-                {label}
+                {displayLabel || label}{label === 'SMART SUPLA' && <span className="block text-xs font-normal">Doporučeno pro města a veřejné prostory</span>}
               </button>
             ))}
           </div>

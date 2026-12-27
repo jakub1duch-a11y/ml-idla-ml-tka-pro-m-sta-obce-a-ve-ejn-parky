@@ -17,14 +17,13 @@ import MistModelStage from '@/components/mistlab/MistModelStage';
 import useMistMotion from '@/components/mistlab/useMistMotion';
 const MIST_CHAPTERS=[{id:'mist-wind',label:'Vítr a rozptyl'},{id:'mist-benefits',label:'Nízkotlaké mlžení'},{id:'mist-model',label:'Model proudění'},{id:'mist-next',label:'Návrh pro vaše místo'}];
 import '@/styles/editorial-journey.css';
+import { EDITORIAL_MEDIA as E } from '@/lib/editorialMedia';
 
-const MEDIA='https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
-const IMAGES={gate:MEDIA+'9f27dc9cf_hero_steblo_gate_desktop_20261101.webp',mrak:MEDIA+'e88fa9954_mrak_desktop.webp',circle:MEDIA+'bb98ea004_kruh_gate_hero_desktop.webp'};
 const scenarios=[
-  {name:'Město a obec',detail:'Náměstí, pěší trasa, pobytové místo',path:'/mlzitka-pro-mesta-obce',image:IMAGES.gate},
-  {name:'Zahrada a terasa',detail:'Soukromý prostor, posezení a zeleň',path:'/rezidencni-mlzeni',image:IMAGES.mrak},
-  {name:'Architektonický projekt',detail:'Návrh prostoru a technické podklady',path:'/kategorie/architekti',image:IMAGES.circle},
-  {name:'Komerční areál',detail:'Hotel, restaurace, sport a návštěvníci',path:'/kategorie/komercni',image:IMAGES.gate}
+  {name:'Město a obec',detail:'Náměstí, pěší trasa, pobytové místo',path:'/mlzitka-pro-mesta-obce',image:E.park,alt:'Sloupky LINEA podél pěší trasy v parku',story:'Stín, lavičky a osvěžení na jedné cestě.'},
+  {name:'Zahrada a terasa',detail:'Soukromý prostor, posezení a zeleň',path:'/rezidencni-mlzeni',image:E.garden,alt:'BENDY a LINEA v rodinné zahradě',story:'Osvěžení mezi zelení, tam, kde se odpočívá.'},
+  {name:'Architektonický projekt',detail:'Návrh prostoru a technické podklady',path:'/kategorie/architekti',image:E.architecture,alt:'BENDY zasazené do návrhu večerního městského prostoru',story:'Tvar a umístění navazují na architekturu místa.'},
+  {name:'Komerční areál',detail:'Hotel, restaurace, sport a návštěvníci',path:'/kategorie/komercni',image:E.hotel,alt:'Nerezový sloup LINEA na hotelové terase',story:'Příjemnější posezení na terase i během teplých dnů.'}
 ];
 function usePageSEO(key){useEffect(()=>setSEO(JOURNEY_SEO[key]),[key]);}
 function Hero({eyebrow,title,description,image,children,preview,photoCaption}){
@@ -43,7 +42,7 @@ function Hero({eyebrow,title,description,image,children,preview,photoCaption}){
     {image&&<><img data-journey-camera src={image} alt="" decoding="async" fetchPriority="high"/><div className="journey-vignette" aria-hidden="true"/></>}
     <div className="journey-shell journey-hero-copy"><p className="journey-kicker">{eyebrow}</p><h1>{title}</h1><p>{description}</p>{children}</div>
     {preview&&<figure className="journey-hero-preview"><img src={preview.src} alt={preview.alt} loading="eager" decoding="async"/><figcaption>{preview.caption}</figcaption></figure>}
-    {image&&<span className="journey-photo-caption">{photoCaption || 'Produktová vizualizace · podobu pro konkrétní projekt ověřuje projektová dokumentace'}</span>}
+    {image&&photoCaption&&<span className="journey-photo-caption">{photoCaption}</span>}
   </section>;
 }
 const links=keys=>keys.map(k=>JOURNEY_LINKS[k]);
@@ -55,9 +54,9 @@ export function ProjectPlanning(){
   const scenario=scenarios[site];
   const brief=['Záměr projektu MLŽIDLA','Prostor: '+scenario.name,'Využití: '+use,'Přívod pitné vody: '+water,'Řízení: '+control,'Fáze projektu: '+stage,'Prosím o doporučení modelu a technické řešení.'].join('\n');
   return <div className="journey-page">
-    <Hero eyebrow="MLŽIDLA / Projektová cesta" title="Od místa k mlžítku." description="Připravte základní zadání pro návrh. Pomůžeme vám propojit charakter prostoru, tvar mlžítka a požadavky provozu." image={IMAGES.gate}><a className="journey-cta" href="#projektovy-brief">Připravit zadání <ArrowRight size={17}/></a></Hero>
+    <Hero eyebrow="MLŽIDLA / Projektová cesta" title="Od místa k mlžítku." description="Připravte základní zadání pro návrh. Pomůžeme vám propojit charakter prostoru, tvar mlžítka a požadavky provozu." image={E.gate}><a className="journey-cta" href="#projektovy-brief">Připravit zadání <ArrowRight size={17}/></a></Hero>
     <section className="journey-shell journey-section" id="projektovy-brief"><p className="journey-kicker">01 / Váš prostor</p><h2>Začněte tím, co má místo umět.</h2><div className="journey-options" role="group" aria-label="Typ projektu">{scenarios.map((s,i)=><button type="button" key={s.name} aria-pressed={i===site} onClick={()=>setSite(i)}><strong>{s.name}</strong><span>{s.detail}</span></button>)}</div>
-      <div className="journey-grid"><figure className="journey-figure"><img src={scenario.image} alt="Ilustrační náhled mlžítka v prostoru" loading="lazy"/><figcaption>Inspirace pro typ prostoru, nikoli výběr schváleného modelu.</figcaption><Cta to={scenario.path} secondary>Řešení pro tento prostor</Cta></figure>
+      <div className="journey-grid"><figure className="journey-figure"><img src={scenario.image} alt={scenario.alt} loading="lazy" decoding="async"/><figcaption>{scenario.story}</figcaption><Cta to={scenario.path} secondary>Řešení pro tento prostor</Cta></figure>
       <div className="journey-panel"><h3>02 / Základní požadavky</h3>
       {[
         ['Využití',use,setUse,['Pobytová zóna','Průchod a promenáda','Architektonický prvek','Sezónní akce']],

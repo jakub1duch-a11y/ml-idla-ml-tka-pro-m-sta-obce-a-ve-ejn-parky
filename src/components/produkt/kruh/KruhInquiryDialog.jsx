@@ -12,6 +12,8 @@ const label = 'mt-4 block text-sm font-bold text-foreground';
 
 export default function KruhInquiryDialog({ open, onOpenChange, product, quantity, control, variant = '', variants = [], onQuantity, onControl, onVariant }) {
   const navigate = useNavigate();
+  const controlInfo = CONTROLS.find(item => item.label === control);
+  const controlDisplay = controlInfo?.displayLabel || control;
   const [form, setForm] = useState({ misto: '', poznamka: '', jmeno: '', email: '', telefon: '' });
   const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -42,7 +44,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
         privacy_contact_consent: consent,
         service_type: product.slug,
         zprava: [
-          `${product.name} · Počet sestav: ${quantity} · Ovládání: ${control}`,
+          `${product.name} · Počet sestav: ${quantity} · Ovládání: ${controlDisplay}`,
           variant ? `Vybraná varianta: ${variant}` : '',
           `Místo instalace: ${form.misto}`,
           form.poznamka,
@@ -69,23 +71,24 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
         <div className="mt-5 bg-muted px-5 py-4 text-base text-foreground">
           <p>{product.name}</p>
           {variant && <p>Varianta – {variant}</p>}
-          <p>Počet sestav – {quantity}</p>
-          <p>Ovládání – {control}</p>
+          <p>Počet kusů – {quantity}</p>
+          <p>Ovládání – {controlDisplay}</p>
         </div>
 
         <form onSubmit={submit}>
           {onQuantity && (
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <label className="block text-sm font-bold text-foreground">Počet sestav
+              <label className="block text-sm font-bold text-foreground">Počet kusů
                 <select value={quantity} onChange={(e) => onQuantity(Number(e.target.value))} className={field}>
                   {Array.from({ length: 20 }, (_, i) => i + 1).map(n => <option key={n} value={n}>{n}</option>)}
                 </select>
               </label>
               <label className="block text-sm font-bold text-foreground">Ovládání
                 <select value={control} onChange={(e) => onControl(e.target.value)} className={field}>
-                  {CONTROLS.map(({ label }) => <option key={label} value={label}>{label}</option>)}
+                  {CONTROLS.map(({ label, displayLabel }) => <option key={label} value={label}>{displayLabel || label}</option>)}
                 </select>
               </label>
+              {controlInfo?.note && <p className="col-span-2 text-sm text-muted-foreground" aria-live="polite">{controlInfo.note}</p>}
               {variants.length > 0 && <label className="col-span-2 block text-sm font-bold text-foreground">Varianta
                 <select value={variant} onChange={(e) => onVariant(e.target.value)} className={field}>
                   <option value="">Poradit s výběrem</option>

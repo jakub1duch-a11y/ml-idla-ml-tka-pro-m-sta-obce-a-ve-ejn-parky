@@ -1,4 +1,5 @@
 // Obrazový průvodce R35: v každé kapitole konkrétní existující záběr nebo snímek s uvedeným původem.
+import { EDITORIAL_MEDIA as E } from '@/lib/editorialMedia';
 const IMG = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
 const VID = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/';
 const r02 = (name) => ({ video: `/media/reference-videos/r02/${name}.mp4`, poster: `/media/reference-stills/r02/${name}.webp` });
@@ -39,7 +40,7 @@ export const GUIDE_CHAPTERS = [
   {
     id: 'zima', label: 'Zima', title: 'Zazimování.',
     text: 'Před zimou se mlžítko odstaví podle návodu konkrétní sestavy. Postup krok za krokem shrnuje článek o zazimování.',
-    media: [{ poster: IMG + '16f916538a3d1e816d152859dd59dc0e_nano-winter.webp', alt: 'Návrhová studie nerezového mlžítka v zimní zahradě', caption: 'Návrhová studie · zima' }],
+    media: [{ poster: E.frost, alt: 'Detail nerezového oblouku BENDY pokrytého jinovatkou v zimní zahradě' }],
     links: [{ to: '/blog/zazimovani-mlzitek', label: 'Článek o zazimování' }, { to: '/servis-udrzba', label: 'Servis a údržba' }],
   },
 ];

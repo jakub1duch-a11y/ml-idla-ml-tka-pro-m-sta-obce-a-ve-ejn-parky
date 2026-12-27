@@ -11,6 +11,7 @@ import YouTubeChannelVideos from '@/components/blog/YouTubeChannelVideos';
 import BlogMagazinePortals from '@/components/blog/BlogMagazinePortals';
 import BlogVisualInspiration from '@/components/blog/BlogVisualInspiration';
 import BlogSocialSection from '@/components/blog/BlogSocialSection';
+import MagazineEditorialOpening from '@/components/blog/MagazineEditorialOpening';
 
 const normalize = text => String(text || '').toLocaleLowerCase('cs').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -91,6 +92,7 @@ export default function Blog() {
   const [searchParams, setSearchParams] = useSearchParams();
   const category = searchParams.get('sekce') || 'all';
   const topic = searchParams.get('tema') || 'all';
+  const editorial = category === 'all' && topic === 'all';
   const [search, setSearch] = useState('');
   const [guideCategory, setGuideCategory] = useState('Vše');
   const term = normalize(search.trim());
@@ -151,8 +153,9 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-[#FCFDFD] pt-[var(--site-header-height,82px)]">
-      <section className="mx-auto max-w-7xl px-5 pb-8 pt-8 sm:px-7 lg:px-10 lg:pt-12">
-        <h1 className="font-heading text-4xl font-bold tracking-[-.045em] text-[#112f3b] sm:text-6xl">Blog o mlžení</h1>
+      {editorial && <MagazineEditorialOpening />}
+      <section id="interaktivni-clanky" className="mx-auto max-w-7xl px-5 pb-8 pt-8 sm:px-7 lg:px-10 lg:pt-12">
+        {editorial ? <h2 className="font-heading text-3xl font-bold tracking-[-.045em] text-[#112f3b] sm:text-5xl">Průvodce mlžením</h2> : <h1 className="font-heading text-4xl font-bold tracking-[-.045em] text-[#112f3b] sm:text-6xl">Blog o mlžení</h1>}
         <p className="mt-3 text-base leading-7 text-slate-600">Vyzkoušejte si postupy z článků přímo v simulátoru nebo prozkoumejte realizace a novinky.</p>
         <div className="my-6 flex flex-wrap items-center justify-between gap-4">
           <input type="search" aria-label="Hledat v článcích" value={search} onChange={event => setSearch(event.target.value)} placeholder="Hledat v článcích" className="min-h-12 w-full max-w-sm rounded-xl border border-slate-300 bg-white px-4 text-base text-slate-900 focus:ring-2 focus:ring-cyan-600" />

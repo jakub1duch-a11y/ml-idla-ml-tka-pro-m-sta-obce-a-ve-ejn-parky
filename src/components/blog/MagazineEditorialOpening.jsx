@@ -6,6 +6,9 @@ import '@/styles/magazine-r36.css';
 
 const PHOTO = '/media/reference-stills/r02/';
 const CDN = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
+const RADEK_IMAGE = CDN + '625c381801bb8dfb8b5fb85eef537012_1005183160_1797528397420331__1__1_.jpg';
+const PROMENADE_IMAGE = CDN + 'c4c5536216cbb86fd07c6c926b5243d7_MLZIDLA_WEB_R05_Hero_00_Home_Promenada_16x9_QHD_2560x1440_NAVRH.jpg';
+const FAMILY_IMAGE = CDN + 'c38ceb25353d292104d061b775f8f099_1797618845039_4_.jpg';
 const COLLECTION_IMAGES = [
   { image: CDN + '7dc33255aee8e4fff84691aa205e18f8_linea-avenue-navrh-skolni-zahrada.webp', alt: 'Návrhové rozmístění sloupů LINEA ve školní zahradě' },
   { image: '/media/categories/gates.webp', alt: 'Mlžná brána GATE v prostoru' },
@@ -52,7 +55,20 @@ export default function MagazineEditorialOpening() {
     <div className="mag36-photo-story">
       <img src={CDN+'59e4c0ca4314da714003357b5adfb0d1_linea-avenue-v13-navrh-sportovni-park-nadhled.webp'} alt="Návrhový nadhled mlhoviště ve sportovním parku" loading="lazy"/>
       <img src={PHOTO+'siskova-confirmed.webp'} alt="MRAK ve skutečné školní zahradě" loading="lazy"/>
-      <img src={PHOTO+'bendy-linea-zahrada.webp'} alt="BENDY a LINEA v zahradě" loading="lazy"/>
+      <img src={FAMILY_IMAGE} alt="Návrhová studie osvěžujícího prostoru pro rodinu na náměstí" loading="lazy"/>
+    </div>
+    <div className="mag36-human">
+      <figure><img src={RADEK_IMAGE} alt="Radek Meduna u nerezového mlžítka TÝPÍ" loading="lazy" decoding="async"/><figcaption>Radek Meduna · TÝPÍ</figcaption></figure>
+      <div>
+        <p className="mag36-kicker">Lidé za designem · HolmTec</p>
+        <h2>Od přesného ohybu k živému místu.</h2>
+        <p>Za každým tvarem stojí lidé, kteří hledají vhodné umístění a technické provedení. Zkušenosti z výroby nerezových prvků propojujeme s návrhem veřejných prostor a ověřováním v praxi.</p>
+        <Link to="/o-nas" className="mag36-outline">Poznat naši práci <ArrowRight size={17}/></Link>
+      </div>
+    </div>
+    <div className="mag36-ai">
+      <div><p className="mag36-kicker">Technologie · tvůrčí dialog</p><h2>AI a česká krajina: od nápadu k realizaci.</h2><p>Digitální návrhy pomáhají představit si varianty prostoru dřív, než vzniknou. Skutečné rozměry, materiál, technické provedení a možnosti místa ale kontrolují lidé.</p><Link to="/planovani-projektu" className="mag36-outline">Prozkoumat plánování projektu <ArrowRight size={17}/></Link></div>
+      <figure><img src={PROMENADE_IMAGE} alt="Návrhová studie mlžítka na městské promenádě" loading="lazy"/><figcaption>Návrhová studie městského prostoru</figcaption></figure>
     </div>
     <div className="mag36-future">
       <p className="mag36-kicker">Společný prostor pro nápady</p>
@@ -60,6 +76,18 @@ export default function MagazineEditorialOpening() {
       <p>Chceme rozvíjet řešení s architekty, krajináři, městy i školami. Od koncepce a umístění po vlastní výrobu a péči o konkrétní místo. Máte projekt nebo nápad, který posune venkovní prostor dál?</p>
       <Link to="/planovani-projektu" className="mag36-outline">Pojďme navrhnout společně <ArrowRight size={17}/></Link>
       <Link to="/o-nas" className="mag36-text-link">Poznat naši práci <ArrowUpRight size={16}/></Link>
+    </div>
+    <div className="mag36-quality">
+      <p className="mag36-kicker">Kvalita a zpětná vazba</p>
+      <h2>Co je pro vás důležité?</h2>
+      <p>Zajímá nás zkušenost od prvního kontaktu až po provoz mlžítka. Pomozte nám pochopit, co funguje a co můžeme zlepšit.</p>
+      <ul>
+        <li><strong>Výrobek</strong>Materiál, provedení a funkce.</li>
+        <li><strong>Nabídka</strong>Srozumitelnost a rozsah řešení.</li>
+        <li><strong>Komunikace</strong>Průběh spolupráce a informace.</li>
+        <li><strong>Dodání a péče</strong>Termín, předání a servis.</li>
+      </ul>
+      <Link to="/kontakt" className="mag36-outline">Sdílet zkušenost <ArrowRight size={17}/></Link>
     </div>
   </section>;
 }

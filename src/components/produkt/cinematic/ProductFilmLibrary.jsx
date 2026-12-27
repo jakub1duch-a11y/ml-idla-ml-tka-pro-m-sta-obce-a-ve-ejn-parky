@@ -14,7 +14,7 @@ export const PRODUCT_FILMS = {
     { title:'TEEPEE · pohled ze strany',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/a13f227d0e858d62939e465de4c920c8_teepee-nmnm-side.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp'},
   ],
   'mlzitko-bendy': [
-    { title:'BENDY · Valdštejnovo náměstí',video:'/media/reference-videos/bendy-jicin-hero.mp4',poster:'/media/reference-stills/r02/jicin-namesti.webp' },
+    { title:'BENDY · Valdštejnovo náměstí',video:'/media/reference-videos/bendy-jicin-hero.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp' },
     {title:'BENDY · delší záběr z Jičína',video:'/media/reference-videos/bendy-jicin-content.mp4',poster:'/media/reference-stills/r02/jicin-namesti.webp'},
     clip('jicin-namesti','Jičín · celkový pohled'),
     clip('jicin-detail','Jičín · detail mlhy'),

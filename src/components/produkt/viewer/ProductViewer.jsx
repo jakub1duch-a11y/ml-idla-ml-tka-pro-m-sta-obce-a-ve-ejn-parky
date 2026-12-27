@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Maximize, Pause, Play } from 'lucide-react';
 import { isAvenueDesignPhoto } from '@/lib/productPageMedia';
+import { isProductDesignPhoto } from '@/lib/productDesignHero';
 import { getProductSketch } from '@/lib/productSketches';
 import useSketchScene from '@/components/produkt/viewer/useSketchScene';
 
@@ -48,8 +49,9 @@ export default function ProductViewer({ slug, name, photos, autoMist = false }) 
     else cardRef.current?.requestFullscreen?.();
   };
   const step = (delta) => setIndex((value) => (value + delta + photos.length) % photos.length);
+  const selectedIsDesign = isAvenueDesignPhoto(photos[index]) || isProductDesignPhoto(photos[index]);
   const caption = !is3d
-    ? `${isAvenueDesignPhoto(photos[index]) ? 'Návrhová vizualizace sestavy · konkrétní provedení dle projektu · ' : ''}snímek ${index + 1}/${photos.length}`
+    ? `${selectedIsDesign ? 'Návrhová vizualizace · konkrétní provedení dle projektu · ' : ''}snímek ${index + 1}/${photos.length}`
     : autoMist ? 'Orientační 3D skica, ne výrobní model. Znázorňuje šest poloh trysek; vyráběná provedení mají podle tabulky variant tři nebo čtyři.'
     : hasMist ? 'Orientační 3D skica a simulace mlhy. Počet a polohy trysek potvrdíme podle provedení.' : 'Orientační 3D skica bez osazení trysek';
 
@@ -84,7 +86,7 @@ export default function ProductViewer({ slug, name, photos, autoMist = false }) 
             {sketch && <canvas ref={glRef} className={`absolute inset-0 h-full w-full ${is3d ? '' : 'hidden'}`} role="img" aria-label={`Orientační 3D skica: ${name}, otočení ${angle} stupňů`} />}
             {sketch && <canvas ref={mistRef} className={`pointer-events-none absolute inset-0 h-full w-full ${is3d ? '' : 'hidden'}`} aria-hidden="true" />}
             {is3d && !ready && <p className="absolute inset-0 flex items-center justify-center text-sm text-[#486477]">Načítám náhled…</p>}
-            {!is3d && <img src={photos[index]} alt={`${name}: ${isAvenueDesignPhoto(photos[index]) ? 'návrhová vizualizace sestavy' : 'snímek'} ${index + 1} z ${photos.length}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" />}
+            {!is3d && <img src={photos[index]} alt={`${name}: ${selectedIsDesign ? 'návrhová vizualizace' : 'snímek'} ${index + 1} z ${photos.length}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" />}
           </div>
 
           {is3d && (

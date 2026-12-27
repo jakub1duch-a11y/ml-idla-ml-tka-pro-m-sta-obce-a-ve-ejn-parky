@@ -1,6 +1,8 @@
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
+import { getProductDesignHero } from '@/lib/productDesignHero';
 
 const HERO_IMAGES = {
+  'mlzitko-mrkev': 'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/d80c3f786_8522c6430_mlzitko-mrkev-mesto-polna2.webp',
   'teepee': 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp',
   'mlzitko-bendy': '/media/reference-stills/r02/jicin-namesti.webp',
   'mlzitko-mrak': '/media/reference-stills/r02/siskova-confirmed.webp',
@@ -18,6 +20,10 @@ export function isAvenueDesignPhoto(url) {
 }
 
 const REVIEWED_PRODUCT_IMAGES = {
+  'mlzitko-mrkev': [
+    'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/9387427a9_596fefdec_MlnsochaMRKEV-mstoPoln.webp',
+    'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/dc31988c8_b18ee5397_mlznesochy---mlzutko---mestsky-vodni-prvek.webp',
+  ],
   'teepee': [
     'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp',
     'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp',
@@ -31,6 +37,8 @@ const isImageUrl = (url) => typeof url === 'string' && !/^\/media\/(studio|produ
 
 function usable(product, url) {
   if (!isImageUrl(url) || !isProductMediaAllowed(product, url)) return false;
+  // MRKEV: starší generovaný návrh se neukazuje, jen skutečné záběry z Polné.
+  if (product.slug === 'mlzitko-mrkev' && /523484f2d/.test(url)) return false;
   if (['mlzitko-kapr', 'mlzitko-volavka'].includes(product.slug) &&
       /7f20e80e-d704|329b2a1b-647c|4cb1155f-000e|d790e0f10|hotel-volavka/i.test(url)) {
     return product.slug === 'mlzitko-volavka' && /hotel-volavka/i.test(url);
@@ -44,11 +52,60 @@ export function getProductPreview(product) {
   return (usable(product, mapped) ? mapped : '') || [product.image_url, ...(Array.isArray(product.gallery_urls) ? product.gallery_urls : [])].find(url => usable(product, url)) || '';
 }
 
+// R37.3: Jeden vizuálně zkontrolovaný hlavní produktový pohled podle přesného slugu.
+// Kontextové hero a filmový příběh mají samostatnou mapu; katalogové karty je nemíchají.
+const STUDIO_CARD_IMAGES = Object.freeze({
+  "Linea-ce": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/b68ca5282_linea-ce-70-studio-5-trysek.webp",
+  "mlzny-mrak-1413": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1eb08641b_63249829_1792550648424291.jpg",
+  "mlzny-mrak-1480": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/74108bfea_generated_image.png",
+  "mlzny-mrak-2424": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/cf5ed1891_ef3414919_generated_image.webp",
+  "mlzny-mrak-1414": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/fa2ac241c_dc68064bf_3ba1e6151_generated_image.webp",
+  "mlzitko-kvet-4": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/b4e9a1b77_mlzitko-kvet-5-list.png",
+  "mlzitko-kruh": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/a9da04783_file_00000000232081f4958d35fbef2a8e2e.png",
+  "mlzitko-mrkev": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/7700d7a2f_f1e369ccb_Brouennerezovmrkevvateliru.webp",
+  "teepee": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/b1f25ad63_MlzitkoTeepee-trojnozka-mlzitko.png",
+  "bendy-radius-l": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/2c4bb8774_e043e701e_file_00000000564881f49a8785028eed2841.webp",
+  "bendy-radius-m": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/3a1989c1d_b6fd0b135_file_00000000ede481f4914fb4d80c173604.webp",
+  "bendy-radius-s": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/cb6c3c0d4_69c22b375_file_00000000fb4c82469c90ac7d4b9f81c9.webp",
+  "mlzitko-steblo": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/1a97d09ea_486dbd1bb_mlzitko-steblo-katalog2.webp",
+  "ostrev-city": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/a4f3f6b43_generated_image.png",
+  "linea-avenue": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/16850234c_e3e9b011c_generated_image.webp",
+  "linea-CE-gate": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/39face80d_ab84deeba_generated_image.webp",
+  "bendy-alej": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/631427cc4_f948bad15_generated_image.webp",
+  "bendy-back-to-back": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/e28858738_8d9115025_BendyBack-to-Back00.webp",
+  "mlzitko-2-stebla": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/4397e2de4_da36612c4_mlzitko-dve-stebla.webp",
+  "mlzitko-volavka": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/a3fd9ac17_a65dc2f97_generated_image.webp",
+  "mlzna-brana-steblo": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/7bb4ce199_84aad697d_Steblogate03.webp",
+  "mlzici-tryska": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/36ffba389_a1b1dfcd9_generated_image.webp",
+  "aura-mlzitko": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/79ce3655b_AURA700.jpg",
+  "mlzna-brana-gate": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/5000e95c6_generated_image.png",
+  "mlzitko-bendy": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/57644f7e8_BENDY60.png",
+  "y-armist-tr60": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/7790503b7_3063e3653_MlzitkoY-ARMISTTR60_3.webp",
+  "y-armist-j70": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/043acf176_93cd8ff63_MlzitkoY-ARMISTJ70_2.webp",
+  "mlzna-spirála": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/0d5181cae_6ce3864ad_generated_image.webp",
+  "linea-mlzitko": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/6b2343180_lineasloupovemlzitko.png",
+  "mlzitko-lizatko": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef5cbd94_lizatkonahledovyobrazek.png"
+});
+const KAPR_DESIGN_CARD = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/188c3e509_generated_image.png';
+
+export function getProductStudioPreview(product) {
+  const studio = STUDIO_CARD_IMAGES[product.slug];
+  if (usable(product, studio)) return { url: studio, kind: 'product' };
+  // KAPR nemá nový ověřený čistý studiový master. Použijeme jen návrh, jasně označený.
+  if (product.slug === 'mlzitko-kapr' && usable(product, KAPR_DESIGN_CARD)) {
+    return { url: KAPR_DESIGN_CARD, kind: 'design' };
+  }
+  return { url: getProductPreview(product), kind: 'context' };
+}
+
 // Snímky pro produktovou stránku: scéna do úvodu a zbytek do prohlížeče snímků.
 export function getProductPageMedia(product) {
   const gallery = Array.isArray(product.gallery_urls) ? product.gallery_urls : [];
   const designs = product.slug === 'linea-avenue' ? AVENUE_DESIGN_PHOTOS : [];
   const all = [...new Set([...(REVIEWED_PRODUCT_IMAGES[product.slug] || []), product.image_url, ...designs, ...gallery].filter((url) => usable(product, url)))];
-  const scene = getProductPreview(product) || all[0] || '';
-  return { scene, photos: all.filter((url) => url !== scene) };
+  const design = getProductDesignHero(product.slug);
+  const actual = getProductPreview(product) || all[0] || '';
+  const scene = usable(product, design) ? design : actual;
+  // Původní produktový pohled zachováme jako další snímek, i když má návrhový hero.
+  return { scene, photos: [...new Set([actual, ...all].filter(Boolean))].filter((url) => url !== scene) };
 }

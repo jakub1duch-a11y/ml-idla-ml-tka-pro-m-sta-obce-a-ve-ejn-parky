@@ -86,7 +86,10 @@ export function isPrimaryVariant(product) {
 export function sortByStructure(products) {
   const familyOrder = FAMILIES.map((f) => f.id);
   const lineOrder = Object.keys(LINES);
+  // KAPR nemá vhodný studiový master, proto je v každém seznamu poslední.
+  const kaprLast = (a, b) => Number(a.slug === 'mlzitko-kapr') - Number(b.slug === 'mlzitko-kapr');
   return [...products].sort((a, b) => {
+    if (kaprLast(a, b)) return kaprLast(a, b);
     const la = getLine(a); const lb = getLine(b);
     const fa = familyOrder.indexOf(la.family); const fb = familyOrder.indexOf(lb.family);
     if (fa !== fb) return fa - fb;

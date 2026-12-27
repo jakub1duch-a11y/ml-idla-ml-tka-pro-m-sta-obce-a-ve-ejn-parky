@@ -5,11 +5,12 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { intake } from '@/components/forms/webIntake';
 import { uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import { trackInquirySubmitted } from '@/lib/ga4';
+import { CONTROLS } from '@/components/produkt/kruh/KruhConfigurator';
 
 const field = 'mt-2 block w-full border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none';
 const label = 'mt-4 block text-sm font-bold text-foreground';
 
-export default function KruhInquiryDialog({ open, onOpenChange, product, quantity, control, variant = '' }) {
+export default function KruhInquiryDialog({ open, onOpenChange, product, quantity, control, variant = '', variants = [], onQuantity, onControl, onVariant }) {
   const navigate = useNavigate();
   const [form, setForm] = useState({ misto: '', poznamka: '', jmeno: '', email: '', telefon: '' });
   const [consent, setConsent] = useState(false);
@@ -62,7 +63,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[92svh] w-[calc(100%-2rem)] max-w-md gap-0 overflow-y-auto rounded-none border-0 bg-card p-6 sm:rounded-none">
-        <DialogTitle className="text-3xl font-bold text-foreground">Vaše poptávka</DialogTitle>
+        <DialogTitle className="text-3xl font-bold text-foreground">{onQuantity ? 'Poptat cenu mlžítka' : 'Vaše poptávka'}</DialogTitle>
         <DialogDescription className="sr-only">Shrnutí vybrané sestavy a kontaktní údaje pro zaslání nabídky.</DialogDescription>
 
         <div className="mt-5 bg-muted px-5 py-4 text-base text-foreground">
@@ -73,6 +74,26 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
         </div>
 
         <form onSubmit={submit}>
+          {onQuantity && (
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <label className="block text-sm font-bold text-foreground">Počet sestav
+                <select value={quantity} onChange={(e) => onQuantity(Number(e.target.value))} className={field}>
+                  {Array.from({ length: 20 }, (_, i) => i + 1).map(n => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </label>
+              <label className="block text-sm font-bold text-foreground">Ovládání
+                <select value={control} onChange={(e) => onControl(e.target.value)} className={field}>
+                  {CONTROLS.map(({ label }) => <option key={label} value={label}>{label}</option>)}
+                </select>
+              </label>
+              {variants.length > 0 && <label className="col-span-2 block text-sm font-bold text-foreground">Varianta
+                <select value={variant} onChange={(e) => onVariant(e.target.value)} className={field}>
+                  <option value="">Poradit s výběrem</option>
+                  {variants.map(name => <option key={name} value={name}>{name}</option>)}
+                </select>
+              </label>}
+            </div>
+          )}
           <label className={label}>Místo instalace
             <input required value={form.misto} onChange={change('misto')} placeholder="Např. městský park v Trutnově" className={field} />
           </label>

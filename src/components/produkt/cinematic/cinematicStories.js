@@ -24,6 +24,14 @@ export const CINEMATIC_RELATED = {
 };
 
 export const CINEMATIC_STORIES = {
+  'aura-mlzitko': [
+    { layout:'split', tone:'day', image: M + '79ce3655b_AURA700.jpg', ratio:'4/5', origin:'50% 42%', from:1, to:1.08, alt:'AURA 700 – zdrojový produktový snímek kruhového mlžítka', caption:'AURA 700 · produktový náhled' },
+    { layout:'split', tone:'steel', video:'/media/optimized/feff82d99_Aura-mlzitko-video-01.webm', image:M+'3659b34c251c38ea35dd254bff878177_feff82d99_Aura-mlzitko-video-01.webp', ratio:'16/9', origin:'50% 50%', from:1, to:1.12, alt:'Detail kruhové části AURA při mlžení', caption:'AURA · záběr z provozu', kicker:'Proudění', title:'Jemná mlha nad posezením.', text:'Kruhová forma vytváří lehký vizuální prvek. Nastavení mlžení přizpůsobíme podmínkám terasy či zahrady.', cta:'Vybrat provedení', link:{to:'/mlha-ve-vetru',label:'Vyzkoušet simulátor mlhy'} },
+  ],
+  'ostrev-city': [
+    { layout:'split', tone:'steel', image:M+'aa333bba433b3ad03e2b349c45330eaa_30dac59df_Mlzitkaostev-zivaukazkamlznystrom.webp', video:'/media/optimized/30dac59df_Mlzitkaostev-zivaukazkamlznystrom.webm', ratio:'9/16', origin:'50% 42%', from:1, to:1.08, alt:'OSTŘEV – skutečná dílenská ukázka mlžného stromu', caption:'Ukázka v dílně HolmTec' },
+    { layout:'split', tone:'day', image:M+'a73c100e9_generated_image.png', ratio:'4/5', origin:'50% 50%', from:1, to:1.1, alt:'Návrhové řešení mlžného stromu OSTŘEV v parku', caption:'Návrhové řešení · provedení dle projektu', kicker:'Místo', title:'Mlžný strom u pěší trasy.', text:'Umístění prvku plánujeme s ohledem na průchod návštěvníků, zeleň a přívod vody.', cta:'Vybrat provedení', link:{to:'/kategorie/parky-hriste',label:'Řešení pro parky'} },
+  ],
   // R33 – STÉBLO: Radkem dodaný film je názorná simulace, nikoliv výrobní model či skutečná instalace.
   'mlzitko-steblo': [
     { layout: 'full', mobileContain: true, video: STEBLO_FILM, image: STEBLO_POSTER, origin: '39% 50%', from: 1, to: 1.09, alt: 'Filmová ukázka principu mlžení STÉBLO v parku', caption: 'Filmová ukázka mlžení' },
@@ -39,6 +47,7 @@ export const CINEMATIC_STORIES = {
   'mlzny-mrak-1414': [
     { layout:'split', tone:'dusk', ...R02('mrak-1414-celek'), ratio:'9/16', origin:'50% 50%', from:1, to:1.08, alt:'MRAK 1414 v zahradě v podvečerním světle', caption:'Skutečný záběr ze zahrady' },
     { layout:'split', tone:'steel', image:'/media/reference-stills/r02/mrak-related-1.webp', ratio:'3/4', origin:'50% 45%', from:1, to:1.13, alt:'MRAK 1414 v nerezovém provedení', caption:'Skutečný záběr ze zahrady', kicker:'Tvar', title:'Nerezová skulptura mezi zelení.', text:'MRAK 1414 spojuje výrazný tvar s jemným vodním mlžením. Umístění i způsob kotvení ověříme podle konkrétního místa.' },
+    { layout:'split', tone:'dusk', image:M+'293e84159cb485c8c7ea943e39e14797_MLZ_MRAK1414_R18_Celek_4x3_Soumrak_VIZUALIZACE_NAVRH_1_.jpg', ratio:'4/3', origin:'50% 50%', from:1, to:1.08, alt:'Návrhové řešení MRAK 1414 v podvečerní zahradě', caption:'Návrhové řešení · soumrak', kicker:'Návrh', title:'Tvar v podvečerním světle.', text:'Nerezový prvek v kompozici zahrady. Konkrétní umístění a provedení vybereme podle projektu.' },
     { layout:'split', tone:'day', ...R02('mrak-related-zahrada'), ratio:'9/16', origin:'50% 50%', from:1, to:1.1, alt:'Jemná vodní mlha MRAK 1414 v zahradě', caption:'Skutečný záběr ze zahrady', kicker:'Použití', title:'Mlha v zahradě.', text:'Poznejte tvar i chování mlhy z reálného záběru a připravte poptávku pro svůj prostor.', cta:'Vybrat provedení', link:{to:'/reference/mlzitko-mrak-soukroma-zahrada',label:'Prohlédnout realizaci'} },
  ],
   // R30B: BENDY stojí jen na skutečných záběrech z Jičína a Nemojova.

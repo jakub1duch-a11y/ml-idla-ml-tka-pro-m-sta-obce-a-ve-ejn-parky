@@ -13,7 +13,8 @@ export function isPublicCatalogProduct(product) {
 
 export function preparePublicCatalogProducts(records = []) {
   const visible = records.filter(isPublicCatalogProduct);
-  return sortByStructure((mergePortalGateProducts(visible) || []).filter(isPublicCatalogProduct));
+  const sorted = sortByStructure((mergePortalGateProducts(visible) || []).filter(isPublicCatalogProduct));
+  return [...sorted.filter(p => p.slug !== 'mlzitko-kapr'), ...sorted.filter(p => p.slug === 'mlzitko-kapr')];
 }
 // Non-destructive editorial diagnostics. Keep product visibility and ordering
 // independent from missing photos or optional metadata.

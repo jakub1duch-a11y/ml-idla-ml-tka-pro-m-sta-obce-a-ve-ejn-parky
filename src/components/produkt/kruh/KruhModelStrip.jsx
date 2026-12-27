@@ -2,51 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ImageOff } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { getProductPreview } from '@/lib/productPageMedia';
+import { getProductStudioPreview } from '@/lib/productPageMedia';
 
-// Intentional product views. Hero backgrounds can be empty landscape plates.
-const PRODUCT_CARD_MEDIA = {
-  "mlzna-brana-gate": [
-    "/media/gates/gate-u.webp",
-    "Návrhová vizualizace",
-    "cover"
-  ],
-  "mlzitko-kruh": [
-    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/a9da04783_file_00000000232081f4958d35fbef2a8e2e.png",
-    "Studiový náhled",
-    "contain"
-  ],
-  "mlzitko-steblo": [
-    "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/1a97d09ea_486dbd1bb_mlzitko-steblo-katalog2.webp",
-    "Studiový náhled",
-    "contain"
-  ],
-  "mlzitko-bendy": [
-    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/57644f7e8_BENDY60.png",
-    "Studiový náhled",
-    "contain"
-  ],
-  "mlzny-mrak-1414": [
-    "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/fa2ac241c_dc68064bf_3ba1e6151_generated_image.webp",
-    "Studiový náhled",
-    "contain"
-  ],
-  "ostrev-city": [
-    "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/70c7cd496_8937a1a7e_ostev_foto_04.webp",
-    "Návrhová vizualizace",
-    "cover"
-  ],
-  "teepee": [
-    "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/b1f25ad63_MlzitkoTeepee-trojnozka-mlzitko.png",
-    "Studiový náhled",
-    "contain"
-  ]
-};
+// Jednotný zdroj studiového náhledu sdílený s katalogem.
 
 function ModelImage({ src, fit }) {
   const [unavailable, setUnavailable] = useState(false);
   if (!src || unavailable) return <div className="grid h-full place-items-center text-slate-400" aria-label="Bez fotografie"><ImageOff size={25} aria-hidden="true" /></div>;
-  return <img src={src} alt="" loading="lazy" decoding="async" onError={() => setUnavailable(true)} className={`h-full w-full ${fit === 'cover' ? 'object-cover object-top' : 'object-contain p-2'}`} />;
+  return <img src={src} alt="" loading="lazy" decoding="async" onError={() => setUnavailable(true)} className="h-full w-full object-contain p-3" />;
 }
 
 const SLUGS = ['mlzitko-kruh', 'mlzitko-steblo', 'mlzitko-bendy', 'mlzny-mrak-1414', 'ostrev-city', 'teepee'];
@@ -71,7 +34,9 @@ export default function KruhModelStrip({ product }) {
         <ul className="mt-5 flex snap-x gap-3 overflow-x-auto px-5 pb-3 sm:px-8 lg:px-10">
           {models.map((model) => {
             const current = model.slug === product.slug;
-            const [src, label, fit] = PRODUCT_CARD_MEDIA[model.slug] || [getProductPreview(model), '', 'contain'];
+            const {url: src, kind} = getProductStudioPreview(model);
+            const label = kind === 'design' ? 'Návrhový pohled' : kind === 'product' ? 'Produktový pohled' : '';
+            const fit = 'contain';
             return (
               <li key={model.slug} className="w-[46%] shrink-0 snap-start sm:w-52">
                 <Link

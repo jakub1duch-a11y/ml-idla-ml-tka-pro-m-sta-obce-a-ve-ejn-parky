@@ -16,6 +16,7 @@ import PdSpecs from '@/components/produkt/new/PdSpecs';
 import PdFaq from '@/components/produkt/new/PdFaq';
 import ProductNextStep from '@/components/produkt/simple/ProductNextStep';
 import { getProductPageMedia } from '@/lib/productPageMedia';
+import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
 import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 
 // Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, podrobná konfigurace a jedna cesta k poptávce.
@@ -47,6 +48,9 @@ export default function ProductPage({ product }) {
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
       <ProductFilmLibrary product={product} />
       <ProductInspirationGallery product={product} />
+      <KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity}
+        control={control} onControl={setControl} onInquiry={openInquiry}
+        variants={variants} variant={variant} onVariant={setVariant} />
       <AvenueConfigurator product={product} />
 
       {product.water_consumption && (

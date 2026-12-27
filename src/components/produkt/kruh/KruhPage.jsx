@@ -12,7 +12,7 @@ import ProductNextStep from '@/components/produkt/simple/ProductNextStep';
 // Zjednodušená produktová stránka KRUH: scéna, modely, náhled, konfigurace a jedna cesta k poptávce.
 export default function KruhPage({ product }) {
   const [quantity, setQuantity] = useState(1);
-  const [control, setControl] = useState('Ruční');
+  const [control, setControl] = useState('Poradit s výběrem');
   const [inquiryOpen, setInquiryOpen] = useState(false);
 
   const gallery = (Array.isArray(product.gallery_urls) ? product.gallery_urls : []).filter(Boolean);
@@ -47,7 +47,7 @@ export default function KruhPage({ product }) {
       </div>
 
       <ProductNextStep product={product} onInquiry={openInquiry} />
-      <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product} quantity={quantity} control={control} />
+      <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product} quantity={quantity} control={control} onQuantity={setQuantity} onControl={setControl} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import BendyFamilyChoice from '@/components/produkt/simple/BendyFamilyChoice';
+import BendyDayNightFilm from '@/components/produkt/cinematic/BendyDayNightFilm';
 import ProductInspirationGallery from '@/components/produkt/simple/ProductInspirationGallery';
 import React, { useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
@@ -41,6 +42,7 @@ export default function ProductPage({ product }) {
           ? <ProductCinematicStory product={product} onInquiry={openInquiry} onConfigure={toConfigurator} />
           : <ProductSceneHero product={product} image={scene} photos={photos} onInquiry={openInquiry} onConfigure={toConfigurator} />}
       <BendyFamilyChoice product={product} onInquiry={openInquiry} />
+      <BendyDayNightFilm product={product} />
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
       <ProductFilmLibrary product={product} />

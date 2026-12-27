@@ -6,7 +6,7 @@ import { getLine } from '@/lib/productFamilies';
 import { responsiveProductSrcSet } from '@/lib/responsiveProductMedia';
 
 // Úvod produktové stránky podle vzoru KRUHU: velký snímek, název, jedna věta a cesta k poptávce.
-export default function ProductSceneHero({ product, image, photos = [], onInquiry }) {
+export default function ProductSceneHero({ product, image, photos = [], onInquiry, onConfigure }) {
   const features = [product.material, product.pressure, product.micron_size].filter(Boolean);
   const views = [...new Set([image, ...photos].filter(Boolean))].slice(0, 3);
   const [active, setActive] = useState(0);
@@ -59,7 +59,8 @@ export default function ProductSceneHero({ product, image, photos = [], onInquir
         )}
 
         <div className="mt-7 flex flex-wrap gap-3">
-          <button type="button" onClick={onInquiry} className="ds-btn-primary-dark">Připravit poptávku</button>
+          <button type="button" onClick={onInquiry} className="ds-btn-primary-dark">Poptat cenu mlžítka</button>
+          {onConfigure && <button type="button" onClick={onConfigure} className="inline-flex min-h-12 items-center justify-center px-3 text-sm font-semibold text-secondary-foreground underline-offset-4 hover:underline">Podrobná konfigurace</button>}
           <a href="#parametry" className="inline-flex min-h-12 items-center justify-center border border-secondary-foreground/35 px-7 text-base font-semibold text-secondary-foreground transition-colors hover:bg-secondary-foreground/10">
             Technické údaje
           </a>

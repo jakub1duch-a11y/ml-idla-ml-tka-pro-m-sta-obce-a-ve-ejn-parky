@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import ProductSceneHero from '@/components/produkt/simple/ProductSceneHero';
 import ProductCinematicStory, { hasCinematicStory } from '@/components/produkt/cinematic/ProductCinematicStory';
@@ -13,10 +13,20 @@ import PdSpecs from '@/components/produkt/new/PdSpecs';
 import PdFaq from '@/components/produkt/new/PdFaq';
 import ProductNextStep from '@/components/produkt/simple/ProductNextStep';
 import { getProductPageMedia } from '@/lib/productPageMedia';
+import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 
 // Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, podrobná konfigurace a jedna cesta k poptávce.
 export default function ProductPage({ product }) {
   const reduced = useReducedMotion();
+  const variants = [...new Set((Array.isArray(product.variants) ? product.variants : []).map(v => String(v?.name || '').trim()).filter(Boolean))];
+  const [quantity, setQuantity] = useState(1);
+  const [control, setControl] = useState('Poradit s výběrem');
+  const [variant, setVariant] = useState(variants.length === 1 ? variants[0] : '');
+  const [inquiryOpen, setInquiryOpen] = useState(false);
+  const openInquiry = (selection) => {
+    if (typeof selection === 'string') setVariant(selection);
+    setInquiryOpen(true);
+  };
   const isGate = product.slug === 'mlzna-brana-gate' && (Boolean(product.visual_master_verified && product.visual_master_reference_url) || (Array.isArray(product.variants) && product.variants.some(v => v?.name)));
   const { scene, photos } = getProductPageMedia(product);
   const toConfigurator = () => document.getElementById('konfigurator-aleje')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
@@ -24,10 +34,10 @@ export default function ProductPage({ product }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {isGate
-        ? <GateVariantHero product={product} />
+        ? <GateVariantHero product={product} onInquiry={openInquiry} />
         : hasCinematicStory(product.slug)
-          ? <ProductCinematicStory product={product} onInquiry={toConfigurator} />
-          : <ProductSceneHero product={product} image={scene} photos={photos} onInquiry={toConfigurator} />}
+          ? <ProductCinematicStory product={product} onInquiry={openInquiry} onConfigure={toConfigurator} />
+          : <ProductSceneHero product={product} image={scene} photos={photos} onInquiry={openInquiry} onConfigure={toConfigurator} />}
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
       <ProductFilmLibrary product={product} />
@@ -51,7 +61,10 @@ export default function ProductPage({ product }) {
         <div id="parametry" className="scroll-mt-28"><PdSpecs product={product} /></div>
         <PdFaq product={product} />
       </div>
-      <ProductNextStep product={product} onInquiry={toConfigurator} actionLabel="Pokračovat ke konfiguraci" related={CINEMATIC_RELATED[product.slug]} />
+      <ProductNextStep product={product} onInquiry={openInquiry} actionLabel="Poptat cenu mlžítka" related={CINEMATIC_RELATED[product.slug]} />
+      <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product}
+        quantity={quantity} control={control} variant={variant} variants={[...new Set([...variants, ...(variant ? [variant] : [])])]}
+        onQuantity={setQuantity} onControl={setControl} onVariant={setVariant} />
     </div>
   );
 }

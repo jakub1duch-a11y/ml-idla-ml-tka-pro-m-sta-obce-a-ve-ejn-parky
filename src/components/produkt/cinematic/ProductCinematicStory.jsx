@@ -9,7 +9,7 @@ import '@/styles/product-cinematic.css';
 export const hasCinematicStory = (slug) => Boolean(CINEMATIC_STORIES[slug]);
 
 // Filmový úvod produktu: úvodní záběr s názvem a poptávkou, pak kapitoly řízené scrollem.
-export default function ProductCinematicStory({ product, onInquiry }) {
+export default function ProductCinematicStory({ product, onInquiry, onConfigure }) {
   const root = useRef(null);
   const chapters = CINEMATIC_STORIES[product.slug];
   const features = [product.material, product.pressure, product.micron_size].filter(Boolean);
@@ -49,7 +49,8 @@ export default function ProductCinematicStory({ product, onInquiry }) {
                       {product.short_description && <p>{product.short_description}</p>}
                       {features.length > 0 && <ul className="pcine-features">{features.map((feature) => <li key={feature}><CircleCheck size={18} aria-hidden="true" /> {feature}</li>)}</ul>}
                       <div className="pcine-actions">
-                        <button type="button" onClick={onInquiry} className="ds-btn-primary-dark">Připravit poptávku</button>
+                        <button type="button" onClick={onInquiry} className="ds-btn-primary-dark">Poptat cenu mlžítka</button>
+                        {onConfigure && <button type="button" onClick={onConfigure} className="pcine-link">Podrobná konfigurace</button>}
                         <a href="#parametry" className="pcine-link">Parametry</a>
                       </div>
                       <p className="pcine-scroll" aria-hidden="true"><ArrowDown size={16} /> Posouvejte a prohlédněte si tvar</p>
@@ -61,7 +62,7 @@ export default function ProductCinematicStory({ product, onInquiry }) {
                       <p>{chapter.text}</p>
                       {(chapter.cta || chapter.link) && (
                         <div className="pcine-actions">
-                          {chapter.cta && <button type="button" onClick={onInquiry} className="ds-btn-primary-dark">{chapter.cta}</button>}
+                          {chapter.cta && <button type="button" onClick={onConfigure || onInquiry} className="ds-btn-primary-dark">{chapter.cta}</button>}
                           {chapter.link && <Link to={chapter.link.to} className="pcine-link">{chapter.link.label} <ArrowRight size={16} aria-hidden="true" /></Link>}
                         </div>
                       )}

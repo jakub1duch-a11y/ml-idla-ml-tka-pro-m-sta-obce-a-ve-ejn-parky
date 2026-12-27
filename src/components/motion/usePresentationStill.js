@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 const KEY = 'mlzidla-presentation-still';
 const EVENT = 'mlzidla:presentation-preference';
+let memoryStill = false;
 export function manualStill() {
-  try { return window.localStorage.getItem(KEY) === '1'; } catch { return false; }
+  try { return window.localStorage.getItem(KEY) === '1'; } catch { return memoryStill; }
 }
 export function setManualStill(value) {
+  memoryStill = value;
   try { window.localStorage.setItem(KEY, value ? '1' : '0'); } catch {}
   window.dispatchEvent(new Event(EVENT));
 }

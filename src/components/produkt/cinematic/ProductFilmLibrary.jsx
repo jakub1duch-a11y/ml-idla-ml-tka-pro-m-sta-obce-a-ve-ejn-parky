@@ -33,8 +33,7 @@ export function getProductFilms(slug) {
   return PRODUCT_FILMS[slug] || [];
 }
 
-// One player, no autoplay or unnecessary media network requests before a user activates it.
-// Posters remain visible until play; native controls provide accessible pause and scrubbing.
+// One selected film runs only in the viewport. The thumbnail choices sit outside the film.
 export default function ProductFilmLibrary({ product }) {
   const clips=getProductFilms(product.slug);
   const [selected,setSelected]=useState(0);
@@ -44,15 +43,15 @@ export default function ProductFilmLibrary({ product }) {
     <div className="mx-auto max-w-6xl">
       <div className="mb-6 flex items-end justify-between gap-3">
         <h2 id="product-films-title" className="text-[clamp(1.6rem,4vw,2.5rem)] font-bold">V pohybu</h2>
-        <span className="text-sm text-secondary-foreground/70">{selected+1} / {clips.length}</span>
+        
       </div>
-      <figure className="overflow-hidden rounded-2xl bg-[#061d28]">
+      <div className="overflow-hidden rounded-2xl bg-[#061d28]">
         <div className="relative aspect-video w-full">
           <img src={item.poster} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35 blur-xl" aria-hidden="true" />
           <FilmClip key={item.video} video={item.video} poster={item.poster} alt={item.title} contain className="absolute inset-0 h-full w-full" />
         </div>
 
-      </figure>
+      </div>
       {clips.length>1&&<div className="mt-3 flex gap-3 overflow-x-auto py-2 snap-x" aria-label="Další videa">
         {clips.map((c,i)=><button key={c.video} type="button" aria-pressed={i===selected} onClick={()=>setSelected(i)} className={'group shrink-0 w-[43%] min-w-[140px] sm:w-[22%] snap-start rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-white '+(i===selected?'opacity-100':'opacity-75 hover:opacity-100')}>
           <span className={'relative block aspect-video overflow-hidden rounded-lg '+(i===selected?'ring-2 ring-cyan-300':'')}>

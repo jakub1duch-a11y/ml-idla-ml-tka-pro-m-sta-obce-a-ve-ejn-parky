@@ -1,0 +1,30 @@
+/* Editorial collection composition; only photos, meaningful product copy and links. */
+.ce-section{max-width:1440px;margin:auto;padding:clamp(52px,8vw,112px) clamp(20px,5vw,68px)}
+.ce-heading{display:grid;gap:14px;max-width:780px;margin-bottom:clamp(24px,4vw,48px)}
+.ce-kicker{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:#08798a}
+.ce-heading h2,.ce-film h2{font-size:clamp(2rem,4.6vw,4.4rem);line-height:1.04;letter-spacing:-.045em;font-weight:650}
+.ce-heading>p:last-child{font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.6;color:#415b63;max-width:58ch}
+.ce-lineup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));isolation:isolate;overflow:hidden;border-radius:20px;gap:2px;background:#d7e1e2}
+.ce-choice{position:relative;display:flex;flex-direction:column;min-width:0;background:#f0f3f2;color:#12333d;overflow:hidden;text-decoration:none;padding:26px 26px 20px}
+.ce-choice:nth-child(2){background:#e2ece9}.ce-choice:nth-child(3){background:#ecf0f1}
+.ce-choice-copy{position:relative;z-index:1;min-height:145px}.ce-choice-copy span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#38606a}
+.ce-choice h3{margin:8px 0;font-size:clamp(1.7rem,2.7vw,2.65rem);letter-spacing:-.04em;line-height:1.08}.ce-choice p{font-size:14px;line-height:1.5;color:#3e575e}
+.ce-choice img{width:100%;aspect-ratio:1/1;object-fit:contain;mix-blend-mode:multiply;transition:transform .45s ease}
+.ce-choice-link{display:flex;justify-content:space-between;align-items:center;font-size:.95rem;font-weight:650;padding-top:12px;border-top:1px solid #afc1c2}
+.ce-choice:hover img{transform:scale(1.035)}.ce-choice:focus-visible,.ce-place:focus-visible{outline:3px solid #088294;outline-offset:-4px;z-index:3}
+@media(min-width:1000px){.ce-choice{margin-inline:-1px}.ce-choice:first-child{clip-path:polygon(0 0,100% 0,93% 100%,0 100%);padding-right:40px}.ce-choice:nth-child(2){clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);padding-inline:40px}.ce-choice:last-child{clip-path:polygon(7% 0,100% 0,100% 100%,0 100%);padding-left:40px}}
+.ce-film{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(460px,70svh,740px);display:flex;align-items:flex-end;color:#fff;background:#071f29}
+.ce-film-clip{position:absolute;inset:0;z-index:-2}
+.ce-film:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#071f29f5 0%,#071f29a0 33%,transparent 77%)}
+.ce-film-copy{width:100%;max-width:1440px;margin:auto auto 0;padding:clamp(30px,7vw,90px) clamp(20px,5vw,68px);max-width:1440px}
+.ce-film .ce-kicker{color:#8edce4}.ce-film h2{max-width:19ch;color:#fff;margin:12px 0}.ce-film-copy>p{max-width:46ch;line-height:1.6}.ce-film a{display:inline-flex;align-items:center;gap:12px;margin-top:22px;border-bottom:1px solid #fff;padding-bottom:7px;color:#fff}
+.ce-places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.ce-place{position:relative;isolation:isolate;min-height:clamp(260px,35vw,470px);overflow:hidden;background:#102e38;color:white;text-decoration:none}
+.ce-place>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s ease}
+.ce-place:before{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(0deg,#071f29eb,transparent 70%)}
+.ce-place>div{position:absolute;inset:auto 0 0;padding:clamp(22px,3vw,42px);padding-right:55px}
+.ce-place h3{color:white;line-height:1.1;font-size:clamp(1.5rem,2.8vw,2.6rem);font-weight:620;letter-spacing:-.035em;margin:0 0 8px}
+.ce-place p{line-height:1.45;color:#e3eff2;font-size:14px}.ce-place svg{position:absolute;right:24px;bottom:32px}.ce-place:hover>img{transform:scale(1.04)}
+@media(max-width:750px){.ce-lineup,.ce-places{grid-template-columns:1fr}.ce-choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:20px;column-gap:4px}.ce-choice-copy{min-height:0}.ce-choice img{width:100%;height:auto}.ce-choice-link{grid-column:1/-1}.ce-place{min-height:320px}}
+@media(prefers-reduced-motion:reduce){.ce-choice img,.ce-place>img{transition:none!important;transform:none!important}}
+#ce-linea{scroll-margin-top:calc(var(--site-header-height,82px) + 32px)}

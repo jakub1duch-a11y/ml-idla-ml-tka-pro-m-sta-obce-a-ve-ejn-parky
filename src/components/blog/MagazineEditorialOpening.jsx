@@ -46,8 +46,8 @@ export default function MagazineEditorialOpening() {
     <div className="mag36-story">
       <div className="mag36-story-copy">
         <p className="mag36-kicker">Návrh · výroba · místo</p>
-        <h2>Inovace, které dávají tvar prostoru.</h2>
-        <p>Od prvního ohybu nerezové trubky až po jemnou mlhu ve veřejném prostoru. Každý prvek vzniká s ohledem na charakter místa, architekturu a každodenní provoz.</p>
+        <h2>Inovace pro místa, která mají smysl.</h2>
+        <p>Neustále hledáme nové cesty, jak spojit vlastní výrobu, materiály, design a chytré řízení. Od prvního ohybu trubky po jemnou mlhu: pomáháme vytvářet příjemná místa pro lidi.</p>
         <Link to="/obrazove-navody" className="mag36-outline">Jak naše mlžítka fungují <ArrowRight size={17}/></Link>
       </div>
       <figure><img src={PHOTO+'nemojov-detail.webp'} alt="BENDY – detail nerezového prvku a vodní mlhy v Nemojově" loading="lazy"/><figcaption>Nemojov · detail mlžení</figcaption></figure>

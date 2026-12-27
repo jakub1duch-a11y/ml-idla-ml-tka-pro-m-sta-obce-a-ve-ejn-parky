@@ -1,3 +1,4 @@
+import ExploreNews from '@/components/blog/ExploreNews';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -154,7 +155,7 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-[#FCFDFD] pt-[var(--site-header-height,82px)]">
-      {editorial && <MagazineEditorialOpening />}
+      {editorial && <><MagazineEditorialOpening /><ExploreNews /></>}
       <section id="interaktivni-clanky" className="mx-auto max-w-7xl px-5 pb-8 pt-8 sm:px-7 lg:px-10 lg:pt-12">
         {editorial ? <h2 className="font-heading text-3xl font-bold tracking-[-.045em] text-[#112f3b] sm:text-5xl">Průvodce mlžením</h2> : <h1 className="font-heading text-4xl font-bold tracking-[-.045em] text-[#112f3b] sm:text-6xl">Blog o mlžení</h1>}
         <p className="mt-3 text-base leading-7 text-slate-600">Vyzkoušejte si postupy z článků přímo v simulátoru nebo prozkoumejte realizace a novinky.</p>

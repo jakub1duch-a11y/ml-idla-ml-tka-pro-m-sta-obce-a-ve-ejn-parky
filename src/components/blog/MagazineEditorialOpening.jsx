@@ -58,12 +58,12 @@ export default function MagazineEditorialOpening() {
       <img src={FAMILY_IMAGE} alt="Návrhová studie osvěžujícího prostoru pro rodinu na náměstí" loading="lazy"/>
     </div>
     <div className="mag36-human">
-      <figure><img src={RADEK_IMAGE} alt="Radek Meduna u nerezového mlžítka TÝPÍ" loading="lazy" decoding="async"/><figcaption>Radek Meduna · TÝPÍ</figcaption></figure>
+      <figure><img src={RADEK_IMAGE} alt="Samostojné nerezové mlžítko TÝPÍ na náměstí" loading="lazy" decoding="async"/></figure>
       <div>
         <p className="mag36-kicker">Lidé za designem · HolmTec</p>
-        <h2>Od přesného ohybu k živému místu.</h2>
-        <p>Za každým tvarem stojí lidé, kteří hledají vhodné umístění a technické provedení. Zkušenosti z výroby nerezových prvků propojujeme s návrhem veřejných prostor a ověřováním v praxi.</p>
-        <Link to="/o-nas" className="mag36-outline">Poznat naši práci <ArrowRight size={17}/></Link>
+        <h2>TÝPÍ. Samostojné řešení s vlastním charakterem.</h2>
+        <p>Tři nerezové nohy vytvářejí stabilní samostojný prvek, který se hodí pro sezónní akce i pobytová místa. Podle charakteru plochy a provozu lze navrhnout také kotvení. Způsob umístění a bezpečné provedení posuzujeme pro každou instalaci.</p>
+        <Link to="/produkt/teepee" className="mag36-outline">Prohlédnout TÝPÍ <ArrowRight size={17}/></Link>
       </div>
     </div>
     <div className="mag36-ai">

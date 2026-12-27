@@ -18,3 +18,13 @@ test('customer labels clarify self-managed control and automatic SMART operation
  assert.match(dlg, /\{displayLabel \|\| label\}/);
  assert.match(dlg, /Ovládání – \{controlDisplay\}/);
 });
+
+test('every product FAQ presents optional sunlight sensing without guaranteeing a dry surface', async()=>{
+ const {getPublicProductFaq}=await import('../src/lib/publicProductFaq.js');
+ const items=getPublicProductFaq({slug:'mlzitko-steblo',faq_items:[{question:'První?',answer:'Ano.'},{question:'Druhá?',answer:'Ano.'},{question:'Třetí?',answer:'Ano.'}]});
+ const f=items.find(i=>/slunečního svitu/.test(i.question));
+ assert.ok(f,'sunlight FAQ missing');
+ assert.match(f.answer,/přerušit/); assert.match(f.answer,/nelze zaručit/);
+ assert.match(read('src/pages/Podpora.jsx'),/SUNLIGHT_MIST_FAQ/);
+ assert.match(read('src/components/smart-ovladani/SmartSensorsSection.jsx'),/slunečního svitu/);
+});

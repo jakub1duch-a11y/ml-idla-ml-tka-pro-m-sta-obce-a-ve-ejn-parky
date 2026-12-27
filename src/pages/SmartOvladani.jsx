@@ -1,3 +1,4 @@
+import SmartInspirationGallery from '@/components/smart-ovladani/SmartInspirationGallery';
 import React, { useEffect, useState } from 'react';
 import { setSEO } from '@/lib/seo';
 import ClaberIntervalDemo from '@/components/smart-ovladani/ClaberIntervalDemo';
@@ -86,6 +87,7 @@ export default function SmartOvladani() {
         <summary className="cursor-pointer mx-auto max-w-7xl px-6 py-6 text-lg font-bold text-slate-900">Technické podrobnosti a konfigurace systému SUPLA</summary>
         {techOpen && <div>
       <SmartControlCabinetSection />
+      <SmartInspirationGallery />
       <div className="sticky top-16 z-30 mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-5xl rounded-[20px] border border-slate-200/80 bg-white/90 p-1.5 shadow-lg shadow-slate-900/5 backdrop-blur-xl">
           <nav className="flex flex-wrap gap-1" aria-label="Navigace automatizace">

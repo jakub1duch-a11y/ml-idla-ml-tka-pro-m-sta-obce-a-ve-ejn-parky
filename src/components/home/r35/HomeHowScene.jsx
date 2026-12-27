@@ -25,7 +25,7 @@ export default function HomeHowScene() {
         <ol className="h35-steps">
           {STEPS.map(([name, text], index) => <li key={name}><span>0{index + 1}</span><strong>{name}</strong>{text}</li>)}
         </ol>
-        <p className="h35-note">Z naší zkoušky v Nemojově: v dosahu mlhy bylo orientačně o 3–4 °C příjemněji. Záleží na větru, slunci a místě, není to záruka.</p>
+        <p className="h35-note">Při orientační terénní zkoušce v Nemojově za slunečného počasí klesl po zapnutí mlžení údaj na teploměru z přibližně 28–29 °C na 25 °C. Výsledek závisí na podmínkách místa.</p>
         <div className="h35-actions">
           <MistLaunchButton>Spustit simulátor mlhy</MistLaunchButton>
           <Link className="h35-link" to="/obrazove-navody">Obrazový průvodce <ArrowRight size={16} aria-hidden="true" /></Link>

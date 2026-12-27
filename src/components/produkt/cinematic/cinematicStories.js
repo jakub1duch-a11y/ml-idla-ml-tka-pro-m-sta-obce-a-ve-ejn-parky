@@ -7,10 +7,16 @@ const LINEA_SCENE = F + '945d94db3_6af16b6a9_linea---rezidencni-mlzeni.webp';
 const LINEA_STUDIO = M + '6b2343180_lineasloupovemlzitko.png';
 const TEEPEE_REAL = 'Skutečný záběr · Nové Město na Moravě';
 
+const STEBLO_FILM = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/d7aba6ef718d90a865ef7ac3ad0ead0b_MLZIDLA_WEB_Hero_Loop_Desktop_16x9_10s_Tichy_R04_NAVRH.webm';
+const STEBLO_POSTER = M + 'd4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg';
+const STEBLO_CATALOG = '/media/optimized/486dbd1bb_mlzitko-steblo-katalog2.webp';
 const R02 = (name) => ({ video: `/media/reference-videos/r02/${name}.mp4`, image: `/media/reference-stills/r02/${name}.webp` });
 
 // Doporučené pokračování pod stránkou produktu.
 export const CINEMATIC_RELATED = {
+  'mlzitko-steblo': [{ to: '/mlha-ve-vetru', label: 'Vyzkoušet simulátor mlhy' }],
+  'mlzitko-mrak': [{ to: '/produkt/mlzny-mrak-1414', label: 'MRAK 1414' }, { to: '/mlha-ve-vetru', label: 'Mlha ve větru' }],
+  'mlzny-mrak-1414': [{ to: '/produkt/mlzitko-mrak', label: 'Další provedení MRAK' }],
   'mlzitko-bendy': [
     { to: '/produkt/linea-mlzitko', label: 'Rovný sloup LINEA' },
     { to: '/mlha-ve-vetru', label: 'Mlha ve větru a simulátor' },
@@ -18,10 +24,28 @@ export const CINEMATIC_RELATED = {
 };
 
 export const CINEMATIC_STORIES = {
+  // R33 – STÉBLO: Radkem dodaný film je názorná simulace, nikoliv výrobní model či skutečná instalace.
+  'mlzitko-steblo': [
+    { layout: 'full', video: STEBLO_FILM, image: STEBLO_POSTER, origin: '39% 50%', from: 1, to: 1.09, alt: 'Filmová ukázka principu mlžení STÉBLO v parku', caption: 'Filmová ukázka mlžení' },
+    { layout: 'split', tone: 'steel', image: STEBLO_CATALOG, ratio: '1/1', origin: '46% 28%', from: 1, to: 1.25, alt: 'Katalogový pohled na obloukový tvar STÉBLO', caption: 'Katalogové provedení', kicker: 'Tvar', title: 'Nerezová linie v prostoru.', text: 'Jemný oblouk se přirozeně začlení podél pěší cesty, do parku nebo na náměstí. Konkrétní výšku a rozložení trysek určuje zvolená varianta.' },
+    { layout: 'split', tone: 'day', video: STEBLO_FILM, image: STEBLO_POSTER, ratio: '16/9', origin: '40% 50%', from: 1, to: 1.1, caption: 'Názorná simulace', alt: 'Ukázka proudění vodní mlhy kolem STÉBLO', kicker: 'Proudění', title: 'Osvěžení podél cesty.', text: 'Vyzkoušejte, jak vítr mění chování mlhy a co dělá intervalové řízení. Pro konkrétní místo navrhneme vhodnou sestavu.', cta: 'Vybrat provedení', link: {to: '/mlha-ve-vetru', label: 'Vyzkoušet simulátor'} },
+  ],
+  // R33 – MRAK: doložené filmy a postery z existujícího referenčního archivu, bez záměny lokality.
+  'mlzitko-mrak': [
+    { layout: 'split', tone: 'day', ...R02('siskova-zahrada'), ratio: '9/16', origin: '50% 45%', from: 1, to: 1.08, alt: 'MRAK v provozu na zahradě mateřské školy Šiškova', caption: 'MŠ Šiškova · realizace' },
+    { layout: 'split', tone: 'steel', image: '/media/reference-stills/r02/siskova-confirmed.webp', ratio: '4/5', origin: '50% 50%', from: 1, to: 1.12, alt: 'Mlžítko MRAK ve školní zahradě', caption: 'MŠ Šiškova · realizace', kicker: 'Místo', title: 'Osvěžení ve školní zahradě.', text: 'Vodní mlha se stává součástí venkovního prostoru. Vhodné umístění, provoz a bezpečnost je nutné řešit podle konkrétní zahrady.', link: {to:'/reference/mlzitko-mrak-materska-skola-siskova',label:'Prohlédnout realizaci'} },
+    { layout: 'split', tone: 'dusk', ...R02('siskova-detail'), ratio: '9/16', origin: '48% 45%', from: 1, to: 1.12, alt: 'Detail vodní mlhy u nerezového mlžítka MRAK', caption: 'MŠ Šiškova · provoz', kicker: 'Provoz', title: 'Jemný oblak v pohybu.', text: 'Směr a intenzita mlhy závisí na prostředí a nastavení provozu. Při návrhu ověříme přívod vody i možnosti řízení.', cta:'Vybrat provedení', link: {to:'/mlha-ve-vetru',label:'Jak se mlha chová ve větru'} },
+  ],
+  'mlzny-mrak-1414': [
+    { layout:'split', tone:'dusk', ...R02('mrak-1414-celek'), ratio:'9/16', origin:'50% 50%', from:1, to:1.08, alt:'MRAK 1414 v zahradě v podvečerním světle', caption:'Skutečný záběr ze zahrady' },
+    { layout:'split', tone:'steel', image:'/media/reference-stills/r02/mrak-related-1.webp', ratio:'3/4', origin:'50% 45%', from:1, to:1.13, alt:'MRAK 1414 v nerezovém provedení', caption:'Skutečný záběr ze zahrady', kicker:'Tvar', title:'Nerezová skulptura mezi zelení.', text:'MRAK 1414 spojuje výrazný tvar s jemným vodním mlžením. Umístění i způsob kotvení ověříme podle konkrétního místa.' },
+    { layout:'split', tone:'day', ...R02('mrak-related-zahrada'), ratio:'9/16', origin:'50% 50%', from:1, to:1.1, alt:'Jemná vodní mlha MRAK 1414 v zahradě', caption:'Skutečný záběr ze zahrady', kicker:'Použití', title:'Mlha v zahradě.', text:'Poznejte tvar i chování mlhy z reálného záběru a připravte poptávku pro svůj prostor.', cta:'Vybrat provedení', link:{to:'/reference/mlzitko-mrak-soukroma-zahrada',label:'Prohlédnout realizaci'} },
+ ],
   // R30B: BENDY stojí jen na skutečných záběrech z Jičína a Nemojova.
   'mlzitko-bendy': [
     { layout: 'full', video: '/media/reference-videos/bendy-jicin-hero.mp4', image: '/media/reference-stills/r02/jicin-namesti.webp', origin: '50% 55%', from: 1.02, to: 1.16, alt: 'Mlžítko BENDY na Valdštejnově náměstí v Jičíně', caption: 'Jičín · Valdštejnovo náměstí' },
     { layout: 'split', tone: 'steel', cut: true, image: M + 'eab2827669040d79e42efa3e61d5e779_P08_KAP01_BENDY60-NEMOJOV-R25-REALIZACE_4x5-REAL.webp', ratio: '4/5', origin: '36% 26%', from: 1, to: 1.7, alt: 'Nerezový oblouk mlžítka BENDY 60 s tryskou, zahrada v Nemojově', caption: 'Nemojov', kicker: 'Oblouk', title: 'Jeden ohyb z nerezu.', text: 'Nerezová trubka ohnutá do jediného oblouku. BENDY 60 je vysoké 1 800 mm, BENDY 76 2 000 mm.' },
+    { layout: 'split', tone: 'steel', image: M + '63c50451d5ac62dcd1e43841bc94df4a_P08_KAP02_HOLMTEC_VYROBA-BENDY-R25-VYROBA_4x5-REAL.webp', ratio: '4/5', origin: '50% 45%', from: 1, to: 1.13, alt: 'Ohýbaná nerezová trubka v dílně HolmTec', caption: 'HolmTec · výroba', kicker: 'Výroba', title: 'Tvar vzniká v dílně.', text: 'Ohýbaný nerez je základem charakteristického oblouku. Konkrétní provedení a připojení volíme podle projektu.' },
     { layout: 'split', tone: 'dusk', ...R02('nemojov-slunce'), ratio: '9/16', origin: '50% 35%', from: 1, to: 1.2, alt: 'Jemná mlha z mlžítka BENDY v plném slunci', caption: 'Nemojov', kicker: 'Mlha', title: 'Krátce a jemně.', text: 'Za teplého slunečného počasí a při krátkých intervalech se značná část mlhy odpaří ještě ve vzduchu. Při oblačnosti nebo vyšší vlhkosti může povrch mírně zvlhnout.', link: { to: '/smart-ovladani', label: 'Možnosti řízení' } },
     { layout: 'split', tone: 'day', ...R02('nemojov-vecer'), ratio: '9/16', origin: '50% 50%', from: 1.18, to: 1, alt: 'Mlžítko BENDY ve večerním protisvětle mezi keři', caption: 'Nemojov', kicker: 'Provedení', title: 'Dvě velikosti, sám i v řadě.', text: 'BENDY 60 má tři trysky, BENDY 76 pět. Prvky lze skládat do dvojic nebo alejí.', cta: 'Vybrat provedení', link: { to: '/reference/bendy-jicinske-namesti', label: 'Realizace v Jičíně' } },
   ],

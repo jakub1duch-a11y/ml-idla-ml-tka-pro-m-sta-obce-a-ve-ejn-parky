@@ -55,7 +55,7 @@ export default function ProductSpaceConfigurator({ product }) {
         <aside className="min-w-0 overflow-hidden rounded-3xl bg-[#0A2535] p-5 text-white sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-cyan-200">Váš koncept · {product.name}</p>
           <h3 className="mt-3 text-3xl font-semibold">{option}</h3><p className="mt-2 text-white/80">{description}</p>
-          {auraScene ? <figure className="mt-5"><img src={auraScene.url} alt="AURA jako solitér v zahradním prostoru" loading="lazy" className="aspect-[4/3] w-full object-cover rounded-lg"/><p className="mt-2 text-sm text-white/80">Inspirace pro umístění. Počet a přesnou polohu navrhneme podle vašeho prostoru.</p></figure> : product.image_url && <img src={product.image_url} alt={product.name} loading="lazy" className="mt-5 h-48 w-full rounded-2xl bg-white/95 object-contain p-3"/>}
+          {auraScene ? <figure className="mt-5"><img src={auraScene.url} alt="AURA jako solitér v zahradním prostoru" loading="lazy" className="aspect-square w-full object-contain rounded-lg"/><p className="mt-2 text-sm text-white/80">Inspirace pro umístění. Počet a přesnou polohu navrhneme podle vašeho prostoru.</p></figure> : product.image_url && <img src={product.image_url} alt={product.name} loading="lazy" className="mt-5 h-48 w-full rounded-2xl bg-white/95 object-contain p-3"/>}
           <p className="mt-5 text-sm font-semibold">{count} ks</p>
           <div className="product-space-actions">
             <a href="#provozni-rezimy" className="product-space-rezim">Nastavit režim mlžení a spočítat spotřebu <span aria-hidden="true">↓</span></a>

@@ -34,3 +34,6 @@
 .scroll-film-view.is-portrait{aspect-ratio:9/16;width:auto;max-width:100%;height:min(68vh,660px);margin-inline:auto}
 .scroll-film-view img,.scroll-film-view video{object-fit:contain}
 .scroll-film-stage.is-scrub .scroll-film-sticky{min-height:0}
+
+/* The final image settles and gently dissolves into the next content section. */
+.scroll-film-stage.is-scrub .scroll-film-view::after{content:'';position:absolute;inset:0;background:#102b3a;opacity:var(--scroll-film-fade,0);pointer-events:none;z-index:2}

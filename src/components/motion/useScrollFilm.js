@@ -14,6 +14,8 @@ export function useScrollFilm(root, count) {
     const node = video.current;
     if (!node || node.readyState < 1 || !Number.isFinite(node.duration)) return;
     if (!node.paused) node.pause();
+    // Coalesce to the latest scroll position while the decoder is busy.
+    if (node.seeking) return;
     const target = filmTime(progress.current, node.duration, {start:Number(node.dataset.shotStart),end:Number(node.dataset.shotEnd)});
     if (Math.abs(node.currentTime - target) > 0.035) node.currentTime = target;
   };
@@ -33,6 +35,8 @@ export function useScrollFilm(root, count) {
         const box = media[active].getBoundingClientRect();
         progress.current = clampProgress((center - box.top) / Math.max(1, box.height));
         setIndex(active);
+        const finish = active === media.length - 1 ? Math.max(0,(progress.current-.86)/.14) : 0;
+        root.current.style.setProperty('--scroll-film-fade',String(finish*.24));
         if (video.current?.dataset.chapter === String(active)) update();
       };
       const trigger = ScrollTrigger.create({
@@ -40,7 +44,7 @@ export function useScrollFilm(root, count) {
         invalidateOnRefresh: true, onUpdate: sync, onRefresh: sync,
       });
       sync();
-      return () => { trigger.kill(); setEnabled(false); };
+      return () => { trigger.kill(); root.current?.style.removeProperty('--scroll-film-fade'); setEnabled(false); };
     });
     return () => { mm.revert(); setEnabled(false); };
   }, [root, count, still]);

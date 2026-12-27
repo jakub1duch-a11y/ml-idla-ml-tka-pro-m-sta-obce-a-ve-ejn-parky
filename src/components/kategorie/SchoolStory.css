@@ -62,3 +62,17 @@
 @media(prefers-reduced-motion:reduce){.school-hero *,.school-story *{transition:none!important;transform:none!important}}
 .school-inline-media .film-clip,.school-shot-frame .film-clip{width:100%;height:auto;aspect-ratio:4/5}.school-inline-media .film-clip video,.school-shot-frame .film-clip video{display:block;width:100%;height:100%;object-fit:cover}
 @media(min-width:1024px){.school-shot-frame .film-clip{aspect-ratio:4/5}.school-inline-media .film-clip{aspect-ratio:3/4}}
+
+/* Editorial school opening: an immersive spatial image, then the actual Šiškova story. */
+.school-hero-editorial{max-width:none;position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(580px,89svh,940px);overflow:hidden;background:#102b3a;padding:clamp(100px,14vh,165px) clamp(22px,6vw,90px) clamp(55px,10vh,110px)}
+.school-hero-editorial .school-hero-scene{position:absolute;inset:0;z-index:-3;width:100%;height:100%;margin:0}
+.school-hero-editorial .school-hero-scene img{width:100%;height:100%;object-fit:cover;object-position:62% 50%;display:block}
+.school-hero-editorial::before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(8,28,40,.92),rgba(8,28,40,.63) 39%,transparent 80%),linear-gradient(0deg,#102b3a9c,transparent 58%)}
+.school-hero-editorial::after{content:'';position:absolute;inset:0;z-index:-1;background:#102b3a;opacity:var(--school-fade,0);pointer-events:none}
+.school-hero-editorial .school-hero-copy{max-width:680px;color:#fff}
+.school-hero-editorial .school-kicker{color:#75dce3}
+.school-hero-editorial h1{font-size:clamp(2.7rem,6.1vw,6rem)!important;line-height:1.04;color:#fff;letter-spacing:-.04em}
+.school-hero-editorial .school-lead{color:#e6f4f4;font-size:clamp(1.05rem,1.6vw,1.35rem)}
+.school-hero-editorial .school-primary{background:#75dce3;border-color:#75dce3;color:#102b3a}
+.school-hero-editorial .school-secondary{background:transparent;color:#fff;border-color:#fff9}
+@media(max-width:767px){.school-hero-editorial{min-height:78svh;padding-top:115px;padding-bottom:48px}.school-hero-editorial::before{background:linear-gradient(0deg,rgba(8,28,40,.95) 0%,rgba(8,28,40,.58) 60%,transparent 100%)}}

@@ -22,5 +22,7 @@ export const EDITORIAL_MEDIA = {
   hotel: '/media/editorial/linea-hotel-r25.webp',
   architecture: '/media/products/bendy-family/r388-namesti-soumrak-vizualizace.webp',
   gate: '/media/categories/gates.webp',
+  aerial: IMG+'59e4c0ca4314da714003357b5adfb0d1_linea-avenue-v13-navrh-sportovni-park-nadhled.webp',
+  teepeeDusk: '/media/editorial/teepee-park-soumrak-r387.webp',
   frost: '/media/editorial/bendy-jinovatka-r393.webp',
 };

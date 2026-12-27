@@ -66,6 +66,7 @@ export default function MagazineEditorialOpening() {
         <Link to="/produkt/teepee" className="mag36-outline">Prohlédnout TÝPÍ <ArrowRight size={17}/></Link>
       </div>
     </div>
+    <div className="mag36-teepee-scene"><img src="/media/editorial/teepee-park-soumrak-r387.webp" alt="TÝPÍ a jemná mlha v návrhu večerního parku" loading="lazy" decoding="async"/><p>Inspirace pro pobytové místo i po setmění.</p></div>
     <div className="mag36-ai">
       <div><p className="mag36-kicker">Lidé · design · technologie</p><h2>Lepší návrhy začínají porozuměním.</h2><p>Umělá inteligence nám pomáhá rychleji porozumět vašemu zadání, představit různé možnosti přímo v prostoru a společně vyjasnit detaily. Místo dlouhého popisování můžeme společně pracovat s konkrétním obrazem budoucího místa.</p><p>V HolmTecu, kde MLŽIDLA navrhujeme a vyrábíme, využíváme digitální nástroje také při přípravě podkladů pro výrobu. Odborné posouzení, materiál, konstrukci a kvalitu vždy drží v rukou lidé.</p><Link to="/planovani-projektu" className="mag36-outline">Společně navrhnout prostor <ArrowRight size={17}/></Link> <Link to="/o-nas" className="mag36-outline">Od návrhu k výrobě <ArrowRight size={17}/></Link></div>
       <figure><img src={PROMENADE_IMAGE} alt="Návrhová studie mlžítka na městské promenádě" loading="lazy"/></figure>

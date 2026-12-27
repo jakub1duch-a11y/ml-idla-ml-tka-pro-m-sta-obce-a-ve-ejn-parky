@@ -25,6 +25,7 @@ export default function ColumnEditorial(){
         <div className="ce-choice-copy"><span>0{index+1} / {item.subtitle}</span><h3>{item.title}</h3><p>{item.description}</p></div><img src={item.image} alt={item.title+' – tvar mlžicího prvku'} loading="lazy" decoding="async" width="1024" height="1024"/><span className="ce-choice-link">Detail produktu <ArrowUpRight size={20} aria-hidden="true"/></span>
       </Link>)}</div>
     </section>
+    <figure className="ce-aerial"><img src={E.aerial} alt="Pohled shora na návrh aleje mlžítek a pobytovou plochu sportovního parku" loading="lazy" decoding="async"/><figcaption><span className="ce-kicker">Rozmístění v prostoru</span><strong>Od jednotlivého sloupu k celé aleji.</strong></figcaption></figure>
     <section className="ce-film" aria-labelledby="ce-film-title">
       <FilmClip className="ce-film-clip" video="/media/reference-videos/r02/bendy-linea-zahrada.mp4" poster={E.garden} alt="LINEA a BENDY v provozu v rodinné zahradě"/>
       <div className="ce-film-copy"><p className="ce-kicker">V prostoru / skutečné použití</p><h2 id="ce-film-title">Mlha mezi lidmi a zelení.</h2><p>Nerezové prvky mohou fungovat samostatně i v jedné propojené zóně.</p><Link to="/reference/bendy-linea-rodinna-zahrada">Prohlédnout realizaci <ArrowRight size={18}/></Link></div>
@@ -33,4 +34,13 @@ export default function ColumnEditorial(){
       <div className="ce-places">{SPACES.map(item=><Link className="ce-place" to={item.path} key={item.path}><img src={item.image} alt={item.alt} loading="lazy" decoding="async"/><div><h3>{item.title}</h3><p>{item.text}</p><ArrowUpRight size={23} aria-hidden="true"/></div></Link>)}</div>
     </section>
   </>;
+}
+
+export function AtelierEditorial(){
+ const items=[
+  {title:'MRAK',image:'/media/reference-stills/r02/siskova-confirmed.webp',alt:'Mlžná socha MRAK na školní zahradě',text:'Hravá nerezová kresba v prostoru.',path:'/produkt/mlzitko-mrak'},
+  {title:'TÝPÍ',image:E.teepeeDusk,alt:'Tři ramena TÝPÍ v návrhu večerního parku',text:'Samostojné provedení, možnost kotvení podle místa.',path:'/produkt/teepee'},
+  {title:'AURA',image:'/media/optimized/3bd7f70e9_MlitkoAURA-zahradnimlzidlo.webp',alt:'Kruhová hlavice mlžítka AURA v zahradě',text:'Jemný kruhový motiv pro pobytový prostor.',path:'/produkt/aura-mlzitko'},
+ ];
+ return <section className="ce-section" aria-labelledby="ce-atelier"><header className="ce-heading"><p className="ce-kicker">Kolekce / tvary</p><h2 id="ce-atelier">Forma, která dává místu charakter.</h2><p>Prohlédněte si různé tvary ve vztahu k prostředí, ve kterém mohou lidé odpočívat a setkávat se.</p></header><div className="ce-places ce-places-atelier">{items.map(item=><Link className="ce-place" to={item.path} key={item.path}><img src={item.image} alt={item.alt} loading="lazy" decoding="async"/><div><h3>{item.title}</h3><p>{item.text}</p><ArrowUpRight size={23} aria-hidden="true"/></div></Link>)}</div></section>;
 }

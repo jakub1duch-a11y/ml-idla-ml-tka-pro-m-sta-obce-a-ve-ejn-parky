@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Building2, Droplets, Palette, Ruler, Sparkles, Trees } from 'lucide-react';
 import { setSEO } from '@/lib/seo';
-import ColumnEditorial from '@/components/produkt/ColumnEditorial';
+import ColumnEditorial, { AtelierEditorial } from '@/components/produkt/ColumnEditorial';
 import { EDITORIAL_MEDIA as E } from '@/lib/editorialMedia';
 
 const PAGE_DATA = {
@@ -128,7 +128,7 @@ export default function CategoryLanding({ variant }) {
           </div>
         </div>
       </section>
-      {variant !== 'atelier' && <ColumnEditorial/>}
+      {variant === 'atelier' ? <AtelierEditorial/> : <ColumnEditorial/>}
 
       <section className="border-b border-border bg-white">
         <div className="mx-auto grid max-w-7xl gap-px bg-border md:grid-cols-3">

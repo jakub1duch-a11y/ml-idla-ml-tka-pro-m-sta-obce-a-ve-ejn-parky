@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import ScrollFilmStage from '@/components/motion/ScrollFilmStage';
 
 const film = (id, kicker, title, text, alt) => ({
-  id, kicker, title, text, alt, video:'/media/reference-videos/r02/'+id+'.mp4',
+  id, kicker, title, text, alt, portrait:id.startsWith('nemojov-'), video:'/media/reference-videos/r02/'+id+'.mp4',
   poster:'/media/reference-stills/r02/'+id+'.webp'
 });
 export const BENDY_SCROLL_FILMS = [

@@ -5,10 +5,10 @@ import '@/styles/scroll-film-stage.css';
 function ScrollFilmViewport({ chapter, index, video, update }) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  return <figure className="scroll-film-view" data-scroll-film-index={index}>
+  return <figure className={'scroll-film-view'+(chapter.portrait?' is-portrait':'')} data-scroll-film-index={index}>
     <img src={chapter.poster} alt={chapter.alt || ''} loading="lazy" decoding="async" />
     {!failed && <video ref={video} data-chapter={index} data-scroll-film-video
-      src={chapter.video} muted playsInline preload="metadata" tabIndex={-1}
+      src={chapter.video} muted playsInline preload="auto" tabIndex={-1}
       aria-hidden="true" className={ready ? 'scroll-film-ready' : ''}
       onLoadedData={()=>{update();setReady(true);}}
       onLoadedMetadata={update} onSeeked={update} onError={()=>setFailed(true)} />}
@@ -29,7 +29,7 @@ export default function ScrollFilmStage({ chapters, title, id='scroll-film', chi
     <header className="scroll-film-heading"><h2 id={id+'-heading'}>{title}</h2></header>
     <div className="scroll-film-grid">
       {enabled && <div className="scroll-film-sticky">
-        {near && active.video ? <ScrollFilmViewport key={active.video} chapter={active} index={index} video={video} update={update} /> : <figure className="scroll-film-view"><img src={active.poster} alt={active.alt || ''} loading="lazy" decoding="async" /></figure>}
+        {near && active.video ? <ScrollFilmViewport key={active.video} chapter={active} index={index} video={video} update={update} /> : <figure className={'scroll-film-view'+(active.portrait?' is-portrait':'')}><img src={active.poster} alt={active.alt || ''} loading="lazy" decoding="async" /></figure>}
       </div>}
       <div className="scroll-film-chapters">{chapters.map((c,i)=><article key={c.id} className="scroll-film-chapter" data-scroll-film-chapter={i}>
         <figure className="scroll-film-fallback"><img src={c.poster} alt={c.alt || ''} loading="lazy" decoding="async" /></figure>

@@ -27,3 +27,10 @@
 @media(max-width:899px){.scroll-film-chapter{padding:18px 0 28px}.scroll-film-heading{margin-bottom:20px}}
 @media(prefers-reduced-motion:reduce){.scroll-film-stage *{animation:none!important;transition:none!important}}
 
+
+/* The shared layout sets overflow-x:hidden on body; clip does not create an alternate sticky scroll container. Scope to the active chapter stage. */
+@supports(overflow:clip){body:has(.scroll-film-stage.is-scrub){overflow-x:clip;overflow-y:visible}}
+.scroll-film-view{width:100%;height:auto;aspect-ratio:16/9;min-height:0;max-height:68vh;overflow:hidden}
+.scroll-film-view.is-portrait{aspect-ratio:9/16;width:auto;max-width:100%;height:min(68vh,660px);margin-inline:auto}
+.scroll-film-view img,.scroll-film-view video{object-fit:contain}
+.scroll-film-stage.is-scrub .scroll-film-sticky{min-height:0}

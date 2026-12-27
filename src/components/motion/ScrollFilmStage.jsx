@@ -5,13 +5,14 @@ import '@/styles/scroll-film-stage.css';
 function ScrollFilmViewport({ chapter, index, video, update }) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  return <figure className={'scroll-film-view'+(chapter.portrait?' is-portrait':'')} data-scroll-film-index={index}>
-    <img src={chapter.poster} alt={chapter.alt || ''} loading="lazy" decoding="async" />
+  const [portrait, setPortrait] = useState(Boolean(chapter.portrait));
+  return <figure className={'scroll-film-view'+(portrait?' is-portrait':'')} data-scroll-film-index={index}>
+    <img src={chapter.poster} alt={chapter.alt || ''} loading="lazy" decoding="async" onLoad={e=>{if(e.currentTarget.naturalWidth)setPortrait(e.currentTarget.naturalHeight>e.currentTarget.naturalWidth);}} />
     {!failed && <video ref={video} data-chapter={index} data-scroll-film-video data-shot-start={chapter.shot?.start} data-shot-end={chapter.shot?.end}
       src={chapter.video} muted playsInline preload="auto" tabIndex={-1}
       aria-hidden="true" className={ready ? 'scroll-film-ready' : ''}
       onLoadedData={()=>{update();setReady(true);}}
-      onLoadedMetadata={update} onSeeked={update} onError={()=>setFailed(true)} />}
+      onLoadedMetadata={e=>{const v=e.currentTarget;if(v.videoWidth)setPortrait(v.videoHeight>v.videoWidth);update();}} onSeeked={update} onError={()=>setFailed(true)} />}
   </figure>;
 }
 

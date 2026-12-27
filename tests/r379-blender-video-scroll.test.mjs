@@ -4,8 +4,8 @@ import fs from 'node:fs';
 import {filmTime} from '../src/components/motion/scrollFilmMath.js';
 test('Blender shot timing maps start, middle, end and reverses correctly',()=>{
  assert.equal(filmTime(0,12,{start:2,end:8}),2);
- assert.equal(filmTime(.5,12,{start:2,end:8}),4.97);
- assert.equal(filmTime(1,12,{start:2,end:8}),7.94);
+ assert(Math.abs(filmTime(.5,12,{start:2,end:8})-4.97)<1e-8);
+ assert(Math.abs(filmTime(1,12,{start:2,end:8})-7.94)<1e-8);
  assert(filmTime(.2,12,{start:2,end:8})<filmTime(.8,12,{start:2,end:8}));
  assert(filmTime(1,3,{start:4,end:8})<=3);
  assert(filmTime(1,12,{start:0,end:Infinity})<=6);

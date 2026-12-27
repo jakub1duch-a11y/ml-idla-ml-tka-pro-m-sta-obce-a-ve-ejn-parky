@@ -8,7 +8,7 @@ import { getProductFilms } from './ProductFilmLibrary';
 const [mist, front, side] = getProductFilms('teepee');
 export const TEEPEE_SCROLL_FILMS = [
  { ...front,id:'teepee-front',kicker:'Tvar · Týpí',title:'Tři nohy, otevřený prostor.',text:'Samostatně stojící nerezová trojnožka s rameny, která se nad hlavou rozbíhají do prostoru.',alt:'Týpí na náměstí v Novém Městě na Moravě, čelní záběr' },
- { ...side,id:'teepee-side',kicker:'Proporce · Týpí',title:'Lehká silueta ze všech stran.',text:'Její tvar vynikne v otevřeném prostoru. Konkrétní variantu a umístění přizpůsobíme místu.',alt:'Týpí v Novém Městě na Moravě, profil' },
+ { ...side,id:'teepee-side',kicker:'Proporce · Týpí',title:'Lehká silueta ze všech stran.',text:'Její tvar vynikne v otevřeném prostoru. Katalogové provedení má výšku 2 400 mm a šířku 1 600 mm. Varianty TEEPEE 50 a 60 se liší průměrem trubky i počtem trysek.',alt:'Týpí v Novém Městě na Moravě, profil' },
  { ...mist,id:'teepee-mist',kicker:'Osvěžení · Týpí',title:'Mlha, která zpříjemní místo.',text:'Jemný vodní aerosol se rozptyluje do prostoru. Jeho chování závisí na počasí, nastavení a umístění.',alt:'Týpí při mlžení v Novém Městě na Moravě' },
 ];
 export default function TeepeeScrollFilm({onInquiry,onConfigure}) {

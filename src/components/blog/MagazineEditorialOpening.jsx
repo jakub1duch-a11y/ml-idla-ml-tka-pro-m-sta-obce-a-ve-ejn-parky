@@ -67,8 +67,8 @@ export default function MagazineEditorialOpening() {
       </div>
     </div>
     <div className="mag36-ai">
-      <div><p className="mag36-kicker">Technologie · tvůrčí dialog</p><h2>AI a česká krajina: od nápadu k realizaci.</h2><p>Digitální návrhy pomáhají představit si varianty prostoru dřív, než vzniknou. Skutečné rozměry, materiál, technické provedení a možnosti místa ale kontrolují lidé.</p><Link to="/planovani-projektu" className="mag36-outline">Prozkoumat plánování projektu <ArrowRight size={17}/></Link></div>
-      <figure><img src={PROMENADE_IMAGE} alt="Návrhová studie mlžítka na městské promenádě" loading="lazy"/><figcaption>Návrhová studie městského prostoru</figcaption></figure>
+      <div><p className="mag36-kicker">Lidé · design · technologie</p><h2>Lepší návrhy začínají porozuměním.</h2><p>Umělá inteligence nám pomáhá rychleji porozumět vašemu zadání, představit různé možnosti přímo v prostoru a společně vyjasnit detaily. Místo dlouhého popisování můžeme společně pracovat s konkrétním obrazem budoucího místa.</p><p>V HolmTecu, kde MLŽIDLA navrhujeme a vyrábíme, využíváme digitální nástroje také při přípravě podkladů pro výrobu. Odborné posouzení, materiál, konstrukci a kvalitu vždy drží v rukou lidé.</p><Link to="/planovani-projektu" className="mag36-outline">Společně navrhnout prostor <ArrowRight size={17}/></Link> <Link to="/o-nas" className="mag36-outline">Od návrhu k výrobě <ArrowRight size={17}/></Link></div>
+      <figure><img src={PROMENADE_IMAGE} alt="Návrhová studie mlžítka na městské promenádě" loading="lazy"/></figure>
     </div>
     <div className="mag36-future">
       <p className="mag36-kicker">Společný prostor pro nápady</p>

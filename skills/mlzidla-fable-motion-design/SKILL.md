@@ -14,7 +14,7 @@ version: 1.0
 ## Důkaz před efektem
 1. Vezmi produkt, slug a jeho schválený obraz z Base44 Admin / MLŽNÉHO DISKU.
 2. Zachovej geometrii výrobku, počet trysek, patku, povrch a proporce beze změny. AI nesmí domalovat jinou konstrukci.
-3. Rozlišuj reálnou fotografii, vizualizaci a video; zobrazuj vhodný popisek.
+3. Rozlišuj původ médií interně; na webu používej pravdivý kontext sekce bez opakovaných štítků, v nabídkách návrh výslovně označ.
 4. Nepublikuj nabídky, ceny ani interní výrobní data do veřejného webu.
 
 ## Vzorové motion bloky
@@ -22,7 +22,7 @@ version: 1.0
 - **Product story**: při prvním scrollu jemný nástup sekce (translateY 16–20 px, opacity minimálně 0.9 → 1, 0.45–0.7 s). Žádný text nesmí zůstat skrytý při vypnutém JavaScriptu.
 - **Carousel discoverability**: po prvním dosažení slideru jednou jemně posuň vpřed a zpět; okamžitě přeruš při dotyku, drag, kliknutí na navigaci nebo klávesové akci. Trvalá šipka, indikátor počtu a text „Posuňte galerii do stran“.
 - **Ambient mist**: mlha jen v dekorativní vrstvě za skutečnou fotografií, nikdy nesimulovat trysky na nesprávném místě ani nepřekrývat CTA.
-- **Video**: statický poster před spuštěním; ovládání play/pause; přehrávání pozastavit mimo viewport. Žádný autoplay se zvukem.
+- **Video**: statický poster před spuštěním; jen u videa skutečně ovládaného návštěvníkem ponech přístupné ovládání mimo prezentační obraz; přehrávání pozastavit mimo viewport. Žádný autoplay se zvukem.
 
 ## Přístupnost a výkon
 - Vše respektuje prefers-reduced-motion; bez pohybu zůstává stejný obsah a ovládání.
@@ -47,3 +47,10 @@ version: 1.0
 
 ## R03 – poslední schválený provozní směr
 Před prací načti skills/mlzidla-merlin-fable-workflow/SKILL.md; R03 je novější než historické ukázky. Nepoužívej nepotvrzené produktové renderování ani hromadné změny; Fable 5.2 ověř v pickeru a pracuj po jedné dávce.
+
+## R37.6 — přirozený obraz a filmové řemeslo (27.12.2026)
+- MLŽIDLA je výrobková značka, HolmTec s.r.o. její výrobce. Na webu přirozeně míchej ověřené fotografie, filmy a fotorealistické návrhy přesně podle produktového MASTERu; žádné automatické štítky, popisné texty, počítadla či play/pause přes prezentační scénu. Skutečnou realizaci lze vyzdvihnout, návrh nevydávej za existující instalaci. Označení návrhu je povinné v nabídkách, interní evidenci a při nejasném kontextu.
+- Film: nejprve ověřený model a zdroje, pak scéna a měřítko, dráha kamery (slider, dolly, jeřáb, detail), světlo a jemné odrazy. Blender previz, skutečný render / kompozice, web a social export; z jedné fotky jen 2,5D nebo domodelovaný návrh, skutečný sken vyžaduje více pohledů. Prototyp AR není výrobní MASTER. Původní média nikdy nepřepisuj. Chladivý přechod krátký a subtilní, bez stroboskopu, ne termografické měření; čísla jen z doložených měření.
+- Dvě verze: čistý film pro web bez rušivých overlayů, samostatný social film s vlastní českou typografií, motion trackingem a maskováním textu pohybující se postavou/produktem (plné a obrysové písmo), nikoli kopie cizí předlohy. Zachovej produkt, návaznost, kvalitu a omezený pohyb. Funkční simulátor, galerie a konverzní CTA mimo scénu ponech použitelné.
+- Vyprávění AI: pomoc s pochopením zadání, variantami, vizualizací, komunikací a přípravou výrobních podkladů; materiál, konstrukce a kvalita pod odbornou kontrolou lidí. Netvrď neověřenou automatizaci strojů. Výrobní fotografie citlivě čistit, výrobek a skutečnou událost neměnit.
+- Výstupy ukládej do existující ověřené produktové složky se zdrojovým odkazem, revizí, MASTER stavem, posterem, web/social soubory a editovatelným zdrojem. Žádné hromadné generování, merge ani publikace bez samostatného schválení.

@@ -9,3 +9,11 @@
 @media(max-width:720px){.bf-choices,.bf-arm{grid-template-columns:1fr}.bf-choices::after{display:none}.bf-panel-copy{min-height:0;margin-bottom:20px}.bf-visual{min-height:0}.bf-city{border-top:5px solid #f2f5f4}.bf-head{text-align:left}}
 
 .bf-city .bf-visual img{object-position:49% 45%}
+
+/* Separate radius family and arm concept without changing source imagery. */
+.bf-series-label{max-width:1420px;margin:0 auto 16px}
+.bf-series-label h3{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:650;margin:.25rem 0;color:#102b3a}
+.bf-panel-copy{margin-bottom:24px}
+.bf-panel-copy .bf-cta{margin-top:12px}
+.bf-arm{border-top:1px solid #b5c8cb;padding-top:clamp(32px,5vw,64px)}
+.bf-arm figcaption{font-size:.85rem;color:#415b63;margin-top:8px;line-height:1.45}

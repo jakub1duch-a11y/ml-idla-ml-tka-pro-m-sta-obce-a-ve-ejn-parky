@@ -7,10 +7,10 @@
 .inspiration-navigation button:hover:not(:disabled){background:#0b6579;color:#fff;border-color:#0b6579}
 .inspiration-navigation button:disabled{opacity:.35;cursor:default}
 .inspiration-navigation button:focus-visible,.inspiration-track:focus-visible{outline:2px solid #08788b;outline-offset:3px}
-.inspiration-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scroll-padding-inline:clamp(20px,5vw,56px);padding:0 clamp(20px,5vw,56px) 12px;scrollbar-width:thin;scrollbar-color:#92acb4 transparent}
-.inspiration-slide{scroll-snap-align:start;flex:0 0 min(78vw,660px);aspect-ratio:1/1;min-width:0;background:#dce8eb;overflow:hidden;border-radius:4px}
+.inspiration-track{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scroll-padding-inline:clamp(20px,5vw,56px);padding:0 clamp(20px,5vw,56px) 12px;scrollbar-width:thin;scrollbar-color:#92acb4 transparent}
+.inspiration-slide{scroll-snap-align:start;flex:0 0 min(86vw,660px);aspect-ratio:var(--inspiration-ratio,1);min-width:0;background:#dce8eb;overflow:hidden;border-radius:4px}
 .inspiration-media,.inspiration-media .film-clip-frame{display:block;width:100%;height:100%;object-fit:contain}
 .inspiration-media video,.inspiration-media img{width:100%;height:100%;object-fit:contain}
-@media(min-width:1000px){.inspiration-slide{flex-basis:min(53vw,670px);aspect-ratio:1/1}}
+@media(min-width:1000px){.inspiration-slide{flex-basis:min(38vw,580px)}.inspiration-slide.inspiration-landscape{flex-basis:min(64vw,900px)}}
 @media(max-width:480px){.inspiration-heading{align-items:flex-start;gap:8px}.inspiration-navigation{gap:4px}.inspiration-navigation button{width:44px;height:44px}.inspiration-slide{flex-basis:86vw}}
 @media(prefers-reduced-motion:reduce){.inspiration-track{scroll-behavior:auto!important}}

@@ -952,3 +952,4 @@ a.ce-primary-cta:focus-visible {
 @media(max-width:900px){.mist-config-main{grid-template-columns:minmax(0,1fr)}.mist-config-preview{border-left:0;border-top:1px solid #d5e6e8}.mist-config-stage{height:clamp(250px,70vw,380px)}}
 @media(max-width:600px){.mlz-quote-arrow{display:none}.mist-config-submit{width:100%}.mist-config-footer{align-items:stretch}.mist-simulator-inner{align-items:stretch}.mist-config-stage{height:300px}}
 @media(prefers-reduced-motion:reduce){.mlz-header-cta-r397,.mlz-header-cta-r397::before,.mlz-quote-arrow,.mist-config-submit{transition:none!important}}
+.mist-editorial-season{background:#edf5f5 url('/media/brand/textures/mist-droplets.svg') left bottom/380px auto no-repeat}

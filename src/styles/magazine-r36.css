@@ -47,3 +47,11 @@
 .mag36-teepee-scene img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.mag36-teepee-scene p{font-size:14px;color:#476570;margin-top:12px}@media(max-width:600px){.mag36-teepee-scene img{aspect-ratio:4/3;object-fit:cover}}
 
 .mag36-future{background:#e8f4f4 url(/media/brand/textures/mist-flow.svg) right bottom / min(58%,720px) auto no-repeat;padding:clamp(28px,5vw,68px);margin-top:24px}.mag36-quality{background:#f3f8f8;padding:clamp(24px,4vw,48px);margin-top:24px}
+
+/* R39.7: sun-warmed paper and transparent water motif, alternating editorial rhythm. */
+.mag36-intro,.mag36-story,.mag36-human{padding:clamp(22px,4vw,48px);margin-bottom:clamp(24px,4vw,48px);background:#f4f5ee;background-image:linear-gradient(112deg,#f9f5e9 0%,#f2f7f1 52%,#e6f4f2 100%);border:1px solid #e1ebe6;border-radius:4px}
+.mag36-story{background:#e8f4f0;background-image:url('/media/brand/textures/mist-flow.svg'),linear-gradient(120deg,#f7f4e9,#e7f4f0 70%);background-position:left bottom,center;background-repeat:no-repeat;background-size:min(50%,550px) auto,cover}
+.mag36-human{background:#f3f5ec;background-image:url('/media/brand/textures/mist-droplets.svg'),linear-gradient(135deg,#ebf5f2,#f8f3e7);background-repeat:no-repeat;background-position:right bottom,center;background-size:min(38%,420px) auto,cover}
+.mag36-collections{padding-inline:clamp(8px,2vw,22px);background:linear-gradient(180deg,#f9faf7,#f3f8f6);margin-bottom:clamp(24px,4vw,48px)}
+.mag36-ai .mag36-outline{margin:4px 8px 4px 0}.mag36-future{background-image:url('/media/brand/textures/mist-flow.svg'),radial-gradient(ellipse at 92% 18%,#fcf0d7 0%,transparent 56%),linear-gradient(135deg,#e7f5f2,#f0f7f6);background-size:min(72%,780px) auto,cover,cover;background-position:right bottom,center,center;background-repeat:no-repeat}
+@media(max-width:620px){.mag36-intro,.mag36-story,.mag36-human{padding:18px;gap:22px}.mag36-intro{padding-bottom:24px}.mag36-story,.mag36-human{background-size:70% auto,cover}.mag36-future{background-size:88% auto,cover,cover}}

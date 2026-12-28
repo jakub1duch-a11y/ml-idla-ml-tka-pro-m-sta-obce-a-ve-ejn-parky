@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import FilmClip from '@/components/common/FilmClip';
@@ -8,6 +8,8 @@ import { REAL_PLACES } from '@/components/home/r35/homeFilmData';
 export default function HomeRealFilm() {
   const [active, setActive] = useState(0);
   const place = REAL_PLACES[active];
+  const [desktop,setDesktop]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(min-width: 1024px)').matches);
+  useEffect(()=>{const q=window.matchMedia('(min-width: 1024px)');const sync=()=>setDesktop(q.matches);q.addEventListener?.('change',sync);return()=>q.removeEventListener?.('change',sync);},[]);
 
   return (
     <section className="h35-real" id="pribeh-realizaci" aria-labelledby="h35-real-title" data-no-scroll-motion>
@@ -17,7 +19,7 @@ export default function HomeRealFilm() {
         <Link className="h35-link" to="/reference">Všechny realizace <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
       <div className="h35-real-stage">
-        <FilmClip key={place.id} className="h35-real-film" video={place.video} poster={place.poster} alt={'Skutečný záběr: ' + place.place} caption={'Skutečný záběr · ' + place.place} />
+        <FilmClip key={place.id} className="h35-real-film" video={desktop?place.desktopVideo:place.video} poster={desktop?(place.desktopPoster||place.poster):place.poster} alt={'Skutečný záběr: ' + place.place} caption={'Skutečný záběr · ' + place.place} />
         <div className="h35-real-list" role="group" aria-label="Vybrat realizaci">
           {REAL_PLACES.map((item, index) => (
             <button key={item.id} type="button" aria-pressed={index === active} onClick={() => setActive(index)}>

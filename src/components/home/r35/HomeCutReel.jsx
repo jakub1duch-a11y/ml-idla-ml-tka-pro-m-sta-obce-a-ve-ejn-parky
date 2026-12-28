@@ -1,6 +1,6 @@
 import usePresentationStill from '@/components/motion/usePresentationStill';
 import React, { useEffect, useRef, useState } from 'react';
-import { REAL_CUTS } from '@/components/home/r35/homeFilmData';
+import { REAL_CUTS, DESKTOP_REAL_CUTS } from '@/components/home/r35/homeFilmData';
 
 const CUT_SECONDS = 3.4;
 
@@ -13,8 +13,12 @@ export default function HomeCutReel() {
   const paused = usePresentationStill();
   const [inView, setInView] = useState(false);
   const playing = inView && !paused;
-  const cut = REAL_CUTS[index];
-  const advance=()=>{if(switched.current)return;switched.current=true;setReady(false);setIndex(i=>(i+1)%REAL_CUTS.length);};
+  const [desktop,setDesktop]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(min-width: 1024px)').matches);
+  const cuts=desktop?DESKTOP_REAL_CUTS:REAL_CUTS;
+  const active=index % cuts.length;
+  const cut=cuts[active];
+  useEffect(()=>{const q=window.matchMedia('(min-width: 1024px)');const sync=()=>{setDesktop(q.matches);setIndex(0);setReady(false);};q.addEventListener?.('change',sync);return()=>q.removeEventListener?.('change',sync);},[]);
+  const advance=()=>{if(switched.current)return;switched.current=true;setReady(false);setIndex(i=>(i+1)%cuts.length);};
   useEffect(()=>{switched.current=false;},[index]);
 
   useEffect(() => {
@@ -33,7 +37,7 @@ export default function HomeCutReel() {
   return (
     <section ref={root} className="h36-cut" aria-labelledby="h36-cut-title" data-no-scroll-motion>
       <div className="h36-cut-media" aria-hidden="true">
-        {REAL_CUTS.map((item, i) => <img key={item.poster} className={i === index ? 'is-on' : ''} src={item.poster} alt="" loading="lazy" decoding="async" />)}
+        {cuts.map((item, i) => <img key={item.poster} className={i === active ? 'is-on' : ''} src={item.poster} alt="" loading="lazy" decoding="async" />)}
         {playing && <video key={cut.video} className={ready?"is-ready":""} src={cut.video} poster={cut.poster} autoPlay muted playsInline preload="auto" onCanPlay={()=>setReady(true)} onError={()=>setReady(false)} onTimeUpdate={e=>{if(e.currentTarget.currentTime>=CUT_SECONDS)advance();}} onEnded={advance} />}
       </div>
       <h2 id="h36-cut-title" className="sr-only">Léto u mlžítek</h2>

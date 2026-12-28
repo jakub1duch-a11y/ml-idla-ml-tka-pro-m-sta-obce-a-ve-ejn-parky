@@ -7,7 +7,8 @@ export const PRODUCT_FILMS = {
   'aura-mlzitko': [{title:'AURA · detail kruhového mlžení',video:'/media/optimized/feff82d99_Aura-mlzitko-video-01.webm',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/3659b34c251c38ea35dd254bff878177_feff82d99_Aura-mlzitko-video-01.webp'}],
   'ostrev-city': [{title:'OSTREV · ukázka v dílně HolmTec',video:'/media/optimized/30dac59df_Mlzitkaostev-zivaukazkamlznystrom.webm',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/aa333bba433b3ad03e2b349c45330eaa_30dac59df_Mlzitkaostev-zivaukazkamlznystrom.webp'}],
   'mlzna-brana-gate': [{title:'GATE · mlžení v protisvětle',video:'/media/optimized/0d9a4e147_mlznabranaGATE70-video.webm',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1a55cce21f4115664a2b95edb6fefe03_0d9a4e147_mlznabranaGATE70-video.webp'}],
-  'linea-mlzitko': [clip('bendy-linea-zahrada','LINEA a BENDY v zahradě')],
+  // LINEA has no verified dedicated film yet. Mixed BENDY/LINEA garden footage is not a LINEA product presentation.
+  'linea-mlzitko': [],
   teepee: [
     { title:'Nové Město na Moravě · TEEPEE v provozu',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/3aa81e2b80362e8702136cf2ab847e65_TeePee_Nov_Msto_na_Morav.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp' },
     { title:'TEEPEE · čelní pohled',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/ed3776b15fe2a555c7a5f6291943409e_teepee-nmnm-front.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp'},

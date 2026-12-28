@@ -26,15 +26,20 @@ export default function ScrollFilmStage({ chapters, title, id='scroll-film', chi
     io.observe(root.current);return ()=>io.disconnect();
   },[enabled]);
   const active = chapters[index] || chapters[0];
-  return <section ref={root} id={id} className={'scroll-film-stage'+(enabled?' is-scrub':'')} aria-labelledby={id+'-heading'}>
+  return <section ref={root} id={id} className={'scroll-film-stage mist-film-r398'+(enabled?' is-scrub':'')} data-no-scroll-motion aria-labelledby={id+'-heading'}>
     <header className="scroll-film-heading"><h2 id={id+'-heading'}>{title}</h2></header>
     <div className="scroll-film-grid">
-      {enabled && <div className="scroll-film-sticky">
+      {enabled && <div className="scroll-film-sticky" aria-hidden="true">
+        <div className="mist-film-atmosphere" aria-hidden="true">
+          {chapters.map((c,i)=><div key={c.id} className={'mist-film-backdrop'+(index===i?' is-active':'')} style={{backgroundImage:'url("'+c.poster+'")'}}/>)}
+          <div className="mist-film-air"/>
+          <div className="mist-film-particles"/>
+        </div>
         {near && active.video ? <ScrollFilmViewport key={active.video} chapter={active} index={index} video={video} update={update} /> : <figure className={'scroll-film-view'+(active.portrait?' is-portrait':'')}><img src={active.poster} alt={active.alt || ''} loading="lazy" decoding="async" /></figure>}
       </div>}
-      <div className="scroll-film-chapters">{chapters.map((c,i)=><article key={c.id} className="scroll-film-chapter" data-scroll-film-chapter={i}>
+      <div className="scroll-film-chapters">{chapters.map((c,i)=><article key={c.id} className="scroll-film-chapter" data-no-scroll-motion data-scroll-film-chapter={i}>
         <figure className="scroll-film-fallback"><img src={c.poster} alt={c.alt || ''} loading="lazy" decoding="async" /></figure>
-        <div><p className="scroll-film-kicker">{c.kicker}</p><h3>{c.title}</h3><p>{c.text}</p></div>
+        <div className="mist-film-copy"><p className="scroll-film-kicker">{c.kicker}</p><h3>{c.title}</h3><p>{c.text}</p></div>
       </article>)}</div>
     </div>
     {children && <div className="scroll-film-actions">{children}</div>}

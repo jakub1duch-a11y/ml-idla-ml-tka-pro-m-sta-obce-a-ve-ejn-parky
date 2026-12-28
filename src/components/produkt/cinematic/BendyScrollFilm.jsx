@@ -11,7 +11,7 @@ export const BENDY_SCROLL_FILMS = [
     'Na Valdštejnově náměstí se BENDY přirozeně začleňuje do místa, kudy lidé procházejí.',
     'Skutečné mlžítko BENDY na Valdštejnově náměstí v Jičíně'),
   film('nemojov-detail','Zahrada · Nemojov','Jeden plynulý ohyb.',
-    'Zahradní a městské provedení se liší tvarem a možnostmi přizpůsobení. Každý detail řešíme pro dané místo.',
+    'BENDY RADIUS 60 a 76 používají rádiusový ohyb pro zahradu i město. Každý detail řešíme pro dané místo.',
     'Detail skutečného BENDY v zahradě v Nemojově'),
   film('nemojov-slunce','Mlha · Nemojov','Jemná mlha v letním světle.',
     'Lehký vodní aerosol se rozptyluje podle teploty, vlhkosti a větru. Krátké intervaly pomáhají přizpůsobit provoz počasí.',

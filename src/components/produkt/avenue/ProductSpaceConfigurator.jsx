@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Layers3 } from 'lucide-react';
 import ProductOperatingModes, { useProductConfigContactClearance } from '@/components/produkt/ProductOperatingModes';
 import { getProductSpatialConfigurations } from '@/lib/productDetailConfig';
+import { BENDY_VARIANTS } from '@/lib/bendyVariants';
 import { getStudioMedia } from '@/lib/studioMedia';
 
 function specificOptions(product) {
@@ -28,7 +29,7 @@ export default function ProductSpaceConfigurator({ product }) {
   const [option, , description] = options[selection] || options[0];
   const teepee = product.slug === 'teepee';
   const isGate = product.slug === 'mlzna-brana-gate';
-  const allVariants = Array.isArray(product.variants) ? product.variants.filter(v => v?.name) : [];
+  const allVariants = (Array.isArray(product.variants) ? product.variants.filter(v => v?.name) : []).map(v=>product.slug==='mlzitko-bendy' ? {...v,name:v.name==='BENDY_60'?BENDY_VARIANTS.radius60:v.name==='BENDY_76'?BENDY_VARIANTS.radius76:v.name} : v);
   const isV = v => /\bV\b|lomen/i.test(v.name);
   const isStraight = v => (/straight|rovn|\bU\b/i.test(v.name) || /^BRÁNA GATE (60_2115|60_2130|76_2130)$/.test(v.name)) && !isV(v);
   const gateVariants = isGate ? allVariants.filter(option === 'V' ? isV : isStraight) : [];
@@ -36,7 +37,7 @@ export default function ProductSpaceConfigurator({ product }) {
     gateVariants.push({name:'GATE V – lomený střed', image_url:product.visual_master_reference_url});
   }
   // An unmatched shape must not inherit another variant's photo or nozzle count.
-  const selectedProduct = isGate ? {...product, variants:gateVariants.length ? gateVariants : [{name:option === 'V' ? 'GATE V' : 'GATE Straight'}], water_consumption:gateVariants.length ? product.water_consumption : ''} : product;
+  const selectedProduct = isGate ? {...product, variants:gateVariants.length ? gateVariants : [{name:option === 'V' ? 'GATE V' : 'GATE Straight'}], water_consumption:gateVariants.length ? product.water_consumption : ''} : {...product,variants:allVariants};
   const exactVariant = (isGate ? gateVariants : allVariants).find(v=>v.name===operatingProfile?.variant) || (isGate ? gateVariants[0] : null);
   const scene = exactVariant?.image_url || (!isGate ? getStudioMedia(product) || (product.visual_master_verified ? product.visual_master_reference_url : null) : null);
   const [failedScene,setFailedScene] = useState('');

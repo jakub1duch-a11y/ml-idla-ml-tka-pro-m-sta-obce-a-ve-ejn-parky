@@ -1,3 +1,4 @@
+import { BENDY_VARIANTS } from '@/lib/bendyVariants';
 import BendyFamilyChoice from '@/components/produkt/simple/BendyFamilyChoice';
 import BendyDayNightFilm from '@/components/produkt/cinematic/BendyDayNightFilm';
 import ProductInspirationGallery from '@/components/produkt/simple/ProductInspirationGallery';
@@ -22,7 +23,7 @@ import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 // Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, podrobná konfigurace a jedna cesta k poptávce.
 export default function ProductPage({ product }) {
   const reduced = useReducedMotion();
-  const variants = product.slug === 'mlzitko-bendy' ? ['BENDY 60 – zahradní', 'BENDY 76 – městské'] : [...new Set((Array.isArray(product.variants) ? product.variants : []).map(v => String(v?.name || '').trim()).filter(Boolean))];
+  const variants = product.slug === 'mlzitko-bendy' ? Object.values(BENDY_VARIANTS) : [...new Set((Array.isArray(product.variants) ? product.variants : []).map(v => String(v?.name || '').trim()).filter(Boolean))];
   const [quantity, setQuantity] = useState(1);
   const [control, setControl] = useState('Poradit s výběrem');
   const [variant, setVariant] = useState(variants.length === 1 ? variants[0] : '');

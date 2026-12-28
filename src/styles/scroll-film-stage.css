@@ -37,3 +37,25 @@
 
 /* The final image settles and gently dissolves into the next content section. */
 .scroll-film-stage.is-scrub .scroll-film-view::after{content:'';position:absolute;inset:0;background:#102b3a;opacity:var(--scroll-film-fade,0);pointer-events:none;z-index:2}
+
+/* R39.8: a photographic atmosphere behind the scene, never a stretched portrait.
+   All visual motion stays decorative; real copy and actions retain their natural flow. */
+.mist-film-r398{position:relative;background:linear-gradient(180deg,#132f3d 0%,#102933 68%,#183842 100%);isolation:isolate}
+.mist-film-r398 .scroll-film-heading,.mist-film-r398 .scroll-film-actions{position:relative;z-index:2}
+.mist-film-r398 .scroll-film-chapters{position:relative;z-index:2}
+.mist-film-r398 .scroll-film-chapter{transform:none!important;opacity:1!important;filter:none!important}
+.mist-film-r398 .mist-film-copy{position:relative;max-width:48ch;transform:none!important;opacity:1!important;filter:none!important}
+.mist-film-r398 .mist-film-copy>*{transform:none!important;opacity:1!important;filter:none!important}
+.mist-film-atmosphere{position:absolute;inset:-32px -45% -32px -20%;overflow:hidden;pointer-events:none;z-index:-1;mask-image:linear-gradient(90deg,transparent 0%,black 13%,black 73%,transparent 100%)}
+.mist-film-backdrop{position:absolute;inset:0;background-position:center;background-size:cover;filter:blur(42px) saturate(.80);transform:scale(1.18);opacity:0;transition:opacity .42s ease}
+.mist-film-backdrop.is-active{opacity:.34}
+.mist-film-air{position:absolute;inset:0;background:linear-gradient(90deg,transparent,#112b38aa 55%,#102933 100%),radial-gradient(ellipse at 30% 50%,#b4e7e416,transparent 55%)}
+.mist-film-particles{position:absolute;inset:0;background:url('/media/brand/textures/mist-droplets.svg') 65% 50% / 65% auto no-repeat;opacity:.34;transform:translateX(calc(var(--scroll-film-fade,0) * 55px))}
+.mist-film-r398 .scroll-film-sticky{isolation:isolate}
+.mist-film-r398 .scroll-film-view{border-radius:8px;background:transparent}
+.mist-film-r398 .scroll-film-view.is-portrait{height:min(64vh,650px);max-width:100%;margin-inline:auto}
+.mist-film-r398 .scroll-film-view img,.mist-film-r398 .scroll-film-view video{object-fit:contain}
+.mist-film-r398 .scroll-film-view::after{background:linear-gradient(120deg,#102b3a, #a4e0df44);opacity:var(--scroll-film-fade,0)}
+@media(min-width:900px) and (min-height:570px){.mist-film-r398.is-scrub .scroll-film-chapter{min-height:64vh}.mist-film-r398 .mist-film-copy{padding:18px 0}.mist-film-r398 .scroll-film-sticky{top:calc(var(--site-header-height,82px) + 32px)}}
+@media(max-width:899px){.mist-film-r398{background:linear-gradient(150deg,#183c48,#102733 60%)}.mist-film-r398 .scroll-film-fallback{margin-bottom:18px}.mist-film-atmosphere{display:none}}
+@media(prefers-reduced-motion:reduce){.mist-film-backdrop{transition:none}.mist-film-particles{transform:none}}

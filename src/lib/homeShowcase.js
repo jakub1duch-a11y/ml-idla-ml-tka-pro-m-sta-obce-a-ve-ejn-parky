@@ -1,7 +1,7 @@
 // MLŽIDLA.cz • Data shared by the homepage and the HTML pre-renderer.
 // Published reference media (r02) and the seven verified product records.
 export const models = [
-  ['BENDY','mlzitko-bendy','/media/studio/bendy-studio.webp','Zakřivené mlžítko BENDY s mlhou pod horním obloukem','Krátký oblouk přivádí mlhu ze strany nad okraj pěšiny. Hodí se i tam, kde potřebujete ponechat střed cesty volný.',[['BENDY 60',3],['BENDY 76',5]]],
+  ['BENDY','mlzitko-bendy','/media/studio/bendy-studio.webp','Zakřivené mlžítko BENDY s mlhou pod horním obloukem','Krátký oblouk přivádí mlhu ze strany nad okraj pěšiny. Hodí se i tam, kde potřebujete ponechat střed cesty volný.',[['BENDY RADIUS 60',3],['BENDY RADIUS 76',5]]],
   ['STÉBLO','mlzitko-steblo','/media/optimized/486dbd1bb_mlzitko-steblo-katalog2.webp','Nerezové mlžítko STÉBLO s dlouhým obloukem','U lavičky může stát jedno stéblo. Podél delší promenády lze stejný tvar opakovat a vytvořit mlžnou alej.',[['STÉBLO 42',5],['STÉBLO 50',5]]],
   ['AURA GARDEN','aura-mlzitko','/media/optimized/3bd7f70e9_MlitkoAURA-zahradnimlzidlo.webp','Mlžítko AURA GARDEN s kruhovou hlavicí na sloupku','Vodorovný prstenec vymezuje místo pro osvěžení na terase nebo v zahradě. Při výběru zohledněte šířku volné plochy.',[['AURA 700',5],['AURA 900',6]]],
   ['LINEA','linea-mlzitko','/media/optimized/6af16b6a9_linea-rezidencni-mlzeni.webp','Přímé nerezové sloupky LINEA u terasy','Rovný sloupek se vejde do úzkého pásu mezi záhonem a chodníkem. Trysky směřují do prostoru vedle něj.',[['LINEA TR 50',4],['LINEA TR 60',4],['LINEA TR 76',3],['LINEA JA 70',3]]],

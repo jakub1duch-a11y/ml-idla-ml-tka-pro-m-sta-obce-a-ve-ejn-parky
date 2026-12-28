@@ -30,7 +30,7 @@ export default function ProductSpaceConfigurator({ product }) {
   const isGate = product.slug === 'mlzna-brana-gate';
   const allVariants = Array.isArray(product.variants) ? product.variants.filter(v => v?.name) : [];
   const isV = v => /\bV\b|lomen/i.test(v.name);
-  const isStraight = v => /straight|rovn|\bU\b/i.test(v.name) && !isV(v);
+  const isStraight = v => (/straight|rovn|\bU\b/i.test(v.name) || /^BRÁNA GATE (60_2115|60_2130|76_2130)$/.test(v.name)) && !isV(v);
   const gateVariants = isGate ? allVariants.filter(option === 'V' ? isV : isStraight) : [];
   if (isGate && option === 'V' && !gateVariants.length && product.visual_master_verified && product.visual_master_reference_url) {
     gateVariants.push({name:'GATE V – lomený střed', image_url:product.visual_master_reference_url});
@@ -38,7 +38,7 @@ export default function ProductSpaceConfigurator({ product }) {
   // An unmatched shape must not inherit another variant's photo or nozzle count.
   const selectedProduct = isGate ? {...product, variants:gateVariants.length ? gateVariants : [{name:option === 'V' ? 'GATE V' : 'GATE Straight'}], water_consumption:gateVariants.length ? product.water_consumption : ''} : product;
   const exactVariant = (isGate ? gateVariants : allVariants).find(v=>v.name===operatingProfile?.variant) || (isGate ? gateVariants[0] : null);
-  const scene = exactVariant?.image_url || (!isGate ? getStudioMedia(product) : null);
+  const scene = exactVariant?.image_url || (!isGate ? getStudioMedia(product) || (product.visual_master_verified ? product.visual_master_reference_url : null) : null);
   const [failedScene,setFailedScene] = useState('');
 
   const query = new URLSearchParams({ produkt: product.slug, sestava: '1', pocet: String(count), rozmisteni: option, supla: smart ? 'ano' : 'ne' });
@@ -72,7 +72,7 @@ export default function ProductSpaceConfigurator({ product }) {
             <figure className="mist-config-stage">
               {scene && failedScene!==scene ? <img key={scene} src={scene} alt={exactVariant?.name || product.name} loading="lazy" decoding="async" onError={()=>setFailedScene(scene)} /> : <div className="mist-config-missing"><Layers3 size={44} strokeWidth={1.4}/><strong>{product.name} · {option}</strong><span>Přesný obrazový náhled této varianty zatím nemáme ověřený.</span></div>}
             </figure>
-            <div className="mist-config-preview-copy"><h3>{option} <span>· {count} ks</span></h3><p>{description}</p>{exactVariant?.name && <p className="text-sm font-semibold">{exactVariant.name}</p>}<p className="text-xs">Náhled výrobku, nikoli výkres rozmístění.</p></div>
+            <div className="mist-config-preview-copy"><h3>{option} <span>· {count} ks</span></h3><p>{description}</p>{exactVariant?.name && <p className="text-sm font-semibold">{exactVariant.name}</p>}<p className="text-xs">{exactVariant?.image_url ? 'Náhled vybraného provedení, nikoli výkres rozmístění.' : 'Referenční náhled produktové rodiny; konkrétní variantu a polohu upřesníme.'}</p></div>
           </div>
         </div>
         <div className="mist-config-calculator">

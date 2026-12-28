@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Droplets, Ruler, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, Ruler, SlidersHorizontal } from 'lucide-react';
 
 import ProductOperatingModes from '@/components/produkt/ProductOperatingModes';
 import { knownNozzleCount } from '@/lib/productOperationCalculator';

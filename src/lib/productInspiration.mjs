@@ -10,6 +10,8 @@ export function getProductInspirations(slug, mediaFiles) {
   const available = new Set((mediaFiles || []).filter(r => r?.product_slug === slug).map(r => r.file_url));
   const exact = APPROVED_INSPIRATION.filter(r => r.slug === slug && available.has(r.url));
   const images = exact.filter(r=>r.kind==='image');
+  // Use the reviewed single LINEA park proposal first, not an arbitrary older scene.
+  if(slug==='linea-mlzitko') images.sort((a,b)=>Number(b.url.includes('338049a24_generated_image.png'))-Number(a.url.includes('338049a24_generated_image.png')));
   const seen = new Set();
   const first = images.filter(r=>{if(seen.has(r.environment))return false; seen.add(r.environment);return true;});
   const ordered = [...first, ...images.filter(r=>!first.includes(r))];

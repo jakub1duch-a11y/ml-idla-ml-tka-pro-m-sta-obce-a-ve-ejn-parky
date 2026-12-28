@@ -8,15 +8,16 @@ import '@/styles/product-inspiration.css';
 
 function Slide({ item, name }) {
  const label = name + ' · ' + (ENVIRONMENT_LABELS[item.environment] || item.label || 'návrhové řešení');
- const still=usePresentationStill(), ref=useRef(null), [near,setNear]=useState(false);
+ const still=usePresentationStill(), ref=useRef(null), [near,setNear]=useState(false), [ratio,setRatio]=useState(1);
+ const onImageLoad=(event)=>{const {naturalWidth:w,naturalHeight:h}=event.currentTarget;if(w&&h)setRatio(w/h);};
  useEffect(()=>{
    if(!item.motionImage || !ref.current || !('IntersectionObserver' in window))return;
    const io=new IntersectionObserver(([entry])=>setNear(entry.isIntersecting),{threshold:.35});
    io.observe(ref.current);return ()=>io.disconnect();
  },[item.motionImage]);
- return <div ref={ref} className="inspiration-slide" role="group" aria-label={label}>
+ return <div ref={ref} className={'inspiration-slide'+(ratio>=1.55?' inspiration-landscape':'')} role="group" aria-label={label} style={{'--inspiration-ratio':ratio}}>
    {item.kind==='video' ? <FilmClip video={item.url} poster={item.poster} alt={label} contain className="inspiration-media" />
-     : <img className="inspiration-media" src={item.motionImage && near && !still ? item.motionImage : item.url} alt={label} loading="lazy" decoding="async" />}
+     : <img className="inspiration-media" src={item.motionImage && near && !still ? item.motionImage : item.url} alt={label} loading="lazy" decoding="async" onLoad={onImageLoad} />}
  </div>;
 }
 
@@ -28,10 +29,10 @@ export function InspirationGallery({ entries, name, title='Inspirace v prostoru'
    if(!track.current)return;
    track.current.scrollLeft=0;measure();
    const resize=typeof ResizeObserver==='function'?new ResizeObserver(measure):null;
-   resize?.observe(track.current);window.addEventListener('resize',measure);
+   resize?.observe(track.current);Array.from(track.current.children).forEach(child=>resize?.observe(child));window.addEventListener('resize',measure);
    return()=>{resize?.disconnect();window.removeEventListener('resize',measure);};
  },[entries]);
- const step=(direction)=>{const el=track.current;if(!el||!el.firstElementChild)return;el.scrollBy({left:direction*(el.firstElementChild.getBoundingClientRect().width+16),behavior:still?'auto':'smooth'});};
+ const step=(direction)=>{const el=track.current;if(!el||!el.firstElementChild)return;const children=Array.from(el.children), origin=children[0].offsetLeft;const pos=children.map(child=>child.offsetLeft-origin);const index=pos.reduce((best,value,i)=>Math.abs(value-el.scrollLeft)<Math.abs(pos[best]-el.scrollLeft)?i:best,0);const next=Math.max(0,Math.min(children.length-1,index+direction));el.scrollTo({left:pos[next],behavior:still?'auto':'smooth'});};
  if(!entries.length)return null;
  return <section className="inspiration-section" aria-labelledby={id} data-no-scroll-motion>
    <div className="inspiration-heading">

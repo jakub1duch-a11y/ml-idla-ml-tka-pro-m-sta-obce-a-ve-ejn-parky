@@ -883,3 +883,17 @@ html.lenis { scroll-behavior: auto; }
 .mlz-site-header--light .mlz-header-bar .mlz-lang-panel a:hover {
   color: #ffffff;
 }
+/* R39.4.1: editorial category hero primary action, independent of utility generation. */
+a.ce-primary-cta {
+  background: #cffafe !important;
+  color: #071f29 !important;
+  border: 1px solid #cffafe !important;
+}
+a.ce-primary-cta:hover {
+  background: #a5f3fc !important;
+  color: #071f29 !important;
+}
+a.ce-primary-cta:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}

@@ -32,8 +32,6 @@ function isImage(url) {
   return typeof url === 'string' && !isVideo(url) && (/\.(avif|gif|jpe?g|png|svg|webp)(\?|#|$)/i.test(url) || /drive\.google\.com\/thumbnail/i.test(url));
 }
 
-const LINEA_HERO_VIDEO = '/media/products/linea/linea-urban-cooling-hero.mp4';
-const isLineaProduct = (product) => product?.slug === 'linea-mlzitko';
 
 // Keep the product's real name as the primary heading so every detail page has a unique, descriptive H1.
 function getHeroTitle(product, detailConfig) {
@@ -74,7 +72,7 @@ export default function PdHero({ product }) {
   }, [product.slug]);
 
   const media = useMemo(() => {
-    const resolvedVideo = product.video_url || (isLineaProduct(product) ? LINEA_HERO_VIDEO : '');
+    const resolvedVideo = product.video_url || '';
     const ownVideo = resolvedVideo && isVideo(resolvedVideo)
       ? [{ type: 'video', url: resolvedVideo, poster: product.image_url, title: `${product.name} – ochlazení prostoru` }]
       : [];

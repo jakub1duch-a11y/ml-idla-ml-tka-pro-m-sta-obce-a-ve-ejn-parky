@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ArrowRight, Building2, Calculator, ChevronDown, Cpu, Droplets, Grid2X2, Images, LifeBuoy, LogIn, Newspaper, Trees, Wifi, X } from 'lucide-react';
+import { ArrowRight, Building2, Calculator, ChevronDown, Cpu, Droplets, Grid2X2, Images, LifeBuoy, Newspaper, Trees, Wifi, X } from 'lucide-react';
 import Logo from '@/components/layout/Logo';
 import ProductMenuGroups from '@/components/layout/ProductMenuGroups';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import { ROUTE_MAP } from '@/lib/i18n';
 import '@/styles/contact-and-navigation.css';
+
+const EmbeddedInquiry = lazy(() => import('@/pages/Poptavka'));
 
 const INTERNATIONAL_MOBILE_COPY = {
   en: { products: 'Products', city: 'Urban misting', garden: 'Garden misting', custom: 'Custom solutions', technology: 'How it works', smart: 'Smart control', references: 'Projects', about: 'About HolmTec', faq: 'FAQ', contact: 'Contact', quote: 'Request a quote' },
@@ -35,7 +37,7 @@ const TECHNOLOGY_CHILDREN = [
   { label: 'Smart řízení', sub: 'Automatizace a provozní scénáře', path: '/smart-ovladani', icon: Wifi },
 ];
 
-export default function MobileMenu({ open, onClose, productLinks = [], locale = 'cs', triggerRef }) {
+export default function MobileMenu({ open, onClose, productLinks = [], locale = 'cs', triggerRef, inquiryOpen = false, onInquiryOpen, canEmbedInquiry = false }) {
   const [collectionsOpen, setCollectionsOpen] = useState(true);
   const [technologyOpen, setTechnologyOpen] = useState(true);
   useEffect(() => { if (!open) { setCollectionsOpen(true); setTechnologyOpen(true); } }, [open]);
@@ -67,8 +69,17 @@ export default function MobileMenu({ open, onClose, productLinks = [], locale = 
               <Dialog.Close aria-label={locale === 'cs' ? 'Zavřít menu' : 'Close menu'} className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 focus-visible:ring-2 focus-visible:ring-cyan-200"><X size={22} /></Dialog.Close>
             </div>
           </div>
+          <div className="shrink-0 border-b border-[#DCE7EA] bg-white px-5 py-3">
+            <div className="mx-auto grid max-w-xl grid-cols-[1fr_auto] gap-2">
+              {canEmbedInquiry ? (
+                <button type="button" onClick={()=>onInquiryOpen(!inquiryOpen)} className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#082C3F] px-4 text-sm font-semibold text-white">{inquiryOpen ? 'Zpět do menu' : 'Poptat mlžítko'}<ArrowRight size={15} /></button>
+              ) : <Link to={ROUTE_MAP.inquiry[locale]} onClick={onClose} className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#082C3F] px-4 text-sm font-semibold text-white">{locale === 'cs' ? 'Poptat mlžítko' : copy.quote}<ArrowRight size={15} /></Link>}
+              <Link to={ROUTE_MAP.contact[locale]} onClick={onClose} className="flex min-h-12 items-center justify-center rounded-full bg-[#EDF5F7] px-4 text-sm font-semibold">{locale === 'cs' ? 'Kontakt' : copy.contact}</Link>
+            </div>
+          </div>
           <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
             <div className="mx-auto max-w-xl">
+              {inquiryOpen && canEmbedInquiry ? <Suspense fallback={<p role="status">Načítám poptávku…</p>}><EmbeddedInquiry embedded /></Suspense> : <>
               <p className="mb-4 font-mono text-[10px] font-semibold uppercase tracking-[.18em] text-[#4B6979]">{locale === 'cs' ? 'Najděte své řešení' : copy.products}</p>
               {locale === 'cs' && <section className="mb-5 rounded-lg border border-border bg-card p-4 text-card-foreground">
                 <button type="button" onClick={() => setCollectionsOpen((value) => !value)} aria-expanded={collectionsOpen} aria-controls="mobile-product-models" className="flex min-h-11 w-full items-center justify-between text-left font-heading text-lg font-semibold text-primary">Produkty <ChevronDown size={18} aria-hidden="true" /></button>
@@ -120,14 +131,10 @@ export default function MobileMenu({ open, onClose, productLinks = [], locale = 
                   <Link to="/kalkulacka" onClick={onClose} className="flex min-h-12 items-center justify-between rounded-2xl bg-[#DDEFF2] px-4 text-xs font-semibold">Kalkulace provozu <Calculator size={15} /></Link>
                 </div>
               </>}
+              </>}
             </div>
           </div>
-          <div className="shrink-0 bg-white px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            <div className="mx-auto grid max-w-xl grid-cols-1 gap-2 sm:grid-cols-[auto_1fr]">
-              <Link to={ROUTE_MAP.contact[locale]} onClick={onClose} className="flex min-h-12 items-center justify-center rounded-full bg-[#EDF5F7] px-5 text-sm font-semibold">{locale === 'cs' ? 'Kontakt' : copy.contact}</Link>
-              <Link to={ROUTE_MAP.inquiry[locale]} onClick={onClose} className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[#082C3F] px-5 text-sm font-semibold text-white">{locale === 'cs' ? 'Nezávazná poptávka' : copy.quote}<ArrowRight size={15} /></Link>
-            </div>
-          </div>
+
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

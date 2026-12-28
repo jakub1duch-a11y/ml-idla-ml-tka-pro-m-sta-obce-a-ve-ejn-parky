@@ -8,14 +8,14 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { trackInquirySubmitted } from '@/lib/ga4';
 import { setSEO } from '@/lib/seo';
-import GoogleContactBox from '@/components/forms/GoogleContactBox';
 
 const input = 'mt-2 w-full border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none';
 
-export default function Poptavka() {
+export default function Poptavka({ embedded = false } = {}) {
   const navigate = useNavigate();
   const attachments = useInquiryAttachments();
-  const [searchParams] = useSearchParams();
+  const [routeSearchParams] = useSearchParams();
+  const searchParams = embedded ? new URLSearchParams() : routeSearchParams;
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [useGoogleContact, setUseGoogleContact] = useState(false);
@@ -75,19 +75,20 @@ export default function Poptavka() {
   }));
 
   useEffect(() => {
+    if (embedded) return;
     setSEO({
       title: 'Nezávazná poptávka | MLŽIDLA®',
       description: 'Navrhneme architektonický mlžicí systém podle typu místa, provozu a technických podmínek.',
       canonicalPath: '/poptavka',
     });
-  }, []);
+  }, [embedded]);
 
   useEffect(() => {
-    if (window.location.hash === '#prilohy') {
+    if (!embedded && window.location.hash === '#prilohy') {
       const id = requestAnimationFrame(() => document.getElementById('prilohy')?.scrollIntoView({block:'start',behavior:'instant'}));
       return () => cancelAnimationFrame(id);
     }
-  }, []);
+  }, [embedded]);
   const change = (name) => (event) => setForm((values) => ({ ...values, [name]: event.target.value }));
 
   const applyGoogleContact = (contact) => {
@@ -152,13 +153,13 @@ export default function Poptavka() {
 
   return (
     <div className="bg-background">
-      <section className="mx-auto max-w-7xl px-6 pb-14 pt-32 lg:px-8 lg:pb-20 lg:pt-36">
-        <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
+      <section className={embedded ? "mx-auto max-w-xl px-1 pb-8 pt-2" : "mx-auto max-w-7xl px-6 pb-14 pt-32 lg:px-8 lg:pb-20 lg:pt-36"}>
+        <div className={embedded ? "grid gap-4" : "grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20"}>
           <div>
             <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-teal-700">Bezplatná konzultace · bez závazků</p>
-            <h1 className="font-heading text-4xl font-bold text-foreground">Poptat mlžítko</h1>
+            {embedded ? <h2 className="font-heading text-2xl font-bold text-foreground">Poptat mlžítko</h2> : <h1 className="font-heading text-4xl font-bold text-foreground">Poptat mlžítko</h1>}
             <p className="mt-5 leading-relaxed text-slate-600">Napište, co chcete osvěžit. Pokud máte fotku místa, přiložte ji. Technické detaily s vámi dořešíme.</p>
-            <div className="mt-10 space-y-5 text-sm text-slate-700">
+            <div className={embedded ? "hidden" : "mt-10 space-y-5 text-sm text-slate-700"}>
               <a href="tel:+420774700390" className="flex items-center gap-3"><Phone size={17} className="text-teal-700" />+420 774 700 390</a>
               <a href="mailto:obchod1@holmtec.cz" className="flex items-center gap-3"><Mail size={17} className="text-teal-700" />obchod1@holmtec.cz</a>
               <p className="flex items-start gap-3"><MapPin size={17} className="mt-0.5 text-teal-700" />Trutnov, Česká republika</p>
@@ -166,7 +167,7 @@ export default function Poptavka() {
           </div>
 
           <div>
-            <ReviewForm onSubmit={submit} className="border border-border bg-card p-6 lg:p-10">
+            <ReviewForm onSubmit={submit} className={embedded ? "border border-border bg-card p-4" : "border border-border bg-card p-6 lg:p-10"}>
 
 
               <div id="contact-fields" className="grid gap-x-7 gap-y-6 sm:grid-cols-2">

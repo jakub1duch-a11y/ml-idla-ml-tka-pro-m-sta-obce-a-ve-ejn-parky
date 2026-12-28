@@ -25,7 +25,7 @@ export default function HomeFilmProducts() {
           <Link key={product.to} to={product.to} className={'h35-panel' + (index === active ? ' is-active' : '')}
             onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} aria-label={`${product.name}: ${product.line}. ${product.origin}`}>
             <img src={product.poster} alt="" loading="lazy" decoding="async" />
-            {motion && index === active && product.video && <video src={product.video} poster={product.poster} autoPlay muted loop playsInline aria-hidden="true" />}
+            {motion && index === active && product.video && <video src={product.video} poster={product.poster} autoPlay muted loop playsInline preload="none" aria-hidden="true" />}
             <span className="h35-panel-shade" aria-hidden="true" />
             
             <span className="h35-panel-copy">

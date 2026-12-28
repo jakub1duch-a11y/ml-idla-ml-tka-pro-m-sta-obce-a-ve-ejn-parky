@@ -26,10 +26,10 @@ export const PLACE_CHAPTERS = [
 ];
 
 export const FILM_PRODUCTS = [
-  { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín', poster: IMG + 'f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp', video: r02('jicin-namesti').video },
-  { name: 'STÉBLO', line: 'Štíhlá nerezová linie v parku', to: '/produkt/mlzitko-steblo', origin: 'Filmová vizualizace', poster: IMG + 'd4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg', video: VID + 'd7aba6ef718d90a865ef7ac3ad0ead0b_MLZIDLA_WEB_Hero_Loop_Desktop_16x9_10s_Tichy_R04_NAVRH.webm' },
+  { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín', poster: IMG + 'f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp', video: '/media/reference-videos/bendy-jicin-content.mp4' },
+  { name: 'STÉBLO', line: 'Štíhlá nerezová linie v parku', to: '/produkt/mlzitko-steblo', origin: 'Návrhová scéna', poster: IMG + 'd4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg' },
   { name: 'TEEPEE', line: 'Trojnožka uprostřed plochy', to: '/produkt/teepee', origin: 'Skutečný záběr · Nové Město na Moravě', poster: IMG + '8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp', video: VID + 'a13f227d0e858d62939e465de4c920c8_teepee-nmnm-side.mp4' },
-  { name: 'MRAK', line: 'Mlžná socha pro školní zahradu', to: '/produkt/mlzitko-mrak', origin: 'Skutečný záběr · MŠ Šiškova', poster: '/media/reference-stills/r02/siskova-confirmed.webp', video: r02('siskova-zahrada').video },
+  { name: 'MRAK', line: 'Mlžná socha pro školní zahradu', to: '/produkt/mlzitko-mrak', origin: 'Skutečný záběr · MŠ Šiškova', poster: '/media/reference-stills/r02/siskova-confirmed.webp' },
   { name: 'LINEA', line: 'Rovný sloup pro zahradu a alej', to: '/produkt/linea-mlzitko', origin: 'Katalogová scéna', poster: '/media/optimized/6af16b6a9_linea-rezidencni-mlzeni.webp' },
 ];
 

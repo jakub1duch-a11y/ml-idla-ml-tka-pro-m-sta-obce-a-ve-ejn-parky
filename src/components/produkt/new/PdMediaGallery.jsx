@@ -9,8 +9,6 @@ import { getOptimizedMediaUrl } from '@/lib/optimizedMedia';
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
 
 const VIDEO_RE = /\.(mp4|webm|mov|m4v)(\?|#|$)/i;
-const LINEA_HERO_VIDEO = '/media/products/linea/linea-urban-cooling-hero.mp4';
-const isLineaProduct = (product) => product?.slug === 'linea-mlzitko';
 const DRIVE_FILE_RE = /drive\.google\.com\/file\/d\/([^/?#]+)/i;
 const TECHNICAL_MEDIA_RE = /(1000008748|technick|schema|schéma|edraw|vykres|výkres|montaz|montáž|instalac)/i;
 const GARDEN_TEST_RE = /(1000008852|1000008768)/i;
@@ -210,7 +208,7 @@ export default function PdMediaGallery({ product }) {
       r.project_sheet_url && { type: 'image', url: mediaUrl(r.project_sheet_url), alt: `${product.name} — návrh umístění`, caption: 'Náhled mlžítka v prostoru', title: `${product.name} · ${r.location || 'konkrétní prostor'}`, meta: r.location, badge: 'Náhled v prostoru' },
     ])]);
 
-    const resolvedProductVideo = product.video_url || (isLineaProduct(product) ? LINEA_HERO_VIDEO : '');
+    const resolvedProductVideo = product.video_url || '';
     const adminVideos = adminMedia
       .filter((item) => item.media_role === 'video' || isVideo(item.file_url))
       .map((item, index) => {

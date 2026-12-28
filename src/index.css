@@ -897,3 +897,27 @@ a.ce-primary-cta:focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 4px;
 }
+
+/* Co-branded navigation: original MLŽIDLA primary and HolmTec secondary. The link opens immediately. */
+.mlz-brand-pair{display:flex;align-items:center;gap:12px;flex-shrink:0;min-width:0}
+.mlz-brand-primary,.mlz-brand-partner{display:inline-flex;align-items:center;min-height:44px}
+.mlz-brand-partner{padding-left:12px;border-left:1px solid rgba(133,163,173,.38);transition:opacity .15s,transform .15s}
+.mlz-brand-partner img{display:block;width:105px;height:auto;object-fit:contain}
+.mlz-site-header--hero .mlz-brand-partner img{padding:4px 5px;background:#fff;border-radius:4px}
+.mlz-brand-partner:hover{opacity:.83;transform:translateY(-1px)}
+.mlz-brand-partner:focus-visible,.mlz-brand-primary:focus-visible{outline:2px solid #1eb7c9;outline-offset:3px;border-radius:4px}
+.mlz-quote-icon{display:none}
+@media(min-width:1280px) and (max-width:1450px){
+  .mlz-brand-pair{gap:8px}.mlz-brand-partner{padding-left:8px}.mlz-brand-partner img{width:82px}
+  .mlz-brand-primary img{height:30px}
+  .mlz-header-bar .mlz-desktop-nav>a,.mlz-header-bar .mlz-desktop-nav>div>button{padding-inline:7px;font-size:12px}
+}
+@media(max-width:600px){
+  .mlz-header-bar{gap:6px;padding-inline:10px}
+  .mlz-brand-pair{gap:7px}.mlz-brand-primary img{height:28px;max-width:none}
+  .mlz-brand-partner{padding-left:7px}.mlz-brand-partner img{width:67px}
+  .mlz-header-cta.ds-btn-secondary{min-width:44px;min-height:44px;width:44px;padding:0!important}
+  .mlz-quote-text{display:none}.mlz-quote-icon{display:block}
+}
+@media(max-width:360px){.mlz-brand-primary img{height:24px}.mlz-brand-partner img{width:57px}.mlz-brand-pair{gap:5px}.mlz-brand-partner{padding-left:5px}}
+@media(prefers-reduced-motion:reduce){.mlz-brand-partner{transition:none}.mlz-brand-partner:hover{transform:none}}

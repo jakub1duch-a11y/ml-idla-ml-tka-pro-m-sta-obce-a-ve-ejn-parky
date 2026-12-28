@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Building2, Trees, Waves, Palette, Tent, Factory, Flower2, Sparkles, Baby, HelpCircle, ShieldCheck, Wrench, Download, Calculator, PlayCircle, LogIn, UserPlus, Droplets, Cpu, Wifi, TrainFront, Landmark, Hotel, Equal, X } from 'lucide-react';
+import { ChevronDown, Building2, Trees, Waves, Palette, Tent, Factory, Flower2, Sparkles, Baby, HelpCircle, ShieldCheck, Wrench, Download, Calculator, PlayCircle, Droplets, Cpu, Wifi, TrainFront, Landmark, Hotel, Equal, X, FileText } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '@/components/layout/Logo';
 import MobileMenu from '@/components/layout/MobileMenu';
@@ -89,6 +89,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [headerVisible, setHeaderVisible] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileInquiry, setMobileInquiry] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [usageOpen, setUsageOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
@@ -145,7 +146,7 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {setMobileOpen(false);setMegaOpen(false);setUsageOpen(false);setInfoOpen(false);setTechnologyOpen(false);setAccountOpen(false);}, [location]);
+  useEffect(() => {setMobileOpen(false);setMobileInquiry(false);setMegaOpen(false);setUsageOpen(false);setInfoOpen(false);setTechnologyOpen(false);setAccountOpen(false);}, [location]);
   useEffect(() => {
     const closeOnEscape = (event) => {
       if (event.key !== 'Escape' || event.defaultPrevented) return;
@@ -173,7 +174,12 @@ export default function Header() {
   const closeInfo = () => {cancelClose(); timeoutRef.current = setTimeout(() => setInfoOpen(false), 240);};
   const openTechnology = () => {clearTimeout(timeoutRef.current);setTechnologyOpen(true);setMegaOpen(false);setUsageOpen(false);setInfoOpen(false);};
   const closeTechnology = () => {cancelClose(); timeoutRef.current = setTimeout(() => setTechnologyOpen(false), 240);};
-  const toggleMobileMenu = () => {setMobileOpen((v) => !v);setMegaOpen(false);};
+  const toggleMobileMenu = () => {setMobileInquiry(false);setMobileOpen((v) => !v);setMegaOpen(false);};
+  const canEmbedInquiry = locale === 'cs' && location.pathname !== inquiryPath;
+  const openMobileInquiry = (event) => {
+    if (!canEmbedInquiry || !window.matchMedia('(max-width: 600px)').matches) return;
+    event.preventDefault(); setMobileInquiry(true); setMobileOpen(true); setMegaOpen(false);
+  };
 
   return (
     <>
@@ -185,9 +191,14 @@ export default function Header() {
         <div className="mlz-header-bar mx-auto flex h-[60px] max-w-[1560px] xl:h-[68px] items-center justify-between gap-3 px-4 xl:px-6 lg:gap-4">
 
           {/* Logo */}
-          <Link to={homePath} className="flex min-w-0 items-center gap-2.5">
-            <Logo size="sm" variant="header" tone={lightHeader ? 'light' : 'dark'} />
-          </Link>
+          <div className="mlz-brand-pair">
+            <Link to={homePath} className="mlz-brand-primary" aria-label="MLŽIDLA.cz">
+              <Logo size="sm" variant="header" tone={lightHeader ? 'light' : 'dark'} />
+            </Link>
+            <a className="mlz-brand-partner" href="https://holm-teccz-novy-web-p0-r03-23d67998.base44.app/" aria-label={locale === 'cs' ? 'HolmTec – výrobce MLŽIDLA' : 'HolmTec – manufacturer of MLŽIDLA'}>
+              <img src="/media/brand/holmtec-official.svg" width="283" height="66" alt="HolmTec" decoding="async" />
+            </a>
+          </div>
 
           {/* Desktop nav — centered elegant style */}
           {locale === 'cs' ? <nav aria-label="Hlavní navigace" className="mlz-desktop-nav hidden xl:flex min-w-0 items-center gap-0 flex-1 justify-center mx-auto whitespace-nowrap">
@@ -281,7 +292,7 @@ export default function Header() {
           {/* CTA right + mobile toggle */}
           <div className="flex items-center gap-2 lg:gap-3 ml-auto">
             <div className="hidden xl:flex items-center gap-2"><LanguageSwitcher /></div>
-            <Link to={inquiryPath} className="mlz-header-cta ds-btn-secondary inline-flex shrink-0 items-center justify-center max-sm:px-4">{locale === 'cs' ? 'Poptat mlžítko' : internationalCopy.quote}</Link>
+            <Link to={inquiryPath} onClick={openMobileInquiry} aria-label={locale === 'cs' ? 'Poptat mlžítko' : internationalCopy.quote} className="mlz-header-cta ds-btn-secondary inline-flex shrink-0 items-center justify-center max-sm:px-4"><span className="mlz-quote-text">{locale === 'cs' ? 'Poptat mlžítko' : internationalCopy.quote}</span><FileText size={20} aria-hidden="true" className="mlz-quote-icon" /></Link>
             
             <motion.button
               type="button"
@@ -307,7 +318,10 @@ export default function Header() {
 
       <MobileMenu
         open={mobileOpen}
-        onClose={() => setMobileOpen(false)}
+        onClose={() => {setMobileInquiry(false);setMobileOpen(false);}}
+        inquiryOpen={mobileInquiry}
+        onInquiryOpen={setMobileInquiry}
+        canEmbedInquiry={canEmbedInquiry}
         productLinks={PRODUCT_LINKS}
         triggerRef={mobileTriggerRef}
         locale={locale} />

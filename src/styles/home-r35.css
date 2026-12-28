@@ -15,6 +15,9 @@
 /* 1 Hero */
 .h35-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:100svh;overflow:hidden;background:var(--h-deep)}
 .h35-hero-film{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+/* Summer warmth: optical overlay only, no source modification or additional network request. */
+.h35-hero-warmth{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(115deg,rgba(255,181,99,.72),rgba(255,215,164,.27) 42%,transparent 77%);transition:opacity .45s ease-out}
+@media(prefers-reduced-motion:reduce){.h35-hero-warmth{transition:none}}
 .h35-hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,22,40,.5),transparent 20%),linear-gradient(0deg,rgba(10,22,40,.92),rgba(10,22,40,.62) 42%,transparent 72%)}
 .h35-hero-copy{width:100%;max-width:1500px;margin-inline:auto;padding:150px clamp(20px,5vw,72px) clamp(72px,9vh,110px)}
 .h35-hero h1{max-width:13ch;font-size:clamp(2.7rem,7.4vw,6.4rem);letter-spacing:-.045em;line-height:1}
@@ -44,6 +47,8 @@
   .h35-panel:not(.is-active) .h35-panel-copy strong{font-size:1.25rem}
   .h35-panel:not(.is-active) img{transform:scale(1.08)}
 }
+/* Give the active, native-wide desktop film the main visual space. */
+@media(min-width:1024px){.h35-panel{height:clamp(340px,29vw,550px)}.h35-panel.is-active{flex-grow:5.2}}
 @media(prefers-reduced-motion:reduce){.h35-panel,.h35-panel :is(img,video){transition:none}}
 
 /* 3 Prostorové návrhy */

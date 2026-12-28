@@ -7,6 +7,8 @@ import { HOME_FILM } from '@/components/home/r35/homeFilmData';
 // Celoplošný film R35. Načítá se jen jedna verze podle šířky okna.
 export default function HomeFilmHero() {
   const videoRef = useRef(null);
+  const heroRef = useRef(null);
+  const [warm,setWarm]=useState(.22);
   const [ready,setReady]=useState(false);
   const [film] = useState(() => (window.matchMedia('(max-width: 767px) and (orientation: portrait)').matches ? HOME_FILM.tall : HOME_FILM.wide));
   const paused = usePresentationStill();
@@ -23,10 +25,19 @@ export default function HomeFilmHero() {
     return () => { io.disconnect(); video.pause(); };
   }, [paused]);
 
+  useEffect(() => {
+    const hero=heroRef.current;
+    if (!hero || paused || !('IntersectionObserver' in window)) { setWarm(.22); return undefined; }
+    const io=new IntersectionObserver(([entry])=>setWarm(.22*Math.min(1,entry.intersectionRatio/.85)),{threshold:[0,.15,.3,.45,.6,.75,.9,1]});
+    io.observe(hero);
+    return ()=>io.disconnect();
+  },[paused]);
+
   return (
-    <section className="h35-hero" aria-labelledby="home-hero-title" data-no-scroll-motion>
+    <section ref={heroRef} className="h35-hero" aria-labelledby="home-hero-title" data-no-scroll-motion>
       <img className="h35-hero-poster" src={film.poster} alt="" fetchPriority="high" decoding="async" aria-hidden="true" />
       <video ref={videoRef} className={"h35-hero-film"+(ready?" is-ready":"")} src={film.video} poster={film.poster} muted loop playsInline preload={paused?"none":"auto"} onCanPlay={()=>setReady(true)} onError={()=>setReady(false)} aria-hidden="true" />
+      <div className="h35-hero-warmth" style={{opacity:warm}} aria-hidden="true" />
       <div className="h35-hero-shade" aria-hidden="true" />
       <div className="h35-hero-copy">
         <p className="h35-kicker">Český design · vlastní výroba HolmTec</p>

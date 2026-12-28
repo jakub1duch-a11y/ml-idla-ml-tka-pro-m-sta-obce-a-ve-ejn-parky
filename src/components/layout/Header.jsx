@@ -196,7 +196,7 @@ export default function Header() {
               <Logo size="sm" variant="header" tone={lightHeader ? 'light' : 'dark'} />
             </Link>
             <a className="mlz-brand-partner" href="https://holm-teccz-novy-web-p0-r03-23d67998.base44.app/" aria-label={locale === 'cs' ? 'HolmTec – výrobce MLŽIDLA' : 'HolmTec – manufacturer of MLŽIDLA'}>
-              <img src="/media/brand/holmtec-official.svg" width="283" height="66" alt="HolmTec" decoding="async" />
+              <img src="/media/brand/holmtec-r06-monochrome-white.svg" width="856" height="210" alt="HolmTec" decoding="async" />
             </a>
           </div>
 

@@ -2,7 +2,7 @@ import ReviewForm from '@/components/forms/ReviewForm';
 import {intake} from '@/components/forms/webIntake';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle, Instagram } from 'lucide-react';
 import InquiryAttachments, { uploadInquiryAttachments, useInquiryAttachments } from '@/components/forms/InquiryAttachments';
 
 import { trackInquirySubmitted } from '@/lib/ga4';
@@ -85,9 +85,12 @@ export default function Kontakt() {
         <p>Pošlete nám krátký popis, fotku nebo situační výkres. Probereme vhodné mlžítko, způsob ovládání i to, co bude potřeba připravit před instalací.</p>
       </header>
 
-      <address className="mlz-contact-channels" aria-label="Přímý kontakt na obchodní tým">
+      <address className="mlz-contact-channels" aria-label="Přímé firemní kontakty">
         <a href={CONTACT.phoneLink}><Phone size={20} aria-hidden="true"/><span><small>Zavolejte nám</small><strong>{CONTACT.phone}</strong></span></a>
-        <a href={CONTACT.emailLink}><Mail size={20} aria-hidden="true"/><span><small>Napište nám</small><strong>{CONTACT.email}</strong></span></a>
+        <a href={CONTACT.emailLink}><Mail size={20} aria-hidden="true"/><span><small>Obchodní oddělení · HolmTec</small><strong>{CONTACT.email}</strong></span></a>
+        <a href="https://wa.me/420774700390" target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true"/><span><small>WhatsApp · obchodní konzultace</small><strong>+420 774 700 390</strong></span></a>
+        <a href="mailto:uctarna@holmtec.cz"><Mail size={20} aria-hidden="true"/><span><small>Účtárna HolmTec · fakturace</small><strong>uctarna@holmtec.cz</strong></span></a>
+        <a href="https://www.instagram.com/mlzidla/" target="_blank" rel="noopener noreferrer"><Instagram size={20} aria-hidden="true"/><span><small>Instagram · MLŽIDLA</small><strong>@mlzidla</strong></span></a>
       </address>
 
       <div className="mlz-contact-grid">

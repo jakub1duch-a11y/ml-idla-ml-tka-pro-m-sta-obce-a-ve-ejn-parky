@@ -54,13 +54,13 @@ export default function AvenueConfigurator({ product }) {
     if (operatingProfile.litres) query.set('spotreba_model_l', operatingProfile.litres.map(x=>Math.round(x)).join('-'));
   }
   return (
-    <section id="konfigurator-aleje" className="scroll-mt-36 bg-[#EDF8FA] px-4 py-16 sm:px-8" aria-labelledby="avenue-title">
+    <section id="konfigurator-aleje" className="scroll-mt-36 mist-config-workbench px-4 py-16 sm:px-8" aria-labelledby="avenue-title">
       <div className="mx-auto max-w-7xl">
         <p className="text-xs font-bold uppercase tracking-[.18em] text-[#087A9B]">Navrhněte sestavu pro svůj prostor</p>
         <h2 id="avenue-title" className="mt-3 text-3xl font-bold text-[#0D2F4F] sm:text-5xl">{config.name} · konfigurátor aleje</h2>
         <p className="mt-4 max-w-3xl text-[#35546B]">Jeden typ mlžítka, libovolný rytmus rozmístění. Zvolte počet kusů a rozteč; půdorys a orientační parametry se přepočítají. Konečné osazení a hydraulický návrh potvrdíme v nabídce.</p>
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(300px,0.9fr)_minmax(0,1.1fr)]">
-          <div className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
+        <div className="mist-config-shell mt-8"><div className="mist-config-main">
+          <div className="mist-config-controls">
             <div className="mb-5 flex items-center gap-2 font-bold text-[#0D2F4F]"><SlidersHorizontal size={20} /> Parametry sestavy</div>
             <div className="grid grid-cols-3 gap-2">
               {[3, 5, 10].map(n => <button key={n} type="button" onClick={() => {setCount(n);}} className={`rounded-xl border px-2 py-3 text-sm font-semibold ${count === n ? 'border-[#0B5EA8] bg-[#E6F5FC] text-[#0B5EA8]' : 'border-slate-200 text-slate-600'}`}>{n} ks · {n === 3 ? 'MINI' : n === 5 ? 'CITY' : 'PARK'}</button>)}
@@ -79,7 +79,7 @@ export default function AvenueConfigurator({ product }) {
             </label>}
             <label className="mt-5 flex items-center gap-3 text-sm font-semibold text-[#0D2F4F]"><input type="checkbox" checked={supla} onChange={e => setSupla(e.target.checked)} className="h-5 w-5 accent-[#0B5EA8]" /> Chci doporučit řízení SUPLA</label>
           </div>
-          <div className="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
+          <div className="mist-config-preview">
             <div className="flex items-center gap-2 font-bold text-[#0D2F4F]"><Ruler size={20} /> Orientační půdorys</div>
             <div className="mt-5 rounded-2xl bg-[#F0F7F9] p-3 sm:p-5">
               <svg viewBox="0 0 600 210" className="h-auto w-full" role="img" aria-label={`Půdorys ${count} mlžítek v sestavě ${layout}`}>
@@ -95,12 +95,11 @@ export default function AvenueConfigurator({ product }) {
               <div className="rounded-2xl bg-[#E8F8FC] p-4"><p className="text-xs text-[#35546B]">Rozpětí sestavy</p><p className="mt-1 text-2xl font-bold text-[#0D2F4F]">{format(span)} m</p></div>
               <div className="rounded-2xl bg-[#E8F8FC] p-4"><p className="text-xs text-[#35546B]">Automatizace</p><p className="mt-1 text-xl font-bold text-[#0D2F4F]">{supla ? 'SUPLA' : 'Dle návrhu'}</p></div>
             </div>
-            <a href="#provozni-rezimy" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#0B5EA8] underline underline-offset-4">Nastavit provozní režim a spotřebu ↓</a>
-            <Link to={`/poptavka?${query.toString()}`} className="mt-7 inline-flex w-full min-h-14 items-center justify-center gap-3 rounded-xl bg-[#0B5EA8] px-5 py-4 text-center font-bold text-white transition hover:bg-[#084A86]">Poptat tuto sestavu <ArrowRight size={19} /></Link>
-            <p className="mt-3 text-xs text-slate-500">V poptávce stačí kontakt a krátký popis. Fotku místa můžete přiložit.</p>
           </div>
         </div>
-        <div className="mt-8"><ProductOperatingModes product={product} units={count} onProfileChange={setOperatingProfile}/></div>
+        <div className="mist-config-calculator"><p className="mist-config-step">02 / Nastavte provoz</p><ProductOperatingModes product={product} units={count} onProfileChange={setOperatingProfile}/></div>
+        <div className="mist-config-footer"><div><p className="mist-config-step">03 / Pošlete nám svoji sestavu</p><p className="font-semibold">{config.name} · {count} ks · {format(spacing)} m</p></div><Link to={`/poptavka?${query.toString()}`} className="mist-config-submit">Poptat tuto sestavu <ArrowRight size={19} /></Link>
+        </div></div>
       </div>
     </section>
   );

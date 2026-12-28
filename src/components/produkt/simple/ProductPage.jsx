@@ -54,7 +54,7 @@ export default function ProductPage({ product }) {
       <AvenueConfigurator product={product} />
 
       {product.water_consumption && (
-        <section className="bg-secondary px-5 py-12 text-secondary-foreground sm:px-8 lg:px-10">
+        <section className="mist-operation-band bg-secondary px-5 py-12 text-secondary-foreground sm:px-8 lg:px-10">
           <div className="mx-auto max-w-5xl">
             <p className="font-semibold text-accent">Provoz a spotřeba</p>
             <h2 className="mt-3 text-[clamp(1.7rem,6vw,2.4rem)] font-bold text-secondary-foreground">Kolik vody spotřebuje {product.name}?</h2>

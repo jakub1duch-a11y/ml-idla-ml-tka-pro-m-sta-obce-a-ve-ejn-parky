@@ -920,3 +920,35 @@ a.ce-primary-cta:focus-visible {
 }
 @media(max-width:360px){.mlz-brand-primary img{height:24px}.mlz-brand-partner img{width:57px}.mlz-brand-pair{gap:5px}.mlz-brand-partner{padding-left:5px}}
 @media(prefers-reduced-motion:reduce){.mlz-brand-partner{transition:none}.mlz-brand-partner:hover{transform:none}}
+
+/* R39.7: coordinated product workbench, mist visual rhythm and brand navigation. */
+.mist-config-workbench{color:#102a3a;background:#edf5f5 url('/media/brand/textures/mist-flow.svg') right top / min(700px,70vw) auto no-repeat}
+.mist-config-shell{background:#fff;border:1px solid #c5dce1;border-radius:20px;overflow:hidden;box-shadow:0 12px 40px #0c30350c}
+.mist-config-main{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.mist-config-controls,.mist-config-preview,.mist-config-calculator,.mist-config-footer{padding:clamp(18px,3vw,34px);min-width:0}
+.mist-config-step{font-size:.77rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#086b78;margin:0 0 15px}
+.mist-config-preview{background:#e9f4f3 url('/media/brand/textures/mist-flow.svg') right bottom/90% auto no-repeat;border-left:1px solid #d5e6e8}
+.mist-config-stage{display:grid;place-items:center;min-height:230px;height:clamp(250px,33vw,440px);width:100%;margin:0;background:#f8fbfb;border:1px solid #d3e2e4;border-radius:12px;overflow:hidden}
+.mist-config-stage img{width:100%;height:100%;max-height:100%;object-fit:contain;display:block;padding:4px}
+.mist-config-missing{display:grid;gap:12px;justify-items:center;padding:24px;text-align:center;color:#365763;max-width:28ch}
+.mist-config-preview-copy{padding-top:16px}.mist-config-preview-copy h3{font-size:clamp(1.45rem,2.5vw,2rem);font-weight:750;color:#142f3a}.mist-config-preview-copy h3 span{font-size:1rem;font-weight:600;color:#42606c}.mist-config-preview-copy p{margin-top:6px;line-height:1.55}
+.mist-config-calculator{border-top:1px solid #d5e6e8;background:#f1f8f7}
+.mist-config-calculator #provozni-rezimy{border:0;border-radius:0;background:transparent;box-shadow:none}.mist-config-calculator .product-operating-inner{padding:0}
+.mist-config-footer{border-top:1px solid #d5e6e8;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.mist-config-footer .mist-config-step{margin-bottom:6px}
+.mist-config-submit{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:13px 22px;min-height:48px;background:#006f82;border:1px solid #006f82;color:white;font-weight:750;text-decoration:none;border-radius:8px;transition:background .18s ease,transform .18s ease}
+.mist-config-submit:hover{background:#004852;color:white}.mist-config-submit:focus-visible{outline:3px solid #00a6c4;outline-offset:3px}
+.mist-operation-band{background-image:url('/media/brand/textures/mist-flow.svg'),radial-gradient(ellipse at 91% 40%,#07687960,transparent 58%);background-repeat:no-repeat;background-size:min(54%,720px) auto,cover;background-position:right center}
+.mist-simulator-teaser{background:linear-gradient(90deg,rgba(8,38,47,.97) 0%,rgba(8,38,47,.91) 54%,rgba(8,38,47,.65) 100%),url('/media/reference-stills/r02/nemojov-detail.webp') right 46%/cover;color:#fff}
+.mist-simulator-inner{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.mist-simulator-teaser .mist-config-submit{background:#baf1ee;border-color:#baf1ee;color:#11343e}.mist-simulator-teaser .mist-config-submit:hover{background:white}
+.mlz-brand-partner img{background:transparent;padding:0;border-radius:0}
+.mlz-site-header--light .mlz-brand-partner img{filter:brightness(0) saturate(100%) invert(13%) sepia(22%) saturate(1174%) hue-rotate(153deg) brightness(92%) contrast(95%)}
+.mlz-site-header .mlz-header-cta-r397{position:relative;isolation:isolate;overflow:hidden;background:#aeece9!important;color:#102f3a!important;border:1px solid #83d9d4!important;border-radius:8px;gap:9px;min-height:44px;box-shadow:0 2px 8px #006a7a22;transition:color .22s ease,border .22s ease}
+.mlz-header-cta-r397::before{content:"";position:absolute;inset:0;background:#076d7d;z-index:-1;transform:translateX(-102%);transition:transform .23s ease}
+.mlz-site-header .mlz-header-cta-r397:hover,.mlz-site-header .mlz-header-cta-r397:focus-visible{color:#fff!important;border-color:#076d7d!important}
+.mlz-header-cta-r397:hover::before,.mlz-header-cta-r397:focus-visible::before{transform:none}
+.mlz-quote-arrow{transition:transform .22s ease}.mlz-header-cta-r397:hover .mlz-quote-arrow{transform:translateX(3px)}
+@media(max-width:900px){.mist-config-main{grid-template-columns:minmax(0,1fr)}.mist-config-preview{border-left:0;border-top:1px solid #d5e6e8}.mist-config-stage{height:clamp(250px,70vw,380px)}}
+@media(max-width:600px){.mlz-quote-arrow{display:none}.mist-config-submit{width:100%}.mist-config-footer{align-items:stretch}.mist-simulator-inner{align-items:stretch}.mist-config-stage{height:300px}}
+@media(prefers-reduced-motion:reduce){.mlz-header-cta-r397,.mlz-header-cta-r397::before,.mlz-quote-arrow,.mist-config-submit{transition:none!important}}

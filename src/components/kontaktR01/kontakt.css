@@ -43,3 +43,8 @@
 @media(prefers-reduced-motion:no-preference){.mlz-contact-r01 :is(.mlz-contact-channels a,.mlz-contact-submit){transition:background-color .15s ease,border-color .15s ease}}
 @media(max-width:490px){.mlz-contact-channels{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}}
 @media(max-width:355px){.mlz-contact-channels{grid-template-columns:1fr}}
+
+/* Contact channels are inline, never floating over content. */
+.mlz-contact-channels{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+.mlz-contact-channels a{min-height:62px;background:#fff}
+@media(max-width:600px){.mlz-contact-channels{grid-template-columns:1fr}}

@@ -45,3 +45,5 @@
 @media(prefers-reduced-motion:reduce){.mag36 *{transition:none!important}.mag36-tile:hover img,.mag36-hero-image:hover img{transform:none}}
 
 .mag36-teepee-scene img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.mag36-teepee-scene p{font-size:14px;color:#476570;margin-top:12px}@media(max-width:600px){.mag36-teepee-scene img{aspect-ratio:4/3;object-fit:cover}}
+
+.mag36-future{background:#e8f4f4 url(/media/brand/textures/mist-flow.svg) right bottom / min(58%,720px) auto no-repeat;padding:clamp(28px,5vw,68px);margin-top:24px}.mag36-quality{background:#f3f8f8;padding:clamp(24px,4vw,48px);margin-top:24px}

@@ -55,3 +55,12 @@
 .mag36-collections{padding-inline:clamp(8px,2vw,22px);background:linear-gradient(180deg,#f9faf7,#f3f8f6);margin-bottom:clamp(24px,4vw,48px)}
 .mag36-ai .mag36-outline{margin:4px 8px 4px 0}.mag36-future{background-image:url('/media/brand/textures/mist-flow.svg'),radial-gradient(ellipse at 92% 18%,#fcf0d7 0%,transparent 56%),linear-gradient(135deg,#e7f5f2,#f0f7f6);background-size:min(72%,780px) auto,cover,cover;background-position:right bottom,center,center;background-repeat:no-repeat}
 @media(max-width:620px){.mag36-intro,.mag36-story,.mag36-human{padding:18px;gap:22px}.mag36-intro{padding-bottom:24px}.mag36-story,.mag36-human{background-size:70% auto,cover}.mag36-future{background-size:88% auto,cover,cover}}
+
+/* The original event photo becomes a soft environmental echo, not a second hero. */
+.mag36-human{position:relative;isolation:isolate;overflow:hidden}
+.mag36-human::before{content:"";position:absolute;z-index:-1;inset:-32px;background-image:linear-gradient(90deg,rgba(239,246,240,.55),rgba(249,246,232,.88) 65%,rgba(249,246,232,.94)),url('/media/optimized/f0a31cb3f_08_teepee_brno_landscape.webp');background-size:cover;background-position:center 55%;filter:blur(19px);opacity:.60;pointer-events:none}
+.mag36-human>div{position:relative}.mag36-human figure{isolation:isolate;box-shadow:0 12px 30px rgba(13,40,44,.12)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.mag36-human::before{animation:mist-event-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}.mag36-story,.mag36-intro{animation:mist-editorial-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}}
+@keyframes mist-event-drift{from{transform:translateY(-13px) scale(1.03)}to{transform:translateY(13px) scale(1.03)}}
+@keyframes mist-editorial-arrive{from{background-position:left 12px,center}to{background-position:left bottom,center}}
+@media(max-width:620px){.mag36-human::before{opacity:.42;filter:blur(16px)}}

@@ -39,7 +39,9 @@ export default function ProductSpaceConfigurator({ product }) {
   // An unmatched shape must not inherit another variant's photo or nozzle count.
   const selectedProduct = isGate ? {...product, variants:gateVariants.length ? gateVariants : [{name:option === 'V' ? 'GATE V' : 'GATE Straight'}], water_consumption:gateVariants.length ? product.water_consumption : ''} : {...product,variants:allVariants};
   const exactVariant = (isGate ? gateVariants : allVariants).find(v=>v.name===operatingProfile?.variant) || (isGate ? gateVariants[0] : null);
-  const scene = exactVariant?.image_url || (!isGate ? getStudioMedia(product) || (product.visual_master_verified ? product.visual_master_reference_url : null) : null);
+  // The previously mapped TEEPEE studio asset actually contains identifiable event visitors. Use its confirmed catalog-only hero for this new placement.
+  const familyPreview = teepee ? (product.hero_visual_verified ? product.hero_product_image_url : null) : getStudioMedia(product) || (product.visual_master_verified ? product.visual_master_reference_url : null);
+  const scene = exactVariant?.image_url || (!isGate ? familyPreview : null);
   const [failedScene,setFailedScene] = useState('');
 
   const query = new URLSearchParams({ produkt: product.slug, sestava: '1', pocet: String(count), rozmisteni: option, supla: smart ? 'ano' : 'ne' });

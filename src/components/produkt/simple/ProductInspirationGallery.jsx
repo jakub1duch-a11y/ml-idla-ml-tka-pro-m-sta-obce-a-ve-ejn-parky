@@ -24,7 +24,7 @@ function Slide({ item, name }) {
 }
 
 export function InspirationGallery({ entries, name, title='Inspirace v prostoru', intro='Návrhová řešení pro různá místa a způsoby využití.' }) {
- const id=useId(), track=useRef(null), drag=useRef(null), still=usePresentationStill();
+ const id=useId(), track=useRef(null), drag=useRef(null), moved=useRef(false), still=usePresentationStill();
  const [start,setStart]=useState(true),[end,setEnd]=useState(false);
  const measure=()=>{const el=track.current;if(!el)return;setStart(el.scrollLeft<4);setEnd(el.scrollLeft+el.clientWidth>=el.scrollWidth-4);};
  useEffect(()=>{
@@ -34,8 +34,8 @@ export function InspirationGallery({ entries, name, title='Inspirace v prostoru'
    resize?.observe(track.current);window.addEventListener('resize',measure);
    return()=>{resize?.disconnect();window.removeEventListener('resize',measure);};
  },[entries]);
- const down=e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag.current={x:e.clientX,left:track.current.scrollLeft,id:e.pointerId,moved:false};};
- const move=e=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;const delta=e.clientX-d.x;if(Math.abs(delta)>6){d.moved=true;track.current.setPointerCapture?.(e.pointerId);track.current.classList.add('is-dragging');track.current.scrollLeft=d.left-delta;}};
+ const down=e=>{if(e.pointerType!=='mouse'||e.button!==0)return;moved.current=false;drag.current={x:e.clientX,left:track.current.scrollLeft,id:e.pointerId,moved:false};};
+ const move=e=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;const delta=e.clientX-d.x;if(Math.abs(delta)>6){d.moved=true;moved.current=true;track.current.setPointerCapture?.(e.pointerId);track.current.classList.add('is-dragging');track.current.scrollLeft=d.left-delta;}};
  const up=()=>{drag.current=null;track.current?.classList.remove('is-dragging');};
  const step=(direction)=>{const el=track.current;if(!el||!el.firstElementChild)return;el.scrollBy({left:direction*(el.firstElementChild.getBoundingClientRect().width+16),behavior:still?'auto':'smooth'});};
  if(!entries.length)return null;
@@ -47,7 +47,7 @@ export function InspirationGallery({ entries, name, title='Inspirace v prostoru'
        <button type="button" aria-label="Další snímek" disabled={end} onClick={()=>step(1)}><ChevronRight size={23} aria-hidden="true"/></button>
      </div>}
    </div>
-   <motion.div ref={track} initial={false} onScroll={measure} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} onPointerLeave={e=>{if(!drag.current?.moved)up();}} onDragStart={e=>e.preventDefault()} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();step(e.key==="ArrowRight"?1:-1);}}} className={"inspiration-track "+(entries.length>=4?"inspiration-mosaic":"")} aria-label={title} tabIndex={0}>
+   <motion.div ref={track} initial={false} onScroll={measure} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} onPointerLeave={e=>{if(!drag.current?.moved)up();}} onDragStart={e=>e.preventDefault()} onClickCapture={e=>{if(moved.current){e.preventDefault();e.stopPropagation();moved.current=false;}}} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();step(e.key==="ArrowRight"?1:-1);}}} className={"inspiration-track "+(entries.length>=4?"inspiration-mosaic":"")} aria-label={title} tabIndex={0}>
      {entries.map(item=><Slide key={item.url} item={item} name={name}/>)}
    </motion.div>
    {entries.length>1&&<p className="inspiration-hint">Tažením do stran prozkoumejte prostor. Mimo galerii pokračujte dolů.</p>}

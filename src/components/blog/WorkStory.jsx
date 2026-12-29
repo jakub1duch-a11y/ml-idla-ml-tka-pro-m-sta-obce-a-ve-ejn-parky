@@ -39,6 +39,6 @@ export default function WorkStory() {
     <div className="hekr-work-film"><div><p className="mag36-kicker">Dokument · skutečné záběry</p><h3>Od nerezu k jemné mlze.</h3><p>Podívejte se do dílny HolmTec a na mlžítka v Zoo Praha.</p><Link className="hekr-work-link" to="/o-nas">Poznat výrobní zázemí <ArrowRight size={17} aria-hidden="true"/></Link></div>
       <figure><video controls playsInline muted preload="none" poster={WORKSHOP_POSTER} src={WORKSHOP_FILM} aria-label="Od nerezu k jemné mlze – dílna HolmTec a Zoo Praha, bez zvuku"/><figcaption>Skutečné záběry · film bez zvuku</figcaption></figure>
     </div>
-    <footer className="hekr-work-cta"><div><p className="mag36-kicker">Máte místo pro mlžítko?</p><h3>Pošlete nám fotku nebo plánek.</h3></div><Link className="mag36-outline" to="/planovani-projektu">Začít návrh <ArrowRight size={17} aria-hidden="true"/></Link></footer>
+    <footer className="hekr-work-cta"><div><p className="mag36-kicker">Máte místo pro mlžítko?</p><h3>Pošlete nám fotku nebo plánek.</h3><p>Vítáme nové koncepty a připravujeme také varianty pítek. O jejich podobě a dostupnosti budeme informovat.</p></div><Link className="mag36-outline" to="/planovani-projektu">Začít návrh <ArrowRight size={17} aria-hidden="true"/></Link></footer>
   </section>;
 }

@@ -6,6 +6,7 @@ import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, CircleCheck } from 'lucide-react';
 import { getLine } from '@/lib/productFamilies';
+import { getProductDesignFilm } from '@/lib/verifiedProductMotion';
 import { CINEMATIC_STORIES } from '@/components/produkt/cinematic/cinematicStories';
 import useCinematicScroll, { useCinematicVideos } from '@/components/produkt/cinematic/useCinematicScroll';
 import '@/styles/product-cinematic.css';
@@ -19,7 +20,8 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
   const isTeepee = product.slug === 'teepee';
   const desktop=useFilmViewport();
   const story = (isBendy || isTeepee) ? CINEMATIC_STORIES[product.slug].slice(0, 1) : CINEMATIC_STORIES[product.slug];
-  const chapters=story.map(c=>({ ...c, image:desktop===true?(c.desktopImage||c.image):(c.mobileImage||c.image), ratio:desktop===false?(c.mobileRatio||c.ratio):c.ratio, video:desktop===null?undefined:desktop===true?(c.desktopVideo||((c.ratio==='9/16'||c.ratio==='4/5'||c.ratio==='3/4')?undefined:c.video)):c.video }));
+  const designFilm=getProductDesignFilm(product.slug);
+  const chapters=story.map((c,index)=>index===0 && designFilm?{...c,layout:'split',tone:'steel',image:designFilm.poster,ratio:'16/9',video:desktop===null?undefined:designFilm.video,origin:'center',from:1,to:1,alt:designFilm.label,caption:designFilm.label,designFilm:true}:({ ...c, image:desktop===true?(c.desktopImage||c.image):(c.mobileImage||c.image), ratio:desktop===false?(c.mobileRatio||c.ratio):c.ratio, video:desktop===null?undefined:desktop===true?(c.desktopVideo||((c.ratio==='9/16'||c.ratio==='4/5'||c.ratio==='3/4')?undefined:c.video)):c.video }));
   const features = [product.material, product.pressure, product.micron_size].filter(Boolean);
   const paused = usePresentationStill();
   useCinematicScroll(root);
@@ -37,7 +39,7 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
           const split = chapter.layout === 'split';
           const camera = { 'data-pcine-cam': true, 'data-from': chapter.from, 'data-to': chapter.to, style: { transformOrigin: chapter.origin } };
           return (
-            <div key={index} data-pcine-ch data-pcine-cut={chapter.cut ? '' : undefined} data-pcine-mobile-contain={chapter.mobileContain ? '' : undefined} data-no-scroll-motion className={`pcine-ch pcine-ch-${chapter.layout} pcine-tone-${chapter.tone || 'full'}${index % 2 ? '' : ' pcine-flip'}`}>
+            <div key={index} data-pcine-ch data-pcine-cut={chapter.cut ? '' : undefined} data-pcine-mobile-contain={chapter.mobileContain ? '' : undefined} data-no-scroll-motion className={`pcine-ch pcine-ch-${chapter.layout} pcine-tone-${chapter.tone || 'full'}${index % 2 ? '' : ' pcine-flip'}${chapter.designFilm?' pcine-design-film':''}`}>
               {split
                 ? <img className="pcine-bg" src={chapter.image} alt="" loading={index ? 'lazy' : 'eager'} decoding="async" />
                 : media({ ...chapter, alt: '' }, index, { className: 'pcine-bg', fetchPriority: index || chapter.video ? undefined : 'high', ...camera })}
@@ -46,7 +48,7 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
                 {split && (
                   <figure className="pcine-frame">
                     <div style={{ '--pc-ratio': chapter.ratio }}>{media(chapter, index, camera)}</div>
-                    
+                    {chapter.designFilm&&<figcaption>{chapter.caption}</figcaption>}
                   </figure>
                 )}
                 <div className="pcine-copy" data-pcine-copy>

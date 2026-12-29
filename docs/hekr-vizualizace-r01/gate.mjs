@@ -10,3 +10,20 @@ export function decideVisualization(s) {
  if(s.existingKey===key)return {...base,mode:'REUSE',key};
  return {...base,mode:s.costApproved===true?'DRAFT_VISUALIZATION_ALLOWED':'RECOMMENDATION_ONLY',key};
 }
+export function recommendationPolicy(s) {
+ const specified=Boolean(String(s.requestedProductSlug||'').trim());
+ const publicInstitution=s.verifiedPublicInstitution===true;
+ return {
+  mode:specified?(publicInstitution?'REQUESTED_PRODUCT_COMBINATION':'REQUESTED_PRODUCT_ONLY'):(publicInstitution?'RECOMMENDED_COMBINATION':'RECOMMENDED_ALTERNATIVES'),
+  requestedProduct:specified?s.requestedProductSlug:null,
+  alternativesAllowed:!specified,
+  combinationAllowed:publicInstitution,
+  discountEligibleForReview:publicInstitution&&s.volumeDiscountRuleVerified===true,
+  discountAuthorized:false,
+  referenceTemplateAllowed:s.matchingSentTemplateVerified===true,
+  allowHistoricalPriceReuse:false,
+  allowOffer:false,
+  allowSend:false,
+  allowPublish:false,
+ };
+}

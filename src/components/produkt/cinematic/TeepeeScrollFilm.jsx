@@ -14,7 +14,7 @@ export const TEEPEE_SCROLL_FILMS = [
 ];
 export default function TeepeeScrollFilm({onInquiry,onConfigure}) {
  const desktop=useFilmViewport();
- const chapters=TEEPEE_SCROLL_FILMS.map((c,i)=>desktop===true?i===0?{...c,...TEEPEE_WIDE,portrait:false}:i===2?{...c,video:undefined}:c:desktop===null?{...c,video:undefined}:c);
+ const chapters=TEEPEE_SCROLL_FILMS.map((c,i)=>desktop===true?i===0?{...c,video:TEEPEE_WIDE.video,poster:TEEPEE_WIDE.poster,portrait:false,alt:TEEPEE_WIDE.title}:i===2?{...c,video:undefined}:c:desktop===null?{...c,video:undefined}:c);
  return <ScrollFilmStage chapters={chapters} title="Osvěžení ze tří směrů." id="teepee-scroll-film">
   <button type="button" className="ds-btn-primary-dark" onClick={()=>onInquiry?.()}>Poptat cenu mlžítka</button>
   {onConfigure && <button type="button" onClick={onConfigure} className="scroll-film-related">Vybrat provedení</button>}

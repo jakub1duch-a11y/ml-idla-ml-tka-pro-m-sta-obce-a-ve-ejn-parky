@@ -44,7 +44,7 @@ export function getDesktopProductFilms(slug) {
   return (DESKTOP_FILMS[slug]||[]).filter(item=>item.width>=1920&&item.height>=1080&&Math.abs(item.width/item.height-16/9)<0.02);
 }
 export function useFilmViewport(){
-  const [desktop,setDesktop]=useState(null);
+  const [desktop,setDesktop]=useState(()=>typeof window==='undefined'?null:window.matchMedia('(min-width: 1024px)').matches);
   useEffect(()=>{
     const mq=window.matchMedia('(min-width: 1024px)');
     const update=()=>setDesktop(mq.matches);

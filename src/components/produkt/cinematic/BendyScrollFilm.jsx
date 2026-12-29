@@ -21,7 +21,7 @@ export const BENDY_SCROLL_FILMS = [
 ];
 export default function BendyScrollFilm({onInquiry}) {
   const desktop=useFilmViewport();
-  const chapters=BENDY_SCROLL_FILMS.map((c,i)=>desktop===true?i===0?{...c,...JICIN_WIDE,portrait:false}:{...c,video:undefined}:desktop===null?{...c,video:undefined}:c);
+  const chapters=BENDY_SCROLL_FILMS.map((c,i)=>desktop===true?i===0?{...c,video:JICIN_WIDE.video,poster:JICIN_WIDE.poster,portrait:false}:{...c,video:undefined}:desktop===null?{...c,video:undefined}:c);
   if(desktop===true) chapters.push({ ...GARDEN_WIDE,id:'bendy-linea-garden',kicker:'Zahrada · BENDY a LINEA',title:'Dva tvary, jedna zahrada.',text:'Skutečná kombinace oblouku a rovného sloupu v jednom prostoru.',alt:'BENDY a LINEA vedle sebe v rodinné zahradě'});
   return <ScrollFilmStage chapters={chapters} title="Od tvaru k osvěžení." id="bendy-scroll-film">
     <button type="button" className="ds-btn-primary-dark" onClick={()=>onInquiry?.()}>Poptat cenu mlžítka</button>

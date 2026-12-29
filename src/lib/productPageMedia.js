@@ -1,6 +1,6 @@
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
 import { getProductDesignHero } from '@/lib/productDesignHero';
-import { JICIN_WIDE, TEEPEE_WIDE, GARDEN_WIDE, LINEA_DETAIL, TEEPEE_PORTRAIT } from '@/lib/verifiedProductMotion';
+import { JICIN_WIDE, TEEPEE_WIDE, GARDEN_WIDE, LINEA_DETAIL } from '@/lib/verifiedProductMotion';
 
 const HERO_IMAGES = {
   'mlzitko-mrkev': 'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/d80c3f786_8522c6430_mlzitko-mrkev-mesto-polna2.webp',
@@ -26,11 +26,11 @@ const REVIEWED_PRODUCT_IMAGES = {
     'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/9387427a9_596fefdec_MlnsochaMRKEV-mstoPoln.webp',
     'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/dc31988c8_b18ee5397_mlznesochy---mlzutko---mestsky-vodni-prvek.webp',
   ],
-  'teepee': [TEEPEE_PORTRAIT, TEEPEE_WIDE.poster,
+  'teepee': [TEEPEE_WIDE.poster,
     'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp',
     'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp',
   ],
-  'linea-mlzitko': [LINEA_DETAIL.wide, LINEA_DETAIL.mobile, GARDEN_WIDE.poster],
+  'linea-mlzitko': [LINEA_DETAIL.wide, GARDEN_WIDE.poster],
   'mlzitko-bendy': [JICIN_WIDE.poster, GARDEN_WIDE.poster,'/media/reference-stills/r02/jicin-detail.webp','/media/reference-stills/r02/nemojov-detail.webp','https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/eab2827669040d79e42efa3e61d5e779_P08_KAP01_BENDY60-NEMOJOV-R25-REALIZACE_4x5-REAL.webp'],
   'mlzitko-mrak': ['/media/reference-stills/r02/siskova-zahrada.webp','/media/reference-stills/r02/siskova-detail.webp'],
   'mlzny-mrak-1414': ['/media/reference-stills/r02/mrak-1414-celek.webp','/media/reference-stills/r02/mrak-related-2.webp','/media/reference-stills/r02/mrak-related-3.webp'],

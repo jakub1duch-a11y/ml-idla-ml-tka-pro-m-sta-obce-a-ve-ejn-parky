@@ -36,7 +36,7 @@ export default function HomeFilmHero() {
 
   return (
     <section ref={heroRef} className="h35-hero" aria-labelledby="home-hero-title" data-no-scroll-motion>
-      <img className="h35-hero-poster" src={film.poster} alt="" fetchPriority="high" decoding="async" aria-hidden="true" />
+      <img className="h35-hero-poster" src={film.poster} alt="" fetchpriority="high" decoding="async" aria-hidden="true" />
       {!paused && <video ref={videoRef} className={"h35-hero-film"+(ready?" is-ready":"")} src={film.video} poster={film.poster} muted loop playsInline preload="metadata" onCanPlay={()=>setReady(true)} onError={()=>setReady(false)} aria-hidden="true" />}
       <div className="h35-hero-warmth" style={{opacity:warm}} aria-hidden="true" />
       <div className="h35-hero-shade" aria-hidden="true" />

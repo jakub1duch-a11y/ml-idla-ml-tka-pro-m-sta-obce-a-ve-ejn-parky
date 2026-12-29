@@ -1,7 +1,7 @@
 import useMotionPlayback from '@/components/motion/useMotionPlayback';
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Pause, Play, Power, SlidersHorizontal, Droplets, Wrench } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Power, SlidersHorizontal, Droplets, Wrench } from 'lucide-react';
 import CabinetMotionGallery from './CabinetMotionGallery';
 
 const features = [
@@ -38,13 +38,6 @@ export default function SmartControlCabinetSection() {
         <div className="min-w-0">
           <figure className="relative isolate overflow-hidden rounded-[2rem] border border-white/75 bg-white/75 px-3 pb-5 pt-4 shadow-[0_32px_90px_rgba(8,47,63,.15)] sm:px-6">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(125,226,232,.22),transparent_65%)]" />
-            <div className="pointer-events-none absolute inset-x-5 top-5 z-10 flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-[#073142]/90 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[.16em] text-white shadow-lg backdrop-blur-xl">
-                <motion.span animate={playing ? { opacity: [0.5, 1, 0.5], scale: [0.85, 1.18, 0.85] } : false} transition={{ duration: 1.6, repeat: Infinity }} className="h-1.5 w-1.5 rounded-full bg-[#7AE1EF] shadow-[0_0_12px_rgba(122,225,239,.95)]" />
-                Ilustrační animace
-              </span>
-              <span className="rounded-full bg-white/80 px-3 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[.14em] text-[#073142] shadow-sm backdrop-blur">{playing ? 'Přehrávání' : 'Náhled'}</span>
-            </div>
             {playing && (
               <motion.div aria-hidden="true" initial={{ x: '-130%', opacity: 0 }} animate={{ x: '160%', opacity: [0, 0.72, 0] }} transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 2.2, ease: 'easeInOut' }} className="pointer-events-none absolute inset-y-0 z-[1] w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent blur-sm" />
             )}

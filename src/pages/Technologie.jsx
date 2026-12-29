@@ -101,16 +101,7 @@ export default function Technologie() {
               Voda z řádu projde filtrací a řízením do přesně zvolených trysek. Jemné kapky se v kontaktu se vzduchem částečně odpařují a při odparu odebírají okolí teplo. Nízkotlaké řady MLŽIDLA® jsou navržené pro provoz z běžného vodovodního řádu podle ověřeného tlaku a průtoku.
             </motion.p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.22 }}
-              className="mt-8 flex flex-wrap gap-2"
-            >
-              {['Vodovodní řád', 'Filtrace', 'Řízení', 'Trysky', 'Evaporace'].map((item) => (
-                <span key={item} className="rounded-full border border-white/20 bg-white/[.07] px-3.5 py-2 text-xs font-medium text-white/80 backdrop-blur-sm">{item}</span>
-              ))}
-            </motion.div>
+
           </div>
         </div>
       </section>

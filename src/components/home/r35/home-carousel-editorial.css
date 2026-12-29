@@ -1,0 +1,35 @@
+/* HEKR R01 – clean Architects-style editorial filmstrip. No text overlays,
+   no dark scrim, no decorative frame. Existing catalogue links stay intact. */
+.h35 .h35-editorial-head{display:grid;grid-template-columns:1fr;align-items:end;gap:12px 26px}
+.h35 .h35-editorial-head #h35-products-title{font-size:clamp(2.5rem,5.5vw,5.6rem)!important;font-weight:500;line-height:1.02!important;letter-spacing:-.05em!important;text-wrap:balance;max-width:18ch}
+.h35-editorial-head #h35-products-title span{color:#c6eff0}
+.h35 .h35-editorial-head .h35-carousel-actions{justify-self:start;gap:10px}
+.h35-editorial-head .h35-carousel-actions button{border:0;border-bottom:1px solid rgba(255,255,255,.5);width:44px;background:transparent}
+.h35-editorial-head .h35-carousel-actions button:hover{background:transparent;color:var(--h-cyan);border-bottom-color:var(--h-cyan)}
+.h35-editorial-head .h35-carousel-actions .h35-link{margin-left:4px!important}
+.h35-editorial-light{height:1px;grid-column:1/-1;width:100%;background:linear-gradient(90deg,rgba(164,244,249,.8),rgba(164,244,249,.12) 70%,transparent);transform-origin:left center}
+.h35 .h35-editorial-strip{--film-height:clamp(340px,34vw,520px);align-items:start;gap:clamp(12px,1.4vw,24px);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}
+.h35 .h35-editorial-strip .h35-panel{display:flex;flex-direction:column;position:relative;flex:0 0 min(78vw,330px);height:auto;overflow:visible;background:transparent;min-width:0;gap:8px;scroll-snap-align:center;text-decoration:none}
+.h35 .h35-editorial-strip .h35-editorial-stage{position:relative;isolation:isolate;width:100%;aspect-ratio:9/16;background:var(--h-slate);overflow:hidden}
+.h35 .h35-editorial-strip .h35-editorial-stage :is(img,video){position:absolute;inset:0;width:100%;height:100%;z-index:0;object-fit:cover;object-position:center;background:transparent;transform:none;transition:opacity .3s ease,filter .4s ease}
+.h35 .h35-editorial-strip .h35-editorial-stage.is-catalog,.h35 .h35-editorial-strip .h35-editorial-stage.is-catalog img{background:#e8eeee}
+.h35 .h35-editorial-strip .h35-editorial-stage.is-catalog img{object-fit:contain}
+.h35 .h35-editorial-strip .h35-editorial-stage video{z-index:1;object-fit:contain;background:var(--h-slate);opacity:0}
+.h35 .h35-editorial-strip .h35-editorial-stage video.is-ready{opacity:1}
+.h35 .h35-editorial-strip .h35-editorial-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 25%,rgba(220,251,253,.12) 47%,transparent 68%);transform:translateX(-110%);z-index:2;pointer-events:none;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.h35 .h35-editorial-strip .h35-panel:is(:hover,:focus-visible) .h35-editorial-stage::after{transform:translateX(110%)}
+.h35-editorial-strip .h35-editorial-name{display:block;order:1;font-family:var(--font-heading);font-size:clamp(1.45rem,2.4vw,2.25rem);line-height:1.15;font-weight:600;letter-spacing:-.04em;color:white;transition:color .25s ease}
+.h35-editorial-strip .h35-editorial-origin{display:block;order:2;font-size:12px;line-height:1.3;color:var(--h-dim);margin-top:-4px}
+.h35-editorial-strip .h35-panel:is(:hover,:focus-visible) .h35-editorial-name{color:var(--h-cyan)}
+@media(min-width:900px){
+ .h35 .h35-editorial-head{grid-template-columns:minmax(0,1fr) auto}
+ .h35 .h35-editorial-head .h35-carousel-actions{justify-self:end}
+ .h35 .h35-strip.h35-editorial-strip .h35-panel,.h35 .h35-strip.h35-editorial-strip .h35-panel:not(.is-active){flex:0 0 calc(var(--film-height) * .5625);transition:flex-basis .45s cubic-bezier(.22,1,.36,1)}
+ .h35 .h35-editorial-strip .h35-panel.is-wide{flex-basis:calc(var(--film-height) * 1.7778)}
+ .h35 .h35-editorial-strip .h35-editorial-stage{height:var(--film-height);aspect-ratio:auto}
+ .h35 .h35-editorial-strip .h35-panel.is-wide .h35-editorial-stage img{object-fit:contain}
+}
+@media(prefers-reduced-motion:reduce){
+ .h35 .h35-editorial-strip :is(.h35-panel,.h35-editorial-stage img,.h35-editorial-stage video,.h35-editorial-name){transition:none!important}
+ .h35 .h35-editorial-strip .h35-editorial-stage::after{display:none}
+}

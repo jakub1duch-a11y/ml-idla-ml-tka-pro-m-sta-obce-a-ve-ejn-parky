@@ -1,6 +1,8 @@
+import usePresentationStill from '@/components/motion/usePresentationStill';
 import FramerProductFilm from '@/components/produkt/cinematic/FramerProductFilm';
 import FilmClip from '@/components/common/FilmClip';
 import React, { useEffect, useState } from 'react';
+import { approvedFamilyMotion, familyMotionFrame } from '@/lib/approvedFamilyMotion';
 import { JICIN_WIDE, TEEPEE_WIDE, GARDEN_WIDE } from '@/lib/verifiedProductMotion';
 
 const TEEPEE_R03={...TEEPEE_WIDE,video:'https://media.base44.com/videos/public/6b335159cdd4d7d321eaeb67/58467289d3e9f2694c7cfb9165ba40d8_MLZ_TEEPEE_NMNM_2UHLY_1920x1080_WEB_R03.webm'};
@@ -8,8 +10,8 @@ const clip=(name,title)=>({title,video:'/media/reference-videos/r02/'+name+'.mp4
 // Verified references, not a generic gallery of media assets.
 export const PRODUCT_FILMS = {
   'aura-mlzitko': [{title:'AURA · detail kruhového mlžení',video:'/media/optimized/feff82d99_Aura-mlzitko-video-01.webm',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/3659b34c251c38ea35dd254bff878177_feff82d99_Aura-mlzitko-video-01.webp'}],
-  'ostrev-city': [{title:'OSTREV · ukázka v dílně HolmTec',video:'/media/optimized/30dac59df_Mlzitkaostev-zivaukazkamlznystrom.webm',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/aa333bba433b3ad03e2b349c45330eaa_30dac59df_Mlzitkaostev-zivaukazkamlznystrom.webp'}],
-  'mlzna-brana-gate': [{title:'GATE · mlžení v protisvětle',video:'/media/optimized/0d9a4e147_mlznabranaGATE70-video.webm',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1a55cce21f4115664a2b95edb6fefe03_0d9a4e147_mlznabranaGATE70-video.webp'}],
+  'ostrev-city': [approvedFamilyMotion('ostrev-city',false)].filter(Boolean),
+  'mlzna-brana-gate': [approvedFamilyMotion('mlzna-brana-gate',false)].filter(Boolean),
   'linea-mlzitko': [clip('bendy-linea-zahrada','LINEA a BENDY v zahradě')],
   teepee: [
     { title:'Nové Město na Moravě · TEEPEE v provozu',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/3aa81e2b80362e8702136cf2ab847e65_TeePee_Nov_Msto_na_Morav.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp' },
@@ -38,6 +40,8 @@ export function getProductFilms(slug) {
 
 // Desktop films have verified product identity and native 16:9 Full HD; mobile retains separate sources.
 const DESKTOP_FILMS = {
+  'ostrev-city':[approvedFamilyMotion('ostrev-city',true)].filter(Boolean),
+  'mlzna-brana-gate':[approvedFamilyMotion('mlzna-brana-gate',true)].filter(Boolean),
   teepee: [TEEPEE_R03,{...PRODUCT_FILMS.teepee[1],width:1920,height:1080},{...PRODUCT_FILMS.teepee[2],width:1920,height:1080}],
   'mlzitko-bendy': [JICIN_WIDE,{...PRODUCT_FILMS['mlzitko-bendy'][1],title:'BENDY · detail z Valdštejnova náměstí',width:1920,height:1080},GARDEN_WIDE],
   'linea-mlzitko': [GARDEN_WIDE],
@@ -59,11 +63,13 @@ export function useFilmViewport(){
 // One selected film runs only in the viewport. The thumbnail choices sit outside the film.
 export default function ProductFilmLibrary({ product }) {
   const desktop=useFilmViewport();
+  const still=usePresentationStill();
   const clips=desktop===null?[]:desktop?getDesktopProductFilms(product.slug):getProductFilms(product.slug);
   const [selected,setSelected]=useState('');
   if(!clips.length)return null;
   const item=clips.find(c=>c.video===selected)||clips[0];
-  const scrub=desktop && [JICIN_WIDE.video,TEEPEE_R03.video,GARDEN_WIDE.video].includes(item.video);
+  const scrub=desktop && (item.familyOnly || [JICIN_WIDE.video,TEEPEE_R03.video,GARDEN_WIDE.video].includes(item.video));
+  const portrait=familyMotionFrame(item)==='portrait';
   return <section className="product-film-editorial bg-secondary text-secondary-foreground px-5 py-14 sm:px-8 lg:px-10" aria-labelledby="product-films-title">
     <div className="mx-auto max-w-6xl">
       <div className="mb-6 flex items-end justify-between gap-3">
@@ -71,9 +77,8 @@ export default function ProductFilmLibrary({ product }) {
         
       </div>
       {scrub?<FramerProductFilm key={item.video} item={item}/>:<><div className="overflow-hidden rounded-2xl bg-[#061d28]">
-        <div className="relative aspect-video w-full">
-          {!desktop&&<img src={item.poster} alt="" className="absolute inset-0 h-full w-full object-cover opacity-35 blur-xl" aria-hidden="true" />}
-          <FilmClip key={item.video} video={item.video} poster={item.poster} alt={item.title} contain className="absolute inset-0 h-full w-full" />
+        <div data-family-motion-frame={item.familyOnly?familyMotionFrame(item):undefined} className={'relative mx-auto w-full '+(portrait?'aspect-[9/16] max-w-[460px]':'aspect-video')}>
+          <FilmClip key={item.video} video={still?undefined:item.video} poster={item.poster} alt={item.title} contain className="absolute inset-0 h-full w-full" />
         </div>
 
       </div>

@@ -75,6 +75,7 @@ export default function CollectionDetail({ forcedCollection, canonicalPath }) {
             <div className="mt-6 flex flex-wrap gap-x-2">
               <Link to="/reference" className="ds-link-accent">Prohlédnout realizace →</Link>
               <Link to="/mlha-ve-vetru" className="ds-link-accent">Vyzkoušet proudění mlhy →</Link>
+              {slug === 'art' && <Link to="/blog#jak-pracujeme" className="ds-link-accent">Jak pracujeme v dílně HolmTec →</Link>}
               <Link to={isGarden ? '/podpora' : '/ke-stazeni'} className="ds-link-accent">{isGarden ? 'Časté dotazy' : 'Technické podklady'} →</Link>
             </div>
           </div>

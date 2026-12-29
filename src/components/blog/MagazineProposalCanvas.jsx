@@ -7,8 +7,8 @@ import './magazine-proposal-canvas.css';
 
 function ProposalImage({item,label=true}) {
   const [failed,setFailed]=useState(false);
-  return <figure className="mag-canvas-cell">
-    {!failed?<img src={getOptimizedMediaUrl(item.src)} alt={label?item.name+' – návrhová vizualizace · '+item.environment:''} loading="lazy" decoding="async" draggable={false} onError={e=>{const original=getOriginalMediaUrl(item.src);if(original&&e.currentTarget.getAttribute('src')!==original)e.currentTarget.src=original;else setFailed(true);}}/>:<div className="mag-canvas-missing">Náhled nedostupný</div>}
+  return <figure className={"mag-canvas-cell"+(item.contain?" is-contain":"")}>
+    {!failed?<img src={label?getOptimizedMediaUrl(item.src):undefined} data-mag-src={label?undefined:getOptimizedMediaUrl(item.src)} alt={label?item.name+' – návrhová vizualizace · '+item.environment:''} loading="lazy" decoding="async" draggable={false} onError={e=>{const original=getOriginalMediaUrl(item.src);if(original&&e.currentTarget.getAttribute('src')!==original)e.currentTarget.src=original;else setFailed(true);}}/>:<div className="mag-canvas-missing">Náhled nedostupný</div>}
     <figcaption>{item.name}<span>Návrhová vizualizace</span></figcaption>
   </figure>;
 }
@@ -28,6 +28,13 @@ export default function MagazineProposalCanvas() {
     if(staticView||!viewport.current)return;
     const el=viewport.current;
     const observer=new ResizeObserver(draw);observer.observe(el);draw();
+    // Load only images visible/near this viewport, not every repeated tile.
+    const candidates=[...el.querySelectorAll('img[data-mag-src]')].filter(img=>!img.getAttribute('src'));
+    const load=img=>{if(img.dataset.magSrc&&!img.getAttribute('src'))img.src=img.dataset.magSrc;};
+    const lazy='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+      for(const entry of entries)if(entry.isIntersecting){load(entry.target);lazy.unobserve(entry.target);}
+    },{root:el,rootMargin:'100px'}):null;
+    if(lazy)candidates.forEach(img=>lazy.observe(img));else candidates.forEach(load);
     const wheel=e=>{
       // No passive scrolling hijack: intentional interaction mode AND current focus required.
       if(!active||document.activeElement!==el||e.ctrlKey)return;
@@ -36,7 +43,7 @@ export default function MagazineProposalCanvas() {
       move(-dx*scale,-dy*scale);
     };
     el.addEventListener('wheel',wheel,{passive:false});
-    return ()=>{observer.disconnect();el.removeEventListener('wheel',wheel);};
+    return ()=>{observer.disconnect();lazy?.disconnect();el.removeEventListener('wheel',wheel);};
   },[active,staticView]);
   function stop(focus=false){pointer.current=null;setActive(false);if(focus)requestAnimationFrame(()=>toggle.current?.focus({preventScroll:true}));}
   function activate(){
@@ -72,7 +79,7 @@ export default function MagazineProposalCanvas() {
       <div className="mag-canvas-plane" ref={plane} aria-hidden="true">{Array.from({length:9},(_,copy)=><div className="mag-canvas-tile" key={copy} ref={copy===4?tile:undefined}>{MAGAZINE_PROPOSALS.map((item,index)=><div className={'mag-canvas-slot mag-canvas-slot-'+(index+1)} key={item.src}><ProposalImage item={item} label={false}/></div>)}</div>)}</div>
       <span className="mag-canvas-hint" aria-hidden="true">↔ &nbsp; {active?'TAŽENÍ / POSUN':'NÁVRHY V PROSTORU'} &nbsp; ↕</span>
       <span className="sr-only">Přehled všech návrhů je dostupný tlačítkem Přehled bez pohybu.</span>
-    </div>:<ul className="mag-canvas-static" aria-label="Přehled 12 návrhových vizualizací">{MAGAZINE_PROPOSALS.map(item=><li key={item.src}><ProposalImage item={item}/><Link to={'/produkt/'+item.slug} className="mag-canvas-link">Detail produktu <ArrowRight size={14}/></Link></li>)}</ul>}
+    </div>:<ul className="mag-canvas-static" aria-label={"Přehled "+MAGAZINE_PROPOSALS.length+" návrhových vizualizací"}>{MAGAZINE_PROPOSALS.map(item=><li key={item.src}><ProposalImage item={item}/><Link to={'/produkt/'+item.slug} className="mag-canvas-link">Detail produktu <ArrowRight size={14}/></Link></li>)}</ul>}
     <p className="mag-canvas-foot">Návrhová inspirace · skutečné provedení, rozměry a osazení trysek ověřte v katalogu.</p>
   </section>;
 }

@@ -3,17 +3,19 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Plus } from 'lucide-react';
 import { USAGE_PACKAGES, usageKey } from '@/lib/usagePackages';
 import { getProductStudioPreview } from '@/lib/productPageMedia';
+import usePresentationStill from '@/components/motion/usePresentationStill';
+import FilmClip from '@/components/common/FilmClip';
 import { GARDEN_WIDE } from '@/lib/verifiedProductMotion';
 import { usagePackageInquiryUrl } from '@/lib/usagePackageInquiry.mjs';
 
 // Show one real combined reference only when both exact product slugs match.
 // Other sets are clearly marked editorial collages, not invented installations.
 function AssemblyVisual({ items }) {
+  const still=usePresentationStill();
   const gardenPair = items.length === 2 && items.some(p => p.slug === 'mlzitko-bendy') && items.some(p => p.slug === 'linea-mlzitko');
-  const [failedScene, setFailedScene] = useState(false);
   return <figure className="relative m-0 overflow-hidden rounded-t-[1.25rem] bg-[#F0EFEB]">
-    {gardenPair && !failedScene ? <>
-      <img src={GARDEN_WIDE.poster} alt="Skutečná ukázka BENDY a LINEA v jedné rodinné zahradě" loading="lazy" decoding="async" onError={() => setFailedScene(true)} className="block aspect-video w-full object-contain" />
+    {gardenPair ? <>
+      <div className="relative aspect-video w-full overflow-hidden"><FilmClip video={still?undefined:GARDEN_WIDE.video} poster={GARDEN_WIDE.poster} alt="Skutečná ukázka BENDY a LINEA v jedné rodinné zahradě" contain className="absolute inset-0 h-full w-full" /></div>
       <figcaption className="bg-[#E7F4F2] px-4 py-2 text-[11px] font-medium leading-4 text-[#075D70]">Ukázka společného použití · skutečná zahrada</figcaption>
     </> : <>
       <div className="relative grid aspect-video min-h-[145px] grid-cols-2 divide-x divide-[#D5DCD9] overflow-hidden bg-gradient-to-br from-white to-[#E9E8E2]">

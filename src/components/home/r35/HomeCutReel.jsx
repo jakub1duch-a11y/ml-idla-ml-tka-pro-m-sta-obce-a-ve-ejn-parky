@@ -40,7 +40,12 @@ export default function HomeCutReel() {
         {cuts.map((item, i) => <img key={item.poster} className={i === active ? 'is-on' : ''} src={item.poster} alt="" loading="lazy" decoding="async" />)}
         {playing && <video key={cut.video} className={ready?"is-ready":""} src={cut.video} poster={cut.poster} autoPlay muted playsInline preload="auto" onCanPlay={()=>setReady(true)} onError={()=>setReady(false)} onTimeUpdate={e=>{if(e.currentTarget.currentTime>=CUT_SECONDS)advance();}} onEnded={advance} />}
       </div>
-      <h2 id="h36-cut-title" className="sr-only">Léto u mlžítek</h2>
+      <div className="h36-cut-shade" aria-hidden="true" />
+      <div className="h36-cut-copy">
+        <p className="hekr-cut-tag">Skutečný záběr · {cut.place}</p>
+        <h2 id="h36-cut-title">Léto u mlžítek.</h2>
+        <p className="hekr-cut-detail">{cut.line}</p>
+      </div>
     </section>
   );
 }

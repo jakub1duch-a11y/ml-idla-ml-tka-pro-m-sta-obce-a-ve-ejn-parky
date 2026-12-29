@@ -1,15 +1,16 @@
 import React,{useState} from 'react';
-import { ArrowUpRight, ImageOff } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getVariantMedia,getArmistProfiles } from '@/lib/productVariantMedia.mjs';
 
-function MediaFrame({media,name,compact=false}) {
+function MediaFrame({media,name,compact=false,onUnavailable}) {
   const [failed,setFailed]=useState(false);
   const good=Boolean(media?.url&&!failed);
-  return <figure className={'relative w-full min-w-0 overflow-hidden border border-[#dbe1de] bg-[#f7f7f3] '+(compact?'aspect-[4/3]':'min-h-0 aspect-[4/3] sm:aspect-[16/10]')} data-variant-media={good?media.kind:'pending'}>
+  if(!good) return null;
+  return <figure className={'relative w-full min-w-0 overflow-hidden border border-[#dbe1de] bg-[#f7f7f3] '+(compact?'aspect-[4/3]':'min-h-0 aspect-[4/3] sm:aspect-[16/10]')} data-variant-media={media.kind}>
     <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,#fff_10%,#f7f7f3_60%,#e0e6e3_100%)]"/>
-    {good?<img src={media.url} alt={name+' – '+(media.kind==='design'?'návrhová vizualizace':'katalogový pohled')} onError={()=>setFailed(true)} className="absolute inset-0 h-full w-full object-contain p-4 sm:p-6" loading="eager" decoding="async"/>:<div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-[#526b72]"><ImageOff size={32} aria-hidden="true"/><p className="text-sm font-semibold">Náhled přesné varianty připravujeme.</p><p className="max-w-[28ch] text-xs">Nesprávný nebo obecný produktový obrázek nepoužíváme jako náhradu.</p></div>}
-    {!compact&&good&&<figcaption className="absolute bottom-3 left-3 right-3 text-center text-xs font-semibold tracking-wide text-[#244b53]"><span className="inline-block max-w-full break-words bg-white/90 px-2 py-1">{media.kind==='design'?'Návrhová vizualizace · nejedná se o výrobní MASTER':'Katalogový pohled vybrané varianty'}</span></figcaption>}
+    <img src={media.url} alt={name+' – '+(media.kind==='design'?'návrhová vizualizace':'katalogový pohled')} onError={()=>{setFailed(true);onUnavailable?.(media.url);}} className="absolute inset-0 h-full w-full object-contain p-4 sm:p-6" loading="eager" decoding="async"/>
+    {!compact&&<figcaption className="absolute bottom-3 left-3 right-3 text-center text-xs font-semibold tracking-wide text-[#244b53]"><span className="inline-block max-w-full break-words bg-white/90 px-2 py-1">{media.kind==='design'?'Návrhová vizualizace · nejedná se o výrobní MASTER':'Katalogový pohled vybrané varianty'}</span></figcaption>}
   </figure>;
 }
 
@@ -37,17 +38,19 @@ export default function ProductVariantPreview({product,records,variant,onVariant
   if(!records.length)return null;
   const selected=records.find(r=>r.name===variant);
   const media=selected?getVariantMedia(product,selected):null;
+  const [unavailable,setUnavailable]=useState('');
+  const exactImage=Boolean(media?.url && unavailable!==media.url);
   return <section className="mt-6 border-t border-border pt-6" aria-labelledby="produkt-varianta">
-    <p id="produkt-varianta" className="text-base font-bold text-foreground">Varianta · přesný náhled</p>
-    <p className="mt-2 text-sm text-muted-foreground">Vyberte provedení. Náhled a dostupné parametry se přepnou podle katalogové varianty.</p>
+    <p id="produkt-varianta" className="text-base font-bold text-foreground">Vyberte provedení</p>
+    <p className="mt-2 text-sm text-muted-foreground">Dostupné parametry odpovídají vybrané katalogové variantě.</p>
     <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="group" aria-labelledby="produkt-varianta">
       {records.map((row,i)=><button type="button" key={row.name} onClick={()=>onVariant(row.name)} aria-pressed={variant===row.name} className={'flex min-w-0 items-center gap-3 border p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#087083] '+(variant===row.name?'border-[#087083] bg-[#e6f4f4]':'border-border bg-white hover:border-[#087083]')}>
         <span className="flex size-8 shrink-0 items-center justify-center border border-[#a5bfbe] text-xs font-semibold text-[#087083]">{String.fromCharCode(65+i)}</span>
         <span className="min-w-0 break-words text-sm font-semibold text-[#193e46]">{row.label}</span>
       </button>)}
     </div>
-    {selected?<div className="mt-4 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 border border-[#dbe1de] bg-[#fbfcfa] p-3 sm:p-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" aria-live="polite">
-      <MediaFrame key={selected.name+'|'+media.url} media={media} name={selected.label}/>
+    {selected&&<div className={'mt-4 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 border border-[#dbe1de] bg-[#fbfcfa] p-3 sm:p-5 '+(exactImage?'lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]':'')} aria-live="polite">
+      {exactImage&&<MediaFrame key={selected.name+'|'+media.url} media={media} name={selected.label} onUnavailable={setUnavailable}/>}
       <div className="min-w-0 self-center px-2 pb-3 sm:p-4">
         <p className="text-xs font-semibold uppercase tracking-widest text-[#087083]">Vybrané provedení</p>
         <h3 className="mt-2 break-words text-2xl font-semibold text-[#193e46]">{selected.name}</h3>
@@ -55,7 +58,7 @@ export default function ProductVariantPreview({product,records,variant,onVariant
           {[['Profil',selected.profile],['Rozměry (katalog)',selected.dimensions_mm||selected.dimensions],['Trysky',selected.nozzle_count??selected.nozzles]].map(([label,value])=><div key={label} className="flex flex-wrap justify-between gap-2 py-2.5"><dt className="text-[#526b72]">{label}</dt><dd className="min-w-0 break-words font-semibold text-[#193e46]">{value===undefined||value===null||value===''?'Neuvedeno':String(value)}</dd></div>)}
         </dl>
       </div>
-    </div>:<p className="mt-4 border border-dashed border-[#b8cece] bg-[#f5f8f6] p-5 text-sm text-[#526b72]" role="status">Zvolte konkrétní variantu pro zobrazení jejího náhledu.</p>}
+    </div>}
     {selected&&<button type="button" onClick={()=>onVariant('')} className="mt-3 min-h-11 text-sm font-medium underline underline-offset-4 text-[#087083]">Zrušit volbu a zobrazit obecné pohledy na produkt</button>}
   </section>;
 }

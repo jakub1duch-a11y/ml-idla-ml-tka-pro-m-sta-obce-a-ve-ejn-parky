@@ -1,5 +1,6 @@
 import React from 'react';
 import { FileText, Minus, Plus } from 'lucide-react';
+import MrakCatalogCard,{isMrakCatalogPilot} from './MrakCatalogCard';
 
 export const CONTROLS = [
   { label: 'Ruční', displayLabel: 'Pouze mlžítko (řízení si zajistíme sami)', note: 'Dodáme mlžítko bez systému řízení; vlastní spínání si zajistí zákazník.' },
@@ -14,15 +15,17 @@ const chip = (active) => `min-h-11 border px-4 text-sm font-medium transition-co
 
 export default function KruhConfigurator({ product, quantity, onQuantity, control, onControl, onInquiry, variants = [], variant, onVariant, variantPreview = null }) {
   const note = CONTROLS.find((item) => item.label === control)?.note;
+  const mrakPilot=isMrakCatalogPilot(product);
 
   return (
     <section id="konfigurace" className="scroll-mt-28 bg-card px-5 pb-12 sm:px-8 lg:px-10">
       <div className="mx-auto max-w-5xl">
+        {mrakPilot?<MrakCatalogCard product={product}/>:<>
         <p className="font-semibold text-[var(--brand-cyan-dark)]">Konfigurace mlžítka</p>
         <h2 className="mt-2 text-[clamp(2.6rem,12vw,4rem)] font-bold text-foreground">{product.name}</h2>
         <p className="mt-3 max-w-xl text-lg text-muted-foreground">
           {product.short_description} Rozměry a kotvení přizpůsobíme místu.
-        </p>
+        </p></>}
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-border pt-6">
           <div>
@@ -38,7 +41,7 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
           </a>
         </div>
 
-        {variantPreview || (variants.length > 0 && (
+        {!mrakPilot&&(variantPreview || (variants.length > 0 && (
           <div className="mt-6 border-t border-border pt-6">
             <p id="produkt-varianta" className="text-base font-bold text-foreground">Varianta</p>
             <div role="group" aria-labelledby="produkt-varianta" className="mt-3 flex flex-wrap gap-2">
@@ -47,7 +50,7 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
               ))}
             </div>
           </div>
-        ))}
+        )))}
 
         <div className="mt-6 border-t border-border pt-6">
           <p id="kruh-ovladani" className="text-base font-bold text-foreground">Ovládání</p>
@@ -68,9 +71,9 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
         </div>
 
         <button type="button" onClick={onInquiry} className="ds-btn-primary mt-6 w-full">
-          Připravit poptávku
+          {mrakPilot?'Zjistit cenu':'Připravit poptávku'}
         </button>
-        <p className="mt-3 text-sm text-muted-foreground">Cena na vyžádání</p>
+        {!mrakPilot&&<p className="mt-3 text-sm text-muted-foreground">Cena na vyžádání</p>}
       </div>
     </section>
   );

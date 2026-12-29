@@ -153,7 +153,7 @@ export default function BlogDetail() {
   const faqItems = getBlogFaqItems(post);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="arch-blog-detail min-h-screen bg-white">
       <ReadingProgress />
 
       {/* Hero s overlay nadpisem */}

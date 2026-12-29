@@ -65,7 +65,7 @@ function matchesTopic(post, topic) {
 function ArticleCard({ post, views = 0, large = false }) {
   const hasVideo = (post.related_links || []).some((item) => /^Video realizace/i.test(item?.label || ''));
   return (
-    <Link to={`/blog/${post.slug || post.id}`} className="group block h-full overflow-hidden rounded-[24px] border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-xl">
+    <Link to={`/blog/${post.slug || post.id}`} className="arch-blog-card group block h-full overflow-hidden rounded-[24px] border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-cyan-300 hover:shadow-xl">
       <div className={`overflow-hidden bg-slate-100 ${large ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
         {post.image_url ? (
           <div className="relative h-full w-full">
@@ -154,7 +154,7 @@ export default function Blog() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FCFDFD] pt-[var(--site-header-height,82px)]">
+    <div className="arch-blog min-h-screen bg-[#FCFDFD] pt-[var(--site-header-height,82px)]">
       {editorial && <><MagazineEditorialOpening /><ExploreNews /></>}
       <section id="interaktivni-clanky" className="mx-auto max-w-7xl px-5 pb-8 pt-8 sm:px-7 lg:px-10 lg:pt-12">
         {editorial ? <h2 className="font-heading text-3xl font-bold tracking-[-.045em] text-[#112f3b] sm:text-5xl">Průvodce mlžením</h2> : <h1 className="font-heading text-4xl font-bold tracking-[-.045em] text-[#112f3b] sm:text-6xl">Blog o mlžení</h1>}

@@ -55,7 +55,7 @@ function ProjectCard({ project }) {
   }, [hovered]);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_10px_35px_rgba(6,31,43,.04)] transition-all duration-500 hover:-translate-y-1 hover:border-teal-300 hover:shadow-[0_22px_55px_rgba(6,31,43,.16)] focus-within:ring-2 focus-within:ring-teal-600">
+    <article className="arch-reference-card group flex h-full flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_10px_35px_rgba(6,31,43,.04)] transition-all duration-500 hover:-translate-y-1 hover:border-teal-300 hover:shadow-[0_22px_55px_rgba(6,31,43,.16)] focus-within:ring-2 focus-within:ring-teal-600">
       <Link
         to={referencePath(project)}
         className="flex h-full flex-col focus-visible:outline-none"
@@ -196,7 +196,7 @@ export default function ReferenceShowcase() {
       ) : error ? (
         <p role="alert" className="rounded-xl bg-slate-100 p-8 text-slate-700">Realizace se nepodařilo načíst. Obnovte prosím stránku.</p>
       ) : visible.length ? (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="arch-reference-grid grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visible.map((project) => <ProjectCard key={project.id} project={project} />)}
         </div>
       ) : (

@@ -113,7 +113,7 @@ export default function ReferenceDetail({ fixedId }) {
     { label: 'Klient', value: project.client },
   ].filter((item) => item.value);
   const isTechnicalVisual = Boolean(project.concept_image_url && project.image_url === project.concept_image_url);
-  return <div className="reference-detail-page min-h-screen bg-white">
+  return <div className="arch-reference-detail reference-detail-page min-h-screen bg-white">
  {curatedScenes ? <ReferenceGalleryHero
    key={referenceId}
    scenes={curatedScenes}

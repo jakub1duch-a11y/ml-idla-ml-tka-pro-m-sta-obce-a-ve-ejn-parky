@@ -23,10 +23,10 @@ export default function Reference() {
   return (
     // A long, asynchronously populated gallery must remain visible even if a
     // scroll observer cannot reach its intersection threshold on a phone.
-    <div data-no-scroll-motion className="bg-background">
-      <section className="relative overflow-hidden bg-primary lg:min-h-[760px]">
-        <img src="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/d9bb9188f_ec8c866ef_copilot_image_1784351460863.webp" alt="Realizace mlžítek v ZOO Praha" className="absolute inset-0 h-full w-full object-cover object-center" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#041c28]/95 via-[#082f3f]/78 to-[#041c28]/10" />
+    <div data-no-scroll-motion className="arch-reference bg-background">
+      <section className="arch-reference-hero relative overflow-hidden bg-primary lg:min-h-[760px]">
+        <img src="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/b13bbe24033ffb3d422e067bc62e7ff7_MLZ_R053_BENDY_LINEA_REAL_GARDEN_POSTER_1920x1080.webp" alt="BENDY a LINEA v rodinné zahradě" className="absolute inset-0 h-full w-full object-cover object-center" />
+        <div className="arch-reference-shade absolute inset-0 bg-gradient-to-r from-[#041c28]/95 via-[#082f3f]/78 to-[#041c28]/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#041c28]/70 via-transparent to-[#041c28]/10" />
 
         <div className="relative mx-auto grid min-h-[560px] max-w-7xl items-end gap-8 px-4 pb-12 pt-28 sm:min-h-[680px] sm:px-6 sm:pt-32 lg:min-h-[760px] lg:grid-cols-[1.15fr_.85fr] lg:px-8 lg:pb-20 lg:pt-36">
@@ -45,7 +45,7 @@ export default function Reference() {
           </div>
 
           <div className="hidden lg:block">
-            <Link to="/blog/zoo-praha-mlzitka-sest-nerezovych-soch" className="group ml-auto block max-w-md border border-white/20 bg-[#062d3b]/88 p-7 text-white shadow-2xl backdrop-blur-xl transition hover:-translate-y-1 hover:border-cyan/60 hover:bg-[#062d3b]/95">
+            <Link to="/blog/zoo-praha-mlzitka-sest-nerezovych-soch" className="arch-reference-feature group ml-auto block max-w-md border border-white/20 bg-[#062d3b]/88 p-7 text-white shadow-2xl backdrop-blur-xl transition hover:-translate-y-1 hover:border-cyan/60 hover:bg-[#062d3b]/95">
               <div className="flex items-center gap-3"><Sparkles size={18} className="text-cyan" /><p className="font-mono text-[10px] uppercase tracking-[.16em] text-cyan">Z magazínu MLŽIDLA.cz</p></div>
               <h2 className="mt-5 font-heading text-3xl tracking-[-0.01em]">ZOO Praha</h2>
               <p className="mt-3 text-sm leading-relaxed text-white/82">Šest autorských nerezových mlžných soch. Příběh spolupráce designérů, projektantů a výroby HolmTec.</p>
@@ -57,7 +57,7 @@ export default function Reference() {
 
       <ReferenceMetrics />
 
-      <section id="realizace" className="scroll-mt-20 bg-[#F5F8F9] pt-16 lg:pt-24" aria-labelledby="reference-realizace-title">
+      <section id="realizace" className="arch-reference-gallery scroll-mt-20 bg-[#F5F8F9] pt-16 lg:pt-24" aria-labelledby="reference-realizace-title">
         <div className="mx-auto max-w-7xl px-6 pb-10 lg:px-8">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[.19em] text-teal-700">Dokončené projekty · fotografie a videa</p>
           <h2 id="reference-realizace-title" className="max-w-4xl font-heading text-3xl leading-tight tracking-tight text-slate-950 sm:text-5xl">

@@ -12,6 +12,7 @@ import useGlobalLenis from '@/hooks/useGlobalLenis';
 import ScrollMotionController from '@/components/common/ScrollMotionController';
 import 'lenis/dist/lenis.css';
 import '@/styles/footer-reveal.css';
+import '@/styles/hekr-editorial-clean.css';
 
 /**
  * The footer stays under the page on larger screens and is uncovered while
@@ -65,7 +66,7 @@ export default function SiteLayout() {
     <div className={`architecture-site min-h-screen flex flex-col ${revealEnabled ? 'site-footer-reveal-active' : ''}`}>
       <PresentationPreference className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-white focus:text-slate-950 focus:p-3" />
       <Header />
-      <main className="flex-1 site-footer-page-cover">
+      <main className="flex-1 site-footer-page-cover mlz-editorial-clean">
         <ScrollMotionController />
         <CookieConsent locale={locale} pathname={location.pathname} />
         <Outlet />

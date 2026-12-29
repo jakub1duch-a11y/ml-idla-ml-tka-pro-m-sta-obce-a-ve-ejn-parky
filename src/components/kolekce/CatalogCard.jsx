@@ -25,15 +25,13 @@ export default function CatalogCard({ product, recommended = false }) {
       <div className="media">
         {preview && <img src={getOptimizedMediaUrl(preview)} onError={fallback} alt={product.name + (kind === 'design' ? ' – návrhové řešení' : ' – produktový pohled')} loading="lazy" decoding="async" />}
         {playing && clip && <video src={clip.video} poster={clip.poster} autoPlay muted loop playsInline preload="none" aria-hidden="true" onError={()=>setPlaying(false)} />}
-        {playing && designFilm && <span className="absolute bottom-2 left-2 bg-white/90 px-2 py-1 text-[11px] text-slate-700">{designFilm.label.split(' · ')[0]} · návrh</span>}
-        {!playing && kind === 'design' && <span className="absolute bottom-2 left-2 bg-white/90 px-2 py-1 text-[11px] text-slate-700">Návrhový pohled</span>}
-        {recommended && <span className="ds-badge-primary absolute left-3 top-3">Doporučujeme</span>}
       </div>
       <div className="body">
-        <div className="eyebrow">{getLine(product).label}</div>
+        <div className="eyebrow">{getLine(product).label}{recommended ? ' · doporučeno pro vybraný prostor' : ''}</div>
+        {((playing && designFilm) || (!playing && kind === 'design')) && <p className="hekr-media-caption">Ilustrační vizualizace – konfigurace dle technických údajů</p>}
         <h3>{product.name}</h3>
         {product.short_description && <p>{product.short_description}</p>}
-        <span className="cta">Detail produktu →</span>
+        <span className="hekr-catalog-detail">Detail produktu →</span>
       </div>
     </Link>
   );

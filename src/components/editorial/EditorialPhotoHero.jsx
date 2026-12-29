@@ -13,8 +13,8 @@ export default function EditorialPhotoHero({ eyebrow, title, description, image,
       <p className="mb-5 text-xs font-semibold uppercase tracking-[.24em] text-cyan-200">{eyebrow}</p>
       <h2 className="max-w-3xl font-heading text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{title}</h2>
       {description && <p className="mt-6 max-w-xl text-base leading-7 text-white/85 sm:text-lg">{description}</p>}
-      <Link to={href} className="mt-8 inline-flex w-fit items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{cta}<ArrowUpRight size={17}/></Link>
+      <Link to={href} className="mt-8 inline-flex min-h-12 w-fit items-center gap-2 border-b border-white/60 py-2 text-sm font-semibold text-white transition-colors hover:border-cyan-200 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{cta}<ArrowUpRight size={17}/></Link>
     </div>
-    <span className="absolute bottom-4 right-5 rounded bg-[#062b39]/75 px-2 py-1 text-[10px] text-white/85">{credit}</span>
+    <span className="absolute bottom-4 right-5 text-[11px] text-white [text-shadow:0_1px_4px_#062b39]">{credit}</span>
   </section>;
 }

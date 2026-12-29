@@ -29,3 +29,11 @@
 .inspiration-linked .inspiration-media{flex:1;min-height:0;height:0}
 .inspiration-link-label{display:block;padding:7px 12px;font-size:.82rem;background:#edf4f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .inspiration-linked:focus-visible{outline:2px solid #08788b;outline-offset:-2px}
+
+/* R04.3 — product editorial gallery: wide frames, generous dimensions, no forced crop. */
+.inspiration-editorial .inspiration-slide{aspect-ratio:16/9;flex-basis:min(82vw,720px);background:#dce8eb;border-radius:2px;box-shadow:none}
+.inspiration-editorial.inspiration-mosaic{grid-auto-columns:clamp(290px,47vw,720px);grid-template-rows:repeat(2,minmax(0,1fr));max-height:none;gap:12px;align-items:start}
+.inspiration-editorial.inspiration-mosaic .inspiration-slide{max-height:none;aspect-ratio:16/9}
+.inspiration-picture{display:block;width:100%;height:100%}
+.inspiration-editorial .inspiration-media{object-fit:contain;object-position:center}
+@media(max-width:600px){.inspiration-editorial.inspiration-mosaic{grid-template-rows:1fr;grid-auto-columns:86vw;gap:10px;max-height:none}.inspiration-editorial .inspiration-slide{aspect-ratio:4/3;max-height:none;flex-basis:86vw}.inspiration-editorial.inspiration-mosaic .inspiration-slide{aspect-ratio:4/3}}

@@ -15,7 +15,7 @@ export default function HomeFilmHero() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return undefined;
+    if (!video) { setReady(false); return undefined; }
     if (paused || !('IntersectionObserver' in window)) { video.pause(); return undefined; }
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) video.play().catch(() => {});
@@ -36,18 +36,19 @@ export default function HomeFilmHero() {
   return (
     <section ref={heroRef} className="h35-hero" aria-labelledby="home-hero-title" data-no-scroll-motion>
       <img className="h35-hero-poster" src={film.poster} alt="" fetchPriority="high" decoding="async" aria-hidden="true" />
-      <video ref={videoRef} className={"h35-hero-film"+(ready?" is-ready":"")} src={film.video} poster={film.poster} muted loop playsInline preload={paused?"none":"auto"} onCanPlay={()=>setReady(true)} onError={()=>setReady(false)} aria-hidden="true" />
+      {!paused && <video ref={videoRef} className={"h35-hero-film"+(ready?" is-ready":"")} src={film.video} poster={film.poster} muted loop playsInline preload="metadata" onCanPlay={()=>setReady(true)} onError={()=>setReady(false)} aria-hidden="true" />}
       <div className="h35-hero-warmth" style={{opacity:warm}} aria-hidden="true" />
       <div className="h35-hero-shade" aria-hidden="true" />
       <div className="h35-hero-copy">
         <p className="h35-kicker">Český design · vlastní výroba HolmTec</p>
         <h1 id="home-hero-title">Osvěžení, které má tvar.</h1>
-        <p className="h35-hero-lead">Nerezová mlžítka pro náměstí, parky, školy i zahrady. Jemná vodní mlha a tvar navržený pro vaše místo.</p>
+        <p className="h35-hero-lead">Designová nerezová mlžítka pro náměstí, parky, školy i zahrady. Jemná vodní mlha, tvar podle vašeho místa.</p>
         <div className="h35-actions">
           <Link to="/poptavka" className="ds-btn-primary-dark h35-cta">Navrhnout řešení pro mé místo <ArrowRight size={18} aria-hidden="true" /></Link>
           <a href="#h35-produkty" className="h35-link">Prohlédnout produkty <ArrowRight size={16} aria-hidden="true" /></a>
         </div>
         <div id="mlz-cookie-hero-slot" data-no-scroll-motion />
+        <p className="hekr-hero-caption">Návrhová vizualizace · OSTREV</p>
       </div>
     </section>
   );

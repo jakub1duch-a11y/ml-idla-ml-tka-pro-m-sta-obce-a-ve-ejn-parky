@@ -14,3 +14,13 @@
 @media(min-width:1000px){.inspiration-slide{flex-basis:min(53vw,670px);aspect-ratio:1/1}}
 @media(max-width:480px){.inspiration-heading{align-items:flex-start;gap:8px}.inspiration-navigation{gap:4px}.inspiration-navigation button{width:44px;height:44px}.inspiration-slide{flex-basis:86vw}}
 @media(prefers-reduced-motion:reduce){.inspiration-track{scroll-behavior:auto!important}}
+
+/* R04: architecture-inspired, original two-row gallery. No vertical scroll hijacking. */
+.inspiration-track{cursor:grab;touch-action:pan-x pan-y;scroll-snap-type:x proximity;user-select:none}
+.inspiration-track.is-dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.inspiration-track.inspiration-mosaic{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:clamp(280px,38vw,610px);gap:8px;max-height:680px}
+.inspiration-mosaic .inspiration-slide{aspect-ratio:16/10;min-width:0;max-height:300px;scroll-snap-align:start}
+.inspiration-mosaic .inspiration-media{object-fit:contain}
+.inspiration-hint{max-width:1280px;margin:12px auto 0;padding-inline:clamp(20px,5vw,56px);font-size:.77rem;letter-spacing:.07em;color:#35515f}
+@media(max-width:600px){.inspiration-track.inspiration-mosaic{grid-auto-columns:74vw;max-height:410px;gap:6px}.inspiration-mosaic .inspiration-slide{max-height:185px;aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.inspiration-track{scroll-snap-type:none;scroll-behavior:auto!important}}

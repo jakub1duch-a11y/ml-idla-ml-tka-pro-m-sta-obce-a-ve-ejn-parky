@@ -1,13 +1,15 @@
 import React, { useEffect, useRef, useState, useId } from 'react';
+import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { GARDEN_WIDE } from '@/lib/verifiedProductMotion';
 import FilmClip from '@/components/common/FilmClip';
 import usePresentationStill from '@/components/motion/usePresentationStill';
 import { getProductInspirations, ENVIRONMENT_LABELS } from '@/lib/productInspiration.mjs';
 import '@/styles/product-inspiration.css';
 
 function Slide({ item, name }) {
- const label = name + ' · ' + (ENVIRONMENT_LABELS[item.environment] || item.label || 'návrhové řešení');
+ const label = item.label || name + ' · ' + (ENVIRONMENT_LABELS[item.environment] || 'návrhové řešení');
  const still=usePresentationStill(), ref=useRef(null), [near,setNear]=useState(false);
  useEffect(()=>{
    if(!item.motionImage || !ref.current || !('IntersectionObserver' in window))return;
@@ -21,7 +23,7 @@ function Slide({ item, name }) {
 }
 
 export function InspirationGallery({ entries, name, title='Inspirace v prostoru', intro='Návrhová řešení pro různá místa a způsoby využití.' }) {
- const id=useId(), track=useRef(null), still=usePresentationStill();
+ const id=useId(), track=useRef(null), drag=useRef(null), still=usePresentationStill();
  const [start,setStart]=useState(true),[end,setEnd]=useState(false);
  const measure=()=>{const el=track.current;if(!el)return;setStart(el.scrollLeft<4);setEnd(el.scrollLeft+el.clientWidth>=el.scrollWidth-4);};
  useEffect(()=>{
@@ -31,6 +33,9 @@ export function InspirationGallery({ entries, name, title='Inspirace v prostoru'
    resize?.observe(track.current);window.addEventListener('resize',measure);
    return()=>{resize?.disconnect();window.removeEventListener('resize',measure);};
  },[entries]);
+ const down=e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag.current={x:e.clientX,left:track.current.scrollLeft,id:e.pointerId,moved:false};};
+ const move=e=>{const d=drag.current;if(!d||d.id!==e.pointerId)return;const delta=e.clientX-d.x;if(Math.abs(delta)>6){d.moved=true;track.current.setPointerCapture?.(e.pointerId);track.current.classList.add('is-dragging');track.current.scrollLeft=d.left-delta;}};
+ const up=()=>{drag.current=null;track.current?.classList.remove('is-dragging');};
  const step=(direction)=>{const el=track.current;if(!el||!el.firstElementChild)return;el.scrollBy({left:direction*(el.firstElementChild.getBoundingClientRect().width+16),behavior:still?'auto':'smooth'});};
  if(!entries.length)return null;
  return <section className="inspiration-section" aria-labelledby={id} data-no-scroll-motion>
@@ -41,9 +46,10 @@ export function InspirationGallery({ entries, name, title='Inspirace v prostoru'
        <button type="button" aria-label="Další snímek" disabled={end} onClick={()=>step(1)}><ChevronRight size={23} aria-hidden="true"/></button>
      </div>}
    </div>
-   <div ref={track} onScroll={measure} className="inspiration-track" aria-label={title} tabIndex={0}>
+   <motion.div ref={track} initial={false} onScroll={measure} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} onPointerLeave={e=>{if(!drag.current?.moved)up();}} onDragStart={e=>e.preventDefault()} onKeyDown={e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();step(e.key==="ArrowRight"?1:-1);}}} className={"inspiration-track "+(entries.length>=4?"inspiration-mosaic":"")} aria-label={title} tabIndex={0}>
      {entries.map(item=><Slide key={item.url} item={item} name={name}/>)}
-   </div>
+   </motion.div>
+   {entries.length>1&&<p className="inspiration-hint">Tažením do stran prozkoumejte prostor. Mimo galerii pokračujte dolů.</p>}
  </section>;
 }
 export default function ProductInspirationGallery({ product }) {
@@ -56,6 +62,11 @@ export default function ProductInspirationGallery({ product }) {
      .catch(()=>{if(active)setMedia({slug:product.slug,items:[]});});
    return()=>{active=false;};
  },[product?.slug]);
- const items=React.useMemo(()=>media.slug===product.slug?getProductInspirations(product.slug,media.items):[],[product.slug,media]);
- return <InspirationGallery entries={items} name={product.name}/>;
+ const items=React.useMemo(()=>{
+ const approved=media.slug===product.slug?getProductInspirations(product.slug,media.items):[];
+ // Exact documented combination belongs on both product pages, not just one.
+ const shared=['mlzitko-bendy','linea-mlzitko'].includes(product.slug)?[{kind:'image',url:GARDEN_WIDE.poster,environment:'rezidencni_zahrada',label:'BENDY + LINEA · skutečná rodinná zahrada'}]:[];
+ return [...new Map([...shared,...approved].map(x=>[x.url,x])).values()];
+ },[product.slug,media]);
+ return <InspirationGallery entries={items} name={product.name} intro="Návrhové scény a doložené kombinace pro různá místa a způsoby využití."/>;
 }

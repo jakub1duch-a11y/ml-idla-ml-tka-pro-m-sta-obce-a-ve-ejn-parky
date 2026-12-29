@@ -8,7 +8,8 @@ import './SchoolSolutions.css';
 const solutions=[
  {title:'Samostatné mlžítko',label:'STÉBLO',image:'/media/variants/486dbd1bb_mlzitko-steblo-katalog2-562aab055f-960.webp',alt:'Katalogová ukázka nerezového mlžítka STÉBLO',text:'Jedno mlžítko umístěné podle prostoru. Vhodný model, výšku, dosah a napojení posoudíme společně.'},
  {title:'Průchozí sestava',label:'STÉBLO GATE®',image:'/media/gates/steblo-gate-1.webp',alt:'Katalogová studie dvojice mlžných prvků STÉBLO GATE',text:'Dva prvky mohou vymezit průchozí prostor. Rozestupy, dohled i způsob kotvení musí odpovídat konkrétnímu místu.'},
- {title:'Řada nerezových prvků',label:'LINEA',image:'/media/variants/6af16b6a9_linea-rezidencni-mlzeni-6236bda973-960.webp',alt:'Ilustrační katalogový návrh řady nerezových sloupků',text:'Návrh řady přizpůsobíme členění zahrady, zdroji vody a požadavkům provozu. Profil a povrchovou úpravu potvrdíme podle zvolené varianty.'}
+ {title:'Řada nerezových prvků',label:'LINEA',image:'/media/variants/6af16b6a9_linea-rezidencni-mlzeni-6236bda973-960.webp',alt:'Ilustrační katalogový návrh řady nerezových sloupků',text:'Návrh řady přizpůsobíme členění zahrady, zdroji vody a požadavkům provozu. Profil a povrchovou úpravu potvrdíme podle zvolené varianty.'},
+ {title:'Mlhoviště v zahradě',label:'LINEA AVENUE',image:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7dc33255aee8e4fff84691aa205e18f8_linea-avenue-navrh-skolni-zahrada.webp',alt:'Katalogový návrh mlžicích prvků LINEA AVENUE ve školní zahradě',text:'Pro členitou zahradu můžeme navrhnout soustavu více prvků. Konkrétní modely, počet, rozteče, napojení a dohled ověříme podle prostoru.'}
 ];
 const LAST=solutions.length-1;
 const calm=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;

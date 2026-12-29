@@ -1,3 +1,4 @@
+import usePresentationStill from '@/components/motion/usePresentationStill';
 import FramerProductFilm from '@/components/produkt/cinematic/FramerProductFilm';
 import FilmClip from '@/components/common/FilmClip';
 import React, { useEffect, useState } from 'react';
@@ -62,6 +63,7 @@ export function useFilmViewport(){
 // One selected film runs only in the viewport. The thumbnail choices sit outside the film.
 export default function ProductFilmLibrary({ product }) {
   const desktop=useFilmViewport();
+  const still=usePresentationStill();
   const clips=desktop===null?[]:desktop?getDesktopProductFilms(product.slug):getProductFilms(product.slug);
   const [selected,setSelected]=useState('');
   if(!clips.length)return null;
@@ -76,7 +78,7 @@ export default function ProductFilmLibrary({ product }) {
       </div>
       {scrub?<FramerProductFilm key={item.video} item={item}/>:<><div className="overflow-hidden rounded-2xl bg-[#061d28]">
         <div data-family-motion-frame={item.familyOnly?familyMotionFrame(item):undefined} className={'relative mx-auto w-full '+(portrait?'aspect-[9/16] max-w-[460px]':'aspect-video')}>
-          <FilmClip key={item.video} video={item.video} poster={item.poster} alt={item.title} contain className="absolute inset-0 h-full w-full" />
+          <FilmClip key={item.video} video={still?undefined:item.video} poster={item.poster} alt={item.title} contain className="absolute inset-0 h-full w-full" />
         </div>
 
       </div>

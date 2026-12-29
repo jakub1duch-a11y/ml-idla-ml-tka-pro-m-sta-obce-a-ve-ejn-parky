@@ -25,5 +25,6 @@ test('product library and existing usage story reuse canonical mapping, no legac
  assert.match(parks,/approvedFamilyMotion\('ostrev-city',desktop\)/);
  assert.match(parks,/motionEnabled&&!reduced&&!failed/);
  assert.match(usage,/gardenPair.*?\?/s);
- assert.match(usage,/FilmClip video=\{GARDEN_WIDE.video\}/);
+ assert.match(usage,/FilmClip video=\{still\?undefined:GARDEN_WIDE.video\}/);
+ assert.match(lib,/video=\{still\?undefined:item.video\}/);
 });

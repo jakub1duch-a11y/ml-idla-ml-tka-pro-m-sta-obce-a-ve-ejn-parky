@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import { getProductDesignFilm } from '../src/lib/verifiedProductMotion.js';
 import { getVariantMedia } from '../src/lib/productVariantMedia.mjs';
 import { isProductMediaAllowed } from '../src/lib/productMediaGuard.js';
@@ -18,4 +19,10 @@ test('recognizable inspirational family scenes remain, identified as illustrativ
 test('R388 may never be reused as exact variant preview even if reintroduced by data',()=>{
  const p={slug:'mlzitko-bendy',variants:[{name:'BENDY_76',image_url:'/media/products/bendy-family/r388-park-den-vizualizace.webp'}]};
  assert.equal(getVariantMedia(p,p.variants[0]).kind,'pending');
+});
+
+test('space configuration uses shared guarded preview instead of raw product image',()=>{
+ const code=readFileSync('src/components/produkt/avenue/ProductSpaceConfigurator.jsx','utf8');
+ assert.match(code,/getProductStudioPreview\(product\)/);
+ assert.doesNotMatch(code,/src=\{product.image_url\}/);
 });

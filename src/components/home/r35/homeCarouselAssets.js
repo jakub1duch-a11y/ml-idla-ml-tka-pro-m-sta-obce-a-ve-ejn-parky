@@ -7,8 +7,10 @@ const S={
  bendyTall:scene('6db86f271e29b1da7d773cd015db5bf4_RAW_04_IG_REELS_BENDY_Namesti_9x16_clean.jpg',756,1344),
  bendyWide:scene('e505532e0711e76a1231cc617f1f6f17_02_WEB_HERO_BENDY_Namesti_1920x1080_R03_NAVRH__1_.png',1920,1080),
  gateTall:scene('e6831bc6a09a7dbb31f80ab78a0b3125_MLZIDLA_HERO_01_GATE_TUBE_U_Promenada_Mobil_9x16_1080p_R01_VIZUALIZACE_POSTER.jpg',1080,1920),
+ gateWide:scene('84c9a3e1ce4b3dc1a6e390c9a531523c_MLZ_GATE_TUBE_U_NAVRH_POSTER_1920x1080_R02.webp',1920,1080),
  lineaWide:scene('2bf0ef8aafd42cf07e13c62224c7c19f_NB3_04_LINEA_TR_Park_Zahrada_Hero_16x9_R01_VIZUALIZACE.jpg',1344,756),
  stebloWide:scene('c3218171932027d7246c636a027cbb3f_05_WEB_HERO_STEBLO_Promenada_1920x1080_R03_NAVRH.jpg',1920,1080),
+ stebloGarden:scene('f1284bd4e_generated_image.png',1024,1024),
  teepeeWide:scene('1a4082776ad6924f932133e798d9ebda_04_WEB_HERO_TEEPEE_Namesti_1920x1080_R03_NAVRH.png',1920,1080),
  teepeeGarden:scene('13c2719d7_generated_image.png',1024,1024),
  mrakPark:scene('16e95cac2_generated_image.png',1024,1024),
@@ -23,12 +25,12 @@ const S={
 };
 const P={
  'BENDY':{portrait:S.bendyTall,wide:S.bendyWide,shots:[]},
- 'STÉBLO':{wide:S.stebloWide,shots:[]},
- 'TEEPEE':{wide:S.teepeeWide,shots:[S.teepeeGarden]},
+ 'STÉBLO':{portrait:S.stebloGarden,wide:S.stebloWide,shots:[]},
+ 'TEEPEE':{portrait:S.teepeeGarden,wide:S.teepeeWide,shots:[]},
  'MRAK':{portrait:S.mrakPark,shots:[S.mrakParkAlt]},
  'LINEA':{portrait:S.lineaPark,wide:S.lineaWide,shots:[S.lineaParkAlt]},
  'KRUH':{portrait:S.kruhPark,shots:[S.kruhParkAlt]},
- 'GATE':{portrait:S.gateTall,shots:[]},
+ 'GATE':{portrait:S.gateTall,wide:S.gateWide,video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/35a042b746c800672161b936cee9ed3f_MLZ_GATE_TUBE_U_NAVRH_1920x1080_2p75s_WEB_R02.webm',shots:[]},
  'AURA':{portrait:S.auraGarden,shots:[S.auraGardenAlt]},
  'LÍZÁTKO':{portrait:S.lizatkoPark,shots:[]},
 };
@@ -43,5 +45,5 @@ export function chooseCarouselMedia(product,media,desktop,active){
    .filter(photo=>photo?.src&&photo.src!==primary.src&&isCompatible(photo))
    .filter((photo,i,all)=>all.findIndex(p=>p.src===photo.src)===i);
  // Borrow only the same-product, already reviewed fallback and the native film originally mapped.
- return {...media,...primary,fallback:primary.src===media.src?media.fallback:original,alternates};
+ return {...media,...primary,...(wide&&entry.video?{video:entry.video,videoPoster:primary.src,videoOrigin:'Návrhová vizualizace'}:{}),fallback:primary.src===media.src?media.fallback:original,alternates};
 }

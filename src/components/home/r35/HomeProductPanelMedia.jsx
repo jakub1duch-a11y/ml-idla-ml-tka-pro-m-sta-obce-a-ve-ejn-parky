@@ -47,7 +47,7 @@ export default function HomeProductPanelMedia({ media, allowVideo, allowRotate }
       <img key={current.src} src={current.src} width={current.width} height={current.height} alt="" loading="lazy" decoding="async"
         className={'h35-panel-image'+(current.kind==='studio'?' is-catalog-image':'')+(previous?' is-crossfade':'')}
         onError={imageError} onAnimationEnd={()=>setPrevious(null)}/>
-      {play&&<video src={media.video} poster={media.videoPoster} autoPlay muted loop playsInline preload="none"
+      {play&&<video src={media.video} poster={media.videoPoster} autoPlay muted playsInline preload="none"
         className={'h35-panel-video'+(playing?' is-ready':'')} aria-hidden="true"
         onPlaying={()=>setPlaying(true)} onError={stopVideo}
         onLoadedMetadata={event=>{const clip=event.currentTarget;if(!isNativeWideFilm(clip.videoWidth,clip.videoHeight)){clip.pause();stopVideo();}}}/>}

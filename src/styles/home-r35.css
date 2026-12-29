@@ -182,3 +182,47 @@
 @media(min-width:1024px){.h35-strip--expanded .h35-panel:not(.is-active){flex-basis:clamp(145px,12vw,185px)}}
 @media(prefers-reduced-motion:reduce){.h35-strip--expanded .h35-panel-video{transition:none}}
 
+
+/* HEKR R01 – Architects editorial hero, native MLŽIDLA media and controlled scroll. */
+.h35-hero-scroll{position:relative;background:var(--h-deep);min-height:165svh}
+.h35-hero-scroll.is-still{min-height:0}
+.h35-hero-scroll .h35-architect-stage{position:sticky;top:0;min-height:100svh;height:100svh;border-radius:0;display:block}
+.h35-hero-scroll.is-still .h35-architect-stage{position:relative}
+.h35-architect-stage .h35-hero-poster,.h35-architect-stage .h35-hero-film{object-position:center}
+.h35-architect-stage .h35-hero-shade{z-index:-1;background:linear-gradient(180deg,rgba(8,24,36,.58),transparent 25%,transparent 42%,rgba(8,24,36,.88) 100%)}
+.h35-architect-design{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.h35-architect-design img{width:100%;height:100%;object-fit:cover;object-position:center}
+.h35-architect-design span{position:absolute;right:clamp(16px,4vw,60px);top:calc(var(--site-header-height,76px) + 60px);padding:6px 9px;color:white;background:rgba(8,24,36,.76);font:600 10px/1.35 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.h35-architect-mast{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);top:calc(var(--site-header-height,76px) + 18px);display:flex;justify-content:space-between;align-items:flex-start;color:white;font:600 clamp(10px,1vw,12px)/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:.13em;pointer-events:none;text-shadow:0 1px 5px #0a1628}
+.h35-architect-mast span:last-child{text-align:right}
+.h35-architect-stage .h35-hero-copy{position:absolute;bottom:0;left:0;right:0;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:24px 48px;padding:0 clamp(20px,5vw,72px) clamp(58px,9vh,100px)}
+.h35-architect-stage .h35-hero-copy h1{font-size:clamp(3.2rem,7.3vw,7.2rem);font-weight:500;line-height:.96;letter-spacing:-.055em;max-width:none}
+.h35-architect-stage .h35-hero-lead{margin:18px 0 0;max-width:48ch;font-size:clamp(.94rem,1.3vw,1.12rem)}
+.h35-architect-side{display:grid;justify-items:end;gap:18px}
+.h35-architect-side .h35-actions{display:grid;justify-items:end;gap:8px}
+.h35-architect-side .h35-cta{border-radius:999px;padding-inline:24px}
+.h35-architect-side .h35-link{font-size:.92rem}
+.h35-architect-explore{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;font:600 10px/1.25 var(--font-mono);letter-spacing:.12em}
+.h35-architect-explore svg{border:1px solid rgba(255,255,255,.55);box-sizing:content-box;padding:8px;border-radius:50%;transition:transform .2s ease}
+.h35-architect-explore:hover svg{transform:translateY(3px)}
+.h35-architect-pause{position:absolute;right:clamp(20px,5vw,72px);bottom:14px;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.6);border-radius:50%;color:#fff;background:rgba(8,24,36,.55);z-index:3;cursor:pointer}
+.h35-architect-pause:focus-visible,.h35-architect-explore:focus-visible{outline:2px solid white;outline-offset:3px}
+.h35-architect-progress{position:absolute;inset:auto 0 0;height:3px;background:var(--h-cyan);transform-origin:left center;pointer-events:none}
+.h35-architect-stage #mlz-cookie-hero-slot{grid-column:1/-1}
+.h35-architect-stage #mlz-cookie-hero-slot:empty{display:none}
+@media(max-width:767px){
+ .h35-hero-scroll{min-height:140svh}
+ .h35-architect-stage .h35-hero-copy{display:grid;grid-template-columns:1fr;gap:14px;padding:0 20px 72px}
+ .h35-architect-stage .h35-kicker{font-size:10px;margin-bottom:8px;letter-spacing:.11em}
+ .h35-architect-stage .h35-hero-copy h1{font-size:clamp(2.6rem,10vw,4.2rem)}
+ .h35-architect-stage .h35-hero-lead{font-size:.9rem;line-height:1.45;margin:10px 0 0}
+ .h35-architect-side{justify-items:start;gap:10px;display:flex;align-items:end;justify-content:space-between}
+ .h35-architect-side .h35-actions{justify-items:start;gap:0;min-width:0}
+ .h35-architect-side .h35-cta{min-height:42px;padding-inline:16px;font-size:.82rem}
+ .h35-architect-side .h35-link{min-height:40px;font-size:.82rem}
+ .h35-architect-explore span{display:none}
+ .h35-architect-mast{top:calc(var(--site-header-height,76px) + 10px);font-size:9px}
+ .h35-architect-design span{font-size:9px;top:calc(var(--site-header-height,76px) + 48px)}
+}
+@media(max-height:650px){.h35-architect-stage .h35-hero-copy{padding-bottom:54px}.h35-architect-stage .h35-hero-copy h1{font-size:clamp(2.2rem,6.1vw,4.3rem)}.h35-architect-stage .h35-hero-lead{margin-top:8px}.h35-architect-side{gap:6px}}
+@media(prefers-reduced-motion:reduce){.h35-hero-scroll{min-height:0}.h35-hero-scroll .h35-architect-stage{position:relative}.h35-architect-explore svg{transition:none}}

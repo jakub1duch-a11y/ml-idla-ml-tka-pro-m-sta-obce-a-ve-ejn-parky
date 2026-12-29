@@ -921,3 +921,8 @@ a.ce-primary-cta:focus-visible {
 }
 @media(max-width:360px){.mlz-brand-primary img{height:24px}.mlz-brand-partner img{width:57px}.mlz-brand-pair{gap:5px}.mlz-brand-partner{padding-left:5px}}
 @media(prefers-reduced-motion:reduce){.mlz-brand-partner{transition:none}.mlz-brand-partner:hover{transform:none}}
+
+/* Mobile inquiry action: readily recognizable conversation, 44 px hit target. */
+.mlz-quote-mobile-label{display:none}
+@media(max-width:600px){.mlz-header-cta.ds-btn-secondary{border-radius:50px!important;background:transparent!important;color:inherit!important;border:1px solid currentColor!important;min-width:44px;min-height:44px;gap:4px}.mlz-site-header--hero .mlz-header-cta.ds-btn-secondary{color:#d5faff!important}.mlz-site-header--light .mlz-header-cta.ds-btn-secondary{color:#0d6478!important}.mlz-header-cta.ds-btn-secondary:active{background:rgba(34,211,238,.18)!important}}
+@media(min-width:390px) and (max-width:600px){.mlz-header-cta.ds-btn-secondary{width:auto;min-width:70px;padding:0 10px!important}.mlz-quote-mobile-label{display:inline;font-size:11px;font-weight:650;line-height:1}}

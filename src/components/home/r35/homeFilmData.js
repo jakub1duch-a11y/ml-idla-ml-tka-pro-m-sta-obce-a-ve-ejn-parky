@@ -4,14 +4,14 @@ const VID = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/';
 const r02 = (name) => ({ video: `/media/reference-videos/r02/${name}.mp4`, poster: `/media/reference-stills/r02/${name}.webp` });
 
 export const HOME_FILM = {
-  wide: { video: VID + '08d9b668ff918f25c6c1ee8c299df8ab_MLZIDLA_Home_Film_R35_1920_web.mp4', poster: IMG + 'b77a3c6787355e6bc3e57808b8310e2a_home-r35-1920.webp' },
-  tall: { video: VID + 'ae76bd065e17f96b685e06193bf9151d_MLZIDLA_Home_Film_R35_720_web.mp4', poster: IMG + '43d7717212d3a1d301860dd4efe34eec_home-r35-720.webp' },
+  wide: { video: VID + 'ed1288c0990cf390d439c7a908c01eff_MLZ_R051_PUBLIC_JICIN_HERO_1920x1080_4s.webm', poster: IMG + '0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp' },
+  tall: { video: VID + '19ef568577e80f221c43f664cf7948fd_MLZ_R052_PUBLIC_HERO_MOBILE_720x1280.webm', poster: IMG + 'f59bac0a6e6e57628a0011989a1a11_MLZ_R052_PUBLIC_HERO_MOBILE_POSTER_720x1280.webp' },
 };
 
 // R36.1: rychlý sestřih skutečných záběrů hned pod úvodním filmem.
 export const REAL_CUTS = [
   { place: 'Rodinná zahrada', line: 'BENDY a LINEA vedle sebe', ...r02('bendy-linea-zahrada') },
-  { place: 'MŠ Šiškova', line: 'MRAK na školní zahradě', ...r02('siskova-detail') },
+  
   { place: 'Nemojov', line: 'BENDY za slunečného dne', ...r02('nemojov-slunce') },
   { place: 'Nové Město na Moravě', line: 'TEEPEE v provozu', video: VID + 'ed3776b15fe2a555c7a5f6291943409e_teepee-nmnm-front.mp4', poster: IMG + '7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp' },
 ];
@@ -30,7 +30,7 @@ export const PLACE_CHAPTERS = [
 ];
 
 export const FILM_PRODUCTS = [
-  { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín', poster: IMG + 'f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp', desktopPoster: IMG + '0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp', video: VID + 'ed1288c0990cf390d439c7a908c01eff_MLZ_R051_PUBLIC_JICIN_HERO_1920x1080_4s.webm' },
+  { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín / zahrada', poster: IMG + 'f59bac0a6e6e57628a0011989a1a11_MLZ_R052_PUBLIC_HERO_MOBILE_POSTER_720x1280.webp', desktopPoster: IMG + '0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp', video: VID + 'ed1288c0990cf390d439c7a908c01eff_MLZ_R051_PUBLIC_JICIN_HERO_1920x1080_4s.webm' },
   { name: 'STÉBLO', line: 'Štíhlá nerezová linie v parku', to: '/produkt/mlzitko-steblo', origin: 'Návrhová scéna', poster: IMG + 'd4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg' },
   { name: 'TEEPEE', line: 'Trojnožka uprostřed plochy', to: '/produkt/teepee', origin: 'Skutečný záběr · Nové Město na Moravě', poster: IMG + 'c7d00d643039c1927ab31e2f67d3ef00_MLZ_R052_PUBLIC_TEEPEE_MOBILE_608x1080.webp', desktopPoster: IMG + '4c70d7e5579aa9e8479ed3db61ff2901_MLZ_R052_PUBLIC_TEEPEE_POSTER_1920x1080.webp', video: VID + 'bdbac3da368d4d1fcaadeb11d2ad8739_MLZ_R052_PUBLIC_TEEPEE_1920x1080_4s_WEB.webm' },
   { name: 'MRAK', line: 'Mlžná socha pro školní zahradu', to: '/produkt/mlzitko-mrak', origin: 'Skutečný záběr · MŠ Šiškova', poster: '/media/reference-stills/r02/siskova-confirmed.webp' },
@@ -55,7 +55,7 @@ export const HOW_FILM = { ...r02('nemojov-detail'), alt: 'Detail trysek mlžítk
 
 export const REAL_PLACES = [
   { id: 'jicin', place: 'Jičín', text: 'BENDY v historickém centru, u cesty a ne na ní.', to: '/reference/bendy-jicinske-namesti', ...r02('jicin-namesti') , desktopVideo: DESKTOP_REAL_CUTS[0].video, desktopPoster: DESKTOP_REAL_CUTS[0].poster },
-  { id: 'siskova', place: 'MŠ Šiškova', text: 'Mlžný MRAK na zahradě mateřské školy.', to: '/reference/mlzitko-mrak-materska-skola-siskova', ...r02('siskova-zahrada') },
+  { id: 'siskova', place: 'MŠ Šiškova', text: 'Mlžný MRAK na zahradě mateřské školy.', to: '/reference/mlzitko-mrak-materska-skola-siskova', poster: '/media/reference-stills/r02/siskova-confirmed.webp' },
   { id: 'nemojov', place: 'Nemojov', text: 'BENDY mezi zelení soukromé zahrady.', to: '/reference/bendy-nemojov', ...r02('nemojov-den') },
   { id: 'teepee-nmnm', place: 'Nové Město na Moravě', text: 'Samostatně stojící TEEPEE na náměstí.', to: '/produkt/teepee', video: DESKTOP_REAL_CUTS[1].video, poster: DESKTOP_REAL_CUTS[1].poster, desktopVideo: DESKTOP_REAL_CUTS[1].video, desktopPoster: DESKTOP_REAL_CUTS[1].poster },
 ];

@@ -12,6 +12,8 @@ export default function HomeFilmProducts() {
   const [visible,setVisible]=useState(false);
   useEffect(()=>{if(!root.current||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(([e])=>setVisible(e.isIntersecting),{threshold:.35});io.observe(root.current);return ()=>io.disconnect();},[]);
   const still = usePresentationStill();
+  const [desktop,setDesktop]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(min-width:1024px)').matches);
+  useEffect(()=>{const q=window.matchMedia('(min-width:1024px)');const sync=()=>setDesktop(q.matches);q.addEventListener('change',sync);return()=>q.removeEventListener('change',sync)},[]);
   const motion = !still && visible && window.matchMedia('(min-width: 1024px) and (hover: hover)').matches;
   const move = (delta) => {
     const next = (active + delta + FILM_PRODUCTS.length) % FILM_PRODUCTS.length;
@@ -30,8 +32,8 @@ export default function HomeFilmProducts() {
         {FILM_PRODUCTS.map((product, index) => (
           <Link key={product.to} to={product.to} className={'h35-panel' + (index === active ? ' is-active' : '') + (product.studio ? ' is-studio' : '')}
             onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} aria-label={`${product.name}: ${product.line}. ${product.origin}`}>
-            <picture>{product.desktopPoster && <source media="(min-width: 1024px)" srcSet={product.desktopPoster}/>}<img src={product.poster} alt="" loading="lazy" decoding="async" /></picture>
-            {motion && index === active && product.video && <video src={product.video} poster={product.desktopPoster || product.poster} autoPlay muted loop playsInline preload="none" aria-hidden="true" />}
+            {desktop ? (product.desktopPoster && <img src={product.desktopPoster} alt="" loading="lazy" decoding="async" />) : <img src={product.poster} alt="" loading="lazy" decoding="async" />}
+            {motion && index === active && product.desktopPoster && product.video && <video src={product.video} poster={product.desktopPoster || product.poster} autoPlay muted loop playsInline preload="none" aria-hidden="true" />}
             <span className="h35-panel-shade" aria-hidden="true" />
             
             <span className="h35-panel-copy">

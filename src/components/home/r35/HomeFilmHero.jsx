@@ -10,7 +10,8 @@ export default function HomeFilmHero() {
   const heroRef = useRef(null);
   const [warm,setWarm]=useState(.22);
   const [ready,setReady]=useState(false);
-  const [film] = useState(() => (window.matchMedia('(max-width: 767px) and (orientation: portrait)').matches ? HOME_FILM.tall : HOME_FILM.wide));
+  const [film,setFilm] = useState(() => (window.matchMedia('(min-width: 1024px)').matches ? HOME_FILM.wide : HOME_FILM.tall));
+  useEffect(()=>{const q=window.matchMedia('(min-width:1024px)');const sync=()=>{setReady(false);setFilm(q.matches?HOME_FILM.wide:HOME_FILM.tall)};q.addEventListener('change',sync);return()=>q.removeEventListener('change',sync)},[]);
   const paused = usePresentationStill();
 
   useEffect(() => {
@@ -23,7 +24,7 @@ export default function HomeFilmHero() {
     }, { threshold: 0.45 });
     io.observe(video);
     return () => { io.disconnect(); video.pause(); };
-  }, [paused]);
+  }, [paused,film]);
 
   useEffect(() => {
     const hero=heroRef.current;
@@ -36,7 +37,7 @@ export default function HomeFilmHero() {
   return (
     <section ref={heroRef} className="h35-hero" aria-labelledby="home-hero-title" data-no-scroll-motion>
       <img className="h35-hero-poster" src={film.poster} alt="" fetchPriority="high" decoding="async" aria-hidden="true" />
-      <video ref={videoRef} className={"h35-hero-film"+(ready?" is-ready":"")} src={film.video} poster={film.poster} muted loop playsInline preload={paused?"none":"auto"} onCanPlay={()=>setReady(true)} onError={()=>setReady(false)} aria-hidden="true" />
+      <video key={film.video} ref={videoRef} className={"h35-hero-film"+(ready?" is-ready":"")} src={film.video} poster={film.poster} muted loop playsInline preload={paused?"none":"auto"} onCanPlay={()=>setReady(true)} onError={()=>setReady(false)} aria-hidden="true" />
       <div className="h35-hero-warmth" style={{opacity:warm}} aria-hidden="true" />
       <div className="h35-hero-shade" aria-hidden="true" />
       <div className="h35-hero-copy">

@@ -8,10 +8,10 @@ import { preparePublicCatalogProducts } from '@/lib/publicCatalogProducts';
 import { SPACE_RECOMMENDATIONS, rankProductsForSpace } from '@/lib/catalogSpaceRecommendations';
 import { GUIDE_SPACES } from '@/components/pruvodce/guideSpaces';
 import SpaceOptionCard from '@/components/pruvodce/SpaceOptionCard';
-import CatalogCard from '@/components/kolekce/CatalogCard';
-import GuideModelGallery from '@/components/pruvodce/GuideModelGallery';
+import GuideRecommendationCard from '@/components/pruvodce/GuideRecommendationCard';
+import GuideHeroFilm from '@/components/pruvodce/GuideHeroFilm';
 import { useGuideMedia } from '@/components/pruvodce/useGuideMedia';
-import { getReferences, getRealPhotos, getVisuals } from '@/components/pruvodce/guideMedia';
+import { getVisuals } from '@/components/pruvodce/guideMedia';
 
 export default function PruvodceVyberem() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -36,13 +36,7 @@ export default function PruvodceVyberem() {
 
   const picks = useMemo(() => (space ? rankProductsForSpace([...products], space).slice(0, 3) : []), [products, space]);
   const selected = GUIDE_SPACES.find((item) => item.value === space);
-  const { realizace, renders } = useGuideMedia(picks);
-  const galleries = useMemo(() => picks
-    .map((product) => {
-      const references = getReferences(product, realizace, space);
-      return { product, references, photos: getRealPhotos(references), visuals: getVisuals(product, renders, space) };
-    })
-    .filter((item) => item.photos.length || item.visuals.length), [picks, realizace, renders, space]);
+  const { renders } = useGuideMedia(picks);
 
   useEffect(() => {
     if (!space || loading || deepLinkScrolled.current || window.location.hash !== '#doporuceni') return;
@@ -64,8 +58,9 @@ export default function PruvodceVyberem() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <section className="bg-secondary px-5 pb-12 pt-32 text-secondary-foreground sm:px-8 lg:px-10 lg:pt-40">
-        <div className="mx-auto max-w-6xl">
+      <section className="relative isolate overflow-hidden bg-secondary px-5 pb-20 pt-32 text-secondary-foreground sm:px-8 lg:px-10 lg:pt-40">
+        <GuideHeroFilm />
+        <div className="relative z-10 mx-auto max-w-6xl">
           <p className="font-mono text-xs uppercase text-accent">// Průvodce výběrem</p>
           <h1 className="mt-3 max-w-3xl font-bold text-secondary-foreground">Které mlžítko se hodí do vašeho prostoru?</h1>
           <p className="mt-4 max-w-2xl text-lg text-secondary-foreground/80">Od vybraného prostoru k vhodnému modelu. Jedna odpověď, až tři doporučené produkty a možnost nezávazně poptat konkrétní řešení.</p>
@@ -96,17 +91,8 @@ export default function PruvodceVyberem() {
               <h2 className="mt-3 font-bold text-foreground">Tyto modely doporučujeme jako první</h2>
               <p className="mt-4 max-w-3xl text-muted-foreground">{SPACE_RECOMMENDATIONS[space].text} Vhodnost instalace potvrdíme podle konkrétního místa.</p>
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {picks.map((product, index) => <CatalogCard key={product.slug} product={product} recommended={index === 0} />)}
+                {picks.map((product, index) => <GuideRecommendationCard key={product.slug} product={product} recommended={index === 0} proposal={getVisuals(product, renders, space)[0]} />)}
               </div>
-              {galleries.length > 0 && (
-                <section className="mt-14" aria-labelledby="pruvodce-galerie">
-                  <h2 id="pruvodce-galerie" className="font-bold text-foreground">Jak doporučené modely vypadají v prostoru</h2>
-                  <p className="mt-4 max-w-3xl text-muted-foreground">U každého modelu nejdřív ukazujeme fotografie skutečných instalací. Vizualizace návrhu jsou označené zvlášť a slouží jako inspirace.</p>
-                  <div className="mt-8 space-y-6">
-                    {galleries.map((item) => <GuideModelGallery key={item.product.slug} {...item} />)}
-                  </div>
-                </section>
-              )}
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                 <Link to={inquiryUrl} className="ds-btn-primary inline-flex items-center justify-center">Nezávazně poptat doporučení</Link>
                 <Link to="/katalog-mlzitek" className="ds-btn-outline inline-flex items-center justify-center">Zobrazit celý katalog</Link>

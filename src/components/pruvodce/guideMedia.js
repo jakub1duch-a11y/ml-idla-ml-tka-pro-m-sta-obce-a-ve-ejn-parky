@@ -1,3 +1,4 @@
+import { isApprovedGuideProposal } from './approvedGuideProposals';
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
 
 const norm = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -51,7 +52,7 @@ export function getVisuals(product, renders, space) {
   const preferred = SPACE_ENVIRONMENTS[space] || [];
   const fits = (item) => preferred.includes(item.visualization_environment);
   const visuals = renders
-    .filter((item) => item.product_slug === product.slug && isImage(item.file_url)
+    .filter((item) => isApprovedGuideProposal(item, product.slug) && isImage(item.file_url)
       && isProductMediaAllowed(product, item.file_url, item.file_name, item.media_group))
     .sort((a, b) => fits(b) - fits(a) || Boolean(b.visualization_is_primary) - Boolean(a.visualization_is_primary))
     .map((item) => ({ url: item.file_url, label: ENVIRONMENT_LABELS[item.visualization_environment] || item.visualization_environment || 'Návrh umístění' }));

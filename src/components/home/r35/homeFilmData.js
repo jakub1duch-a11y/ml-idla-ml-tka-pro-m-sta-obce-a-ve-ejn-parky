@@ -4,8 +4,8 @@ const VID = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/';
 const r02 = (name) => ({ video: `/media/reference-videos/r02/${name}.mp4`, poster: `/media/reference-stills/r02/${name}.webp` });
 
 export const HOME_FILM = {
-  wide: { video: VID + '08d9b668ff918f25c6c1ee8c299df8ab_MLZIDLA_Home_Film_R35_1920_web.mp4', poster: IMG + 'b77a3c6787355e6bc3e57808b8310e2a_home-r35-1920.webp' },
-  tall: { video: VID + 'ae76bd065e17f96b685e06193bf9151d_MLZIDLA_Home_Film_R35_720_web.mp4', poster: IMG + '43d7717212d3a1d301860dd4efe34eec_home-r35-720.webp' },
+  wide: { video: '/media/home-ostrev-r052/desktop.mp4', poster: '/media/home-ostrev-r052/desktop.webp' },
+  tall: { video: '/media/home-ostrev-r052/mobile.mp4', poster: '/media/home-ostrev-r052/mobile.webp' },
 };
 
 // R36.1: rychlý sestřih skutečných záběrů hned pod úvodním filmem.

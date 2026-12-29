@@ -18,7 +18,7 @@ export const REAL_CUTS = [
 
 // Verified native 16:9 desktop documentary cuts; no small portrait sources.
 export const DESKTOP_REAL_CUTS = [
-  { place: 'Jičín', line: 'BENDY v historickém centru', video: '/media/reference-videos/bendy-jicin-content.mp4', poster: IMG + 'f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp' },
+  { place: 'Jičín', line: 'BENDY v historickém centru', video: VID + 'ed1288c0990cf390d439c7a908c01eff_MLZ_R051_PUBLIC_JICIN_HERO_1920x1080_4s.webm', poster: IMG + '0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp' },
   { place: 'Nové Město na Moravě', line: 'TEEPEE v provozu', video: VID + 'ed3776b15fe2a555c7a5f6291943409e_teepee-nmnm-front.mp4', poster: IMG + '7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp' },
 ];
 

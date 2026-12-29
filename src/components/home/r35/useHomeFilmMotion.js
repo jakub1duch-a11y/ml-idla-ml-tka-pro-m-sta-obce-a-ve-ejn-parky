@@ -17,6 +17,8 @@ export default function useHomeFilmMotion(rootRef) {
       const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
       const ctx = gsap.context(() => {
         gsap.to(track, { x: () => -distance(), ease: 'none', scrollTrigger: { trigger: reel, pin: true, start: 'top top', end: () => '+=' + distance(), scrub: 0.6, invalidateOnRefresh: true } });
+        const texture = root.querySelector('.h35-real');
+        if(texture) gsap.to(texture, { '--h35-flow-y': '32px', ease: 'none', scrollTrigger: { trigger: texture, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
         gsap.utils.toArray('[data-film-cam]').forEach((node) => gsap.fromTo(node, { scale: 1 }, { scale: 1.16, ease: 'none', scrollTrigger: { trigger: node.closest('section'), start: 'top bottom', end: 'bottom top', scrub: 0.8 } }));
       }, root);
       return () => { ctx.revert(); reel.classList.remove('is-pinned'); };

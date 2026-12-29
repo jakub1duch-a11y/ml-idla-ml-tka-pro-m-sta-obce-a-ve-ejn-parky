@@ -165,3 +165,11 @@
 
 /* Studio assets are never stretched to fill a wide presentation frame. */
 .h35-strip--expanded .h35-panel.is-studio{background:#dce7ea}.h35-strip--expanded .h35-panel.is-studio img{object-fit:contain;object-position:center center;background:#dce7ea;max-width:100%;max-height:100%}.h35-strip--expanded .h35-panel.is-studio:not(.is-active) img{transform:none}
+
+/* R05.2 – preserve the original film homepage; improve continuity, not layout. */
+.darwin-home .h35-real{background:radial-gradient(ellipse at 82% 18%,rgba(76,179,187,.18),transparent 46%),linear-gradient(145deg,#102c3e,#0d3944 52%,#102633)}
+.darwin-home .h35-real::before,.darwin-home .h35-products::before{background-position:center var(--h35-flow-y,0px);opacity:.28;mask-image:linear-gradient(90deg,transparent 4%,#000 35%,#000 85%,transparent);pointer-events:none}
+.darwin-home .h35-reel{background:radial-gradient(ellipse at 80% 8%,rgba(79,170,174,.13),transparent 50%),linear-gradient(180deg,var(--h-slate),var(--h-teal))}
+.darwin-home .h35-hero .h35-cta,.darwin-home .h35-real .h35-cta{transition:box-shadow .2s,transform .2s,background-color .2s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.darwin-home .h35-hero .h35-cta:hover,.darwin-home .h35-real .h35-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(80,210,220,.16)}}
+@media(prefers-reduced-motion:reduce){.darwin-home .h35-hero .h35-cta,.darwin-home .h35-real .h35-cta{transition:none}.darwin-home .h35-real::before,.darwin-home .h35-products::before{background-position:center 0!important}}

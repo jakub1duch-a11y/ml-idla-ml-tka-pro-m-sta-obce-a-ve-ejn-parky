@@ -35,7 +35,7 @@ export function buildGateCatalog(records = []) {
         name: variant.name,
         group: 'gate',
         caption: [variant.profile, variant.dimensions ? `${variant.dimensions} mm` : null].filter(Boolean).join(' · ') || 'Provedení mlžné brány',
-        image: variant.image_url || product.image_url,
+        image: variant.image_url || '', // Do not substitute a different GATE model for a missing variant.
         text: variant.description || 'Rozměry a profil podle vybraného provedení. Přesnou konfiguraci potvrzujeme v nabídce.',
         detailUrl: `/produkt/${encodeURIComponent(product.slug)}?varianta=${encodeURIComponent(variant.name)}`,
         quoteUrl: `/poptavka?produkt=${encodeURIComponent(product.slug)}&varianta=${encodeURIComponent(variant.name)}`,

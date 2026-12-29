@@ -25,7 +25,7 @@ function Slide({ item, name }) {
    io.observe(ref.current);return ()=>io.disconnect();
  },[item.motionImage]);
  return <div ref={ref} className="inspiration-slide" role="group" aria-label={label}>
-   {item.kind==='video' ? <FilmClip video={playFilm?(wide?item.url:item.mobileVideo):undefined} poster={poster} alt={label} contain className="inspiration-media" />
+   {item.kind==='video' ? <FilmClip video={playFilm?(wide?item.url:item.mobileVideo):undefined} poster={poster} alt={label} className="inspiration-media" />
      : item.href?<Link className="inspiration-linked" to={item.href} aria-label={label}><img className="inspiration-media" src={item.url} alt={label} loading="lazy" decoding="async"/><span className="inspiration-link-label">{item.label}</span></Link>:<picture className="inspiration-picture">{item.mobileUrl&&<source media="(max-width: 600px)" srcSet={item.mobileUrl}/>}<img className="inspiration-media" src={item.motionImage && near && !still ? item.motionImage : item.url} srcSet={!item.motionImage?responsiveProductSrcSet(item.url):undefined} sizes="(max-width:600px) 86vw, (max-width:1100px) 64vw, 680px" alt={label} loading="lazy" decoding="async" /></picture> }
  </div>;
 }

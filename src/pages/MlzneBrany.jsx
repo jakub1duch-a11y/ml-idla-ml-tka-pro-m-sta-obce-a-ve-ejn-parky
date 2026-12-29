@@ -41,8 +41,8 @@ export default function MlzneBrany() {
       <img src="/media/gates/gate-u.webp" alt="" aria-hidden="true" fetchPriority="high" width="960" height="640" />
       <div className="gate-shell gate-hero-content"><p className="gate-eyebrow">Mlžné brány · Vstupní portály · TEEPEE</p><h1 id="gate-title">Mlžné brány pro města, parky a veřejný prostor</h1><p>Designové mlžné brány a oblouky přinášejí jemnou vodní mlhu do náměstí, parků, sportovišť a dalších veřejných areálů. Vyberte tvar pro konkrétní prostor.</p><div className="gate-hero-actions"><a className="gate-button" href="#produkty">Prohlédnout všechny produkty <ArrowRight size={17} aria-hidden="true" /></a><Link className="gate-button gate-button-light" to="/poptavka?produkt=Ml%C5%BEn%C3%A9%20br%C3%A1ny">Získat návrh a cenu <ArrowRight size={17} aria-hidden="true" /></Link></div></div>
     </section>
-    <section className="gate-shell gate-section gate-space-story" aria-labelledby="gate-space-title">
-      <figure><img src="/media/gates/steblo-gate-pruchozi-r376.webp" alt="Dvojice elegantních oblouků STÉBLO GATE v pěší zóně s jemnou mlhou" width="1080" height="1350" loading="lazy" decoding="async" /></figure>
+    <section className="gate-section gate-space-story hekr-gate-story" aria-labelledby="gate-space-title">
+      <figure><img src="/media/gates/steblo-gate-2.webp" alt="Návrhová ilustrace tvaru dvojice prvků STÉBLO GATE, oba prvky v celé výšce" width="1536" height="1024" loading="lazy" decoding="async" /><figcaption>Ilustrace tvaru sestavy · nikoli výrobní provedení 2 × 5T</figcaption></figure>
       <div><p className="gate-eyebrow">Brány v prostoru</p><h2 id="gate-space-title">Osvěžení na cestě.</h2><p>Průchozí mlžné zóny mohou přirozeně navázat na promenádu, vstup do parku nebo místo setkávání. STÉBLO GATE ukazuje jednu z možností začlenění do městského prostoru.</p><a className="gate-button" href="#produkty">Objevte tvary a sestavy <ArrowRight size={17} aria-hidden="true" /></a></div>
     </section>
     <GateProductOverview products={products} loading={loading} error={error} onRetry={() => setAttempt((value) => value + 1)} />

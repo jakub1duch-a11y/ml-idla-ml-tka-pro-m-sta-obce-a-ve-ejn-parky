@@ -226,3 +226,5 @@
 }
 @media(max-height:650px){.h35-architect-stage .h35-hero-copy{padding-bottom:54px}.h35-architect-stage .h35-hero-copy h1{font-size:clamp(2.2rem,6.1vw,4.3rem)}.h35-architect-stage .h35-hero-lead{margin-top:8px}.h35-architect-side{gap:6px}}
 @media(prefers-reduced-motion:reduce){.h35-hero-scroll{min-height:0}.h35-hero-scroll .h35-architect-stage{position:relative}.h35-architect-explore svg{transition:none}}
+/* A clipped (not scroll-container) parent keeps the native sticky hero working. */
+.ml-home26.darwin-home:has(.h35-hero-scroll){overflow:clip}

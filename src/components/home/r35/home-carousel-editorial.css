@@ -33,3 +33,9 @@
  .h35 .h35-editorial-strip :is(.h35-panel,.h35-editorial-stage img,.h35-editorial-stage video,.h35-editorial-name){transition:none!important}
  .h35 .h35-editorial-strip .h35-editorial-stage::after{display:none}
 }
+.h35 .h35-editorial-strip .h35-editorial-stage .h35-editorial-previous{z-index:0}
+.h35 .h35-editorial-strip .h35-editorial-stage .h35-panel-image{z-index:1}
+.h35 .h35-editorial-strip .h35-editorial-stage .h35-panel-video{z-index:2}
+.h35 .h35-editorial-strip .h35-editorial-stage .is-crossfade{animation:hekr-carousel-fade .55s ease both}
+@keyframes hekr-carousel-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.h35 .h35-editorial-strip .h35-editorial-stage .is-crossfade{animation:none}}

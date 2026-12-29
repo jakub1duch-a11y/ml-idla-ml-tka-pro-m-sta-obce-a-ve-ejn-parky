@@ -3,8 +3,7 @@ import { isProductMediaAllowed } from './productMediaGuard.js';
 const CDN='https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
 const exact=Object.freeze({
   'mlzitko-bendy':{
-    'BENDY_60':{url:CDN+'57644f7e8_BENDY60.png',kind:'catalog'},
-    'BENDY_76':{url:'/media/products/bendy-family/r388-park-den-vizualizace.webp',kind:'design'}
+    'BENDY_60':{url:CDN+'57644f7e8_BENDY60.png',kind:'catalog'}
   },
   'aura-mlzitko':{'AURA 700':{url:CDN+'79ce3655b_AURA700.jpg',kind:'catalog'}},
   'y-armist-tr60':{'Y-ARMIST TR60':{url:'/media/optimized/3063e3653_MlzitkoY-ARMISTTR60_3.webp',kind:'catalog'}},
@@ -38,6 +37,7 @@ export function getVariantMedia(product,variant) {
   const verified=exact[product.slug]?.[current.name];
   if(verified)return {...verified};
   const url=current.image_url;
+  if (typeof url==='string' && /r388|r383|r042|r043|d7aba6ef|d4c0d1f2/i.test(url)) return pending();
   if(safeImage(url)&&all.filter(v=>v.image_url===url).length===1&&isProductMediaAllowed(product,url)){
     // Explicit, unique attachment from the catalogue variant; never use the parent image or family gallery.
     return {url,kind:'catalog'};

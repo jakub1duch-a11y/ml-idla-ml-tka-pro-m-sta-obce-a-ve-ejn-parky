@@ -14,6 +14,8 @@ import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import PdSpecs from '@/components/produkt/new/PdSpecs';
 import PdFaq from '@/components/produkt/new/PdFaq';
 import ProductNextStep from '@/components/produkt/simple/ProductNextStep';
+import { getProductDesignHero } from '@/lib/productDesignHero';
+import { isProductMediaAllowed } from '@/lib/productMediaGuard';
 import { getProductPageMedia, getReviewedViewerPhotos } from '@/lib/productPageMedia';
 import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
 import ProductVariantPreview,{ArmistProfileSwitch} from '@/components/produkt/simple/ProductVariantPreview';
@@ -43,6 +45,8 @@ export default function ProductPage({ product }) {
   // Preserve family films as inspiration; the selected SKU's neutral, labelled preview is separate below.
   // A static hero must not show a different variant when a precise selection has no approved image.
   const staticPending=Boolean(selectedRecord&&!staticExact&&variantRecords.length>1);
+  const pendingContext=getProductDesignHero(product.slug);
+  const safePendingContext=pendingContext&&isProductMediaAllowed(product,pendingContext)?pendingContext:'';
   const toConfigurator = () => document.getElementById('konfigurator-aleje')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 
   return (
@@ -51,7 +55,7 @@ export default function ProductPage({ product }) {
         ? <GateVariantHero product={product} onInquiry={openInquiry} />
         : hasCinematicStory(product.slug)
           ? <ProductCinematicStory product={product} onInquiry={openInquiry} onConfigure={toConfigurator} />
-          : <ProductSceneHero key={product.slug+'|'+(staticExact||staticPending&&variant||'family')} product={product} image={staticExact||(staticPending?'':scene)} photos={staticExact||staticPending?[]:photos} onInquiry={openInquiry} onConfigure={toConfigurator} />}
+          : <ProductSceneHero key={product.slug+'|'+(staticExact||staticPending&&variant||'family')} product={product} image={staticExact||(staticPending?safePendingContext:scene)} photos={staticExact||staticPending?[]:photos} onInquiry={openInquiry} onConfigure={toConfigurator} />}
       <ArmistProfileSwitch product={product} />
       <BendyFamilyChoice product={product} onInquiry={openInquiry} />
       <KruhModelStrip product={product} />

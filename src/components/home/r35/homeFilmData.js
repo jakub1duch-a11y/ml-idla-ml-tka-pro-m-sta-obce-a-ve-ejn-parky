@@ -62,7 +62,7 @@ export const FILM_PRODUCTS = [
     origin: 'Katalogový náhled · AURA 700', kind: 'studio', poster: IMG + '79ce3655b_AURA700.jpg', posterSize: [683,1024] },
   { name: 'LÍZÁTKO', line: 'Samostatný kruhový prvek', to: '/produkt/mlzitko-lizatko',
     origin: 'Katalogový produktový náhled', kind: 'studio', poster: IMG + '7ef5cbd94_lizatkonahledovyobrazek.png', posterSize: [1254,1254],
-    desktopPoster: IMG + '2b28c3e80a4798de4a314116fe1ad8db_MLZ_LIZATKO_Park_Promenada_FHD_R042_NAVRH.webp', desktopSize: [1920,1080], desktopOrigin: 'Návrh umístění · parková promenáda', desktopKind: 'proposal',
+    desktopPoster: IMG + '2b28c3e80a4798de4a314116fe1ad8db_MLZ_LIZATKO_Park_Promenada_FHD_R042_NAVRH.webp', desktopSize: [1920,1080], desktopOrigin: 'Ilustrační vizualizace · konfigurace dle technických údajů', desktopKind: 'proposal',
     fallbackPoster: IMG + '7ef5cbd94_lizatkonahledovyobrazek.png', fallbackSize: [1254,1254], fallbackOrigin: 'Katalogový produktový náhled', fallbackKind: 'studio' },
   { name: 'KATALOG', line: 'Všechny produkty a varianty', to: '/katalog-mlzitek',
     origin: 'Návrhová scéna · náměstí', kind: 'proposal', cta: 'Otevřít katalog', poster: IMG + '7bae15ddd995b22a037992ce1c237052_MLZIDLA_WEB_R05_Hero_01_Mesta_Namesti_16x9_FHD_1920x1080_NAVRH.jpg', posterSize: [1920,1080],

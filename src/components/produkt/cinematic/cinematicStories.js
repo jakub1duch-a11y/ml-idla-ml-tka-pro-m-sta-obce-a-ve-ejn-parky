@@ -35,9 +35,9 @@ export const CINEMATIC_STORIES = {
   ],
   // R33 – STÉBLO: Radkem dodaný film je názorná simulace, nikoliv výrobní model či skutečná instalace.
   'mlzitko-steblo': [
-    { layout: 'full', mobileContain: true, video: STEBLO_FILM, image: STEBLO_POSTER, origin: '39% 50%', from: 1, to: 1.09, alt: 'Filmová ukázka principu mlžení STÉBLO v parku', caption: 'Filmová ukázka mlžení' },
+    { layout: 'full', mobileContain: true, video: STEBLO_FILM, image: STEBLO_POSTER, origin: '39% 50%', from: 1, to: 1.09, alt: 'Filmová ukázka principu mlžení STÉBLO v parku', caption: 'Ilustrační film principu mlžení, konfigurace dle technických údajů' },
     { layout: 'split', tone: 'steel', image: STEBLO_CATALOG, ratio: '1/1', origin: '46% 28%', from: 1, to: 1.25, alt: 'Katalogový pohled na obloukový tvar STÉBLO', caption: 'Katalogové provedení', kicker: 'Tvar', title: 'Nerezová linie v prostoru.', text: 'Jemný oblouk se přirozeně začlení podél pěší cesty, do parku nebo na náměstí. Konkrétní výšku a rozložení trysek určuje zvolená varianta.' },
-    { layout: 'split', tone: 'day', video: STEBLO_FILM, image: STEBLO_POSTER, ratio: '16/9', origin: '40% 50%', from: 1, to: 1.1, caption: 'Názorná simulace', alt: 'Ukázka proudění vodní mlhy kolem STÉBLO', kicker: 'Proudění', title: 'Osvěžení podél cesty.', text: 'Vyzkoušejte, jak vítr mění chování mlhy a co dělá intervalové řízení. Pro konkrétní místo navrhneme vhodnou sestavu.', cta: 'Vybrat provedení', link: {to: '/mlha-ve-vetru', label: 'Vyzkoušet simulátor'} },
+    { layout: 'split', tone: 'day', video: STEBLO_FILM, image: STEBLO_POSTER, ratio: '16/9', origin: '40% 50%', from: 1, to: 1.1, caption: 'Ilustrační simulace, konfigurace dle technických údajů', alt: 'Ukázka proudění vodní mlhy kolem STÉBLO', kicker: 'Proudění', title: 'Osvěžení podél cesty.', text: 'Vyzkoušejte, jak vítr mění chování mlhy a co dělá intervalové řízení. Pro konkrétní místo navrhneme vhodnou sestavu.', cta: 'Vybrat provedení', link: {to: '/mlha-ve-vetru', label: 'Vyzkoušet simulátor'} },
   ],
   // R33 – MRAK: doložené filmy a postery z existujícího referenčního archivu, bez záměny lokality.
   'mlzitko-mrak': [

@@ -6,8 +6,8 @@ import { JICIN_WIDE, TEEPEE_WIDE, GARDEN_WIDE, LINEA_DETAIL, TEEPEE_PORTRAIT } f
 const photo=(url,label,extra={})=>({kind:'image',url,label,...extra});
 const film=(clip,label,extra={})=>({kind:'video',url:clip.video,poster:clip.poster,label,width:1920,height:1080,...extra});
 const NEW = Object.freeze({
-  'mlzitko-lizatko':[photo('https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/2b28c3e80a4798de4a314116fe1ad8db_MLZ_LIZATKO_Park_Promenada_FHD_R042_NAVRH.webp','LÍZÁTKO · návrh parkové promenády',{environment:'promenada',width:1920,height:1080,source:'Gemini R03, katalogová shoda'})],
-  'y-armist-tr60':[photo('https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/653a0f0c39904aac7aa4072efd65dc9f_MLZ_Y_ARMIST_TR60_Namesti_FHD_R043_NAVRH.webp','Y-ARMIST TR60 · návrh městského prostoru',{environment:'namesti',width:1920,height:1080,source:'Gemini R04, katalogová shoda'})],
+  'mlzitko-lizatko':[photo('https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/2b28c3e80a4798de4a314116fe1ad8db_MLZ_LIZATKO_Park_Promenada_FHD_R042_NAVRH.webp','LÍZÁTKO · ilustrační vizualizace, konfigurace dle technických údajů',{environment:'promenada',width:1920,height:1080,source:'Gemini R03, ilustrační vizualizace – konfigurace dle technických údajů'})],
+  'y-armist-tr60':[photo('https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/653a0f0c39904aac7aa4072efd65dc9f_MLZ_Y_ARMIST_TR60_Namesti_FHD_R043_NAVRH.webp','Y-ARMIST TR60 · ilustrační vizualizace, konfigurace dle technických údajů',{environment:'namesti',width:1920,height:1080,source:'Gemini R04, ilustrační vizualizace – konfigurace dle technických údajů'})],
 });
 const REAL=Object.freeze({
   'mlzitko-bendy':[film(JICIN_WIDE,'BENDY · Valdštejnovo náměstí'),photo(GARDEN_WIDE.poster,'BENDY + LINEA · zahrada',{environment:'rezidencni_zahrada',width:1920,height:1080})],

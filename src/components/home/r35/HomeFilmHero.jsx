@@ -1,4 +1,5 @@
 import usePresentationStill from '@/components/motion/usePresentationStill';
+import PresentationPreference from '@/components/motion/PresentationPreference';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
@@ -48,7 +49,7 @@ export default function HomeFilmHero() {
           <a href="#h35-produkty" className="h35-link">Prohlédnout produkty <ArrowRight size={16} aria-hidden="true" /></a>
         </div>
         <div id="mlz-cookie-hero-slot" data-no-scroll-motion />
-        <p className="hekr-hero-caption">Návrhová vizualizace · OSTREV</p>
+        <div className="hekr-hero-meta"><span className="hekr-hero-caption">Návrhová vizualizace · OSTREV</span><PresentationPreference className="hekr-motion-preference" /></div>
       </div>
     </section>
   );

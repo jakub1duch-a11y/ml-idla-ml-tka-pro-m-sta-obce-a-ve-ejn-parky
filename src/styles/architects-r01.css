@@ -60,3 +60,8 @@
 @media(prefers-reduced-motion:reduce) {
  .arch-catalog .ds-card-product,.arch-reference .arch-reference-card,.arch-blog .arch-blog-card {transition:none!important;transform:none!important;}
 }
+/* R02 visual harmonization of the verified product film gallery. */
+.arch-product .product-film-editorial {background:#123640!important;color:#fff!important;}
+.arch-product .product-film-editorial .rounded-2xl {border-radius:3px!important;}
+.arch-product .product-film-editorial h2 {font-weight:600!important;letter-spacing:-.04em;}
+.arch-product .scroll-film-stage .scroll-film-heading h2 {letter-spacing:-.04em;font-weight:600!important;}

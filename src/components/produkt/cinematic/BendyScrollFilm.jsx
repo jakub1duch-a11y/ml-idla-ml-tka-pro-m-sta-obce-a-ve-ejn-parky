@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import ScrollFilmStage from '@/components/motion/ScrollFilmStage';
+import {useFilmViewport} from './ProductFilmLibrary';
+import {JICIN_WIDE,GARDEN_WIDE} from '@/lib/verifiedProductMotion';
 
 const film = (id, kicker, title, text, alt) => ({
   id, kicker, title, text, alt, portrait:id.startsWith('nemojov-'), video:'/media/reference-videos/r02/'+id+'.mp4',
@@ -18,7 +20,10 @@ export const BENDY_SCROLL_FILMS = [
     'Mlžení BENDY za slunečného počasí v Nemojově')
 ];
 export default function BendyScrollFilm({onInquiry}) {
-  return <ScrollFilmStage chapters={BENDY_SCROLL_FILMS} title="Od tvaru k osvěžení." id="bendy-scroll-film">
+  const desktop=useFilmViewport();
+  const chapters=BENDY_SCROLL_FILMS.map((c,i)=>desktop===true?i===0?{...c,...JICIN_WIDE,portrait:false}:{...c,video:undefined}:desktop===null?{...c,video:undefined}:c);
+  if(desktop===true) chapters.push({ ...GARDEN_WIDE,id:'bendy-linea-garden',kicker:'Zahrada · BENDY a LINEA',title:'Dva tvary, jedna zahrada.',text:'Skutečná kombinace oblouku a rovného sloupu v jednom prostoru.',alt:'BENDY a LINEA vedle sebe v rodinné zahradě'});
+  return <ScrollFilmStage chapters={chapters} title="Od tvaru k osvěžení." id="bendy-scroll-film">
     <button type="button" className="ds-btn-primary-dark" onClick={()=>onInquiry?.()}>Poptat cenu mlžítka</button>
     <Link to="/produkt/teepee" className="scroll-film-related">Objevte také Týpí</Link>
   </ScrollFilmStage>;

@@ -1,5 +1,6 @@
 import FilmClip from '@/components/common/FilmClip';
 import React, { useEffect, useState } from 'react';
+import { JICIN_WIDE, TEEPEE_WIDE, GARDEN_WIDE } from '@/lib/verifiedProductMotion';
 
 const clip=(name,title)=>({title,video:'/media/reference-videos/r02/'+name+'.mp4',poster:'/media/reference-stills/r02/'+name+'.webp'});
 // Verified references, not a generic gallery of media assets.
@@ -35,13 +36,14 @@ export function getProductFilms(slug) {
 
 // Desktop films have verified product identity and native 16:9 Full HD; mobile retains separate sources.
 const DESKTOP_FILMS = {
-  teepee: [{...PRODUCT_FILMS.teepee[1],width:1920,height:1080},{...PRODUCT_FILMS.teepee[2],width:1920,height:1080}],
-  'mlzitko-bendy': [{...PRODUCT_FILMS['mlzitko-bendy'][1],title:'BENDY · detail z Valdštejnova náměstí',width:1920,height:1080}],
+  teepee: [TEEPEE_WIDE,{...PRODUCT_FILMS.teepee[1],width:1920,height:1080},{...PRODUCT_FILMS.teepee[2],width:1920,height:1080}],
+  'mlzitko-bendy': [JICIN_WIDE,{...PRODUCT_FILMS['mlzitko-bendy'][1],title:'BENDY · detail z Valdštejnova náměstí',width:1920,height:1080},GARDEN_WIDE],
+  'linea-mlzitko': [GARDEN_WIDE],
 };
 export function getDesktopProductFilms(slug) {
   return (DESKTOP_FILMS[slug]||[]).filter(item=>item.width>=1920&&item.height>=1080&&Math.abs(item.width/item.height-16/9)<0.02);
 }
-function useFilmViewport(){
+export function useFilmViewport(){
   const [desktop,setDesktop]=useState(null);
   useEffect(()=>{
     const mq=window.matchMedia('(min-width: 1024px)');
@@ -59,7 +61,7 @@ export default function ProductFilmLibrary({ product }) {
   const [selected,setSelected]=useState('');
   if(!clips.length)return null;
   const item=clips.find(c=>c.video===selected)||clips[0];
-  return <section className="bg-secondary text-secondary-foreground px-5 py-14 sm:px-8 lg:px-10" aria-labelledby="product-films-title">
+  return <section className="product-film-editorial bg-secondary text-secondary-foreground px-5 py-14 sm:px-8 lg:px-10" aria-labelledby="product-films-title">
     <div className="mx-auto max-w-6xl">
       <div className="mb-6 flex items-end justify-between gap-3">
         <h2 id="product-films-title" className="text-[clamp(1.6rem,4vw,2.5rem)] font-bold">V pohybu</h2>
@@ -72,6 +74,7 @@ export default function ProductFilmLibrary({ product }) {
         </div>
 
       </div>
+      <p className="mt-3 text-sm text-secondary-foreground/80" aria-live="polite">{item.title}</p>
       {clips.length>1&&<div className="mt-3 flex gap-3 overflow-x-auto py-2 snap-x" aria-label="Další videa">
         {clips.map(c=><button key={c.video} type="button" aria-pressed={c.video===item.video} onClick={()=>setSelected(c.video)} className={'group shrink-0 w-[43%] min-w-[140px] sm:w-[22%] snap-start rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-white '+(c.video===item.video?'opacity-100':'opacity-75 hover:opacity-100')}>
           <span className={'relative block aspect-video overflow-hidden rounded-lg '+(c.video===item.video?'ring-2 ring-cyan-300':'')}>

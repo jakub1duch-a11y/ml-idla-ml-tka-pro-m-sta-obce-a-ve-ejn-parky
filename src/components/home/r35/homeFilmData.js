@@ -5,7 +5,7 @@ const r02 = (name) => ({ video: `/media/reference-videos/r02/${name}.mp4`, poste
 
 export const HOME_FILM = {
   wide: { video: VID + 'ed1288c0990cf390d439c7a908c01eff_MLZ_R051_PUBLIC_JICIN_HERO_1920x1080_4s.webm', poster: IMG + '0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp' },
-  tall: { video: VID + '19ef568577e80f221c43f664cf7948fd_MLZ_R052_PUBLIC_HERO_MOBILE_720x1280.webm', poster: IMG + 'f59bac0a6e6e57628a0011989a1a11_MLZ_R052_PUBLIC_HERO_MOBILE_POSTER_720x1280.webp' },
+  tall: { video: VID + '19ef568577e80f221c43f664cf7948fd_MLZ_R052_PUBLIC_HERO_MOBILE_720x1280.webm', poster: '/media/optimized/e7593e68f_realizace-IMG_5072.webp' },
 };
 
 // R36.1: rychlý sestřih skutečných záběrů hned pod úvodním filmem.
@@ -30,7 +30,7 @@ export const PLACE_CHAPTERS = [
 ];
 
 export const FILM_PRODUCTS = [
-  { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín / zahrada', poster: IMG + 'f59bac0a6e6e57628a0011989a1a11_MLZ_R052_PUBLIC_HERO_MOBILE_POSTER_720x1280.webp', desktopPoster: IMG + '0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp', video: VID + 'ed1288c0990cf390d439c7a908c01eff_MLZ_R051_PUBLIC_JICIN_HERO_1920x1080_4s.webm' },
+  { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín / zahrada', poster: '/media/optimized/e7593e68f_realizace-IMG_5072.webp', desktopPoster: IMG + '0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp', video: VID + 'ed1288c0990cf390d439c7a908c01eff_MLZ_R051_PUBLIC_JICIN_HERO_1920x1080_4s.webm' },
   { name: 'STÉBLO', line: 'Štíhlá nerezová linie v parku', to: '/produkt/mlzitko-steblo', origin: 'Návrhová scéna', poster: IMG + 'd4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg' },
   { name: 'TEEPEE', line: 'Trojnožka uprostřed plochy', to: '/produkt/teepee', origin: 'Skutečný záběr · Nové Město na Moravě', poster: IMG + 'c7d00d643039c1927ab31e2f67d3ef00_MLZ_R052_PUBLIC_TEEPEE_MOBILE_608x1080.webp', desktopPoster: IMG + '4c70d7e5579aa9e8479ed3db61ff2901_MLZ_R052_PUBLIC_TEEPEE_POSTER_1920x1080.webp', video: VID + 'bdbac3da368d4d1fcaadeb11d2ad8739_MLZ_R052_PUBLIC_TEEPEE_1920x1080_4s_WEB.webm' },
   { name: 'MRAK', line: 'Mlžná socha pro školní zahradu', to: '/produkt/mlzitko-mrak', origin: 'Skutečný záběr · MŠ Šiškova', poster: '/media/reference-stills/r02/siskova-confirmed.webp' },

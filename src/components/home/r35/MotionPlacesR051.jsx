@@ -2,7 +2,7 @@ import React,{useState,useRef} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowRight} from 'lucide-react';
 import {REAL_PLACES} from '@/components/home/r35/homeFilmData';
-const places=REAL_PLACES.filter(p=>p.id!=='siskova').map(p=>p.id==='nemojov'?{...p,poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/eab2827669040d79e42efa3e61d5e779_P08_KAP01_BENDY60-NEMOJOV-R25-REALIZACE_4x5-REAL.webp'}:p.id==='jicin'?{...p,poster:p.desktopPoster}:p);
+const places=REAL_PLACES.filter(p=>p.id!=='siskova').map(p=>p.id==='nemojov'?{...p,poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/eab2827669040d79e42efa3e61d5e779_P08_KAP01_BENDY60-NEMOJOV-R25-REALIZACE_4x5-REAL.webp'}:p.id==='jicin'?{...p,poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp'}:p);
 export default function MotionPlacesR051(){
  const [active,setActive]=useState(0);const rail=useRef(null);const place=places[active];const section=useRef(null);
  function choose(i,focus=false){setActive(i);if(focus)requestAnimationFrame(()=>rail.current?.children[i]?.focus())}

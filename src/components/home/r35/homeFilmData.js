@@ -1,6 +1,5 @@
 // R35: pouze hotová média z briefu a z webu. Nic se negeneruje; návrhy jsou označené jako návrhy.
 const IMG = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
-const VID = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/';
 const r02 = (name) => ({ video: `/media/reference-videos/r02/${name}.mp4`, poster: `/media/reference-stills/r02/${name}.webp` });
 
 export const HOME_FILM = {
@@ -8,18 +7,17 @@ export const HOME_FILM = {
   tall: { video: '/media/home-ostrev-r052/mobile.mp4', poster: '/media/home-ostrev-r052/mobile.webp' },
 };
 
-// R36.1: rychlý sestřih skutečných záběrů hned pod úvodním filmem.
+// R053: výběr letních skutečných záběrů pro HOME; historické reference zůstávají na svých stránkách.
 export const REAL_CUTS = [
   { place: 'Rodinná zahrada', line: 'BENDY a LINEA vedle sebe', ...r02('bendy-linea-zahrada') },
   { place: 'MŠ Šiškova', line: 'MRAK na školní zahradě', ...r02('siskova-detail') },
   { place: 'Nemojov', line: 'BENDY za slunečného dne', ...r02('nemojov-slunce') },
-  { place: 'Nové Město na Moravě', line: 'TEEPEE v provozu', video: VID + 'ed3776b15fe2a555c7a5f6291943409e_teepee-nmnm-front.mp4', poster: IMG + '7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp' },
 ];
 
 // Verified native 16:9 desktop documentary cuts; no small portrait sources.
 export const DESKTOP_REAL_CUTS = [
   { place: 'Jičín', line: 'BENDY v historickém centru', video: '/media/reference-videos/bendy-jicin-content.mp4', poster: IMG + 'f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp' },
-  { place: 'Nové Město na Moravě', line: 'TEEPEE v provozu', video: VID + 'ed3776b15fe2a555c7a5f6291943409e_teepee-nmnm-front.mp4', poster: IMG + '7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp' },
+  { place: 'Jičín', line: 'BENDY na náměstí', ...r02('jicin-namesti') },
 ];
 
 // R36.1: kolekce podle místa. Nové obrazy z knihovny jsou návrhy, ne realizace.
@@ -32,7 +30,7 @@ export const PLACE_CHAPTERS = [
 export const FILM_PRODUCTS = [
   { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín', poster: IMG + 'f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp', video: '/media/reference-videos/bendy-jicin-content.mp4' },
   { name: 'STÉBLO', line: 'Štíhlá nerezová linie v parku', to: '/produkt/mlzitko-steblo', origin: 'Návrhová scéna', poster: IMG + 'd4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg' },
-  { name: 'TEEPEE', line: 'Trojnožka uprostřed plochy', to: '/produkt/teepee', origin: 'Návrh parku · skutečný film z Nového Města na Moravě', poster: '/media/editorial/teepee-park-soumrak-r387.webp', video: VID + 'a13f227d0e858d62939e465de4c920c8_teepee-nmnm-side.mp4' },
+  { name: 'TEEPEE', line: 'Trojnožka uprostřed plochy', to: '/produkt/teepee', origin: 'Katalogový produktový pohled', studio: true, poster: IMG + 'b1f25ad63_MlzitkoTeepee-trojnozka-mlzitko.png' },
   { name: 'MRAK', line: 'Mlžná socha pro školní zahradu', to: '/produkt/mlzitko-mrak', origin: 'Skutečný záběr · MŠ Šiškova', poster: '/media/reference-stills/r02/siskova-confirmed.webp' },
   { name: 'LINEA', line: 'Rovný sloup pro zahradu a alej', to: '/produkt/linea-mlzitko', origin: 'Návrhová scéna · park', studio: true, poster: IMG + '338049a24_generated_image.png' },
   { name: 'KRUH', line: 'Průchozí kruhová mlžná brána', to: '/produkt/mlzitko-kruh', origin: 'Návrhová scéna', poster: '/media/optimized/0f935151a_cirsle-mlzitko-4.webp' },
@@ -57,5 +55,4 @@ export const REAL_PLACES = [
   { id: 'jicin', place: 'Jičín', text: 'BENDY v historickém centru, u cesty a ne na ní.', to: '/reference/bendy-jicinske-namesti', ...r02('jicin-namesti') , desktopVideo: DESKTOP_REAL_CUTS[0].video, desktopPoster: DESKTOP_REAL_CUTS[0].poster },
   { id: 'siskova', place: 'MŠ Šiškova', text: 'Mlžný MRAK na zahradě mateřské školy.', to: '/reference/mlzitko-mrak-materska-skola-siskova', ...r02('siskova-zahrada') },
   { id: 'nemojov', place: 'Nemojov', text: 'BENDY mezi zelení soukromé zahrady.', to: '/reference/bendy-nemojov', ...r02('nemojov-den') },
-  { id: 'teepee-nmnm', place: 'Nové Město na Moravě', text: 'Samostatně stojící TEEPEE na náměstí.', to: '/produkt/teepee', video: DESKTOP_REAL_CUTS[1].video, poster: DESKTOP_REAL_CUTS[1].poster, desktopVideo: DESKTOP_REAL_CUTS[1].video, desktopPoster: DESKTOP_REAL_CUTS[1].poster },
 ];

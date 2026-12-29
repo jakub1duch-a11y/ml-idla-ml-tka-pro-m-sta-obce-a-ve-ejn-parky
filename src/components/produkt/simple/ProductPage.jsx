@@ -55,11 +55,11 @@ export default function ProductPage({ product }) {
       <ArmistProfileSwitch product={product} />
       <BendyFamilyChoice product={product} onInquiry={openInquiry} />
       <KruhModelStrip product={product} />
-      {!isGate && !selectedRecord && <ProductViewer key={product.slug} slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
       <KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity}
         control={control} onControl={setControl} onInquiry={openInquiry}
         variants={variants} variant={variant} onVariant={setVariant}
         variantPreview={!isGate&&variantRecords.length>0?<ProductVariantPreview product={product} records={variantRecords} variant={variant} onVariant={setVariant}/>:null} />
+      {!isGate && !selectedRecord && <ProductViewer key={product.slug} slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
       <ProductFilmLibrary product={product} />
       <ProductInspirationGallery product={product} />
       <AvenueConfigurator product={product} />

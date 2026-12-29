@@ -903,7 +903,7 @@ a.ce-primary-cta:focus-visible {
 .mlz-brand-primary,.mlz-brand-partner{display:inline-flex;align-items:center;min-height:44px}
 .mlz-brand-partner{padding-left:12px;border-left:1px solid rgba(133,163,173,.38);transition:opacity .15s,transform .15s}
 .mlz-brand-partner img{display:block;width:105px;height:auto;object-fit:contain}
-.mlz-site-header--hero .mlz-brand-partner img{padding:4px 5px;background:#fff;border-radius:4px}
+.mlz-site-header--hero .mlz-brand-partner img{padding:0;background:transparent;filter:brightness(0) invert(1)}
 .mlz-brand-partner:hover{opacity:.83;transform:translateY(-1px)}
 .mlz-brand-partner:focus-visible,.mlz-brand-primary:focus-visible{outline:2px solid #1eb7c9;outline-offset:3px;border-radius:4px}
 .mlz-quote-icon{display:none}
@@ -921,3 +921,9 @@ a.ce-primary-cta:focus-visible {
 }
 @media(max-width:360px){.mlz-brand-primary img{height:24px}.mlz-brand-partner img{width:57px}.mlz-brand-pair{gap:5px}.mlz-brand-partner{padding-left:5px}}
 @media(prefers-reduced-motion:reduce){.mlz-brand-partner{transition:none}.mlz-brand-partner:hover{transform:none}}
+
+/* R05.1: concise branded inquiry action; no motion when reduced. */
+.mlz-header-cta.ds-btn-secondary{position:relative;overflow:hidden;isolation:isolate;transition:background-color .18s,box-shadow .18s,transform .18s}
+.mlz-header-cta.ds-btn-secondary::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) 50%,transparent 70%);transform:translateX(-110%);transition:transform .35s ease;z-index:-1}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.mlz-header-cta.ds-btn-secondary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(21,166,182,.24)}.mlz-header-cta.ds-btn-secondary:hover::before{transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){.mlz-header-cta.ds-btn-secondary,.mlz-header-cta.ds-btn-secondary::before{transition:none}}

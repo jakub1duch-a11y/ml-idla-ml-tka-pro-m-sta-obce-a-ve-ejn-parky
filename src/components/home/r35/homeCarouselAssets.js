@@ -10,6 +10,7 @@ const S={
  lineaWide:scene('2bf0ef8aafd42cf07e13c62224c7c19f_NB3_04_LINEA_TR_Park_Zahrada_Hero_16x9_R01_VIZUALIZACE.jpg',1344,756),
  stebloWide:scene('c3218171932027d7246c636a027cbb3f_05_WEB_HERO_STEBLO_Promenada_1920x1080_R03_NAVRH.jpg',1920,1080),
  teepeeWide:scene('1a4082776ad6924f932133e798d9ebda_04_WEB_HERO_TEEPEE_Namesti_1920x1080_R03_NAVRH.png',1920,1080),
+ teepeeGarden:scene('13c2719d7_generated_image.png',1024,1024),
  mrakPark:scene('16e95cac2_generated_image.png',1024,1024),
  mrakParkAlt:scene('0831b2659_generated_image.png',1024,1024),
  lineaPark:scene('c84f50637_generated_image.png',1024,1024),
@@ -23,7 +24,7 @@ const S={
 const P={
  'BENDY':{portrait:S.bendyTall,wide:S.bendyWide,shots:[]},
  'STÉBLO':{wide:S.stebloWide,shots:[]},
- 'TEEPEE':{wide:S.teepeeWide,shots:[]},
+ 'TEEPEE':{wide:S.teepeeWide,shots:[S.teepeeGarden]},
  'MRAK':{portrait:S.mrakPark,shots:[S.mrakParkAlt]},
  'LINEA':{portrait:S.lineaPark,wide:S.lineaWide,shots:[S.lineaParkAlt]},
  'KRUH':{portrait:S.kruhPark,shots:[S.kruhParkAlt]},

@@ -40,7 +40,7 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
           const split = chapter.layout === 'split';
           const camera = { 'data-pcine-cam': true, 'data-from': chapter.from, 'data-to': chapter.to, style: { transformOrigin: chapter.origin } };
           return (
-            <div key={index} data-pcine-ch data-pcine-cut={chapter.cut ? '' : undefined} data-pcine-mobile-contain={chapter.mobileContain ? '' : undefined} data-no-scroll-motion className={`pcine-ch pcine-ch-${chapter.layout} pcine-tone-${chapter.tone || 'full'}${index % 2 ? '' : ' pcine-flip'}${chapter.designFilm?' pcine-design-film':''}`}>
+            <div key={index} data-pcine-ch data-pcine-cut={chapter.cut ? '' : undefined} data-pcine-mobile-contain={chapter.mobileContain ? '' : undefined} data-no-scroll-motion className={`pcine-ch pcine-ch-${chapter.layout} pcine-tone-${chapter.tone || 'full'}${index % 2 ? '' : ' pcine-flip'}${chapter.designFilm?' pcine-design-film':''}${chapter.mrakHero?' pcine-mrak-hero':''}`}>
               {split
                 ? <img className="pcine-bg" src={chapter.image} alt="" loading={index ? 'lazy' : 'eager'} decoding="async" />
                 : media({ ...chapter, alt: '' }, index, { className: 'pcine-bg', fetchPriority: index || chapter.video ? undefined : 'high', ...camera })}
@@ -49,22 +49,22 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
                 {split && (
                   <figure className="pcine-frame">
                     <div style={{ '--pc-ratio': chapter.ratio }}>{media(chapter, index, camera)}</div>
-                    {chapter.designFilm&&<figcaption>{chapter.caption}</figcaption>}
+                    {(chapter.designFilm||chapter.mrakHero)&&<figcaption>{chapter.caption}</figcaption>}
                   </figure>
                 )}
                 <div className="pcine-copy" data-pcine-copy>
                   {index === 0 ? (
                     <>
-                      <p className="pcine-kicker">{getLine(product).label}</p>
+                      {!chapter.mrakHero&&<p className="pcine-kicker">{getLine(product).label}</p>}
                       <h1>{product.name}</h1>
-                      {product.short_description && <p>{product.short_description}</p>}
-                      {features.length > 0 && <ul className="pcine-features">{features.map((feature) => <li key={feature}><CircleCheck size={18} aria-hidden="true" /> {feature}</li>)}</ul>}
+                      {chapter.mrakHero?<p>Chládek, který mění prostor. Kompaktní nerezová mlžná skulptura s jemným vodním oparem.</p>:product.short_description && <p>{product.short_description}</p>}
+                      {!chapter.mrakHero&&features.length > 0 && <ul className="pcine-features">{features.map((feature) => <li key={feature}><CircleCheck size={18} aria-hidden="true" /> {feature}</li>)}</ul>}
                       <div className="pcine-actions">
-                        <button type="button" onClick={onInquiry} className="ds-btn-primary-dark">Poptat cenu mlžítka</button>
-                        {onConfigure && <button type="button" onClick={onConfigure} className="pcine-link">Podrobná konfigurace</button>}
-                        <a href="#parametry" className="pcine-link">Parametry</a>
+                        <button type="button" onClick={onInquiry} className="ds-btn-primary-dark">{chapter.mrakHero?'Zjistit cenu':'Poptat cenu mlžítka'}</button>
+                        {!chapter.mrakHero&&onConfigure && <button type="button" onClick={onConfigure} className="pcine-link">Podrobná konfigurace</button>}
+                        {!chapter.mrakHero&&<a href="#parametry" className="pcine-link">Parametry</a>}
                       </div>
-                      <p className="pcine-scroll" aria-hidden="true"><ArrowDown size={16} /> Posouvejte a prohlédněte si tvar</p>
+                      {!chapter.mrakHero&&<p className="pcine-scroll" aria-hidden="true"><ArrowDown size={16} /> Posouvejte a prohlédněte si tvar</p>}
                     </>
                   ) : (
                     <>

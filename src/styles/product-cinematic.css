@@ -73,3 +73,16 @@ section.pcine .pcine-design-film .pcine-copy h1{color:var(--arch-ink,#102d3e)!im
 @media(max-width:899px){.pcine .pcine-design-film .pcine-shell{grid-template-columns:minmax(0,1fr);padding-inline:16px;padding-bottom:38px}}
 /* R33: keep the complete verified product visible instead of cropping wide media on phones. */
 @media(max-width:899px){.pcine-ch-full[data-pcine-mobile-contain]{min-height:0;padding-top:var(--site-header-height,82px)}.pcine-ch-full[data-pcine-mobile-contain]>.pcine-bg{position:relative;z-index:0;inset:auto;height:auto;aspect-ratio:16/9;object-fit:contain;transform:none!important;background:#061d28}.pcine-ch-full[data-pcine-mobile-contain]>.pcine-shade{display:none}.pcine-ch-full[data-pcine-mobile-contain]>.pcine-shell{padding-top:24px;padding-bottom:36px}}
+
+/* HEKR R01 MRAK 1414: exact previously shown proposal, calm light on background only. */
+.pcine .pcine-mrak-hero{background:#102d32;color:#fff}
+.pcine .pcine-mrak-hero>.pcine-bg{inset:0;width:100%;height:100%;opacity:.18;filter:blur(16px) saturate(.7);transform:none!important}
+.pcine .pcine-mrak-hero>.pcine-shade{background:radial-gradient(ellipse at 82% 26%,rgba(151,168,122,.24),transparent 54%),linear-gradient(100deg,#102d32 5%,rgba(16,45,50,.88) 45%,rgba(16,45,50,.55))}
+.pcine .pcine-mrak-hero .pcine-shell{max-width:1480px;gap:clamp(20px,4vw,70px)}
+.pcine .pcine-mrak-hero .pcine-frame>div{width:100%;height:auto;max-height:none;aspect-ratio:4/3;outline:none;box-shadow:none;background:transparent}
+.pcine .pcine-mrak-hero .pcine-frame img{object-fit:contain;transform:none!important}
+.pcine .pcine-mrak-hero figcaption{font-size:12px;line-height:1.5;color:#e2eee8;text-align:left}
+section.pcine .pcine-mrak-hero .pcine-copy h1{font-size:clamp(2.6rem,6vw,5.5rem);font-weight:600;letter-spacing:-.04em}
+@media (min-width:900px){.pcine .pcine-mrak-hero .pcine-shell{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+@media (max-width:899px){.pcine .pcine-mrak-hero .pcine-shell{padding-inline:16px;padding-bottom:38px;grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){.pcine .pcine-mrak-hero>.pcine-shade::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 80% 30%,rgba(194,183,126,.13),transparent 50%);animation:pcine-mrak-light 8s ease-in-out 2 alternate both;}@keyframes pcine-mrak-light{from{opacity:.08}to{opacity:.75}}}

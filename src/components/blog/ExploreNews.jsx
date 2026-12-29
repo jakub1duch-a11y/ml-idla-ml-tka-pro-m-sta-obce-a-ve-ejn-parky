@@ -14,7 +14,7 @@ export default function ExploreNews({compact=false}){
  return <section className={'en-section'+(compact?' en-compact':'')} id="prozkoumejte-novinky" aria-labelledby="en-title">
   <header className="en-heading"><div><p className="en-kicker">MLŽIDLA / Novinky a inspirace</p><h2 id="en-title">Prozkoumejte novinky.</h2></div><p>Nové nápady, materiály a chytré technologie. Sledujte, co připravujeme pro příští léto.</p></header>
   <div className="en-grid">{entries.map((item,index)=><article key={item.id} id={compact?undefined:item.id} className={'en-card'+(index===0?' en-feature':'')}>
-    <img src={item.image} alt={item.alt} loading="lazy" decoding="async" width={index===0?1536:undefined} height={index===0?1024:undefined}/>
+    <img src={compact&&index===0?DETAIL:item.image} alt={compact&&index===0?"Návrhový detail mlžítka VIVA: nerezové rameno s dřevěnou spodní částí":item.alt} loading="lazy" decoding="async" width={index===0?(compact?1122:1536):undefined} height={index===0?(compact?1402:1024):undefined}/>
     <div className="en-copy"><p className="en-kicker">{item.tag}</p><h3>{item.title}</h3><p>{item.text}</p>
     {index===0&&!compact?<p className="en-follow">Vývoj nyní pokračuje. O novinkách a dostupnosti vás budeme před létem a v průběhu sezóny informovat tady v magazínu a na našich sociálních sítích.</p>:<Link to={item.path}>{index===0?'Co připravujeme':index===1?'Prozkoumat SMART SUPLA':'Inspirace pro zahradu'} <ArrowUpRight size={18}/></Link>}
     </div>

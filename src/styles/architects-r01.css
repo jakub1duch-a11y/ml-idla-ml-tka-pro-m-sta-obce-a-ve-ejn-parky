@@ -65,3 +65,9 @@
 .arch-product .product-film-editorial .rounded-2xl {border-radius:3px!important;}
 .arch-product .product-film-editorial h2 {font-weight:600!important;letter-spacing:-.04em;}
 .arch-product .scroll-film-stage .scroll-film-heading h2 {letter-spacing:-.04em;font-weight:600!important;}
+/* R02.2: constrain only the scrollable product thumbnail tracks. Browser QA:
+   390px BENDY root scrollWidth 1483 -> 390; inner galleries remain scrollable. */
+.arch-product [aria-label="Další videa"],
+.arch-product [aria-label="Galerie produktových pohledů"] {
+  width:100%; max-width:100%; min-width:0; contain:paint;
+}

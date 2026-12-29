@@ -67,7 +67,10 @@ export default function ProductInspirationGallery({ product }) {
  const approved=media.slug===product.slug?getProductInspirations(product.slug,media.items):[];
  // Exact documented combination belongs on both product pages, not just one.
  const shared=['mlzitko-bendy','linea-mlzitko'].includes(product.slug)?[{kind:'image',url:GARDEN_WIDE.poster,environment:'rezidencni_zahrada',label:'BENDY + LINEA · skutečná rodinná zahrada'}]:[];
- return [...new Map([...shared,...approved].map(x=>[x.url,x])).values()];
+ // User-selected R03 design visually matched to seven outward nozzles in the catalog;
+ // it is a proposal scene, not a technical SKU drawing or a real installation.
+ const reviewed=product.slug==='mlzitko-lizatko'?[{kind:'image',url:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/2b28c3e80a4798de4a314116fe1ad8db_MLZ_LIZATKO_Park_Promenada_FHD_R042_NAVRH.webp',environment:'promenada',label:'LÍZÁTKO · návrh pro parkovou promenádu'}]:[];
+ return [...new Map([...reviewed,...shared,...approved].map(x=>[x.url,x])).values()];
  },[product.slug,media]);
  return <InspirationGallery entries={items} name={product.name} intro="Návrhové scény a doložené kombinace pro různá místa a způsoby využití."/>;
 }

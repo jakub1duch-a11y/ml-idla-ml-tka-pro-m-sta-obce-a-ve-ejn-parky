@@ -14,7 +14,8 @@ export default function HomeHeroProposalScene({chapter,wide,scrollProgress,pause
  };
  const schedule=()=>{if(frame.current!==null)return;frame.current=requestAnimationFrame(()=>{frame.current=null;seek();});};
  useMotionValueEvent(scrollProgress,'change',v=>{last.current=v;if(!paused)schedule();});
- useEffect(()=>{setReady(false);setFailed(false);last.current=scrollProgress.get();schedule();return()=>{if(frame.current!==null)cancelAnimationFrame(frame.current);frame.current=null;};},[media.video,paused]);
+ useEffect(()=>{setReady(false);setFailed(false);return()=>{if(frame.current!==null)cancelAnimationFrame(frame.current);frame.current=null;};},[media.video]);
+ useEffect(()=>{if(!paused){last.current=scrollProgress.get();schedule();}},[paused,media.video]);
  return <div className={'h35-architect-design h35-r02-chapter'+(chapter.contain?' is-contain':'')} data-hero-chapter={chapter.id}>
   <img src={media.poster} alt="" decoding="async" aria-hidden="true"/>
   {!failed&&<video key={media.video} ref={ref} src={media.video} poster={media.poster} className={ready?'is-ready':''} muted playsInline preload="metadata" disablePictureInPicture aria-hidden="true" onLoadedMetadata={e=>{const v=e.currentTarget;if(v.videoWidth!==media.width||v.videoHeight!==media.height){setFailed(true);return;}seek();}} onCanPlay={()=>{setReady(true);schedule();}} onSeeked={schedule} onError={()=>setFailed(true)}/>}

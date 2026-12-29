@@ -1,7 +1,7 @@
 import useMotionPlayback from '@/components/motion/useMotionPlayback';
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Pause, Play, Power, SlidersHorizontal, Droplets, Wrench } from 'lucide-react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Power, SlidersHorizontal, Droplets, Wrench } from 'lucide-react';
 import CabinetMotionGallery from './CabinetMotionGallery';
 
 const features = [

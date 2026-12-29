@@ -20,6 +20,7 @@ export default function PruvodceVyberem() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const resultsRef = useRef(null);
+  const deepLinkScrolled = useRef(false);
 
   useEffect(() => {
     setSEO({
@@ -43,6 +44,13 @@ export default function PruvodceVyberem() {
     })
     .filter((item) => item.photos.length || item.visuals.length), [picks, realizace, renders, space]);
 
+  useEffect(() => {
+    if (!space || loading || deepLinkScrolled.current || window.location.hash !== '#doporuceni') return;
+    deepLinkScrolled.current = true;
+    const frame = requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' }));
+    return () => cancelAnimationFrame(frame);
+  }, [space, loading]);
+
   const select = (value) => {
     setSearchParams({ prostor: value }, { replace: true });
     trackFunnelStep('pruvodce', 'space_selected', value);
@@ -60,7 +68,10 @@ export default function PruvodceVyberem() {
         <div className="mx-auto max-w-6xl">
           <p className="font-mono text-xs uppercase text-accent">// Průvodce výběrem</p>
           <h1 className="mt-3 max-w-3xl font-bold text-secondary-foreground">Které mlžítko se hodí do vašeho prostoru?</h1>
-          <p className="mt-4 max-w-2xl text-lg text-secondary-foreground/80">Stačí jedna odpověď. Podle typu místa vám ukážeme tři modely, které doporučujeme jako první.</p>
+          <p className="mt-4 max-w-2xl text-lg text-secondary-foreground/80">Od vybraného prostoru k vhodnému modelu. Jedna odpověď, až tři doporučené produkty a možnost nezávazně poptat konkrétní řešení.</p>
+          <ol className="mt-8 grid max-w-3xl grid-cols-1 gap-2 text-sm sm:grid-cols-3" aria-label="Jak průvodce funguje">
+            {['Vyberte typ prostoru', 'Porovnejte doporučené modely', 'Upřesněte svůj projekt'].map((step, index) => <li key={step} className="flex items-center gap-3 rounded-xl border border-white/15 px-4 py-3"><span className="font-mono font-bold text-accent">0{index+1}</span><span>{step}</span></li>)}
+          </ol>
         </div>
       </section>
 
@@ -72,7 +83,7 @@ export default function PruvodceVyberem() {
           ))}
         </div>
 
-        <div ref={resultsRef} className="scroll-mt-28 pt-12" aria-live="polite">
+        <div id="doporuceni" ref={resultsRef} className="scroll-mt-28 pt-12" aria-live="polite">
           {!selected ? (
             <p className="border-l-2 border-accent pl-4 text-sm text-muted-foreground">Vyberte typ prostoru a zobrazíme doporučené modely.</p>
           ) : loading ? (

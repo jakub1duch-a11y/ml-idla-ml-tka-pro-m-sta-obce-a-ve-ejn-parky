@@ -28,3 +28,15 @@ test('product library and existing usage story reuse canonical mapping, no legac
  assert.match(usage,/FilmClip video=\{still\?undefined:GARDEN_WIDE.video\}/);
  assert.match(lib,/video=\{still\?undefined:item.video\}/);
 });
+test('only independently inspected TEEPEE small motion is enabled and no other reviewed draft promoted',async()=>{
+ const {approvedSmallMotion,canPlayEditorialMotion}=await import('../src/lib/approvedFamilyMotion.js');
+ const t='https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/e0b2c8021_video_6ad2c825f10149d511fb9537.mp4';
+ const meta=approvedSmallMotion('teepee',t);
+ assert.deepEqual([meta.width,meta.height],[720,1280]);
+ assert.equal(canPlayEditorialMotion({...meta,kind:'video'},false),true);
+ assert.equal(approvedSmallMotion('mlzitko-bendy',t),null);
+ assert.equal(canPlayEditorialMotion({kind:'video',width:720,height:1280},false),false);
+ const gallery=fs.readFileSync('src/components/produkt/simple/ProductInspirationGallery.jsx','utf8');
+ assert.match(gallery,/active&&!still&&canPlayEditorialMotion/);
+ assert.match(gallery,/active=\{item.url===activeVideo\}/);
+});

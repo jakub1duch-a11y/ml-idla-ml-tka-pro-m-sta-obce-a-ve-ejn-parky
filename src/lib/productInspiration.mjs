@@ -1,3 +1,4 @@
+import { approvedSmallMotion } from './approvedFamilyMotion.js';
 import { APPROVED_INSPIRATION } from './productInspirationCatalog.mjs';
 export const ENVIRONMENT_LABELS = {
   rezidencni_zahrada:'zahrada', maly_mestsky_park:'menší městský park', mestsky_park:'městský park',
@@ -14,6 +15,10 @@ export function getProductInspirations(slug, mediaFiles) {
   const seen = new Set();
   const first = images.filter(r=>{if(seen.has(r.environment))return false; seen.add(r.environment);return true;});
   const ordered = [...first, ...images.filter(r=>!first.includes(r))];
-  const video = exact.filter(r=>r.kind==='video').map(r=>({...r,poster:r.poster || images.find(x=>x.environment===r.environment)?.url || images[0]?.url}));
+  const video = exact.filter(r=>r.kind==='video').map(r=>{
+    const checked=approvedSmallMotion(slug,r.url);
+    const poster=checked&&images.some(x=>x.url===checked.poster)?checked.poster:r.poster||images.find(x=>x.environment===r.environment)?.url||images[0]?.url;
+    return {...r,...checked,poster};
+  });
   return [...ordered.slice(0,1), ...video, ...ordered.slice(1)];
 }

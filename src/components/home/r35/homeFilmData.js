@@ -28,7 +28,7 @@ export const PLACE_CHAPTERS = [
 ];
 
 export const FILM_PRODUCTS = [
-  { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín', poster: IMG + 'f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp', video: '/media/reference-videos/bendy-jicin-content.mp4' },
+  { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín', ...r02('jicin-namesti') },
   { name: 'STÉBLO', line: 'Štíhlá nerezová linie v parku', to: '/produkt/mlzitko-steblo', origin: 'Návrhová scéna', poster: IMG + 'd4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg' },
   { name: 'TEEPEE', line: 'Trojnožka uprostřed plochy', to: '/produkt/teepee', origin: 'Katalogový produktový pohled', studio: true, poster: IMG + 'b1f25ad63_MlzitkoTeepee-trojnozka-mlzitko.png' },
   { name: 'MRAK', line: 'Mlžná socha pro školní zahradu', to: '/produkt/mlzitko-mrak', origin: 'Skutečný záběr · MŠ Šiškova', poster: '/media/reference-stills/r02/siskova-confirmed.webp' },

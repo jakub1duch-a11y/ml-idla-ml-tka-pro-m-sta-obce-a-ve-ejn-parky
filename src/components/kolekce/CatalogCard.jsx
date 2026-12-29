@@ -13,7 +13,7 @@ export default function CatalogCard({ product, recommended = false }) {
   };
 
   return (
-    <Link to={`/produkt/${product.slug}`} className="ds-card-product">
+    <Link to={`/produkt/${product.slug}`} className="ds-card-product hekr-square-card">
       <div className="media">
         {preview && <img src={getOptimizedMediaUrl(preview)} onError={fallback} alt={product.name + (kind === 'design' ? ' – návrhové řešení' : ' – produktový pohled')} loading="lazy" decoding="async" />}
         {kind === 'design' && <span className="absolute bottom-2 left-2 bg-white/90 px-2 py-1 text-[11px] text-slate-700">Návrhový pohled</span>}

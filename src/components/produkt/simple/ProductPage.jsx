@@ -16,12 +16,15 @@ import PdFaq from '@/components/produkt/new/PdFaq';
 import ProductNextStep from '@/components/produkt/simple/ProductNextStep';
 import { getProductPageMedia, getReviewedViewerPhotos } from '@/lib/productPageMedia';
 import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
+import ProductVariantPreview,{ArmistProfileSwitch} from '@/components/produkt/simple/ProductVariantPreview';
+import { getVariantRecords,getVariantMedia,getArmistProfiles } from '@/lib/productVariantMedia.mjs';
 import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 
 // Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, podrobná konfigurace a jedna cesta k poptávce.
 export default function ProductPage({ product }) {
   const reduced = useReducedMotion();
-  const variants = product.slug === 'mlzitko-bendy' ? ['BENDY 60 – zahradní', 'BENDY 76 – městské'] : [...new Set((Array.isArray(product.variants) ? product.variants : []).map(v => String(v?.name || '').trim()).filter(Boolean))];
+  const variantRecords=getVariantRecords(product);
+  const variants=variantRecords.map(v=>v.name);
   const [quantity, setQuantity] = useState(1);
   const [control, setControl] = useState('Poradit s výběrem');
   const [variant, setVariant] = useState(variants.length === 1 ? variants[0] : '');
@@ -33,6 +36,13 @@ export default function ProductPage({ product }) {
   const isGate = product.slug === 'mlzna-brana-gate' && (Boolean(product.visual_master_verified && product.visual_master_reference_url) || (Array.isArray(product.variants) && product.variants.some(v => v?.name)));
   const { scene } = getProductPageMedia(product);
   const photos=getReviewedViewerPhotos(product);
+  const selectedRecord=variantRecords.find(row=>row.name===variant);
+  const selectedMedia=selectedRecord?getVariantMedia(product,selectedRecord):null;
+  const armist=getArmistProfiles(product.slug).find(row=>row.current);
+  const staticExact=armist?.url || (selectedMedia?.kind==='catalog'?selectedMedia.url:'');
+  // Preserve family films as inspiration; the selected SKU's neutral, labelled preview is separate below.
+  // A static hero must not show a different variant when a precise selection has no approved image.
+  const staticPending=Boolean(selectedRecord&&!staticExact&&variantRecords.length>1);
   const toConfigurator = () => document.getElementById('konfigurator-aleje')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 
   return (
@@ -41,13 +51,15 @@ export default function ProductPage({ product }) {
         ? <GateVariantHero product={product} onInquiry={openInquiry} />
         : hasCinematicStory(product.slug)
           ? <ProductCinematicStory product={product} onInquiry={openInquiry} onConfigure={toConfigurator} />
-          : <ProductSceneHero product={product} image={scene} photos={photos} onInquiry={openInquiry} onConfigure={toConfigurator} />}
+          : <ProductSceneHero key={product.slug+'|'+(staticExact||staticPending&&variant||'family')} product={product} image={staticExact||(staticPending?'':scene)} photos={staticExact||staticPending?[]:photos} onInquiry={openInquiry} onConfigure={toConfigurator} />}
+      <ArmistProfileSwitch product={product} />
       <BendyFamilyChoice product={product} onInquiry={openInquiry} />
       <KruhModelStrip product={product} />
-      {!isGate && <ProductViewer key={product.slug} slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
+      {!isGate && !selectedRecord && <ProductViewer key={product.slug} slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
       <KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity}
         control={control} onControl={setControl} onInquiry={openInquiry}
-        variants={variants} variant={variant} onVariant={setVariant} />
+        variants={variants} variant={variant} onVariant={setVariant}
+        variantPreview={!isGate&&variantRecords.length>0?<ProductVariantPreview product={product} records={variantRecords} variant={variant} onVariant={setVariant}/>:null} />
       <ProductFilmLibrary product={product} />
       <ProductInspirationGallery product={product} />
       <AvenueConfigurator product={product} />

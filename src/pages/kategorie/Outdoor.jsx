@@ -1,4 +1,5 @@
 import HeroAtmosphere from '@/components/ui/HeroAtmosphere';
+import { selectUsageProducts } from '@/lib/usagePackages';
 import AllProductsCatalog from '@/components/kategorie/AllProductsCatalog';
 import HeroBackgroundVideo from '@/components/ui/HeroBackgroundVideo';
 import ProductExperience from '@/components/ui/ProductExperience';
@@ -28,11 +29,8 @@ export default function Outdoor() {
   useEffect(() => {
     setSEO(SEO_PAGES.outdoor);
     trackFunnelStep('residential', 'landing_view', 'Outdoor a zahrady');
-    const preferredSlugs = ['linea-avenue', 'aura-mlzitko', 'aura-duo', 'mlzitko-bendy', 'mlzitko-mrak', 'mlzitko-volavka'];
     base44.entities.Product.list().catch(() => []).then((p) => {
-      const all = p || [];
-      const selected = preferredSlugs.map((slug) => all.find((product) => product.slug === slug)).filter(Boolean);
-      setProducts(selected.length ? selected : all.filter((product) => product.featured).slice(0, 6));
+      setProducts(selectUsageProducts(p || [], 'garden'));
     }).finally(() => setLoading(false));
   }, []);
 

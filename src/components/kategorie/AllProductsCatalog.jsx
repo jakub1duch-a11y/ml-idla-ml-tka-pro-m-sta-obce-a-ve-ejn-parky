@@ -3,6 +3,7 @@ import { Search, SlidersHorizontal, ArrowUpDown } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { preparePublicCatalogProducts } from '@/lib/publicCatalogProducts';
 import CatalogProductCard from '@/components/kolekce/CatalogProductCard';
+import UsagePackages from './UsagePackages';
 
 export default function AllProductsCatalog({ categoryTitle = 'vybrané oblasti' }) {
   const [products, setProducts] = useState([]);
@@ -40,6 +41,7 @@ export default function AllProductsCatalog({ categoryTitle = 'vybrané oblasti' 
 
   return <section id="katalog-produktu" className="border-y border-slate-200 bg-slate-50 py-16 sm:py-20" aria-labelledby="all-products-heading">
     <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      {!loading && <UsagePackages products={products} categoryTitle={categoryTitle} />}
       <div className="mb-8 max-w-3xl">
         <p className="font-mono text-xs uppercase tracking-[.18em] text-cyan-700">Kompletní katalog MLŽIDLA®</p>
         <h2 id="all-products-heading" className="mt-3 font-heading text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Všechny produkty pro {categoryTitle}</h2>

@@ -51,7 +51,7 @@ export default function useCinematicScroll(rootRef) {
 }
 
 // Videa hrají jen ve viditelné kapitole, bez omezení pohybu a dokud je návštěvník nezastaví.
-export function useCinematicVideos(rootRef, paused) {
+export function useCinematicVideos(rootRef, paused, mediaVariant) {
   useEffect(() => {
     const root = rootRef.current;
     const videos = root ? [...root.querySelectorAll('video[data-pcine-video]')] : [];
@@ -78,5 +78,5 @@ export function useCinematicVideos(rootRef, paused) {
       cancelAnimationFrame(frame);
       videos.forEach((video) => video.pause());
     };
-  }, [rootRef, paused]);
+  }, [rootRef, paused, mediaVariant]);
 }

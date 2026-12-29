@@ -8,6 +8,7 @@ import '@/styles/mlzidla-atmosphere.css'
 import '@/styles/route-motion.css'
 import '@/styles/brand-expressive.css'
 import '@/styles/typography-enhanced.css'
+import '@/styles/architects-r01.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <AppErrorBoundary><App /></AppErrorBoundary>

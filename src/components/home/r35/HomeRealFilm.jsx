@@ -19,7 +19,7 @@ export default function HomeRealFilm() {
         <Link className="h35-link" to="/reference">Všechny realizace <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
       <div className="h35-real-stage">
-        <FilmClip key={place.id} className="h35-real-film" video={desktop?place.desktopVideo:place.video} poster={desktop?(place.desktopPoster||place.poster):place.poster} alt={'Skutečný záběr: ' + place.place} caption={'Skutečný záběr · ' + place.place} />
+        {desktop&&!place.desktopPoster ? <figure className="film-clip h35-real-film" aria-label="Detail realizace dostupný na její stránce"><div className="film-clip-frame" /></figure> : <FilmClip key={place.id} className="h35-real-film" video={desktop?place.desktopVideo:place.video} poster={desktop?place.desktopPoster:place.poster} alt={'Skutečný záběr: ' + place.place} caption={'Skutečný záběr · ' + place.place} />}
         <div className="h35-real-list" role="group" aria-label="Vybrat realizaci">
           {REAL_PLACES.map((item, index) => (
             <button key={item.id} type="button" aria-pressed={index === active} onClick={() => setActive(index)}>

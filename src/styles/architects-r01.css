@@ -1,0 +1,73 @@
+/* Architects R01 — original MLŽIDLA editorial system. Scoped to inner routes. */
+:is(.arch-catalog,.arch-product,.arch-reference,.arch-reference-detail,.arch-blog,.arch-blog-detail) {
+  --arch-paper:#f6f4ee;
+  --arch-mineral:#e9e9e0;
+  --arch-ink:#102f3a;
+  --arch-line:#cfd7d4;
+  --arch-accent:#007987;
+}
+.arch-catalog,.arch-reference,.arch-reference-detail,.arch-blog,.arch-blog-detail { background:var(--arch-paper)!important; }
+.arch-catalog .arch-catalog-hero {background:var(--arch-paper)!important;color:var(--arch-ink)!important;padding-bottom:clamp(2rem,5vw,5rem);}
+.arch-catalog-hero-inner {display:grid;grid-template-columns: minmax(0, .94fr) minmax(0,1.06fr);gap:clamp(2rem,5vw,6rem);align-items:end;max-width:83rem!important;}
+.arch-catalog-hero h1 {font-size:clamp(2.5rem,5.1vw,5.1rem)!important;line-height:1.04!important;letter-spacing:-.05em!important;font-weight:600!important;color:var(--arch-ink)!important;max-width:12ch;}
+.arch-catalog-hero p {color:var(--arch-ink)!important;}
+.arch-catalog-hero .font-mono {font-family:inherit!important;letter-spacing:.16em;color:var(--arch-accent)!important;}
+.arch-catalog-hero .ds-btn-primary-dark {background:var(--arch-ink)!important;color:#fff!important;border-color:var(--arch-ink)!important;border-radius:4px;}
+.arch-catalog-hero .text-accent {color:var(--arch-accent)!important;}
+.arch-catalog-visual {margin:0;min-width:0;}
+.arch-catalog-visual img {width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;background:var(--arch-mineral);}
+.arch-catalog-visual figcaption {font-size:.75rem;letter-spacing:.05em;padding-top:.8rem;color:var(--arch-ink);}
+.arch-catalog #catalog {max-width:83rem;padding-top:clamp(2rem,4vw,4rem);}
+.arch-catalog .arch-filters {background:transparent!important;border-width:1px 0!important;border-color:var(--arch-line)!important;padding:1.6rem 0;}
+.arch-catalog .arch-filters button {box-shadow:none!important;}
+.arch-catalog .arch-catalog-grid {gap:clamp(1.25rem,3vw,2.4rem);}
+.arch-catalog .ds-card-product {background:transparent!important;border:0!important;border-bottom:1px solid var(--arch-line)!important;box-shadow:none!important;border-radius:0!important;}
+.arch-catalog .ds-card-product .media {background:#eeeee7!important;border:0!important;border-radius:2px!important;aspect-ratio:4/3;}
+.arch-catalog .ds-card-product .body {padding:1.15rem 0 1.6rem;}
+.arch-catalog .ds-card-product h3 {font-weight:600!important;letter-spacing:-.025em;}
+.arch-reference .arch-reference-hero {background:#0d3541!important;}
+.arch-reference .arch-reference-shade {background:linear-gradient(90deg,rgba(8,28,37,.9),rgba(8,28,37,.55) 54%,rgba(8,28,37,.12))!important;}
+.arch-reference-hero h1 {font-size:clamp(2.5rem,5.25vw,5.3rem)!important;line-height:1.02!important;letter-spacing:-.045em!important;font-weight:600!important;}
+.arch-reference .arch-reference-feature {background:rgba(246,244,238,.93)!important;border:0!important;box-shadow:none!important;color:var(--arch-ink)!important;border-radius:2px;}
+.arch-reference-feature :is(h2,p,span,svg) {color:var(--arch-ink)!important;}
+.arch-reference-feature:hover {background:#fff!important;}
+.arch-reference .arch-reference-gallery {background:var(--arch-paper)!important;}
+.arch-reference .arch-reference-card {background:transparent!important;border:0!important;border-bottom:1px solid var(--arch-line)!important;border-radius:0!important;box-shadow:none!important;}
+.arch-reference-card h3 {letter-spacing:-.03em;}
+.arch-reference .arch-reference-grid {gap:clamp(1.3rem,3vw,2.6rem);}
+.arch-product .arch-product-operation {background:radial-gradient(ellipse at 86% 30%,#e0e9e3 0%,transparent 55%),var(--arch-paper)!important;color:var(--arch-ink)!important;border-block:1px solid var(--arch-line);}
+.arch-product .arch-product-operation :is(h2,p) {color:var(--arch-ink)!important;}
+.arch-product .arch-product-spec {background:var(--arch-paper)!important;}
+.arch-product .arch-product-spec details {border-radius:3px!important;border-color:var(--arch-line)!important;box-shadow:none!important;background:#fbfaf7!important;}
+.arch-product .inspiration-section {background:var(--arch-paper)!important;border-block:1px solid var(--arch-line);}
+.arch-product .inspiration-section h2 {letter-spacing:-.035em;font-weight:600!important;}
+.arch-blog .mag36 {background:var(--arch-paper)!important;}
+.arch-blog .mag36-intro {padding-block:clamp(2.5rem,6vw,6rem);gap:clamp(1.5rem,4vw,4rem);}
+.arch-blog .mag36-intro h1 {font-size:clamp(2.7rem,5.8vw,5.8rem)!important;line-height:1.02!important;font-weight:600!important;letter-spacing:-.05em!important;color:var(--arch-ink)!important;}
+.arch-blog .mag36-kicker {color:var(--arch-accent)!important;}
+.arch-blog .mag36-hero-image,.arch-blog .mag36-tile,.arch-blog .mag36-story figure,.arch-blog .mag36-human figure,.arch-blog .mag36-ai figure {border-radius:2px!important;box-shadow:none!important;}
+.arch-blog .mag36-collections {border-top:1px solid var(--arch-line);}
+.arch-blog .mag36-story,.arch-blog .mag36-human,.arch-blog .mag36-ai {background:var(--arch-paper)!important;}
+.arch-blog .arch-blog-card {background:transparent!important;border:0!important;border-bottom:1px solid var(--arch-line)!important;border-radius:0!important;box-shadow:none!important;}
+.arch-blog #interaktivni-clanky a>div,.arch-blog #interaktivni-clanky input {border-radius:3px!important;}
+.arch-reference-detail h1,.arch-blog-detail h1 {letter-spacing:-.04em!important;}
+@media(max-width:767px){
+ .arch-catalog-hero-inner {grid-template-columns:1fr;gap:1.6rem;}
+ .arch-catalog-hero h1 {max-width:15ch;}
+ .arch-reference .arch-reference-shade {background:linear-gradient(0deg,rgba(8,28,37,.92),rgba(8,28,37,.35))!important;}
+ .arch-blog .mag36-intro {padding-block:2rem;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .arch-catalog .ds-card-product,.arch-reference .arch-reference-card,.arch-blog .arch-blog-card {transition:none!important;transform:none!important;}
+}
+/* R02 visual harmonization of the verified product film gallery. */
+.arch-product .product-film-editorial {background:#123640!important;color:#fff!important;}
+.arch-product .product-film-editorial .rounded-2xl {border-radius:3px!important;}
+.arch-product .product-film-editorial h2 {font-weight:600!important;letter-spacing:-.04em;}
+.arch-product .scroll-film-stage .scroll-film-heading h2 {letter-spacing:-.04em;font-weight:600!important;}
+/* R02.2: constrain only the scrollable product thumbnail tracks. Browser QA:
+   390px BENDY root scrollWidth 1483 -> 390; inner galleries remain scrollable. */
+.arch-product [aria-label="Další videa"],
+.arch-product [aria-label="Galerie produktových pohledů"] {
+  width:100%; max-width:100%; min-width:0; contain:paint;
+}

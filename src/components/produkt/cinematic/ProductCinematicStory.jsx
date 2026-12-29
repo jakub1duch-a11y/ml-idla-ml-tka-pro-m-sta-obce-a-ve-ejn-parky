@@ -1,6 +1,7 @@
 import TeepeeScrollFilm from '@/components/produkt/cinematic/TeepeeScrollFilm';
 import BendyScrollFilm from '@/components/produkt/cinematic/BendyScrollFilm';
 import usePresentationStill from '@/components/motion/usePresentationStill';
+import {useFilmViewport} from './ProductFilmLibrary';
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, CircleCheck } from 'lucide-react';
@@ -16,14 +17,16 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
   const root = useRef(null);
   const isBendy = product.slug === 'mlzitko-bendy';
   const isTeepee = product.slug === 'teepee';
-  const chapters = (isBendy || isTeepee) ? CINEMATIC_STORIES[product.slug].slice(0, 1) : CINEMATIC_STORIES[product.slug];
+  const desktop=useFilmViewport();
+  const story = (isBendy || isTeepee) ? CINEMATIC_STORIES[product.slug].slice(0, 1) : CINEMATIC_STORIES[product.slug];
+  const chapters=story.map(c=>({ ...c, image:desktop===true?(c.desktopImage||c.image):(c.mobileImage||c.image), ratio:desktop===false?(c.mobileRatio||c.ratio):c.ratio, video:desktop===null?undefined:desktop===true?(c.desktopVideo||((c.ratio==='9/16'||c.ratio==='4/5'||c.ratio==='3/4')?undefined:c.video)):c.video }));
   const features = [product.material, product.pressure, product.micron_size].filter(Boolean);
   const paused = usePresentationStill();
   useCinematicScroll(root);
-  useCinematicVideos(root, paused);
+  useCinematicVideos(root, paused, desktop);
   // Skutečný záběr se přehrává jen ve viditelné kapitole; jinak zůstává poster.
   const media = (chapter, index, props) => chapter.video
-    ? <video data-pcine-video src={chapter.video} poster={chapter.image} aria-label={chapter.alt || chapter.caption} muted loop playsInline preload="none" {...props} />
+    ? <video key={chapter.video} data-pcine-video src={chapter.video} poster={chapter.image} aria-label={chapter.alt || chapter.caption} muted loop playsInline preload="none" {...props} />
     : <img src={chapter.image} alt={chapter.alt || ''} loading={index ? 'lazy' : 'eager'} decoding="async" {...props} />;
 
   return (

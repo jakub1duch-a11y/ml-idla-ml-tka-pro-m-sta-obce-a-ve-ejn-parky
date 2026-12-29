@@ -60,6 +60,7 @@ const SHARED_MEDIA_ALLOWLIST = Object.freeze({
   'bendy-field-preview.webp': ['mlzitko-bendy-field'],
   '18399510e_generated_image.png': ['mlzitko-bendy'],
   '6af16b6a9_linea---rezidencni-mlzeni.jpg': ['linea-mlzitko'],
+  'b13bbe24033ffb3d422e067bc62e7ff7_MLZ_R053_BENDY_LINEA_REAL_GARDEN_POSTER_1920x1080.webp': ['mlzitko-bendy', 'linea-mlzitko'],
   // This is one documented BENDY + LINEA installation, so it belongs to both cards.
   'e7593e68f_realizace-img_5072.jpg': ['mlzitko-bendy', 'linea-mlzitko'],
   // J70-specific images must not appear on the TR60 variant page.

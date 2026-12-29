@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
 import { ArrowRight, Waves, Loader } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { sortByStructure } from '@/lib/productFamilies';
+import { selectUsageProducts } from '@/lib/usagePackages';
 import { setSEO, SEO_PAGES } from '@/lib/seo';
 import CategoryInquiryForm from '@/components/kategorie/CategoryInquiryForm';
 import B2BPortfolioNavigation from '@/components/kategorie/B2BPortfolioNavigation';
@@ -27,7 +27,7 @@ export default function Koupaliste() {
   useEffect(() => {
     setSEO(SEO_PAGES.koupaliste);
     base44.entities.Product.list().catch(() => []).then(p => {
-      setProducts(sortByStructure(p || []).slice(0, 6));
+      setProducts(selectUsageProducts(p || [], 'pools'));
     }).finally(() => setLoading(false));
   }, []);
 

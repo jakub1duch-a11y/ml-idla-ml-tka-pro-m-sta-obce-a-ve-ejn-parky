@@ -4,6 +4,7 @@
 @import url('./styles/brand-logo-system.css');
 @import url('./styles/mobile-premium.css');
 @import url('./styles/brand-ds.css');
+@import url('./styles/hekr-square-media.css');
 
 @tailwind base;
 @tailwind components;

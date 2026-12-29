@@ -1,19 +1,17 @@
 import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import ExploreNews from '@/components/blog/ExploreNews';
-import HomeFilmHero from '@/components/home/r35/HomeFilmHero';
-import HomeCutReel from '@/components/home/r35/HomeCutReel';
-import HomeCollections from '@/components/home/r35/HomeCollections';
-import HomeFilmProducts from '@/components/home/r35/HomeFilmProducts';
-import HomeSpaceReel from '@/components/home/r35/HomeSpaceReel';
-import HomeHowScene from '@/components/home/r35/HomeHowScene';
-import HomeRealFilm from '@/components/home/r35/HomeRealFilm';
-import useHomeFilmMotion from '@/components/home/r35/useHomeFilmMotion';
+import MotionHeroR051 from '@/components/home/r35/MotionHeroR051';
+import MotionCollectionR051 from '@/components/home/r35/MotionCollectionR051';
+import MotionPlacesR051 from '@/components/home/r35/MotionPlacesR051';
+import MotionContextR051 from '@/components/home/r35/MotionContextR051';
+import MotionHowR051 from '@/components/home/r35/MotionHowR051';
+import useMotionR051 from '@/components/home/r35/useMotionR051';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
 import { setSEO } from '@/lib/seo';
 import '@/styles/home-2026-redesign.css';
-import HomeGsapMotion from '@/components/home/new/HomeGsapMotion';
+import '@/styles/motion-editorial-r051.css';
 import '@/styles/home-r35.css';
 import '@/styles/darwin-editorial-2027.css';
 
@@ -61,7 +59,7 @@ function HomeLinkSection({ label, title, text, links }) {
 
 export default function Home2026() {
   const film = useRef(null);
-  useHomeFilmMotion(film);
+  useMotionR051(film);
   useEffect(() => {
     setSEO({
       title: 'Designová mlžítka, mlžné brány a mlžné sochy | MLŽIDLA.cz',
@@ -72,15 +70,12 @@ export default function Home2026() {
   }, []);
 
   return <div className="ml-home26 darwin-home"><MotionConfig reducedMotion="user">
-    <HomeGsapMotion />
-    <div ref={film} className="h35">
-      <HomeFilmHero />
-      <HomeCutReel />
-      <HomeFilmProducts />
-      <HomeCollections />
-      <HomeSpaceReel />
-      <HomeHowScene />
-      <HomeRealFilm />
+    <div ref={film} className="h35 r051-home">
+      <MotionHeroR051 />
+      <MotionCollectionR051 />
+      <MotionPlacesR051 />
+      <MotionContextR051 />
+      <MotionHowR051 />
     </div>
     <ExploreNews compact/>
     <HomeLinkSection

@@ -14,13 +14,18 @@ import '@/styles/product-inspiration.css';
 function Slide({ item, name }) {
  const label = item.label || name + ' · ' + (ENVIRONMENT_LABELS[item.environment] || 'návrhové řešení');
  const still=usePresentationStill(), ref=useRef(null), [near,setNear]=useState(false);
+ const [wide,setWide]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(min-width:1024px)').matches);
+ useEffect(()=>{const q=window.matchMedia('(min-width:1024px)'), update=()=>setWide(q.matches);update();q.addEventListener?.('change',update);return()=>q.removeEventListener?.('change',update);},[]);
+ const nativeWide=item.width>=1920&&item.height>=1080&&Math.abs(item.width/item.height-16/9)<.02;
+ const playFilm=item.kind==='video'&&!still&&(wide?nativeWide:Boolean(item.mobileVideo));
+ const poster=wide?item.poster:item.mobilePoster||item.poster;
  useEffect(()=>{
    if(!item.motionImage || !ref.current || !('IntersectionObserver' in window))return;
    const io=new IntersectionObserver(([entry])=>setNear(entry.isIntersecting),{threshold:.35});
    io.observe(ref.current);return ()=>io.disconnect();
  },[item.motionImage]);
  return <div ref={ref} className="inspiration-slide" role="group" aria-label={label}>
-   {item.kind==='video' ? <FilmClip video={item.url} poster={item.poster} alt={label} contain className="inspiration-media" />
+   {item.kind==='video' ? <FilmClip video={playFilm?(wide?item.url:item.mobileVideo):undefined} poster={poster} alt={label} contain className="inspiration-media" />
      : item.href?<Link className="inspiration-linked" to={item.href} aria-label={label}><img className="inspiration-media" src={item.url} alt={label} loading="lazy" decoding="async"/><span className="inspiration-link-label">{item.label}</span></Link>:<picture className="inspiration-picture">{item.mobileUrl&&<source media="(max-width: 600px)" srcSet={item.mobileUrl}/>}<img className="inspiration-media" src={item.motionImage && near && !still ? item.motionImage : item.url} srcSet={!item.motionImage?responsiveProductSrcSet(item.url):undefined} sizes="(max-width:600px) 86vw, (max-width:1100px) 64vw, 680px" alt={label} loading="lazy" decoding="async" /></picture> }
  </div>;
 }

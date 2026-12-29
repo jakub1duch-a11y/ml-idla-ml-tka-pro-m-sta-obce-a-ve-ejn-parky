@@ -102,6 +102,15 @@ export function getProductStudioPreview(product) {
 }
 
 // Snímky pro produktovou stránku: scéna do úvodu a zbytek do prohlížeče snímků.
+// R04.3: technical viewer no longer exposes the entire legacy raw gallery.
+// Keep the exact catalog studio view and individually reviewed documentary assets.
+export function getReviewedViewerPhotos(product) {
+  const studio=getProductStudioPreview(product);
+  const exact=studio.kind==='product'?[studio.url]:[];
+  const extra=REVIEWED_PRODUCT_IMAGES[product.slug]||[];
+  const design=product.slug==='linea-avenue'?AVENUE_DESIGN_PHOTOS:[];
+  return [...new Set([...exact,...extra,...design].filter(url=>usable(product,url)))];
+}
 export function getProductPageMedia(product) {
   const gallery = Array.isArray(product.gallery_urls) ? product.gallery_urls : [];
   const designs = product.slug === 'linea-avenue' ? AVENUE_DESIGN_PHOTOS : [];

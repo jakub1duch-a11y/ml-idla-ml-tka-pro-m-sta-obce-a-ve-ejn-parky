@@ -2,7 +2,7 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import HomeFaqTeaser from '@/components/home/HomeFaqTeaser';
 import { MotionConfig } from 'framer-motion';
 import { setSEO } from '@/lib/seo';
-import HomeVideoHero from '@/components/home/new/HomeVideoHero';
+import HomeZooPrahaHero from '@/components/home/new/HomeZooPrahaHero';
 import MobileStickyBar from '@/components/home/new/MobileStickyBar';
 import HomeGsapMotion from '@/components/home/new/HomeGsapMotion';
 import '@/styles/reference-motion.css';
@@ -33,7 +33,7 @@ export default function Home() {
     <div className="home-atmosphere home-clean darwin-home">
       <MotionConfig reducedMotion="user">
         <HomeGsapMotion />
-        <HomeVideoHero />
+        <HomeZooPrahaHero />
         <Suspense fallback={<div className="min-h-[60vh] bg-[#07131D]" />}>
           <HomeProjectStudio />
           <HomeOverview />

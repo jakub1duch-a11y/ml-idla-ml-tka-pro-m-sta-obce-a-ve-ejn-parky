@@ -7,6 +7,7 @@ export const GARDEN_WIDE=Object.freeze({title:'BENDY a LINEA · rodinná zahrada
 export const LINEA_DETAIL=Object.freeze({wide:IMG+'c4e256eb3161397cf33ef5c1ab214cca_MLZ_R053_LINEA_REAL_DETAIL_1920x1080.webp',mobile:IMG+'54e30966e1d242a67b53d835624e8f60_MLZ_R053_LINEA_REAL_DETAIL_MOBILE_608x1080.webp'});
 // Approved supplied product-design films. Exact family, not interchangeable SKU masters.
 export const PRODUCT_DESIGN_FILMS=Object.freeze({
+  'aura-mlzitko':Object.freeze({video:"https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/a39cb1a9bda082226b8718cef7461802_MLZ_R383_SCROLL_HERO_AURA_700_KOLMA_5trysek_16x9_30fps_VIZUALIZACE_NAVRH.mp4",poster:"https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/d32021d58f7bc7e5b7b12723bc61f010_MLZ_R383_AURA_700_KOLMA_5trysek_GastroTerasa_16x9_VIZUALIZACE_NAVRH.webp",width:1280,height:720,label:'AURA 700 · návrhová vizualizace gastro terasy'}),
   'mlzitko-bendy':Object.freeze({video:'/media/products/bendy-family/r388-den-soumrak-vizualizace.mp4',poster:'/media/products/bendy-family/r388-park-den-vizualizace.webp',width:1920,height:1080,label:'BENDY 76 · návrhová vizualizace den–soumrak'}),
   'mlzitko-steblo':Object.freeze({video:VID+'d7aba6ef718d90a865ef7ac3ad0ead0b_MLZIDLA_WEB_Hero_Loop_Desktop_16x9_10s_Tichy_R04_NAVRH.webm',poster:IMG+'d4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg',width:1536,height:864,label:'STÉBLO 42 · filmová ilustrace principu mlžení, nikoli výrobní provedení'}),
 });

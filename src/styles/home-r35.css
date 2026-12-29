@@ -145,7 +145,11 @@
 
 /* R36.1 · jemná vodní textura a tmavá lišta souhlasu v úvodním filmu */
 .h35-products,.h35-real{position:relative;isolation:isolate}
-.h35-products::before,.h35-real::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;background:url('/media/brand/textures/mist-flow.svg') center/560px repeat}
+.h35-products::before,.h35-real::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.64;background:radial-gradient(ellipse at 18% 72%,rgba(105,220,224,.13),transparent 54%),radial-gradient(ellipse at 82% 18%,rgba(202,246,236,.08),transparent 56%),linear-gradient(125deg,transparent 30%,rgba(114,204,217,.035) 56%,transparent 78%);background-size:100% 100%;background-repeat:no-repeat;transform:translateZ(0)}
+/* Uninterrupted mist atmosphere; no tiles, no fake product footage, no autoplay background request. */
+@supports(animation-timeline:view()){ @media(min-width:900px) and (prefers-reduced-motion:no-preference){.h35-products::before,.h35-real::before{animation:mlz-atmospheric-drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}} }
+@keyframes mlz-atmospheric-drift{from{opacity:.42;transform:translate3d(0,0,0) scale(1)}to{opacity:.78;transform:translate3d(0,0,0) scale(1.09)}}
+@media(prefers-reduced-motion:reduce){.h35-products::before,.h35-real::before{animation:none;transform:none}}
 .h35-real-links{display:flex;flex-wrap:wrap;gap:6px 28px;flex-basis:100%}
 .h35-hero .mlz-cookie-in-hero{max-width:760px}
 .h35-hero .mlz-cookie-in-hero .mlz-cookie-inner{border-radius:0!important;border-color:rgba(255,255,255,.22)!important;background:rgba(10,22,40,.78)!important;color:#fff!important;box-shadow:none!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}

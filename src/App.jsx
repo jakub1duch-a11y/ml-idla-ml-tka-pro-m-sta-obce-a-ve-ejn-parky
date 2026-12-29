@@ -32,7 +32,6 @@ import Reference from '@/pages/Reference';
 import ReferenceDetail from '@/pages/ReferenceDetail';
 import Blog from '@/pages/Blog';
 import BlogDetail from '@/pages/BlogDetail';
-import MagazineDraftR052 from '@/pages/MagazineDraftR052';
 import MlhaVeVetru from '@/pages/MlhaVeVetru';
 import { mistGuides } from '@/lib/mistGuides';
 import ZazimovaniMlzitekClanek from '@/pages/ZazimovaniMlzitekClanek';
@@ -322,8 +321,6 @@ const AuthenticatedApp = () => {
 
         {/* Blog a interaktivní články */}
         <Route path="/blog" element={<Blog />} />
-        {/* Private branch redaction preview only; remove before production merge. */}
-        <Route path="/blog/preview-r052" element={<MagazineDraftR052 />} />
         <Route path="/blog/zazimovani-mlzitek" element={<ZazimovaniMlzitekClanek />} />
         {mistGuides.map((guide) => (
           <Route key={guide.slug} path={`/blog/${guide.slug}`} element={<MlhaVeVetru guide={guide} />} />

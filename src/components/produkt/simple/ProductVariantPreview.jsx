@@ -6,10 +6,10 @@ import { getVariantMedia,getArmistProfiles } from '@/lib/productVariantMedia.mjs
 function MediaFrame({media,name,compact=false}) {
   const [failed,setFailed]=useState(false);
   const good=Boolean(media?.url&&!failed);
-  return <figure className={'relative overflow-hidden border border-[#dbe1de] bg-[#f7f7f3] '+(compact?'aspect-[4/3]':'min-h-[255px] aspect-[4/3] sm:aspect-[16/10]')} data-variant-media={good?media.kind:'pending'}>
+  return <figure className={'relative w-full min-w-0 overflow-hidden border border-[#dbe1de] bg-[#f7f7f3] '+(compact?'aspect-[4/3]':'min-h-0 aspect-[4/3] sm:aspect-[16/10]')} data-variant-media={good?media.kind:'pending'}>
     <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,#fff_10%,#f7f7f3_60%,#e0e6e3_100%)]"/>
     {good?<img src={media.url} alt={name+' – '+(media.kind==='design'?'návrhová vizualizace':'katalogový pohled')} onError={()=>setFailed(true)} className="absolute inset-0 h-full w-full object-contain p-4 sm:p-6" loading="eager" decoding="async"/>:<div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center text-[#526b72]"><ImageOff size={32} aria-hidden="true"/><p className="text-sm font-semibold">Náhled přesné varianty připravujeme.</p><p className="max-w-[28ch] text-xs">Nesprávný nebo obecný produktový obrázek nepoužíváme jako náhradu.</p></div>}
-    {!compact&&good&&<figcaption className="absolute bottom-3 left-3 right-3 text-center text-xs font-semibold tracking-wide text-[#244b53]"><span className="bg-white/90 px-2 py-1">{media.kind==='design'?'Návrhová vizualizace · nejedná se o výrobní MASTER':'Katalogový pohled vybrané varianty'}</span></figcaption>}
+    {!compact&&good&&<figcaption className="absolute bottom-3 left-3 right-3 text-center text-xs font-semibold tracking-wide text-[#244b53]"><span className="inline-block max-w-full break-words bg-white/90 px-2 py-1">{media.kind==='design'?'Návrhová vizualizace · nejedná se o výrobní MASTER':'Katalogový pohled vybrané varianty'}</span></figcaption>}
   </figure>;
 }
 
@@ -46,7 +46,7 @@ export default function ProductVariantPreview({product,records,variant,onVariant
         <span className="min-w-0 break-words text-sm font-semibold text-[#193e46]">{row.label}</span>
       </button>)}
     </div>
-    {selected?<div className="mt-4 grid gap-4 border border-[#dbe1de] bg-[#fbfcfa] p-3 sm:p-5 lg:grid-cols-[1.4fr_1fr]" aria-live="polite">
+    {selected?<div className="mt-4 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 border border-[#dbe1de] bg-[#fbfcfa] p-3 sm:p-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]" aria-live="polite">
       <MediaFrame key={selected.name+'|'+media.url} media={media} name={selected.label}/>
       <div className="min-w-0 self-center px-2 pb-3 sm:p-4">
         <p className="text-xs font-semibold uppercase tracking-widest text-[#087083]">Vybrané provedení</p>

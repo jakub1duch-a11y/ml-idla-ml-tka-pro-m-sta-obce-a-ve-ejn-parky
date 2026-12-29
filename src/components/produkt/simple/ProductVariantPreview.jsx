@@ -56,6 +56,6 @@ export default function ProductVariantPreview({product,records,variant,onVariant
         </dl>
       </div>
     </div>:<p className="mt-4 border border-dashed border-[#b8cece] bg-[#f5f8f6] p-5 text-sm text-[#526b72]" role="status">Zvolte konkrétní variantu pro zobrazení jejího náhledu.</p>}
-    {records.length>1&&selected&&<button type="button" onClick={()=>onVariant('')} className="mt-3 min-h-11 text-sm font-medium underline underline-offset-4 text-[#087083]">Zrušit volbu a zobrazit obecné pohledy na produkt</button>}
+    {selected&&<button type="button" onClick={()=>onVariant('')} className="mt-3 min-h-11 text-sm font-medium underline underline-offset-4 text-[#087083]">Zrušit volbu a zobrazit obecné pohledy na produkt</button>}
   </section>;
 }

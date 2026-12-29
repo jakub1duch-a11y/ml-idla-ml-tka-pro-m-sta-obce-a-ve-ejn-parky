@@ -11,7 +11,7 @@ export default function HomeCollections() {
         <p className="h35-kicker">Kolekce podle místa</p>
         <h2 id="h36-col-title">Jedno léto. Tři různá místa.</h2>
       </div>
-      {PLACE_CHAPTERS.map((chapter, index) => (
+      <div className="hekr-place-grid">{PLACE_CHAPTERS.map((chapter, index) => (
         <article key={chapter.to} className="h36-chapter">
           <img src={chapter.image} alt={chapter.alt} loading="lazy" decoding="async" />
           <div className="h36-chapter-shade" aria-hidden="true" />
@@ -26,7 +26,7 @@ export default function HomeCollections() {
             </div>
           </div>
         </article>
-      ))}
+      ))}</div>
     </section>
   );
 }

@@ -16,7 +16,7 @@ const SEQUENCE_MS = 9000;
 const DISSOLVE_SECONDS = 0.7;
 
 export default function CinematicReferenceHero({
-  project, videos = [], description, isTechnicalVisual = false, title, badge, homeMode = false, homeScenes,
+  project, videos = [], description, isTechnicalVisual = false, title, badge, homeMode = false, homeScenes, desktopWideOnly=false,
 }) {
   const systemReducedMotion = useReducedMotion();
   const presentationStill = usePresentationStill();
@@ -172,6 +172,7 @@ export default function CinematicReferenceHero({
             onPlay={() => { attemptedRef.current.clear(); }}
             onLoadedMetadata={(event) => {
               const media = event.currentTarget;
+              if(desktopWideOnly&&(media.videoWidth<1920||media.videoHeight<1080||Math.abs(media.videoWidth/media.videoHeight-16/9)>.025)){skipMicroClip(activeClip);return;}
               if (homeMode) {
                 const audio = typeof media.mozHasAudio === 'boolean' ? media.mozHasAudio
                   : media.audioTracks && typeof media.audioTracks.length === 'number' ? media.audioTracks.length > 0
@@ -200,7 +201,7 @@ export default function CinematicReferenceHero({
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#041c28]/90 via-[#041c28]/45 to-transparent" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041c28]/90 via-[#041c28]/10 to-[#041c28]/25" />
       <motion.div
-        style={{ opacity: scrollDarkening }}
+        style={{ opacity: reducedMotion || !inViewport ? 0.35 : scrollDarkening }}
         className="pointer-events-none absolute inset-0 bg-[#041c28]"
         aria-hidden="true"
       />

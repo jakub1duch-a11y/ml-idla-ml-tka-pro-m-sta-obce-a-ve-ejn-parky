@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { decideVisualization } from '../docs/hekr-vizualizace-r01/gate.mjs';
+const valid={inquiryId:'DEMO-1',bt:'BT260 999',canonicalState:'Nová poptávka',canonicalVerified:true,sourceRevision:'R01',spacePhotoVerified:true,scaleVerified:true,productMasterVerified:true,productSlug:'mlzitko-bendy',productMasterRevision:'R14',mediaRightsConfirmed:true,privacyCleared:true,costApproved:false};
+test('new qualified inquiry permits recommendation, no paid generation without separate approval',()=>{let x=decideVisualization(valid);assert.equal(x.mode,'RECOMMENDATION_ONLY');assert.equal(x.allowOffer,false);assert.equal(x.allowSend,false)});
+test('accepted / historical inquiry must not regenerate',()=>{assert.equal(decideVisualization({...valid,canonicalState:'Objednávka přijata'}).mode,'BLOCKED');assert.equal(decideVisualization({...valid,canonicalState:'Dokončeno'}).mode,'BLOCKED')});
+test('unknown canonical link must not create content or duplicate project',()=>{assert.equal(decideVisualization({...valid,canonicalVerified:false}).mode,'MISSING_INPUT')});
+test('missing master, scale and privacy halt generation',()=>{let x=decideVisualization({...valid,productMasterVerified:false,scaleVerified:false,privacyCleared:false,costApproved:true});assert.equal(x.mode,'MISSING_INPUT');assert.equal(x.missing.length,3)});
+test('approved inputs unlock internal draft only and reset on changed input revision',()=>{let x=decideVisualization({...valid,costApproved:true});assert.equal(x.mode,'DRAFT_VISUALIZATION_ALLOWED');assert.equal(x.allowOffer,false);assert.equal(x.allowSend,false);assert.equal(decideVisualization({...valid,costApproved:true,existingKey:x.key}).mode,'REUSE');assert.notEqual(decideVisualization({...valid,costApproved:true,sourceRevision:'R02'}).key,x.key)});

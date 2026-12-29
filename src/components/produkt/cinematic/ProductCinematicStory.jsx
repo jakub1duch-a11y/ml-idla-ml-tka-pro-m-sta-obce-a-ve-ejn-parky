@@ -2,7 +2,7 @@ import TeepeeScrollFilm from '@/components/produkt/cinematic/TeepeeScrollFilm';
 import BendyScrollFilm from '@/components/produkt/cinematic/BendyScrollFilm';
 import usePresentationStill from '@/components/motion/usePresentationStill';
 import {useFilmViewport} from './ProductFilmLibrary';
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, CircleCheck } from 'lucide-react';
 import { getLine } from '@/lib/productFamilies';
@@ -16,6 +16,7 @@ export const hasCinematicStory = (slug) => Boolean(CINEMATIC_STORIES[slug]);
 // Filmový úvod produktu: úvodní záběr s názvem a poptávkou, pak kapitoly řízené scrollem.
 export default function ProductCinematicStory({ product, onInquiry, onConfigure }) {
   const root = useRef(null);
+  const [failedFilms,setFailedFilms]=useState({});
   const isBendy = product.slug === 'mlzitko-bendy';
   const isTeepee = product.slug === 'teepee';
   const desktop=useFilmViewport();
@@ -27,8 +28,8 @@ export default function ProductCinematicStory({ product, onInquiry, onConfigure 
   useCinematicScroll(root);
   useCinematicVideos(root, paused, desktop);
   // Skutečný záběr se přehrává jen ve viditelné kapitole; jinak zůstává poster.
-  const media = (chapter, index, props) => chapter.video
-    ? <video key={chapter.video} data-pcine-video src={chapter.video} poster={chapter.image} aria-label={chapter.alt || chapter.caption} muted loop playsInline preload="none" {...props} />
+  const media = (chapter, index, props) => chapter.video && !failedFilms[chapter.video]
+    ? <video key={chapter.video} data-pcine-video src={chapter.video} poster={chapter.image} aria-label={chapter.alt || chapter.caption} muted loop playsInline preload="none" onError={()=>setFailedFilms(previous=>({...previous,[chapter.video]:true}))} {...props} />
     : <img src={chapter.image} alt={chapter.alt || ''} loading={index ? 'lazy' : 'eager'} decoding="async" {...props} />;
 
   return (

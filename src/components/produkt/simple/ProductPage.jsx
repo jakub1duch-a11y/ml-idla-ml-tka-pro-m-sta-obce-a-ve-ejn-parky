@@ -15,7 +15,7 @@ import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import PdSpecs from '@/components/produkt/new/PdSpecs';
 import PdFaq from '@/components/produkt/new/PdFaq';
 import ProductNextStep from '@/components/produkt/simple/ProductNextStep';
-import { getProductPageMedia } from '@/lib/productPageMedia';
+import { getProductPageMedia, getReviewedViewerPhotos } from '@/lib/productPageMedia';
 import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
 import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 
@@ -32,7 +32,8 @@ export default function ProductPage({ product }) {
     setInquiryOpen(true);
   };
   const isGate = product.slug === 'mlzna-brana-gate' && (Boolean(product.visual_master_verified && product.visual_master_reference_url) || (Array.isArray(product.variants) && product.variants.some(v => v?.name)));
-  const { scene, photos } = getProductPageMedia(product);
+  const { scene } = getProductPageMedia(product);
+  const photos=getReviewedViewerPhotos(product);
   const toConfigurator = () => document.getElementById('konfigurator-aleje')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 
   return (
@@ -45,7 +46,7 @@ export default function ProductPage({ product }) {
       <BendyFamilyChoice product={product} onInquiry={openInquiry} />
       <BendyDayNightFilm product={product} />
       <KruhModelStrip product={product} />
-      {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
+      {!isGate && <ProductViewer key={product.slug} slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
       <KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity}
         control={control} onControl={setControl} onInquiry={openInquiry}
         variants={variants} variant={variant} onVariant={setVariant} />

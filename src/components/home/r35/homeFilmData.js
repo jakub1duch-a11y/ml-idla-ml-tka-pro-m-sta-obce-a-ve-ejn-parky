@@ -19,7 +19,7 @@ export const REAL_CUTS = [
 // Verified native 16:9 desktop documentary cuts; no small portrait sources.
 export const DESKTOP_REAL_CUTS = [
   { place: 'Jičín', line: 'BENDY v historickém centru', video: VID + 'ed1288c0990cf390d439c7a908c01eff_MLZ_R051_PUBLIC_JICIN_HERO_1920x1080_4s.webm', poster: IMG + '0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp' },
-  { place: 'Nové Město na Moravě', line: 'TEEPEE na náměstí', video: VID + 'bdbac3da368d4d1fcaadeb11d2ad8739_MLZ_R052_PUBLIC_TEEPEE_1920x1080_4s_WEB.webm', poster: IMG + '4c70d7e5579aa9e8479ed3db61ff2901_MLZ_R052_PUBLIC_TEEPEE_POSTER_1920x1080.webp' },
+  { place: 'Nové Město na Moravě', line: 'TEEPEE na náměstí', video: 'https://media.base44.com/videos/public/6b335159cdd4d7d321eaeb67/58467289d3e9f2694c7cfb9165ba40d8_MLZ_TEEPEE_NMNM_2UHLY_1920x1080_WEB_R03.webm', poster: IMG + '4c70d7e5579aa9e8479ed3db61ff2901_MLZ_R052_PUBLIC_TEEPEE_POSTER_1920x1080.webp' },
   { place: 'Rodinná zahrada', line: 'BENDY a LINEA vedle sebe', video: VID + '9c28ab18e66296c16721a184eb722415_MLZ_R053_BENDY_LINEA_REAL_GARDEN_1920x1080_WEB.webm', poster: IMG + 'b13bbe24033ffb3d422e067bc62e7ff7_MLZ_R053_BENDY_LINEA_REAL_GARDEN_POSTER_1920x1080.webp' },
 ];
 
@@ -33,7 +33,7 @@ export const PLACE_CHAPTERS = [
 export const FILM_PRODUCTS = [
   { name: 'BENDY', line: 'Oblouk k cestě i na náměstí', to: '/produkt/mlzitko-bendy', origin: 'Skutečný záběr · Jičín / zahrada', poster: '/media/optimized/e7593e68f_realizace-IMG_5072.webp', desktopPoster: IMG + '0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp', video: VID + 'ed1288c0990cf390d439c7a908c01eff_MLZ_R051_PUBLIC_JICIN_HERO_1920x1080_4s.webm' },
   { name: 'STÉBLO', line: 'Štíhlá nerezová linie v parku', to: '/produkt/mlzitko-steblo', origin: 'Návrhová scéna', poster: IMG + 'd4c0d1f2ec7980787f1752b89275e627_MLZIDLA_WEB_Clanek_Animace_Smer_Vetru_16x9_R04_NAVRH_1_.jpg' },
-  { name: 'TEEPEE', line: 'Trojnožka uprostřed plochy', to: '/produkt/teepee', origin: 'Skutečný záběr · Nové Město na Moravě', poster: IMG + 'c7d00d643039c1927ab31e2f67d3ef00_MLZ_R052_PUBLIC_TEEPEE_MOBILE_608x1080.webp', desktopPoster: IMG + '4c70d7e5579aa9e8479ed3db61ff2901_MLZ_R052_PUBLIC_TEEPEE_POSTER_1920x1080.webp', video: VID + 'bdbac3da368d4d1fcaadeb11d2ad8739_MLZ_R052_PUBLIC_TEEPEE_1920x1080_4s_WEB.webm' },
+  { name: 'TEEPEE', line: 'Trojnožka uprostřed plochy', to: '/produkt/teepee', origin: 'Skutečný záběr · Nové Město na Moravě', poster: IMG + 'c7d00d643039c1927ab31e2f67d3ef00_MLZ_R052_PUBLIC_TEEPEE_MOBILE_608x1080.webp', desktopPoster: IMG + '4c70d7e5579aa9e8479ed3db61ff2901_MLZ_R052_PUBLIC_TEEPEE_POSTER_1920x1080.webp', video: 'https://media.base44.com/videos/public/6b335159cdd4d7d321eaeb67/58467289d3e9f2694c7cfb9165ba40d8_MLZ_TEEPEE_NMNM_2UHLY_1920x1080_WEB_R03.webm' },
   { name: 'MRAK', line: 'Mlžná socha pro školní zahradu', to: '/produkt/mlzitko-mrak', origin: 'Skutečný záběr · MŠ Šiškova', poster: '/media/reference-stills/r02/siskova-confirmed.webp' },
   { name: 'LINEA', line: 'Rovný sloup pro zahradu a alej', to: '/produkt/linea-mlzitko', origin: 'Skutečný detail · rodinná zahrada', poster: IMG + '54e30966e1d242a67b53d835624e8f60_MLZ_R053_LINEA_REAL_DETAIL_MOBILE_608x1080.webp', desktopPoster: IMG + 'c4e256eb3161397cf33ef5c1ab214cca_MLZ_R053_LINEA_REAL_DETAIL_1920x1080.webp' },
   { name: 'KRUH', line: 'Průchozí kruhová mlžná brána', to: '/produkt/mlzitko-kruh', origin: 'Návrhová scéna', poster: '/media/optimized/0f935151a_cirsle-mlzitko-4.webp' },

@@ -4,7 +4,7 @@ import {ArrowRight} from 'lucide-react';
 import {FILM_PRODUCTS} from '@/components/home/r35/homeFilmData';
 const TEE='https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp';
 const garden='/media/optimized/e7593e68f_realizace-IMG_5072.webp';
-const safer=FILM_PRODUCTS.map(p=>p.name==='BENDY'?{...p,name:'BENDY Radius',line:'Oblouk pro města i zahrady'}:p.name==='TEEPEE'?{...p,name:'TÝPÍ',poster:TEE,origin:'Skutečná realizace · NMNM'}:p.name==='LINEA'?{...p,poster:garden,origin:'Skutečný kontext zahrady · BENDY a LINEA',line:'Sloupkové mlžítko v zahradním prostoru'}:/^(MRAK|STÉBLO|KRUH|GATE|KATALOG)$/.test(p.name)?{...p,poster:null,origin:'Provedení a fotografie v detailu produktu'}:p);
+const safer=FILM_PRODUCTS.map(p=>p.name==='BENDY'?{...p,name:'BENDY Radius',line:'Oblouk pro města i zahrady',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp'}:p.name==='TEEPEE'?{...p,name:'TÝPÍ',poster:TEE,origin:'Skutečná realizace · NMNM'}:p.name==='LINEA'?{...p,poster:garden,origin:'Skutečný kontext zahrady · BENDY a LINEA',line:'Sloupkové mlžítko v zahradním prostoru'}:/^(MRAK|STÉBLO|KRUH|GATE|KATALOG)$/.test(p.name)?{...p,poster:null,origin:'Provedení a fotografie v detailu produktu'}:p);
 export default function MotionCollectionR051(){
  const [active,setActive]=useState(0);const rail=useRef(null);const product=safer[active];
  const select=(index,focus=false)=>{setActive(index);if(focus)requestAnimationFrame(()=>rail.current?.children[index]?.focus())};

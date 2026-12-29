@@ -10,7 +10,7 @@ import LeadMagnetPopup from '@/components/blog/LeadMagnetPopup';
 import BlogVideoShowcase from '@/components/blog/BlogVideoShowcase';
 import YouTubeChannelVideos from '@/components/blog/YouTubeChannelVideos';
 import BlogMagazinePortals from '@/components/blog/BlogMagazinePortals';
-import BlogVisualInspiration from '@/components/blog/BlogVisualInspiration';
+import MagazineProposalCanvas from '@/components/blog/MagazineProposalCanvas';
 import BlogSocialSection from '@/components/blog/BlogSocialSection';
 import MagazineEditorialOpening from '@/components/blog/MagazineEditorialOpening';
 import ReviewsSection from '@/components/reviews/ReviewsSection';
@@ -104,7 +104,6 @@ export default function Blog() {
   );
   const [posts, setPosts] = useState([]);
   const [viewCounts, setViewCounts] = useState({});
-  const [visuals, setVisuals] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -118,22 +117,12 @@ export default function Blog() {
     Promise.all([
       base44.entities.BlogPost.list('-published_date'),
       base44.entities.BlogPostView.list('-viewed_date', 5000).catch(() => []),
-      base44.entities.MediaFile.list('-created_date', 500).catch(() => []),
-    ]).then(([items, views, media]) => {
+    ]).then(([items, views]) => {
       setPosts((items || []).filter((p) => p.published));
       setViewCounts((views || []).reduce((map, view) => {
         if (view?.post_id) map[view.post_id] = (map[view.post_id] || 0) + 1;
         return map;
       }, {}));
-      setVisuals((media || []).filter((m) => m.media_role === 'render').slice(0, 12).map((m) => ({
-        id: m.id,
-        image_url: m.file_url,
-        title: m.file_name,
-        product_slug: m.product_slug,
-        product_name: m.media_group,
-        configuration: 'návrhová inspirace',
-        environment: 'MLŽIDLA®',
-      })));
     }).catch(() => setPosts([])).finally(() => setLoading(false));
   }, []);
 
@@ -233,7 +222,6 @@ export default function Blog() {
         </section>
       )}
 
-      {!term && <BlogVisualInspiration items={visuals} />}
 
       {!term && category !== 'videa' && (
         <section className="mx-auto max-w-7xl px-5 py-16 sm:px-7 lg:px-10">
@@ -248,6 +236,7 @@ export default function Blog() {
 
       {editorial && !term && <ReviewsSection />}
       <BlogSocialSection />
+      {editorial && !term && <MagazineProposalCanvas />}
       <LeadMagnetPopup />
     </div>
   );

@@ -25,3 +25,8 @@
 @media(max-width:767px){.mag-canvas-header{display:block}.mag-canvas-header>div:last-child{margin-top:22px}.mag-canvas-toolbar p{flex-basis:100%}.mag-canvas-viewport{--tile-size:870px;height:60svh;min-height:360px}.mag-canvas-static{grid-template-columns:repeat(2,minmax(0,1fr))}.mag-canvas-foot{text-align:left}}
 @media(max-width:380px){.mag-canvas-static{grid-template-columns:1fr}.mag-canvas-toolbar button{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.mag-canvas-plane{will-change:auto}}
+
+/* R02 shared mosaic: 17 images over 5 rows, nine repeated tiles unchanged. */
+.mag-canvas-tile{aspect-ratio:6/5;grid-template-rows:repeat(5,minmax(0,1fr))}
+.mag-canvas-slot-13{grid-column:1;grid-row:5}.mag-canvas-slot-14{grid-column:2;grid-row:5}.mag-canvas-slot-15{grid-column:3;grid-row:5}.mag-canvas-slot-16{grid-column:4;grid-row:5}.mag-canvas-slot-17{grid-column:5 / span 2;grid-row:5}
+.mag-canvas-cell.is-contain img{object-fit:contain;background:#dce7e7}.mag-canvas-cell.is-contain figcaption{padding:10px 8px 6px;background:linear-gradient(transparent,rgba(8,28,40,.75))}

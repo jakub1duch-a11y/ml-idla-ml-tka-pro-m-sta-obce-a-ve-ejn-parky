@@ -1,0 +1,55 @@
+/* Scoped to the selected magazine chapter. Existing brand palette remains unchanged. */
+.hekr-work { scroll-margin-top: calc(var(--site-header-height,82px) + 18px); margin-block: clamp(32px,5vw,68px); padding-block: clamp(26px,4vw,56px); border-block: 1px solid var(--brand-border); }
+.hekr-work-intro { display:grid; gap:clamp(20px,4vw,60px); align-items:end; margin-bottom:clamp(22px,3vw,42px); min-width:0; }
+.hekr-work-intro h2 {max-width:22ch; font-size:clamp(2rem,4vw,4.2rem);}
+.hekr-work-intro p:not(.mag36-kicker) {margin:0 0 18px;}
+.hekr-work-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--brand-border);margin-bottom:20px;gap:0 12px;}
+.hekr-work-nav a {min-width:0;display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 4px;color:var(--mag-ink);text-decoration:none;font-weight:650;border-bottom:3px solid transparent;}
+.hekr-work-nav a span {font:500 .72rem var(--font-mono);color:var(--mag-accent);}
+.hekr-work-nav a svg {margin-left:auto;flex-shrink:0;color:var(--mag-accent);}
+.hekr-work-nav a[aria-current] {border-bottom-color:var(--mag-accent);color:var(--mag-accent);}
+.hekr-work-stage {display:none;min-width:0;}
+.hekr-work-steps {list-style:none;padding:0;margin:0;min-width:0;}
+.hekr-work-steps li { min-width:0; padding:24px 0; border-top:1px solid var(--brand-border); scroll-margin-top:calc(var(--site-header-height,82px) + 22px); }
+.hekr-work-step-label {display:flex;align-items:center;gap:12px;color:var(--mag-accent);font:600 .76rem var(--font-mono);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;}
+.hekr-work-step-label span:first-child {font-size:1.75rem;font-weight:500;letter-spacing:-.08em;}
+.hekr-work h3 {font-size:clamp(1.45rem,2.4vw,2.3rem);line-height:1.12;max-width:22ch;letter-spacing:-.025em;}
+.hekr-work-steps li p {margin:12px 0 18px;font-size:clamp(1rem,1.15vw,1.16rem);}
+.hekr-work-visual {margin:0;min-width:0;}
+.hekr-work-image {position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--brand-muted);}
+.hekr-work-image img {height:100%;width:100%;object-fit:cover;display:block;}
+.hekr-work-image img[src*="foto-instalace-vyroba"] {object-fit:contain;background:var(--brand-surface);}
+.hekr-work-visual figcaption,.hekr-work-film figcaption {display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:30px;font:500 .78rem/1.5 var(--font-body);color:var(--mag-muted);padding-top:8px;}
+.hekr-work-visual figcaption span {font:600 .65rem var(--font-mono);color:var(--mag-ink);border:1px solid var(--brand-border);padding:3px 6px;}
+.hekr-work-link {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--mag-accent);font-weight:650;text-underline-offset:4px;}
+.hekr-work-film {display:grid;gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(30px,5vw,60px);padding:clamp(20px,3vw,40px);background:var(--brand-muted);}
+.hekr-work-film figure {margin:0;min-width:0;}
+.hekr-work-film video {display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--brand-secondary);}
+.hekr-work-film p:not(.mag36-kicker){font-size:1rem;margin:14px 0;}
+.hekr-work-cta {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding-top:clamp(26px,4vw,48px);}
+.hekr-work-cta h3 {max-width:30ch;}
+@media (min-width:900px) {
+  .hekr-work-intro {grid-template-columns:1.1fr .9fr;}
+  .hekr-work-nav {grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
+  .hekr-work-film {grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);}
+}
+@media (min-width:1000px) and (min-height:650px) and (prefers-reduced-motion:no-preference) {
+  .hekr-work-grid {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(26px,4vw,68px);align-items:start;}
+  .hekr-work-stage {display:block;position:sticky;top:calc(var(--site-header-height,82px) + 20px);}
+  .hekr-work-frames {position:relative;aspect-ratio:4/3;max-height:calc(100vh - var(--site-header-height,82px) - 115px);background:var(--brand-muted);}
+  .hekr-work-frames .hekr-work-visual {position:absolute;inset:0;opacity:0;transition:opacity .55s ease;pointer-events:none;}
+  .hekr-work-frames .hekr-work-visual.is-active {opacity:1;}
+  .hekr-work-frames .hekr-work-image {height:100%;aspect-ratio:auto;}
+  .hekr-work-frames .hekr-work-image img {transform:scale(1.025);transition:transform .9s cubic-bezier(.22,1,.36,1);}
+  .hekr-work-frames .is-active .hekr-work-image img {transform:scale(1);}
+  .hekr-work-frames figcaption {position:absolute;inset:auto 0 0;min-height:auto;padding:12px;color:var(--brand-on-primary);background:var(--brand-secondary);}
+  .hekr-work-frames figcaption span {color:var(--brand-on-primary);border-color:currentColor;}
+  .hekr-work-inline {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .hekr-work-steps li {min-height:clamp(210px,31vh,300px);padding:clamp(24px,4vw,44px) 0;display:flex;flex-direction:column;justify-content:center;}
+  .hekr-work-steps li.is-active {border-top-color:var(--mag-accent);}
+  .hekr-work-progress {display:flex;align-items:center;gap:10px;font:500 .74rem var(--font-mono);color:var(--mag-muted);padding:12px 0;}
+  .hekr-work-progress-track {flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;}
+  .hekr-work-progress-track i {height:3px;background:var(--brand-border);}
+  .hekr-work-progress-track i.is-active {background:var(--mag-accent);}
+}
+@media(prefers-reduced-motion:reduce){.hekr-work * {animation:none!important;transition:none!important;scroll-behavior:auto!important;}}

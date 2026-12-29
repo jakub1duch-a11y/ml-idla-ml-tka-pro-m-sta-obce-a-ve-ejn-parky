@@ -15,7 +15,9 @@ const S={
  lineaPark:scene('c84f50637_generated_image.png',1024,1024),
  lineaParkAlt:scene('338049a24_generated_image.png',1024,1024),
  kruhPark:scene('767ccaa2f_generated_image.png',1024,1024),
+ kruhParkAlt:scene('2ebf5fe35_generated_image.png',1024,1024),
  auraGarden:scene('500ad4ec8_generated_image.png',1024,1024),
+ auraGardenAlt:scene('1827cf284_generated_image.png',1024,1024),
  lizatkoPark:scene('1ba0e89f1_generated_image.png',1024,1024),
 };
 const P={
@@ -24,9 +26,9 @@ const P={
  'TEEPEE':{wide:S.teepeeWide,shots:[]},
  'MRAK':{portrait:S.mrakPark,shots:[S.mrakParkAlt]},
  'LINEA':{portrait:S.lineaPark,wide:S.lineaWide,shots:[S.lineaParkAlt]},
- 'KRUH':{portrait:S.kruhPark,shots:[]},
+ 'KRUH':{portrait:S.kruhPark,shots:[S.kruhParkAlt]},
  'GATE':{portrait:S.gateTall,shots:[]},
- 'AURA':{portrait:S.auraGarden,shots:[]},
+ 'AURA':{portrait:S.auraGarden,shots:[S.auraGardenAlt]},
  'LÍZÁTKO':{portrait:S.lizatkoPark,shots:[]},
 };
 export function chooseCarouselMedia(product,media,desktop,active){

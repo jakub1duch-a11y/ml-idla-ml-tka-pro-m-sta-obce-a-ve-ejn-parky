@@ -1,8 +1,8 @@
 /* Scoped to the selected magazine chapter. Existing brand palette remains unchanged. */
-.hekr-work { scroll-margin-top: calc(var(--site-header-height,82px) + 18px); margin-block: clamp(32px,5vw,68px); padding-block: clamp(26px,4vw,56px); border-block: 1px solid var(--brand-border); }
-.hekr-work-intro { display:grid; gap:clamp(20px,4vw,60px); align-items:end; margin-bottom:clamp(22px,3vw,42px); min-width:0; }
-.hekr-work-intro h2 {max-width:22ch; font-size:clamp(2rem,4vw,4.2rem);}
-.hekr-work-intro p:not(.mag36-kicker) {margin:0 0 18px;}
+.hekr-work { scroll-margin-top: calc(var(--site-header-height,82px) + 18px); margin:0 0 clamp(32px,5vw,68px); padding-block: clamp(32px,5vw,64px); border-bottom: 1px solid var(--brand-border); }
+.hekr-work-intro { display:grid; gap:clamp(20px,4vw,60px); align-items:center; margin-bottom:clamp(22px,3vw,42px); min-width:0; }
+.architecture-site .hekr-work .hekr-work-intro h2, .hekr-work-intro h2 {max-width:22ch; font-size:var(--text-4xl,2rem)!important; line-height:1.12!important; letter-spacing:-.025em;}
+.mag36 .hekr-work-intro p:not(.mag36-kicker) {margin:0 0 18px;}
 .hekr-work-nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--brand-border);margin-bottom:20px;gap:0 12px;}
 .hekr-work-nav a {min-width:0;display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 4px;color:var(--mag-ink);text-decoration:none;font-weight:650;border-bottom:3px solid transparent;}
 .hekr-work-nav a span {font:500 .72rem var(--font-mono);color:var(--mag-accent);}

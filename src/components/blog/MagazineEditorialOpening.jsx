@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { CATALOG_CATEGORIES } from '@/lib/catalogCategories';
+import BrandViewportVideo from '@/components/media/BrandViewportVideo';
 import '@/styles/magazine-r36.css';
 
 const PHOTO = '/media/reference-stills/r02/';
@@ -9,6 +10,9 @@ const CDN = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
 const RADEK_IMAGE = CDN + '625c381801bb8dfb8b5fb85eef537012_1005183160_1797528397420331__1__1_.jpg';
 const PROMENADE_IMAGE = CDN + 'c4c5536216cbb86fd07c6c926b5243d7_MLZIDLA_WEB_R05_Hero_00_Home_Promenada_16x9_QHD_2560x1440_NAVRH.jpg';
 const FAMILY_IMAGE = CDN + 'c38ceb25353d292104d061b775f8f099_1797618845039_4_.jpg';
+// The same documentary source reviewed on /o-nas; no generated workshop scenes.
+const WORKSHOP_FILM = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/88e61f2bafaec4061641bffacc3cf409_MLZIDLA_O_nas_Od_nerezu_k_jemne_mlze_R02.mp4';
+const WORKSHOP_POSTER = CDN + '779157ad6d47c6dbd3b5f036cb3cb3a7_MLZIDLA_O_nas_Poster_R02.webp';
 const COLLECTION_IMAGES = [
   { image: CDN + '7dc33255aee8e4fff84691aa205e18f8_linea-avenue-navrh-skolni-zahrada.webp', alt: 'Návrhové rozmístění sloupů LINEA ve školní zahradě' },
   { image: '/media/categories/gates.webp', alt: 'Mlžná brána GATE v prostoru' },
@@ -43,15 +47,19 @@ export default function MagazineEditorialOpening() {
         </Link>)}
       </div>
     </div>
-    <div className="mag36-story">
+    <section className="mag36-story" id="jak-pracujeme" aria-labelledby="mag36-work-title" style={{scrollMarginTop:'var(--site-header-height, 82px)'}}>
       <div className="mag36-story-copy">
-        <p className="mag36-kicker">Návrh · výroba · místo</p>
-        <h2>Inovace pro místa, která mají smysl.</h2>
-        <p>Neustále hledáme nové cesty, jak spojit vlastní výrobu, materiály, design a chytré řízení. Od prvního ohybu trubky po jemnou mlhu: pomáháme vytvářet příjemná místa pro lidi.</p>
-        <Link to="/obrazove-navody" className="mag36-outline">Jak naše mlžítka fungují <ArrowRight size={17}/></Link>
+        <p className="mag36-kicker">Jak pracujeme · vlastní výroba HolmTec</p>
+        <h2 id="mag36-work-title">Tvar je začátek. Funkce rozhoduje.</h2>
+        <p>Dlouholeté zkušenosti s přesným ohýbáním trubek, svařováním a zpracováním nerezu využíváme ve vlastní dílně HolmTec v Trutnově. Nejsme omezeni jen na katalogové tvary. S architekty, městy a investory hledáme řešení i pro nové výrobky a specifická místa.</p>
+        <p>Od prvního nápadu a návrhu přes posouzení vyrobitelnosti a ověření funkce až po vlastní výrobu a realizaci. Vítáme spolupráci i na nových konceptech. Připravujeme také nové varianty pítek; o jejich podobě a dostupnosti budeme informovat.</p>
+        <Link to="/planovani-projektu" className="mag36-outline">Probrat vlastní projekt <ArrowRight size={17} aria-hidden="true"/></Link>
       </div>
-      <figure><img src={PHOTO+'nemojov-detail.webp'} alt="BENDY – detail nerezového prvku a vodní mlhy v Nemojově" loading="lazy"/><figcaption>Nemojov · detail mlžení</figcaption></figure>
-    </div>
+      <figure style={{aspectRatio:'auto',background:'transparent',overflow:'visible'}}>
+        <BrandViewportVideo src={WORKSHOP_FILM} poster={WORKSHOP_POSTER} label="Od nerezu k jemné mlze – skutečné záběry z dílny HolmTec a Zoo Praha" loop={false}/>
+        <figcaption style={{position:'static',background:'none',color:'var(--mag-muted)',padding:'12px 0 0',display:'block',fontWeight:400}}>Od nerezu k jemné mlze · skutečné záběry z vlastní výroby HolmTec a Zoo Praha.</figcaption>
+      </figure>
+    </section>
     <div className="mag36-photo-story">
       <img src={CDN+'59e4c0ca4314da714003357b5adfb0d1_linea-avenue-v13-navrh-sportovni-park-nadhled.webp'} alt="Návrhový nadhled mlhoviště ve sportovním parku" loading="lazy"/>
       <img src={PHOTO+'siskova-confirmed.webp'} alt="MRAK ve skutečné školní zahradě" loading="lazy"/>

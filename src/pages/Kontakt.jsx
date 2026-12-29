@@ -2,7 +2,7 @@ import ReviewForm from '@/components/forms/ReviewForm';
 import {intake} from '@/components/forms/webIntake';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
 import InquiryAttachments, { uploadInquiryAttachments, useInquiryAttachments } from '@/components/forms/InquiryAttachments';
 
 import { trackInquirySubmitted } from '@/lib/ga4';
@@ -87,7 +87,8 @@ export default function Kontakt() {
 
       <address className="mlz-contact-channels" aria-label="Přímý kontakt na obchodní tým">
         <a href={CONTACT.phoneLink}><Phone size={20} aria-hidden="true"/><span><small>Zavolejte nám</small><strong>{CONTACT.phone}</strong></span></a>
-        <a href={CONTACT.emailLink}><Mail size={20} aria-hidden="true"/><span><small>Napište nám</small><strong>{CONTACT.email}</strong></span></a>
+        <a href={CONTACT.emailLink}><Mail size={20} aria-hidden="true"/><span><small>Obchodní oddělení · Obchod 1</small><strong>{CONTACT.email}</strong></span></a>
+        <a href="https://wa.me/420774700390" target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true"/><span><small>WhatsApp</small><strong>Napsat zprávu</strong></span></a>
       </address>
 
       <div className="mlz-contact-grid">

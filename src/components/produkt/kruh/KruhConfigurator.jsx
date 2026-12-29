@@ -12,7 +12,7 @@ const stepButton = 'flex h-11 w-11 items-center justify-center text-foreground d
 
 const chip = (active) => `min-h-11 border px-4 text-sm font-medium transition-colors ${active ? 'border-[var(--brand-cyan-dark)] bg-accent/15 text-foreground' : 'border-border text-foreground hover:border-foreground'}`;
 
-export default function KruhConfigurator({ product, quantity, onQuantity, control, onControl, onInquiry, variants = [], variant, onVariant }) {
+export default function KruhConfigurator({ product, quantity, onQuantity, control, onControl, onInquiry, variants = [], variant, onVariant, variantPreview = null }) {
   const note = CONTROLS.find((item) => item.label === control)?.note;
 
   return (
@@ -38,7 +38,7 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
           </a>
         </div>
 
-        {variants.length > 0 && (
+        {variantPreview || (variants.length > 0 && (
           <div className="mt-6 border-t border-border pt-6">
             <p id="produkt-varianta" className="text-base font-bold text-foreground">Varianta</p>
             <div role="group" aria-labelledby="produkt-varianta" className="mt-3 flex flex-wrap gap-2">
@@ -47,7 +47,7 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
               ))}
             </div>
           </div>
-        )}
+        ))}
 
         <div className="mt-6 border-t border-border pt-6">
           <p id="kruh-ovladani" className="text-base font-bold text-foreground">Ovládání</p>

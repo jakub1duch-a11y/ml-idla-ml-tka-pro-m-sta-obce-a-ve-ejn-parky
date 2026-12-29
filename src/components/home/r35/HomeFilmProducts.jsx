@@ -3,23 +3,46 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { FILM_PRODUCTS } from '@/components/home/r35/homeFilmData';
+import { resolveHomeProductMedia } from '@/components/home/r35/homeProductMedia';
+import HomeProductPanelMedia from '@/components/home/r35/HomeProductPanelMedia';
 
-// Produkty z úvodního filmu: aktivní pás se rozšíří a na velké obrazovce přehraje svůj záběr.
+// HEKR R01: one film at a time; the portrait thumbnails and exact catalog
+// illustrations remain intact without filling a wider frame artificially.
 export default function HomeFilmProducts() {
-  const fallback={STÉBLO:'/media/studio/steblo-studio.webp',MRAK:'/media/studio/mrak-studio.webp',GATE:'/media/studio/gate-studio.webp'};
-  const [active, setActive] = useState(0);
-  const root=useRef(null);
-  const strip=useRef(null);
+  const [active,setActive] = useState(0);
+  const root=useRef(null),strip=useRef(null),frame=useRef(null);
   const [visible,setVisible]=useState(false);
-  useEffect(()=>{if(!root.current||!('IntersectionObserver' in window))return;const io=new IntersectionObserver(([e])=>setVisible(e.isIntersecting),{threshold:.35});io.observe(root.current);return ()=>io.disconnect();},[]);
   const still = usePresentationStill();
   const [desktop,setDesktop]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(min-width:1024px)').matches);
-  useEffect(()=>{const q=window.matchMedia('(min-width:1024px)');const sync=()=>setDesktop(q.matches);q.addEventListener('change',sync);return()=>q.removeEventListener('change',sync)},[]);
-  const motion = !still && visible && window.matchMedia('(min-width: 1024px) and (hover: hover)').matches;
+  const [hover,setHover]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(hover: hover)').matches);
+  useEffect(()=>{
+    if(!root.current||!('IntersectionObserver' in window))return;
+    const io=new IntersectionObserver(([event])=>setVisible(event.isIntersecting),{threshold:.35});
+    io.observe(root.current);return ()=>io.disconnect();
+  },[]);
+  useEffect(()=>{
+    const wide=window.matchMedia('(min-width:1024px)'), pointer=window.matchMedia('(hover: hover)');
+    const sync=()=>{setDesktop(wide.matches);setHover(pointer.matches);};
+    sync();wide.addEventListener?.('change',sync);pointer.addEventListener?.('change',sync);
+    return()=>{wide.removeEventListener?.('change',sync);pointer.removeEventListener?.('change',sync);};
+  },[]);
+  useEffect(()=>()=>{if(frame.current)cancelAnimationFrame(frame.current);},[]);
+  const motion = !still && visible && desktop && hover;
   const move = (delta) => {
     const next = (active + delta + FILM_PRODUCTS.length) % FILM_PRODUCTS.length;
     setActive(next);
-    requestAnimationFrame(() => strip.current?.children[next]?.scrollIntoView({block:'nearest',inline:'nearest',behavior:still?'auto':'smooth'}));
+    requestAnimationFrame(() => strip.current?.children[next]?.scrollIntoView({block:'nearest',inline:'center',behavior:still?'auto':'smooth'}));
+  };
+  const syncMobileScroll = () => {
+    if(desktop||!strip.current)return;
+    if(frame.current)cancelAnimationFrame(frame.current);
+    frame.current=requestAnimationFrame(()=>{
+      const track=strip.current;if(!track)return;
+      const center=track.getBoundingClientRect().left+track.clientWidth/2;
+      let nearest=0,min=Infinity;
+      Array.from(track.children).forEach((panel,index)=>{const box=panel.getBoundingClientRect();const distance=Math.abs(box.left+box.width/2-center);if(distance<min){min=distance;nearest=index;}});
+      setActive(nearest);frame.current=null;
+    });
   };
 
   return (
@@ -27,24 +50,23 @@ export default function HomeFilmProducts() {
       <div className="h35-head">
         <p className="h35-kicker">Produktové příběhy</p>
         <h2 id="h35-products-title">Devět produktových řad. Každá pro jiné místo.</h2>
-        <div className="h35-carousel-actions"><button type="button" onClick={()=>move(-1)} aria-label="Předchozí produkt"><ArrowLeft size={20} aria-hidden="true"/></button><button type="button" onClick={()=>move(1)} aria-label="Další produkt"><ArrowRight size={20} aria-hidden="true"/></button><Link className="h35-link" to="/katalog-mlzitek">Všechny produkty <ArrowRight size={16} aria-hidden="true" /></Link></div>
+        <div className="h35-carousel-actions"><span className="h35-panel-counter" aria-hidden="true">{String(active+1).padStart(2,'0')} / {FILM_PRODUCTS.length}</span><button type="button" onClick={()=>move(-1)} aria-label="Předchozí produkt"><ArrowLeft size={20} aria-hidden="true"/></button><button type="button" onClick={()=>move(1)} aria-label="Další produkt"><ArrowRight size={20} aria-hidden="true"/></button><Link className="h35-link" to="/katalog-mlzitek">Všechny produkty <ArrowRight size={16} aria-hidden="true" /></Link></div>
       </div>
-      <div ref={strip} className="h35-strip h35-strip--expanded">
-        {FILM_PRODUCTS.map((product, index) => (
-          <Link key={product.to} to={product.to} className={'h35-panel' + (index === active ? ' is-active' : '') + ((product.studio || desktop&&!product.desktopPoster&&product.name!=='KATALOG') ? ' is-studio' : '')}
-            onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} aria-label={`${product.name}: ${product.line}. ${product.origin}`}>
-            {desktop ? <img src={product.desktopPoster||fallback[product.name]||product.poster} alt="" loading="lazy" decoding="async" style={!product.desktopPoster&&product.name!=='KATALOG'?{objectFit:'contain'}:undefined}/> : <img src={product.poster} alt="" loading="lazy" decoding="async" />}
-            {motion && index === active && product.desktopPoster && product.video && <video src={product.video} poster={product.desktopPoster || product.poster} autoPlay muted loop playsInline preload="none" onLoadedMetadata={e=>{const v=e.currentTarget;if(v.videoWidth<1920||v.videoHeight<1080||Math.abs(v.videoWidth/v.videoHeight-16/9)>.025){v.pause();v.style.display="none";}}} aria-hidden="true" />}
+      <div ref={strip} className="h35-strip h35-strip--expanded" onScroll={syncMobileScroll}>
+        {FILM_PRODUCTS.map((product,index)=>{
+          const selected=index===active;
+          const media=resolveHomeProductMedia(product,desktop,selected);
+          return <Link key={product.to} to={product.to} className={'h35-panel'+(selected?' is-active':'')+(media.kind==='studio'?' is-studio':'')}
+            data-product-name={product.name} data-product-media={media.kind}
+            onMouseEnter={()=>{if(desktop&&hover)setActive(index);}} onFocus={()=>setActive(index)}
+            aria-label={product.name+': '+product.line+'. '+media.origin+(media.videoOrigin?'. Film: '+media.videoOrigin:'')}>
+            <HomeProductPanelMedia key={media.src} media={media} allowVideo={motion&&selected}/>
             <span className="h35-panel-shade" aria-hidden="true" />
-            
-            <span className="h35-panel-copy">
-              <strong>{product.name}</strong>
-              <span>{product.line}</span>
-              <em>{product.cta || 'Otevřít produkt'} <ArrowRight size={16} aria-hidden="true" /></em>
-            </span>
-          </Link>
-        ))}
+            <span className="h35-panel-copy"><strong>{product.name}</strong><span>{product.line}</span><em>{product.cta || 'Otevřít produkt'} <ArrowRight size={16} aria-hidden="true" /></em></span>
+          </Link>;
+        })}
       </div>
     </section>
   );
 }
+

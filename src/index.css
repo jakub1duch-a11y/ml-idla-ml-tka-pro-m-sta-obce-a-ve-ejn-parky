@@ -903,7 +903,7 @@ a.ce-primary-cta:focus-visible {
 .mlz-brand-primary,.mlz-brand-partner{display:inline-flex;align-items:center;min-height:44px}
 .mlz-brand-partner{padding-left:12px;border-left:1px solid rgba(133,163,173,.38);transition:opacity .15s,transform .15s}
 .mlz-brand-partner img{display:block;width:105px;height:auto;object-fit:contain}
-.mlz-site-header--hero .mlz-brand-partner img{padding:4px 5px;background:#fff;border-radius:4px}
+.mlz-site-header--hero .mlz-brand-partner img{padding:0;background:transparent;filter:brightness(0) invert(1)}
 .mlz-brand-partner:hover{opacity:.83;transform:translateY(-1px)}
 .mlz-brand-partner:focus-visible,.mlz-brand-primary:focus-visible{outline:2px solid #1eb7c9;outline-offset:3px;border-radius:4px}
 .mlz-quote-icon{display:none}
@@ -921,3 +921,8 @@ a.ce-primary-cta:focus-visible {
 }
 @media(max-width:360px){.mlz-brand-primary img{height:24px}.mlz-brand-partner img{width:57px}.mlz-brand-pair{gap:5px}.mlz-brand-partner{padding-left:5px}}
 @media(prefers-reduced-motion:reduce){.mlz-brand-partner{transition:none}.mlz-brand-partner:hover{transform:none}}
+
+/* Mobile inquiry action: readily recognizable conversation, 44 px hit target. */
+.mlz-quote-mobile-label{display:none}
+@media(max-width:600px){.mlz-header-cta.ds-btn-secondary{border-radius:50px!important;background:transparent!important;color:inherit!important;border:1px solid currentColor!important;min-width:44px;min-height:44px;gap:4px}.mlz-site-header--hero .mlz-header-cta.ds-btn-secondary{color:#d5faff!important}.mlz-site-header--light .mlz-header-cta.ds-btn-secondary{color:#0d6478!important}.mlz-header-cta.ds-btn-secondary:active{background:rgba(34,211,238,.18)!important}}
+@media(min-width:390px) and (max-width:600px){.mlz-header-cta.ds-btn-secondary{width:auto;min-width:70px;padding:0 10px!important}.mlz-quote-mobile-label{display:inline;font-size:11px;font-weight:650;line-height:1}}

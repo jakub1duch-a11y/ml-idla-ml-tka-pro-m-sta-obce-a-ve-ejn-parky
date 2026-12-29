@@ -1,4 +1,5 @@
 import HeroAtmosphere from '@/components/ui/HeroAtmosphere';
+import { selectUsageProducts } from '@/lib/usagePackages';
 import AllProductsCatalog from '@/components/kategorie/AllProductsCatalog';
 import HeroBackgroundVideo from '@/components/ui/HeroBackgroundVideo';
 import ProductExperience from '@/components/ui/ProductExperience';
@@ -49,10 +50,7 @@ export default function Eventy() {
   useEffect(() => {
     setSEO(SEO_PAGES.eventy);
     base44.entities.Product.list().catch(() => []).then(p => {
-      const preferred = ['mlzna-brana-gate', 'brana-bendy', 'aura-duo', 'linea-gate'];
-      const all = (p || []).filter((item) => item?.slug && !String(item.name || '').startsWith('ARCHIV'));
-      const curated = preferred.map((slug) => all.find((item) => item.slug === slug)).filter(Boolean);
-      setProducts(curated.length ? curated : all.slice(0, 4));
+      setProducts(selectUsageProducts(p || [], 'events'));
     }).finally(() => setLoading(false));
   }, []);
 

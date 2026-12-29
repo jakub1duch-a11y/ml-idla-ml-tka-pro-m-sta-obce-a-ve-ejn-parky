@@ -8,7 +8,6 @@ import Footer from './Footer';
 import LocalizedFooter from './LocalizedFooter';
 import { getLocaleFromPath } from '@/lib/i18n';
 import CookieConsent from '@/components/common/CookieConsent';
-import WhatsAppContactWidget from '@/components/common/WhatsAppContactWidget';
 import useGlobalLenis from '@/hooks/useGlobalLenis';
 import ScrollMotionController from '@/components/common/ScrollMotionController';
 import 'lenis/dist/lenis.css';
@@ -79,7 +78,6 @@ export default function SiteLayout() {
         aria-hidden={revealEnabled && !footerVisible ? 'true' : undefined}>
         {locale === 'cs' ? <Footer /> : <LocalizedFooter locale={locale} />}
       </div>
-      {locale === 'cs' && <WhatsAppContactWidget />}
     </div>
   );
 }

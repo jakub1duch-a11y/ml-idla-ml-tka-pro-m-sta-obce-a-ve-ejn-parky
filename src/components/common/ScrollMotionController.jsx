@@ -31,7 +31,7 @@ export default function ScrollMotionController() {
     const feedback=event=>{
       if(event.button!==0 || event.pointerType==='touch'||prefersStill()||!Element.prototype.animate)return;
       const control=event.target instanceof Element?event.target.closest('a[href],button:not([disabled])'):null;
-      if(!control||!control.closest('.architecture-site')||control.closest('form,[role="dialog"],[aria-disabled="true"],[data-no-scroll-motion]'))return;
+      if(!control||!control.closest('.architecture-site')||control.closest('form,[role="dialog"],[aria-disabled="true"]'))return;
       clear();
       const node=document.createElement('span');
       node.setAttribute('aria-hidden','true');

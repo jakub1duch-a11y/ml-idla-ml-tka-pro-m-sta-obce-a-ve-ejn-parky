@@ -55,7 +55,7 @@ export default function SchoolSolutions(){
  const s=solutions[active];
  return <section ref={root} id="navrhova-reseni" className="school-solutions" aria-labelledby="school-solutions-title">
  <div ref={panel} className="school-solutions-panel">
- <header><p className="school-kicker">Pro vaši školní zahradu</p><h2 id="school-solutions-title">Návrhová řešení.</h2><p>Jeden prvek nebo ucelená sestava. Vybereme vhodné řešení podle prostoru.</p></header>
+ <header><p className="school-kicker">Pro vaši školní zahradu</p><h2 id="school-solutions-title">Návrhová řešení.</h2><p>Od jednoho mlžítka po ucelenou sestavu několika prvků. Pro vaši zahradu navrhneme kombinaci podle dispozice, dohledu a bezpečného umístění.</p></header>
  <div className="school-solutions-layout">
  <div ref={visuals} className="school-solutions-visuals">
   <div ref={track} className="school-solutions-track" role="group" tabIndex={0} aria-label="Katalogové ukázky návrhových řešení" onScroll={onScroll}>{solutions.map((v,i)=><figure key={v.label} className={'school-solution-frame'+(i===active?' active':'')}><img src={v.image} alt={v.alt} loading="lazy" decoding="async"/><figcaption>{v.label} · katalogová ukázka, nikoliv realizace ve škole</figcaption></figure>)}</div>

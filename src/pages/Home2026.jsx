@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import ExploreNews from '@/components/blog/ExploreNews';
 import HomeFilmHero from '@/components/home/r35/HomeFilmHero';
 import HomeCutReel from '@/components/home/r35/HomeCutReel';
@@ -7,7 +7,6 @@ import HomeFilmProducts from '@/components/home/r35/HomeFilmProducts';
 import HomeSpaceReel from '@/components/home/r35/HomeSpaceReel';
 import HomeHowScene from '@/components/home/r35/HomeHowScene';
 import HomeRealFilm from '@/components/home/r35/HomeRealFilm';
-import useHomeFilmMotion from '@/components/home/r35/useHomeFilmMotion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
@@ -16,6 +15,7 @@ import '@/styles/home-2026-redesign.css';
 import HomeGsapMotion from '@/components/home/new/HomeGsapMotion';
 import '@/styles/home-r35.css';
 import '@/styles/darwin-editorial-2027.css';
+import '@/styles/hekr-home-r053.css';
 
 const HomeInquiryForm = lazy(() => import('@/components/home/new/HomeInquiryForm'));
 
@@ -60,8 +60,6 @@ function HomeLinkSection({ label, title, text, links }) {
 }
 
 export default function Home2026() {
-  const film = useRef(null);
-  useHomeFilmMotion(film);
   useEffect(() => {
     setSEO({
       title: 'Designová mlžítka, mlžné brány a mlžné sochy | MLŽIDLA.cz',
@@ -71,16 +69,16 @@ export default function Home2026() {
     });
   }, []);
 
-  return <div className="ml-home26 darwin-home"><MotionConfig reducedMotion="user">
+  return <div className="ml-home26 darwin-home hekr-home-r053"><MotionConfig reducedMotion="user">
     <HomeGsapMotion />
-    <div ref={film} className="h35">
+    <div className="h35">
       <HomeFilmHero />
-      <HomeCutReel />
       <HomeFilmProducts />
-      <HomeCollections />
-      <HomeSpaceReel />
-      <HomeHowScene />
       <HomeRealFilm />
+      <HomeCollections />
+      <HomeHowScene />
+      <HomeSpaceReel />
+      <HomeCutReel />
     </div>
     <ExploreNews compact/>
     <HomeLinkSection

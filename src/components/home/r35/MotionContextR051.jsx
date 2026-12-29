@@ -2,7 +2,7 @@ import React,{useState,useRef} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowRight} from 'lucide-react';
 const data=[
- {name:'Města a náměstí',text:'Architektonické osvěžení na místech, kde se lidé zastavují.',to:'/mlzitka-pro-mesta-obce',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp',wide:true},
+ {name:'Města a náměstí',text:'Architektonické osvěžení na místech, kde se lidé zastavují.',to:'/mlzitka-pro-mesta-obce',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/0266ce8f72acce3e582674b0609b7a0d_MLZ_R051_PUBLIC_JICIN_HERO_POSTER_1920x1080.webp',wide:true},
  {name:'Parky a zahrady',text:'Jemná mlha a zeleň v pobytovém prostoru.',to:'/rezidencni-mlzeni',poster:'/media/optimized/e7593e68f_realizace-IMG_5072.webp'},
  {name:'Náměstí a akce',text:'Samostatně stojící třínohé řešení pro otevřenou plochu.',to:'/produkt/teepee',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp',wide:true},
 ];

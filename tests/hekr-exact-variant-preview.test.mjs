@@ -7,8 +7,8 @@ test('BENDY labels are tied to the exact catalog variant and correct media',()=>
   const rows=getVariantRecords(bendy,['BENDY 60 – zahradní','BENDY 76 – městské']);
   assert.deepEqual(rows.map(x=>x.name),['BENDY_60','BENDY_76']);
   const a=getVariantMedia(bendy,rows[0],studio), b=getVariantMedia(bendy,rows[1],studio);
-  assert.match(a.url,/BENDY60\.png/);assert.match(b.url,/r388-park-den/);
-  assert.equal(b.kind,'design');assert.notEqual(a.url,b.url);
+  assert.match(a.url,/BENDY60\.png/);assert.equal(b.url,'');
+  assert.equal(b.kind,'pending');assert.notEqual(a.url,b.url);
 });
 test('LINEA multi-variant cannot fall back to generic studio or gallery',()=>{
   const p={slug:'linea-mlzitko',variants:[{name:'LINEA TR 50'},{name:'LINEA JA 70'}]};

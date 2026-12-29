@@ -44,7 +44,7 @@ function ProductStage({ product, reduced }) {
       setView((current) => (current + (dx < 0 ? 1 : -1) + urls.length) % urls.length);
       touch.current = null;
     }}>
-      <span className="mpe-stage-label">{mediaIsDesignFilm ? designFilm.label : designHero && media===designHero ? 'Návrhová vizualizace' : mediaIsVideo ? 'Video produktu' : 'Galerie produktu'}</span>
+      <span className="mpe-stage-label">{mediaIsDesignFilm ? designFilm.label : designHero && media===designHero ? 'Ilustrační vizualizace, konfigurace dle technických údajů' : mediaIsVideo ? 'Video produktu' : 'Galerie produktu'}</span>
       <motion.div key={media || 'empty'} className="mpe-media"
       initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduced ? 0 : 0.35 }}>

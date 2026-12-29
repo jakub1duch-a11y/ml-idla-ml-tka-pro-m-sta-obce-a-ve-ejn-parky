@@ -87,6 +87,8 @@ function normalizedAssetText(...values) {
 
 /** Reject files whose filename/title explicitly identifies a different product. */
 export function isProductMediaAllowed(product, ...mediaIdentity) {
+  // Geometry mismatch, not just nozzle count: vertical AURA R383 and rejected black OSTREV.
+  if(mediaIdentity.some(value=>typeof value==='string' && /a39cb1a9bda082226b8718cef7461802|d32021d58f7bc7e5b7b12723bc61f010|MLZ_R383_(?:SCROLL_HERO_)?AURA|a4f3f6b43_generated_image/i.test(value))) return false;
   const slug = String(product?.slug || '').toLowerCase();
   const url = mediaIdentity.find((value) => typeof value === 'string' && (value.startsWith('http://') || value.startsWith('https://'))) || '';
   const rawName = String(url).split('/').pop().split('?')[0].split('#')[0];

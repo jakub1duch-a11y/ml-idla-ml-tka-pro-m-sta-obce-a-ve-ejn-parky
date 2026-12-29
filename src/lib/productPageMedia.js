@@ -71,7 +71,6 @@ const STUDIO_CARD_IMAGES = Object.freeze({
   "bendy-radius-m": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/3a1989c1d_b6fd0b135_file_00000000ede481f4914fb4d80c173604.webp",
   "bendy-radius-s": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/cb6c3c0d4_69c22b375_file_00000000fb4c82469c90ac7d4b9f81c9.webp",
   "mlzitko-steblo": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/1a97d09ea_486dbd1bb_mlzitko-steblo-katalog2.webp",
-  "ostrev-city": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/a4f3f6b43_generated_image.png",
   "linea-avenue": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/16850234c_e3e9b011c_generated_image.webp",
   "linea-CE-gate": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/39face80d_ab84deeba_generated_image.webp",
   "bendy-alej": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/631427cc4_f948bad15_generated_image.webp",

@@ -25,8 +25,8 @@ export default function CatalogCard({ product, recommended = false }) {
       <div className="media">
         {preview && <img src={getOptimizedMediaUrl(preview)} onError={fallback} alt={product.name + (kind === 'design' ? ' – návrhové řešení' : ' – produktový pohled')} loading="lazy" decoding="async" />}
         {playing && clip && <video src={clip.video} poster={clip.poster} autoPlay muted loop playsInline preload="none" aria-hidden="true" onError={()=>setPlaying(false)} />}
-        {playing && designFilm && <span className="absolute bottom-2 left-2 bg-white/90 px-2 py-1 text-[11px] text-slate-700">{designFilm.label.split(' · ')[0]} · návrh</span>}
-        {!playing && kind === 'design' && <span className="absolute bottom-2 left-2 bg-white/90 px-2 py-1 text-[11px] text-slate-700">Návrhový pohled</span>}
+        {playing && designFilm && <span className="absolute bottom-2 left-2 bg-white/90 px-2 py-1 text-[11px] text-slate-700">{designFilm.label.split(' · ')[0]} · ilustrační vizualizace</span>}
+        {!playing && (kind === 'design' || kind === 'context' && product.slug === 'ostrev-city') && <span className="absolute bottom-2 left-2 bg-white/90 px-2 py-1 text-[11px] text-slate-700">{kind === 'context' ? 'Pohled z prostoru' : 'Návrhový pohled'}</span>}
         {recommended && <span className="ds-badge-primary absolute left-3 top-3">Doporučujeme</span>}
       </div>
       <div className="body">

@@ -35,6 +35,7 @@ export default function ScrollMotionController() {
       clear();
       const node=document.createElement('span');
       node.setAttribute('aria-hidden','true');
+      node.setAttribute('data-hekr-click-feedback','');
       Object.assign(node.style,{position:'fixed',width:'64px',height:'64px',left:event.clientX+'px',top:event.clientY+'px',zIndex:'90',borderRadius:'50%',pointerEvents:'none',background:'radial-gradient(circle,rgba(34,211,238,.32),rgba(34,211,238,.10) 38%,transparent 73%)'});
       document.body.appendChild(node);glow=node;
       animation=node.animate([{transform:'translate(-50%,-50%) scale(.48)',opacity:.85},{transform:'translate(-50%,-50%) scale(1.28)',opacity:0}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});

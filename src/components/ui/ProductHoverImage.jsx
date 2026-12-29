@@ -150,7 +150,7 @@ export default function ProductHoverImage({ product, alt = '', className = '', o
       {/* Render all views stacked, toggle opacity for crossfade */}
       {views.map((view, idx) => {
         const isActive = idx === (cleanPreview ? 0 : activeView);
-        const styleClass = cleanPreview || view.type === 'studio' || view.type === 'product'
+        const styleClass = fullBleed ? 'object-cover object-center' : cleanPreview || view.type === 'studio' || view.type === 'product'
           ? 'object-contain object-center p-[4%] sm:p-[5%]'
           : (VIEW_STYLES[view.type] || 'object-cover');
 

@@ -16,13 +16,14 @@ export default function ProductSceneHero({ product, image, photos = [], onInquir
   useEffect(() => setActive(0), [product.slug]);
   const shown = views[active] || views[0];
   const isDesign = isAvenueDesignPhoto(shown) || isProductDesignPhoto(shown);
+  const nativeWideDesign = isDesign && /_FHD_R04[23]_NAVRH/.test(shown||'');
 
   return (
     <section id="prehled" className="bg-secondary text-secondary-foreground">
       {shown ? (
         <div className="w-full bg-[#EDF5F7] pt-[var(--site-header-height,82px)]">
-          <div ref={frame} className="relative aspect-[4/5] min-h-[300px] w-full overflow-hidden bg-[#FAF9F6] sm:aspect-[16/10] lg:aspect-[16/8]">
-            {isDesign && <img src={shown} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl opacity-40" />}
+          <div ref={frame} className={`relative w-full overflow-hidden bg-[#FAF9F6] ${nativeWideDesign ? 'aspect-video' : 'aspect-[4/5] min-h-[300px] sm:aspect-[16/10] lg:aspect-[16/8]'}`}>
+            {isDesign && !nativeWideDesign && <img src={shown} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl opacity-40" />}
             <img
               key={shown}
               src={shown}
@@ -30,7 +31,7 @@ export default function ProductSceneHero({ product, image, photos = [], onInquir
               sizes="100vw"
               alt={`${product.name}: ${isDesign ? 'návrhová vizualizace' : 'pohled'} ${active+1}`}
               fetchPriority="high"
-              className={`absolute inset-0 h-full w-full ${isDesign ? 'object-contain object-center' : 'object-contain p-3 sm:p-5'}`}
+              className={`absolute inset-0 h-full w-full ${nativeWideDesign ? 'object-cover object-center' : isDesign ? 'object-contain object-center' : 'object-contain p-3 sm:p-5'}`}
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 bg-secondary px-5 py-3 text-secondary-foreground sm:px-8">

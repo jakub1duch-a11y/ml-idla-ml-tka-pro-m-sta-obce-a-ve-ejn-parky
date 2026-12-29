@@ -8,6 +8,7 @@ import { FAMILIES, getLine, getFamily, getFamilyById, sortByStructure } from '@/
 import { SPACE_RECOMMENDATIONS, rankProductsForSpace, isTopSpacePick } from '@/lib/catalogSpaceRecommendations';
 import LineChips from '@/components/kolekce/LineChips';
 import CatalogCard from '@/components/kolekce/CatalogCard';
+import CatalogGuideSection from '@/components/katalog/CatalogGuideSection';
 
 const SPACE_FILTERS = [
   { value: 'all', label: 'Všechny prostory' },
@@ -83,6 +84,7 @@ export default function Kolekce() {
       </section>
 
       <div id="catalog" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:px-8 lg:px-10">
+        <div className="mb-10"><CatalogGuideSection /></div>
         <div className="arch-filters border border-border bg-card p-4">
           <p id="katalog-prostor" className="text-sm font-bold text-foreground">Typ prostoru</p>
           <div role="group" aria-labelledby="katalog-prostor" className="mt-3 flex flex-wrap gap-2">

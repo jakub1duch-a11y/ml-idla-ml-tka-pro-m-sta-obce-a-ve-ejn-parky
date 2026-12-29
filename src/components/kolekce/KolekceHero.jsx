@@ -78,7 +78,7 @@ export default function KolekceHero() {
       <p className="catalog-video-hero-eyebrow">Katalog / MLŽIDLA®</p>
       <h1 id="catalog-hero-title">Katalog mlžítek, mlžných bran a mlhovišť</h1>
       <p className="catalog-video-hero-description">Prohlédněte si nerezová mlžítka pro města, obce, parky, hřiště, sportoviště i zahrady. Vyberte produktovou řadu nebo filtrujte podle prostoru a záměru.</p>
-      <div className="catalog-video-hero-actions"><a href="#catalog">Přehled všech produktů <ArrowRight size={18} aria-hidden="true" /></a><Link to="/pruvodce-vyberem">Najít vhodné mlžítko <ArrowRight size={18} aria-hidden="true" /></Link></div>
+      <div className="catalog-video-hero-actions"><a href="#catalog">Přehled všech produktů <ArrowRight size={18} aria-hidden="true" /></a><Link to="/poptavka">Poradit s výběrem <ArrowRight size={18} aria-hidden="true" /></Link></div>
 
     </div>
   </section>;

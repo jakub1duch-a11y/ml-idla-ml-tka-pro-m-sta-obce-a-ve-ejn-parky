@@ -6,7 +6,6 @@ import { setSEO } from '@/lib/seo';
 import ProductFilterGrid from '@/components/chytra/ProductFilterGrid';
 import AccessoriesSection from '@/components/chytra/AccessoriesSection';
 import SmartSystemPreview from '@/components/katalog/SmartSystemPreview';
-import CatalogGuideSection from '@/components/katalog/CatalogGuideSection';
 import FeatureIconRow from '@/components/common/FeatureIconRow';
 import '@/styles/reference-motion.css';
 
@@ -41,7 +40,6 @@ export default function Katalog() {
       <div id="catalog" className="catalog-pattern hero-gallery-anchor relative mx-auto max-w-7xl px-6 pb-10 pt-16 lg:px-10 lg:pt-20">
         
 
-        <div className="mb-12"><CatalogGuideSection /></div>
         <FeatureIconRow items={CATALOG_FEATURES} className="mb-10" />
 
         {/* Desktop tab bar */}

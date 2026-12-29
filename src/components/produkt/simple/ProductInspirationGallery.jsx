@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useId } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
@@ -18,7 +19,7 @@ function Slide({ item, name }) {
  },[item.motionImage]);
  return <div ref={ref} className="inspiration-slide" role="group" aria-label={label}>
    {item.kind==='video' ? <FilmClip video={item.url} poster={item.poster} alt={label} contain className="inspiration-media" />
-     : <img className="inspiration-media" src={item.motionImage && near && !still ? item.motionImage : item.url} alt={label} loading="lazy" decoding="async" />}
+     : item.href?<Link className="inspiration-linked" to={item.href} aria-label={label}><img className="inspiration-media" src={item.url} alt={label} loading="lazy" decoding="async"/><span className="inspiration-link-label">{item.label}</span></Link>:<img className="inspiration-media" src={item.motionImage && near && !still ? item.motionImage : item.url} alt={label} loading="lazy" decoding="async" /> }
  </div>;
 }
 

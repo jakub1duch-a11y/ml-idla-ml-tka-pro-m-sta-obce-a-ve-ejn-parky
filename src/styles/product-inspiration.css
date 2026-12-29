@@ -24,3 +24,8 @@
 .inspiration-hint{max-width:1280px;margin:12px auto 0;padding-inline:clamp(20px,5vw,56px);font-size:.77rem;letter-spacing:.07em;color:#35515f}
 @media(max-width:600px){.inspiration-track.inspiration-mosaic{grid-auto-columns:74vw;max-height:410px;gap:6px}.inspiration-mosaic .inspiration-slide{max-height:185px;aspect-ratio:16/10}}
 @media(prefers-reduced-motion:reduce){.inspiration-track{scroll-snap-type:none;scroll-behavior:auto!important}}
+
+.inspiration-linked{height:100%;display:flex;flex-direction:column;text-decoration:none;color:#0b2836;min-height:0}
+.inspiration-linked .inspiration-media{flex:1;min-height:0;height:0}
+.inspiration-link-label{display:block;padding:7px 12px;font-size:.82rem;background:#edf4f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inspiration-linked:focus-visible{outline:2px solid #08788b;outline-offset:-2px}

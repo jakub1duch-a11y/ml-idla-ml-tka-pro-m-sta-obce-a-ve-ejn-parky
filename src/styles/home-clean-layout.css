@@ -18,8 +18,3 @@
   .home-clean section h1,
   .home-clean section h2 { overflow-wrap: break-word; }
 }
-
-.architecture-gallery-grid{height:clamp(420px,40vw,640px)}
-.architecture-gallery-grid .swiper-wrapper{align-items:stretch}
-.architecture-gallery-grid .architecture-gallery-slide{min-height:0}
-@media(max-width:600px){.architecture-gallery-grid{height:420px}}

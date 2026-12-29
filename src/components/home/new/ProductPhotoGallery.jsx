@@ -2,17 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { A11y, Keyboard, Mousewheel, Navigation, Pagination, Grid } from 'swiper/modules';
+import { A11y, Keyboard, Mousewheel, Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import 'swiper/css/grid';
-import { JICIN_WIDE, GARDEN_WIDE, TEEPEE_WIDE } from '@/lib/verifiedProductMotion';
-import { APPROVED_INSPIRATION } from '@/lib/productInspirationCatalog.mjs';
-import FilmClip from '@/components/common/FilmClip';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, MoveHorizontal, ShieldCheck } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-const LEGACY_MEDIA = [
+const MEDIA = [
   {
     "title": "BENDY ve městě",
     "url": "/media/optimized/eb80e8486_IMG_1789934399993.webp",
@@ -121,14 +117,6 @@ const LEGACY_MEDIA = [
   }
 ];
 
-const MEDIA = [
- {title:'BENDY · Jičín',url:JICIN_WIDE.poster,tag:'Náměstí a města',href:'/produkt/mlzitko-bendy',text:'Doložená realizace na náměstí.'},
- {title:'BENDY + LINEA · zahrada',url:GARDEN_WIDE.poster,tag:'Gastro a zahrady',href:'/produkt/linea-mlzitko',text:'Skutečná kombinace dvou tvarů.'},
- {title:'TÝPÍ · Nové Město na Moravě',url:TEEPEE_WIDE.poster,tag:'Náměstí a města',href:'/produkt/teepee',text:'Skutečné nerezové mlžítko v prostoru.'},
- {title:'BENDY v pohybu',url:JICIN_WIDE.video,poster:JICIN_WIDE.poster,tag:'Videa',href:'/produkt/mlzitko-bendy'},
- {title:'BENDY + LINEA v pohybu',url:GARDEN_WIDE.video,poster:GARDEN_WIDE.poster,tag:'Videa',href:'/produkt/linea-mlzitko'},
- {title:'TÝPÍ v pohybu',url:TEEPEE_WIDE.video,poster:TEEPEE_WIDE.poster,tag:'Videa',href:'/produkt/teepee'}
-];
 const FILTERS = ['Vše', 'Náměstí a města', 'Sportoviště', 'Školy a školky', 'Gastro a zahrady', 'Hotely a wellness', 'Nádraží a uzly', 'Produkty', 'Videa'];
 const ENVIRONMENT_TAG = {
   namesti: 'Náměstí a města',
@@ -226,16 +214,13 @@ export default function ProductPhotoGallery() {
     map((item) => ({
       title: `${item.product_name || item.product_title || PRODUCT_NAMES_BY_SLUG[item.product_slug] || 'Mlžítko MLŽIDLA'} · ${item.space_name || item.media_group || 'konkrétní prostor'}`,
       url: item.file_url,
-      tag: ENVIRONMENT_TAG[APPROVED_INSPIRATION.find(r=>r.slug===item.product_slug&&r.url===item.file_url)?.environment] || 'Produkty',
+      tag: 'Produkty',
       badge: item.media_role === 'realization' || item.media_role === 'reference' ? 'Náhled v prostoru' : 'Produktový náhled',
       href: item.product_slug ? `/produkt/${item.product_slug}` : '/mlzidla-mlzitka',
       text: `Náhled mlžítka v prostoru: ${item.space_name || item.media_group || 'konkrétní prostor'}.`
     }));
 
-    const allowed = new Set(APPROVED_INSPIRATION.filter(item=>item.kind==='image').map(item=>item.slug+'|'+item.url));
-    const safeMedia=media.filter(item=>allowed.has(item.href.replace('/produkt/','')+'|'+item.url));
-    const safeVisuals=visuals.filter(item=>allowed.has(item.href.replace('/produkt/','')+'|'+item.url));
-    const combined = [...MEDIA,...safeVisuals.sort((a,b)=>Number(b.primary)-Number(a.primary)),...safeMedia];
+    const combined = [...visuals.sort((a, b) => Number(b.primary) - Number(a.primary)), ...media, ...MEDIA];
     return [...new Map(combined.filter((item) => item?.url).map((item) => [item.url, item])).values()].slice(0, 30);
   }, [approvedVisuals, adminMedia]);
 
@@ -245,7 +230,7 @@ export default function ProductPhotoGallery() {
   // is interactive. It only runs on first scroll into view, never on reduced
   // motion, and stops if a visitor begins interacting with the slider.
   useEffect(() => {
-    if (true || reduced || !activeSwiper || items.length < 2 || hintPlayed.current || !sectionRef.current) return;
+    if (reduced || !activeSwiper || items.length < 2 || hintPlayed.current || !sectionRef.current) return;
     const timers = [];
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || hintPlayed.current || userInteracted.current) return;
@@ -291,9 +276,9 @@ export default function ProductPhotoGallery() {
           className="relative">
           
           <Swiper
-            modules={[A11y, Keyboard, Mousewheel, Navigation, Pagination, Grid]}
-            slidesPerView={1.18}
-            spaceBetween={8}
+            modules={[A11y, Keyboard, Mousewheel, Navigation, Pagination]}
+            slidesPerView={1.06}
+            spaceBetween={16}
             onSwiper={(swiper) => { setActiveSwiper(swiper); syncSwiper(swiper); }}
             onSlideChange={syncSwiper}
             onTouchStart={() => { userInteracted.current = true; }}
@@ -306,34 +291,39 @@ export default function ProductPhotoGallery() {
             grabCursor
             watchOverflow
             breakpoints={{
-              640: { slidesPerView: 1.8, spaceBetween: 10 },
-              900: { slidesPerView: 2.2, spaceBetween: 10 },
-              1180: { slidesPerView: 2.7, spaceBetween: 12 }
+              640: { slidesPerView: 1.65, spaceBetween: 18 },
+              900: { slidesPerView: 2.25, spaceBetween: 20 },
+              1180: { slidesPerView: 3, spaceBetween: 20 }
             }}
-            className={"mlzidla-product-swiper !pb-10 "+(items.length>=4?"architecture-gallery-grid":"")}
+            className="mlzidla-product-swiper !overflow-visible !pb-14"
             aria-label={`Galerie MLŽIDLA — ${filter}`}>
             
-          {items.map((item, index) => <SwiperSlide key={`${item.url}-${index}`} className="architecture-gallery-slide">
+          {items.map((item, index) => <SwiperSlide key={`${item.url}-${index}`} className="!h-auto">
           <motion.article
                 initial={reduced ? false : { opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: .18 }}
                 whileHover={reduced ? undefined : { y: -5 }}
                 transition={{ duration: reduced ? 0 : .42, delay: Math.min(index, 5) * .035, ease: [0.22, 1, 0.36, 1] }}
-                className="group flex h-full min-h-0 flex-col overflow-hidden rounded-sm bg-[#102b3f]">
+                className="inspiration-slider-card group flex h-full min-h-[28rem] flex-col overflow-hidden rounded-[28px] bg-[#102b3f] shadow-[0_24px_64px_rgba(0,0,0,.18)] transition-colors duration-300 hover:bg-[#15364b]">
                 
-            <div className="relative aspect-video min-h-0 w-full flex-1 overflow-hidden bg-black/20">
-              {item.tag === 'Videa' ? <FilmClip video={item.url} poster={item.poster} alt={item.title} contain className="h-full w-full"/> :
-                  <Link to={item.href} aria-label={item.title} className="block h-full w-full"><img src={item.url} alt={item.title} loading="lazy" decoding="async" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-full w-full object-contain object-center transition-transform duration-700 motion-safe:group-hover:scale-[1.015] motion-reduce:transition-none rounded-none" /></Link>}
+            <div className="relative aspect-[16/11] w-full overflow-hidden bg-black/20">
+              {item.tag === 'Videa' ? <video src={item.url} poster={item.poster} controls playsInline preload="metadata" aria-label={item.title} className="h-full w-full object-cover object-center" /> :
+                  <Link to={item.href} aria-label={item.title} className="block h-full w-full"><img src={item.url} alt={item.title} loading="lazy" decoding="async" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="h-full w-full object-cover object-center transition-transform duration-700 motion-safe:group-hover:scale-[1.035] motion-reduce:transition-none rounded-none" /></Link>}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06131e]/45 via-transparent to-transparent opacity-70" />
+              {item.tag !== 'Videa' && <span className={`pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full  px-3 py-1.5 text-[11px] font-semibold backdrop-blur-md ${item.approved ? ' bg-[#062433]/82 text-cyan-200' : ' bg-slate-950/72 text-white'}`}>{item.approved && <ShieldCheck size={13} />} {item.badge}</span>}
             </div>
-            <div className="flex items-center justify-between gap-2 px-3 py-2">
-              <Link to={item.href} className="flex w-full items-center justify-between gap-2 text-white hover:text-cyan-200"><h3 className="line-clamp-1 text-sm font-medium">{item.title}</h3><ArrowUpRight size={16} aria-hidden="true"/></Link>
+            <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[.12em] text-cyan-200/80">{item.tag}</p>
+              <Link to={item.href} className="flex items-start justify-between gap-3 text-white transition hover:text-cyan-200"><h3 className="line-clamp-2 text-lg font-semibold leading-tight tracking-[-.02em]">{item.title}</h3><ArrowUpRight size={19} className="mt-0.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></Link>
+              <p className="line-clamp-3 flex-1 text-sm leading-6 text-slate-200/90">{item.text || "Objevte tvar mlžítka a jeho umístění. Řešení přizpůsobíme konkrétnímu prostoru."}</p>
+              <Link to={item.href} className="inline-flex items-center gap-2 self-start text-xs font-bold uppercase tracking-[.12em] text-cyan-200 transition hover:gap-3 hover:text-white">{item.href.startsWith('/produkt/') ? 'Prohlédnout produkt' : 'Prohlédnout řešení'} <ArrowRight size={14} /></Link>
             </div>
           </motion.article>
           </SwiperSlide>)}
           </Swiper>
           {items.length > 1 && <div className="mt-2 flex items-center justify-between gap-4">
-            <p className="text-xs text-slate-300">Posouvejte do stran. Mimo galerii pokračujte dolů.</p>
+            <p className="text-xs text-slate-300">{Math.min(sliderState.index + 1, items.length)} / {items.length} náhledů<span className="hidden sm:inline"> · posuňte pro další inspiraci</span></p>
             <div className="flex shrink-0 gap-2">
               <button type="button" onClick={() => { userInteracted.current = true; activeSwiper?.slidePrev(); }} disabled={sliderState.isBeginning} aria-label="Předchozí náhled" className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white shadow-lg transition disabled:cursor-default disabled:opacity-30 hover:bg-cyan-200 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
                 <ChevronLeft size={23} aria-hidden="true" />

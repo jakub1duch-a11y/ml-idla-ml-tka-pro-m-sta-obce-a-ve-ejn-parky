@@ -1,6 +1,8 @@
 import React, { Suspense, lazy, useEffect, useRef } from 'react';
 import ExploreNews from '@/components/blog/ExploreNews';
 import HomeFilmHero from '@/components/home/r35/HomeFilmHero';
+import HomeMotionChapter from '@/components/home/new/HomeMotionChapter';
+import {useFilmViewport} from '@/components/produkt/cinematic/ProductFilmLibrary';
 import HomeCutReel from '@/components/home/r35/HomeCutReel';
 import HomeCollections from '@/components/home/r35/HomeCollections';
 import HomeFilmProducts from '@/components/home/r35/HomeFilmProducts';
@@ -61,6 +63,7 @@ function HomeLinkSection({ label, title, text, links }) {
 
 export default function Home2026() {
   const film = useRef(null);
+  const desktop=useFilmViewport();
   useHomeFilmMotion(film);
   useEffect(() => {
     setSEO({
@@ -75,7 +78,7 @@ export default function Home2026() {
     <HomeGsapMotion />
     <div ref={film} className="h35">
       <HomeFilmHero />
-      <HomeCutReel />
+      {desktop?<HomeMotionChapter />:<HomeCutReel />}
       <HomeFilmProducts />
       <HomeCollections />
       <HomeSpaceReel />

@@ -6,6 +6,7 @@ import { FILM_PRODUCTS } from '@/components/home/r35/homeFilmData';
 
 // Produkty z úvodního filmu: aktivní pás se rozšíří a na velké obrazovce přehraje svůj záběr.
 export default function HomeFilmProducts() {
+  const fallback={STÉBLO:'/media/studio/steblo-studio.webp',MRAK:'/media/studio/mrak-studio.webp',GATE:'/media/studio/gate-studio.webp'};
   const [active, setActive] = useState(0);
   const root=useRef(null);
   const strip=useRef(null);
@@ -30,10 +31,10 @@ export default function HomeFilmProducts() {
       </div>
       <div ref={strip} className="h35-strip h35-strip--expanded">
         {FILM_PRODUCTS.map((product, index) => (
-          <Link key={product.to} to={product.to} className={'h35-panel' + (index === active ? ' is-active' : '') + (product.studio ? ' is-studio' : '')}
+          <Link key={product.to} to={product.to} className={'h35-panel' + (index === active ? ' is-active' : '') + ((product.studio || desktop&&!product.desktopPoster&&product.name!=='KATALOG') ? ' is-studio' : '')}
             onMouseEnter={() => setActive(index)} onFocus={() => setActive(index)} aria-label={`${product.name}: ${product.line}. ${product.origin}`}>
-            {desktop ? (product.desktopPoster && <img src={product.desktopPoster} alt="" loading="lazy" decoding="async" />) : <img src={product.poster} alt="" loading="lazy" decoding="async" />}
-            {motion && index === active && product.desktopPoster && product.video && <video src={product.video} poster={product.desktopPoster || product.poster} autoPlay muted loop playsInline preload="none" aria-hidden="true" />}
+            {desktop ? <img src={product.desktopPoster||fallback[product.name]||product.poster} alt="" loading="lazy" decoding="async" style={!product.desktopPoster&&product.name!=='KATALOG'?{objectFit:'contain'}:undefined}/> : <img src={product.poster} alt="" loading="lazy" decoding="async" />}
+            {motion && index === active && product.desktopPoster && product.video && <video src={product.video} poster={product.desktopPoster || product.poster} autoPlay muted loop playsInline preload="none" onLoadedMetadata={e=>{const v=e.currentTarget;if(v.videoWidth<1920||v.videoHeight<1080||Math.abs(v.videoWidth/v.videoHeight-16/9)>.025){v.pause();v.style.display="none";}}} aria-hidden="true" />}
             <span className="h35-panel-shade" aria-hidden="true" />
             
             <span className="h35-panel-copy">

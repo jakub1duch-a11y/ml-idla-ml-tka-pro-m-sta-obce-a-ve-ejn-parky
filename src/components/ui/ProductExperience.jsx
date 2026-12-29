@@ -28,9 +28,10 @@ function ProductStage({ product, reduced }) {
   const designFilm=getProductDesignFilm(product.slug), designHero=getProductDesignHero(product.slug);
   const urls = [...new Set([designHero, product.image_url, ...(Array.isArray(product.gallery_urls) ? product.gallery_urls : [])].filter(url=>usable(url)&&isProductMediaAllowed(product,url)))];
   if(designFilm?.video&&!urls.includes(designFilm.video)) urls.splice(Math.min(1,urls.length),0,designFilm.video);
-  if (usable(product.video_url) && isVideo(product.video_url) && !urls.includes(product.video_url)) urls.push(product.video_url);
+  if (usable(product.video_url) && isVideo(product.video_url) && isProductMediaAllowed(product,product.video_url) && !urls.includes(product.video_url)) urls.push(product.video_url);
   const media = urls[view] || urls[0];
   const mediaIsVideo = isVideo(media);
+  const mediaIsDesignFilm=Boolean(designFilm && media===designFilm.video);
   const touch = useRef(null);
   return <>
     <div className="mpe-stage" onTouchStart={(event) => {
@@ -43,12 +44,12 @@ function ProductStage({ product, reduced }) {
       setView((current) => (current + (dx < 0 ? 1 : -1) + urls.length) % urls.length);
       touch.current = null;
     }}>
-      <span className="mpe-stage-label">{media===designFilm?.video ? designFilm.label : media===designHero ? 'Návrhová vizualizace' : mediaIsVideo ? 'Video produktu' : 'Galerie produktu'}</span>
+      <span className="mpe-stage-label">{mediaIsDesignFilm ? designFilm.label : designHero && media===designHero ? 'Návrhová vizualizace' : mediaIsVideo ? 'Video produktu' : 'Galerie produktu'}</span>
       <motion.div key={media || 'empty'} className="mpe-media"
       initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduced ? 0 : 0.35 }}>
         {mediaIsVideo ?
-        <video src={media===designFilm?.video?media:getOptimizedMediaUrl(media)} poster={media===designFilm?.video?designFilm.poster:undefined} controls muted playsInline preload="none"
+        <video src={mediaIsDesignFilm?media:getOptimizedMediaUrl(media)} poster={mediaIsDesignFilm?designFilm.poster:undefined} controls muted playsInline preload="none"
         aria-label={`${product.name} — video produktu`} /> :
         <ProductImage key={media} url={media} name={`${product.name} — fotografie ${view + 1}`} />}
       </motion.div>

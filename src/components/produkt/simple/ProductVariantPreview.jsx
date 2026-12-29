@@ -35,10 +35,10 @@ export function ArmistProfileSwitch({product}) {
 }
 
 export default function ProductVariantPreview({product,records,variant,onVariant}) {
+  const [unavailable,setUnavailable]=useState('');
   if(!records.length)return null;
   const selected=records.find(r=>r.name===variant);
   const media=selected?getVariantMedia(product,selected):null;
-  const [unavailable,setUnavailable]=useState('');
   const exactImage=Boolean(media?.url && unavailable!==media.url);
   return <section className="mt-6 border-t border-border pt-6" aria-labelledby="produkt-varianta">
     <p id="produkt-varianta" className="text-base font-bold text-foreground">Vyberte provedení</p>

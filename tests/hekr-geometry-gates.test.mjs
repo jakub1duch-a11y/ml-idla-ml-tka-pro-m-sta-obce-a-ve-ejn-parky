@@ -26,3 +26,11 @@ test('space configuration uses shared guarded preview instead of raw product ima
  assert.match(code,/getProductStudioPreview\(product\)/);
  assert.doesNotMatch(code,/src=\{product.image_url\}/);
 });
+test('public variant and guide do not render unfinished studio placeholders',()=>{
+ const variant=readFileSync('src/components/produkt/simple/ProductVariantPreview.jsx','utf8');
+ const guide=readFileSync('src/components/pruvodce/GuideRecommendationCard.jsx','utf8');
+ assert.match(variant,/exactImage&&<MediaFrame/);
+ assert.doesNotMatch(variant,/připravujeme|ImageOff|data-variant-media=\{good\?/);
+ assert.match(guide,/context && <figure/);
+ assert.doesNotMatch(guide,/připravujeme/);
+});

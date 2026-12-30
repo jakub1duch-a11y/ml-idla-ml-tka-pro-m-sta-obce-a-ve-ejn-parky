@@ -35,6 +35,7 @@ import AdminIntegrations from './AdminIntegrations';
 import { Bot } from 'lucide-react';
 import ProduktovyOptimalizatorChat from '@/components/admin/ProduktovyOptimalizatorChat';
 import BrandIconStudio from '@/components/admin/brand/BrandIconStudio';
+import AdminDesignStudio from './AdminDesignStudio';
 import AdminMcpConnect from './AdminMcpConnect';
 import AdminNotifications from './AdminNotifications';
 import AdminOffers from './AdminOffers';
@@ -64,6 +65,7 @@ const TABS = [
   { id: 'products', label: 'Produkty', icon: Package },
   { id: 'ai-optimalizace', label: 'AI optimalizace', icon: Wand2 },
   { id: 'brand-visuals', label: 'AI ikony & vizuály', icon: Sparkles },
+  { id: 'design-studio', label: 'Design & AI Studio', icon: Sparkles },
   { id: 'product-analytics', label: 'Produktová analýza', icon: TrendingUp },
   { id: 'reference-analytics', label: 'Analýza realizací', icon: BarChart3 },
   { id: 'references', label: 'Reference', icon: ImageIcon },
@@ -93,7 +95,7 @@ const TABS = [
 const TAB_GROUPS = [
   { label: 'Obchodní agenda', ids: ['dashboard', 'poptavky', 'bt-register', 'consultations', 'offers', 'outreach-pilot', 'approvals', 'orders', 'crm', 'tasks', 'unified-pipeline', 'sales-hub'] },
   { label: 'Správa webu', secondary: true, ids: ['products', 'references', 'blog', 'pages', 'media', 'marketing', 'instagram', 'analytics', 'product-analytics'] },
-  { label: 'Integrace a další nástroje', secondary: true, ids: ['integrations', 'hubspot', 'prospects', 'notifications', 'mobile-sales', 'chat', 'chatgpt', 'development', 'reference-analytics', 'ai-optimalizace', 'brand-visuals', 'ar', 'terminal', 'databricks'] },
+  { label: 'Integrace a další nástroje', secondary: true, ids: ['integrations', 'hubspot', 'prospects', 'notifications', 'mobile-sales', 'chat', 'chatgpt', 'development', 'reference-analytics', 'ai-optimalizace', 'brand-visuals', 'design-studio', 'ar', 'terminal', 'databricks'] },
 ];
 
 export default function Admin() {
@@ -165,6 +167,7 @@ export default function Admin() {
     products: AdminProducts,
     'ai-optimalizace': ProduktovyOptimalizatorChat,
     'brand-visuals': BrandIconStudio,
+    'design-studio': AdminDesignStudio,
     'product-analytics': AdminProductAnalytics,
     'reference-analytics': AdminReferenceAnalytics,
     references: AdminReferences,

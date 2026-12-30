@@ -1,0 +1,37 @@
+/* Product portfolio: brand UI tokens, exact source aspect ratios, no fake technical overlays. */
+.mlz-portfolio{max-width:1280px;margin:0 auto;padding:clamp(2.5rem,5vw,5rem) clamp(1.25rem,4vw,3rem);color:hsl(var(--foreground));background:hsl(var(--background))}
+.mlz-portfolio-head{display:grid;grid-template-columns:1fr minmax(0,440px);gap:2rem;align-items:end;margin-bottom:1.75rem}
+.mlz-portfolio-head h2{font-size:clamp(2rem,4.7vw,4.25rem);line-height:1;letter-spacing:-.05em;font-weight:650;margin:.45rem 0 0}
+.mlz-portfolio-eyebrow,.mlz-portfolio-pager>span{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:hsl(var(--muted-foreground))}
+.mlz-portfolio-head>p{font-size:1rem;line-height:1.65;color:hsl(var(--muted-foreground));margin:0}
+.mlz-portfolio-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1.1rem;align-items:start}
+.mlz-portfolio-stage{margin:0;min-width:0;border:1px solid hsl(var(--border));border-radius:1.4rem;overflow:hidden;background:hsl(var(--card))}
+.mlz-portfolio-open{position:relative;display:grid;place-items:center;aspect-ratio:4/3;width:100%;background:#eef1f2;overflow:hidden;padding:0;border:0}
+.mlz-portfolio-main-image{width:100%;height:100%;object-fit:contain;display:block;padding:clamp(.65rem,2vw,1.5rem)}
+.mlz-portfolio-zoom{position:absolute;right:.8rem;top:.8rem;display:flex;align-items:center;gap:.45rem;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:999px;padding:.65rem .8rem;font-size:.78rem;color:hsl(var(--foreground))}
+.mlz-portfolio-stage figcaption{padding:1rem 1.25rem 1.3rem;display:grid;gap:.35rem}
+.mlz-portfolio-stage figcaption>span{font-size:.72rem;font-variant-numeric:tabular-nums;letter-spacing:.13em;color:hsl(var(--muted-foreground))}
+.mlz-portfolio-stage figcaption>strong{font-size:1.15rem;line-height:1.3}
+.mlz-portfolio-stage figcaption>p{margin:0;font-size:.83rem;line-height:1.6;color:hsl(var(--muted-foreground))}
+.mlz-portfolio-aside{min-width:0}.mlz-portfolio-pager{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;gap:.5rem}.mlz-portfolio-pager>div{display:flex;gap:.45rem}
+.mlz-portfolio-pager button,.mlz-portfolio-dialog-head button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border:1px solid hsl(var(--border));border-radius:999px;background:hsl(var(--card));color:hsl(var(--foreground))}
+.mlz-portfolio-thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.mlz-portfolio-thumb{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid hsl(var(--border));border-radius:1rem;background:hsl(var(--card));color:hsl(var(--foreground));text-align:left;padding:0;transition:border-color .15s,box-shadow .15s}
+.mlz-portfolio-thumb[aria-pressed=true]{border:2px solid #0e4d57;box-shadow:0 0 0 2px #0e4d5718}
+.mlz-portfolio-thumb-image{width:100%;aspect-ratio:4/3;object-fit:contain;background:#eef1f2;padding:.4rem}
+.mlz-portfolio-thumb>span:last-child{padding:.65rem;font-size:.75rem;font-weight:650;line-height:1.35;min-height:2.7rem}
+.mlz-portfolio-thumb.is-hardware{border-style:dashed}.mlz-portfolio-thumb.is-hardware[aria-pressed=true]{border-style:solid}
+.mlz-portfolio-dialog{position:fixed;inset:0;max-width:min(1100px,96vw);width:100%;max-height:92dvh;border:1px solid hsl(var(--border));border-radius:1.25rem;padding:1rem;background:hsl(var(--card));color:hsl(var(--foreground));overflow:auto;margin:auto}
+.mlz-portfolio-dialog::backdrop{background:rgba(7,19,29,.82)}
+.mlz-portfolio-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-weight:650}
+.mlz-portfolio-dialog-image{display:block;width:100%;height:min(68dvh,720px);object-fit:contain;background:#eef1f2;margin:.75rem 0;border-radius:.65rem}
+.mlz-portfolio-dialog>p{font-size:.88rem;line-height:1.55}.mlz-portfolio-dialog .mlz-portfolio-pager{justify-content:center}
+.mlz-portfolio-cover{position:absolute;inset:0;background:#eef1f2;overflow:hidden;isolation:isolate}
+.mlz-portfolio-cover-image{width:100%;height:100%;object-fit:contain;display:block;padding:3%;transition:transform .35s ease}
+.mlz-portfolio-cover.is-design .mlz-portfolio-cover-image,.mlz-portfolio-cover.is-context .mlz-portfolio-cover-image{object-fit:cover;padding:0}
+.mlz-portfolio-cover-tag{position:absolute;bottom:.6rem;left:.6rem;right:.6rem;width:fit-content;max-width:calc(100% - 1.2rem);background:rgba(255,255,255,.92);color:#102b3a;border-radius:999px;padding:.35rem .65rem;font-size:.66rem;font-weight:650;line-height:1.2}
+.mlz-portfolio-unavailable{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:4rem;color:hsl(var(--muted-foreground));font-size:.8rem}
+.mlz-portfolio button:focus-visible{outline:2px solid #0e4d57;outline-offset:3px}
+@media(min-width:768px){.catalog-product-card:hover .mlz-portfolio-cover-image{transform:scale(1.025)}}
+@media(max-width:767px){.mlz-portfolio-head{grid-template-columns:1fr;gap:.7rem}.mlz-portfolio-layout{grid-template-columns:1fr}.mlz-portfolio-thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.mlz-portfolio-open{aspect-ratio:1/1}.mlz-portfolio-dialog{border-radius:.7rem}.mlz-portfolio-cover-tag{font-size:.65rem}}
+@media(prefers-reduced-motion:reduce){.mlz-portfolio-cover-image,.mlz-portfolio-thumb{transition:none!important}}

@@ -54,3 +54,24 @@ test('exact variant, request, control and constrained operation labels',()=>{
  const bad=buildCustomerReceipt({...fixture,fields:{control:'neznámý text',operating:'12 min soukromá poznámka',requestType:'constructor',variant:'https://example.invalid'}});
  for(const v of ['soukromá','neznámý text','constructor','example.invalid'])assert.ok(!bad.text.includes(v));
 });
+test('verified contacts and attachment names only, embedded actual HolmTec inline logo',()=>{
+  const fields={verifiedName:'Jana Ukázková',verifiedCompany:'Modelová organizace',verifiedEmail:'demo@example.invalid',verifiedPhone:'+420 111 111 111',attachmentCount:2,photoCount:2,verifiedAttachmentNames:['terasa.jpg','https://evil.invalid/img.jpg']};
+  const verified=buildCustomerReceipt({...fixture,fields,verifiedRecipient:true});
+  for(const v of ['Jana Ukázková','Modelová organizace','demo@example.invalid','+420 111 111 111','terasa.jpg'])assert.ok(verified.text.includes(v),v);
+  assert.ok(!verified.text.includes('evil.invalid'));
+  const other=buildCustomerReceipt({...fixture,fields:{...fields,verifiedEmail:'other@example.invalid'},verifiedRecipient:true});
+  assert.ok(!other.text.includes('other@example.invalid'));
+  const unverified=buildCustomerReceipt({...fixture,fields,verifiedRecipient:false});
+  for(const v of ['Jana Ukázková','Modelová organizace','demo@example.invalid','+420 111 111 111','terasa.jpg'])assert.ok(!unverified.html.includes(v)&&!unverified.text.includes(v),v);
+  assert.ok(unverified.text.includes('Kontaktní údaje jsou evidované.'));
+  assert.ok(unverified.text.includes('Přílohy: 2'));
+  assert.ok(unverified.text.includes('Fotografie: 2'));
+  assert.ok(verified.html.includes('cid:holmtec-r06-logo@mlzidla.cz'));
+  const mime=Buffer.from(verified.raw,'base64url').toString('utf8');
+  assert.match(mime,/multipart\/related/);
+  assert.match(mime,/Content-ID: <holmtec-r06-logo@mlzidla\.cz>/);
+  assert.match(mime,/Content-Type: image\/png/);
+  const png=mime.match(/Content-Disposition: inline; filename="holmtec-r06.png"\r\n\r\n([A-Za-z0-9+/\r\n=]+)/)?.[1];
+  assert.ok(png);
+  assert.equal(Buffer.from(png,'base64').subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+});

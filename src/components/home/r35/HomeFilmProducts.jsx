@@ -18,7 +18,7 @@ function InlineSeriesVisual({product}){
   return <div className="h35-series-inline"><SeriesImage media={product.media} name={product.name} onReady={media=>setOrigin(media.origin)}/><span>{origin}</span></div>;
 }
 export default function HomeFilmProducts(){
-  const still=usePresentationStill(), section=useRef(null), rows=useRef([]);
+  const still=usePresentationStill({keepLayoutWhenHidden:true}), section=useRef(null), rows=useRef([]);
   const [wide,setWide]=useState(false),[position,setPosition]=useState(first),[near,setNear]=useState(false);
   const cinematic=wide&&!still;
   const items=useMemo(()=>family.map(p=>{const candidate=resolveHomeProductMedia(p,wide,true);
@@ -37,15 +37,15 @@ export default function HomeFilmProducts(){
   useEffect(()=>{
     if(!cinematic||!near)return;
     let raf=0;
-    const update=()=>{raf=0;const target=window.innerHeight*.55;
+    const update=()=>{raf=0;if(document.hidden)return;const target=window.innerHeight*.55;
       const centers=rows.current.map(el=>{const b=el.getBoundingClientRect();return b.top+b.height/2;});
       if(centers.length!==items.length)return;
       const p=seriesScrollPosition(centers,target);
       setPosition(old=>old.index===p.index&&old.next===p.next&&old.active===p.active&&Math.abs(old.mix-p.mix)<.008?old:p);
     };
     const schedule=()=>{if(!raf)raf=requestAnimationFrame(update);};
-    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();
-    return()=>{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);if(raf)cancelAnimationFrame(raf);};
+    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);document.addEventListener('visibilitychange',schedule);schedule();
+    return()=>{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);document.removeEventListener('visibilitychange',schedule);if(raf)cancelAnimationFrame(raf);};
   },[cinematic,near,items.length]);
   const jump=i=>{const el=rows.current[i];if(!el)return;const b=el.getBoundingClientRect();
     window.scrollTo({top:window.scrollY+b.top+b.height/2-window.innerHeight*.55,behavior:'auto'});};

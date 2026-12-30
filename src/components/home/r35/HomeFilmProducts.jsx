@@ -4,6 +4,7 @@ import {ArrowRight,ArrowUpRight,ArrowDown} from 'lucide-react';
 import usePresentationStill from '@/components/motion/usePresentationStill';
 import {FILM_PRODUCTS} from '@/components/home/r35/homeFilmData';
 import {resolveHomeProductMedia} from '@/components/home/r35/homeProductMedia';
+import {PORTFOLIO_PRIMARY} from '@/lib/productPortfolio.mjs';
 import HomeSeriesVisual,{SeriesImage} from '@/components/home/r35/HomeSeriesVisual';
 import {seriesScrollPosition} from './seriesScrollMath';
 import './home-series-scroll.css';
@@ -17,10 +18,13 @@ function InlineSeriesVisual({product}){
   return <div className="h35-series-inline"><SeriesImage media={product.media} name={product.name} onReady={media=>setOrigin(media.origin)}/><span>{origin}</span></div>;
 }
 export default function HomeFilmProducts(){
-  const still=usePresentationStill(), section=useRef(null), rows=useRef([]), stage=useRef(null);
+  const still=usePresentationStill(), section=useRef(null), rows=useRef([]);
   const [wide,setWide]=useState(false),[position,setPosition]=useState(first),[near,setNear]=useState(false);
   const cinematic=wide&&!still;
-  const items=useMemo(()=>family.map(p=>{const candidate=resolveHomeProductMedia(p,wide,true);return {...p,media:candidate.kind==='proposal'?resolveHomeProductMedia(p,false,true):candidate};}),[wide]);
+  const items=useMemo(()=>family.map(p=>{const candidate=resolveHomeProductMedia(p,wide,true);
+    // The existing Nové Město photo was visibly stormy; use the exact catalog illustration, not a fictional sunny edit.
+    if(p.name==='TEEPEE')return {...p,media:{src:PORTFOLIO_PRIMARY.teepee.url,width:1024,height:1024,kind:'studio',origin:'Katalogový produktový náhled'}};
+    return {...p,media:candidate.kind==='proposal'?resolveHomeProductMedia(p,false,true):candidate};}),[wide]);
   useEffect(()=>{
     const mq=window.matchMedia(wideQuery),sync=()=>setWide(mq.matches);
     sync();mq.addEventListener?.('change',sync);return()=>mq.removeEventListener?.('change',sync);
@@ -51,7 +55,7 @@ export default function HomeFilmProducts(){
       <div className="h35-series-intro"><p>Od štíhlé nerezové linie po prostorovou sochu. Prolistujte si tvary a najděte řešení, které patří právě k vašemu místu.</p><Link className="h35-link" to="/katalog-mlzitek">Všechny produkty <ArrowRight size={17} aria-hidden="true"/></Link></div>
     </div>
     <div className="h35-series-layout">
-      {cinematic&&<div ref={stage} className="h35-series-sticky"><div className="h35-series-rail"><span>Produktové portfolio</span><span><ArrowDown size={14} aria-hidden="true"/> Rolujte pro další řadu</span></div><HomeSeriesVisual items={items} position={position}/></div>}
+      {cinematic&&<div className="h35-series-sticky"><div className="h35-series-rail"><span>Produktové portfolio</span><span><ArrowDown size={14} aria-hidden="true"/> Rolujte pro další řadu</span></div><HomeSeriesVisual items={items} position={position} near={near}/></div>}
       <ol className="h35-series-list">
         {items.map((product,i)=>{
           const active=cinematic&&position.active===i;

@@ -1,5 +1,6 @@
 import BendyFamilyChoice from '@/components/produkt/simple/BendyFamilyChoice';
 import ProductInspirationGallery from '@/components/produkt/simple/ProductInspirationGallery';
+import ProductPortfolio from '@/components/produkt/simple/ProductPortfolio';
 import React, { useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import ProductSceneHero from '@/components/produkt/simple/ProductSceneHero';
@@ -64,6 +65,7 @@ export default function ProductPage({ product }) {
         variants={variants} variant={variant} onVariant={setVariant}
         variantPreview={!isGate&&variantRecords.length>0?<ProductVariantPreview product={product} records={variantRecords} variant={variant} onVariant={setVariant}/>:null} />
       {!isGate && !selectedRecord && <ProductViewer key={product.slug} slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
+      <ProductPortfolio product={product} />
       <ProductFilmLibrary product={product} />
       <ProductInspirationGallery product={product} />
       <AvenueConfigurator product={product} />

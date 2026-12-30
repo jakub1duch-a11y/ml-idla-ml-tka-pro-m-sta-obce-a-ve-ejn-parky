@@ -1,7 +1,8 @@
 import React,{useEffect,useId,useRef,useState} from 'react';
 import {ChevronLeft,ChevronRight,Maximize2,X,ImageOff} from 'lucide-react';
 import {getPortfolioPrimary,getPortfolioEntries} from '@/lib/productPortfolio.mjs';
-import {getReviewedViewerPhotos} from '@/lib/productPageMedia';
+import {getReviewedViewerPhotos,isAvenueDesignPhoto} from '@/lib/productPageMedia';
+import {isProductDesignPhoto} from '@/lib/productDesignHero';
 import {responsiveProductSrcSet} from '@/lib/responsiveProductMedia';
 import './ProductPortfolio.css';
 
@@ -19,7 +20,7 @@ export function ProductPortfolioCover({product}) {
 }
 
 export default function ProductPortfolio({product}) {
- const entries=getPortfolioEntries(product,getReviewedViewerPhotos(product));const id=useId(),dialog=useRef(null),trigger=useRef(null);const [index,setIndex]=useState(0);
+ const entries=getPortfolioEntries(product,getReviewedViewerPhotos(product),url=>isAvenueDesignPhoto(url)||isProductDesignPhoto(url));const id=useId(),dialog=useRef(null),trigger=useRef(null);const [index,setIndex]=useState(0);
  useEffect(()=>setIndex(0),[product.slug]);const selected=entries[index]||entries[0];const step=delta=>setIndex(i=>(i+delta+entries.length)%entries.length);
  if(!selected||!getPortfolioPrimary(product))return null;
  const close=()=>{dialog.current?.close();trigger.current?.focus();};

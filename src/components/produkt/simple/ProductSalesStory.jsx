@@ -50,10 +50,11 @@ export function ProductSalesHero({product,onInquiry,onConfigure}) {
  const studio=getPortfolioPrimary(product),context=verifiedContext(product),cfg=getProductDetailConfig(product),line=getLine(product);
  const source=context||studio||{url:getProductPageMedia(product).scene,label:'Produktový náhled'};
  const lead=product.short_description||cfg.intro;
+ const tagline=product.slug==='mlzici-tryska'?'Jemná mlha začíná u trysky.':context?.title||cfg.tagline;
  return <section id="prehled" className="mlz-sales-hero" aria-labelledby="mlz-sales-title">
-  <div className="mlz-sales-hero-copy"><span className="mlz-sales-eyebrow"><i/> MLŽIDLA / {line.label}</span><h1 id="mlz-sales-title">{product.name}</h1><p className="mlz-sales-tagline">{context?.title||cfg.tagline}</p>{lead&&<p className="mlz-sales-lead">{lead}</p>}
+  <div className="mlz-sales-hero-copy"><span className="mlz-sales-eyebrow"><i/> MLŽIDLA / {line.label}</span><h1 id="mlz-sales-title">{product.name}</h1><p className="mlz-sales-tagline">{tagline}</p>{lead&&<p className="mlz-sales-lead">{lead}</p>}
    <div className="mlz-sales-actions"><button className="mlz-sales-button" onClick={onInquiry} type="button">Poptat řešení <ArrowRight size={19}/></button><a href="#mlz-predstaveni" className="mlz-sales-textlink">Poznat produkt <ArrowDown size={17}/></a>{onConfigure&&<button type="button" className="mlz-sales-textlink" onClick={onConfigure}>Vybrat provedení</button>}</div>
-   <p className="mlz-sales-small">{source?.label||'Produktový náhled'} · výběr provedení níže</p>
+   <p className="mlz-sales-small">Provedení a způsob řízení zvolíme podle projektu.</p>
   </div>
   <SalesImage key={source?.url} priority url={source?.url} alt={product.name+' · '+(source?.label||'produktový náhled')} label={source?.label} contain={!context&&studio?.kind!=='context'}/>
  </section>;
@@ -75,4 +76,10 @@ export function ProductSalesChapters({product,onInquiry}) {
   </article>}
   {!isNozzle&&<article className="mlz-sales-control" data-sales-chapter="planning"><div><span className="mlz-sales-eyebrow"><i/> 03 / NÁVRH PRO VAŠE MÍSTO</span><h2>Vy rozhodnete, kde.<br/>My pomůžeme s řešením.</h2></div><div><p>Fotografie místa, dostupný přívod vody a plánovaný způsob využití nám pomohou doporučit vhodné provedení i způsob řízení. Volitelné chytré ovládání lze zvolit podle konkrétního projektu.</p><button className="mlz-sales-outline" type="button" onClick={onInquiry}>Probrat můj projekt <ArrowRight size={18}/></button></div></article>}
  </div>;
+}
+
+// Supplementary content mounts only after a visitor chooses to inspect it.
+export function ProductSupplement({title,subtitle,children}){
+ const [open,setOpen]=useState(false);
+ return <details className="mlz-sales-supplement" onToggle={e=>setOpen(e.currentTarget.open)}><summary><span><strong>{title}</strong><small>{subtitle}</small></span><span className="mlz-sales-supplement-icon" aria-hidden="true">{open?'−':'+'}</span></summary>{open&&<div>{children}</div>}</details>;
 }

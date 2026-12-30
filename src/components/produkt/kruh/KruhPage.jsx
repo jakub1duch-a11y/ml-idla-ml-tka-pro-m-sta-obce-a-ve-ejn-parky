@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import {ProductSalesHero,ProductSalesChapters} from '@/components/produkt/simple/ProductSalesStory';
+import {ProductSalesHero,ProductSalesChapters,ProductSupplement} from '@/components/produkt/simple/ProductSalesStory';
 import ProductWorkshop from '@/components/produkt/simple/ProductWorkshop';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import ProductViewer from '@/components/produkt/viewer/ProductViewer';
@@ -27,8 +27,9 @@ export default function KruhPage({ product }) {
       <ProductSalesHero product={product} onInquiry={openInquiry} />
       <ProductSalesChapters product={product} onInquiry={openInquiry} />
       <ProductWorkshop product={product} />
+      <div id="vyber-provedeni" className="scroll-mt-28 border-t border-border pt-10"><KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity} control={control} onControl={setControl} onInquiry={openInquiry} /></div>
       <ProductPortfolio product={product} />
-      <ProductViewer slug={product.slug} name={product.name} photos={gallery.filter((url) => url !== scene && !/(patka|flange|zemni-vrut)/i.test(url))} />
+      <ProductSupplement title="Interaktivní pohled" subtitle="Orientační 3D skica a další snímky."><ProductViewer slug={product.slug} name={product.name} photos={gallery.filter((url) => url !== scene && !/(patka|flange|zemni-vrut)/i.test(url))} /></ProductSupplement>
 
       <section className="arch-product-operation bg-secondary px-5 py-12 text-secondary-foreground sm:px-8 lg:px-10">
         <div className="mx-auto max-w-5xl">
@@ -49,7 +50,6 @@ export default function KruhPage({ product }) {
         <PdFaq product={product} />
       </div>
 
-      <div id="vyber-provedeni" className="scroll-mt-28 border-t border-border pt-10"><KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity} control={control} onControl={setControl} onInquiry={openInquiry} /></div>
       <ProductNextStep product={product} onInquiry={openInquiry} />
       <KruhModelStrip product={product} />
       <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product} quantity={quantity} control={control} onQuantity={setQuantity} onControl={setControl} />

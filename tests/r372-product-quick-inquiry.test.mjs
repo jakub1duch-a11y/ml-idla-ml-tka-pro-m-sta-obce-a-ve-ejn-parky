@@ -5,8 +5,8 @@ const read = p => readFileSync(p, 'utf8');
 test('product hero and footer open the same KRUH-style quick inquiry with product slug', () => {
  const page=read('src/components/produkt/simple/ProductPage.jsx');
  assert.match(page, /KruhInquiryDialog open=\{inquiryOpen\}/);
- assert.match(page, /ProductSceneHero.*onInquiry=\{openInquiry\}/);
- assert.match(page, /ProductCinematicStory.*onInquiry=\{openInquiry\}/);
+ assert.match(page, /ProductSalesHero.*onInquiry=\{openInquiry\}/);
+ assert.match(page, /ProductSalesChapters.*onInquiry=\{openInquiry\}/);
  assert.match(page, /ProductNextStep.*onInquiry=\{openInquiry\}/);
  const dlg=read('src/components/produkt/kruh/KruhInquiryDialog.jsx');
  assert.match(dlg, /produkt: product.slug/);

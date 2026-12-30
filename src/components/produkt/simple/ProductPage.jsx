@@ -2,6 +2,7 @@ import BendyFamilyChoice from '@/components/produkt/simple/BendyFamilyChoice';
 import ProductInspirationGallery from '@/components/produkt/simple/ProductInspirationGallery';
 import ProductPortfolio from '@/components/produkt/simple/ProductPortfolio';
 import React, { useState } from 'react';
+import {Link} from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import {ProductSalesHero,ProductSalesChapters} from '@/components/produkt/simple/ProductSalesStory';
 import ProductWorkshop from '@/components/produkt/simple/ProductWorkshop';
@@ -16,13 +17,14 @@ import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import PdSpecs from '@/components/produkt/new/PdSpecs';
 import PdFaq from '@/components/produkt/new/PdFaq';
 import ProductNextStep from '@/components/produkt/simple/ProductNextStep';
+import { getPortfolioPrimary } from '@/lib/productPortfolio.mjs';
 import { getReviewedViewerPhotos } from '@/lib/productPageMedia';
 import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
 import ProductVariantPreview,{ArmistProfileSwitch} from '@/components/produkt/simple/ProductVariantPreview';
 import { getVariantRecords } from '@/lib/productVariantMedia.mjs';
 import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 
-// Produktová stránka podle vzoru KRUHU: scéna, modely, snímky, podrobná konfigurace a jedna cesta k poptávce.
+// Prodejní produktová stránka: představení a důkazy před variantami; poptávka a technická data zachovány.
 export default function ProductPage({ product }) {
   const reduced = useReducedMotion();
   const variantRecords=getVariantRecords(product);
@@ -36,9 +38,9 @@ export default function ProductPage({ product }) {
     setInquiryOpen(true);
   };
   const isGate = product.slug === 'mlzna-brana-gate' && (Boolean(product.visual_master_verified && product.visual_master_reference_url) || (Array.isArray(product.variants) && product.variants.some(v => v?.name)));
-  const photos=getReviewedViewerPhotos(product);
+  const photos=product.slug==='teepee'?[getPortfolioPrimary(product)?.url].filter(Boolean):getReviewedViewerPhotos(product).filter(url=>!/(patka|flange|zemni-vrut)/i.test(url));
   const selectedRecord=variantRecords.find(row=>row.name===variant);
-  const toConfigurator = () => document.getElementById('konfigurace')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  const toConfigurator = () => document.getElementById('vyber-provedeni')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 
   return (
     <div className="arch-product min-h-screen bg-background text-foreground">
@@ -49,8 +51,8 @@ export default function ProductPage({ product }) {
       <ProductWorkshop product={product} />
       <ProductPortfolio product={product} />
       {product.slug !== 'teepee' && <ProductInspirationGallery product={product} />}
-      {product.slug === 'teepee' && <section className="mx-auto max-w-6xl px-5 py-5"><a href="/reference/teepee-nove-mesto-na-morave" className="mlz-sales-inline">Doložená realizace TEEPEE v Novém Městě na Moravě →</a></section>}
-      {!isGate && !selectedRecord && product.slug !== 'teepee' && <ProductViewer key={product.slug} slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
+      {product.slug === 'teepee' && <section className="mx-auto max-w-6xl px-5 py-5"><Link to="/reference/teepee-nove-mesto-na-morave" className="mlz-sales-inline">Doložená realizace TEEPEE v Novém Městě na Moravě →</Link></section>}
+      {!isGate && !selectedRecord && <ProductViewer key={product.slug} slug={product.slug} name={product.name} photos={photos} autoMist={product.slug === 'linea-mlzitko'} />}
 
       {product.water_consumption && (
         <section className="arch-product-operation bg-secondary px-5 py-12 text-secondary-foreground sm:px-8 lg:px-10">

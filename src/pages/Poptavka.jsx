@@ -1,6 +1,7 @@
 import ReviewForm from '@/components/forms/ReviewForm';
 import { INQUIRY_QUICK_OPTIONS, resolveInquiryIntent } from '@/lib/inquiryIntent';
 import {intake} from '@/components/forms/webIntake';
+import ProjectSpaceFields,{spaceDescription} from '@/components/forms/ProjectSpaceFields';
 import InquiryAttachments, { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, Loader, Mail, MapPin, Phone } from 'lucide-react';
@@ -65,6 +66,7 @@ export default function Poptavka({ embedded = false } = {}) {
     assembly.cenaVody ? `Cena vody: ${assembly.cenaVody} Kč/m³ (zadaná zákazníkem)` : '',
     'Konečné technické řešení a cenu je nutné potvrdit.',
   ].filter(Boolean).join('\n') : '';
+  const [space,setSpace]=useState({type:'',address:assembly?.lokalita||'',point:null});
   const [form, setForm] = useState(() => ({
     jmeno: searchParams.get('jmeno') || '',
     email: searchParams.get('email') || '',
@@ -110,6 +112,9 @@ export default function Poptavka({ embedded = false } = {}) {
         ...uploaded,
         ...form,
         ...(assembly ? { quantity: Math.min(100, Math.max(1, Number(assembly.pocet) || 1)), installation_location: assembly.lokalita.slice(0, 200), request_type: 'standard' } : {}),
+        installation_location:space.address.slice(0,200)||assembly?.lokalita?.slice(0,200)||'',
+        space_type:space.type,
+        selected_variant:mrakVariantName,
         use_google_contact: useGoogleContact,
         google_contact_email: googleContact.email,
         google_contact_name: googleContact.name,
@@ -119,6 +124,7 @@ export default function Poptavka({ embedded = false } = {}) {
         service_type: form.produkt || 'general_inquiry',
         zprava: [
           form.zprava,
+          spaceDescription(space),
           mrakVariantName ? `Vybraná varianta: ${mrakVariantName}` : '',
           assemblyDescription,
           arSession ? `AR session: ${arSession}` : '',
@@ -194,7 +200,7 @@ export default function Poptavka({ embedded = false } = {}) {
                 <textarea required value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Například: Chceme v létě osvěžit školní zahradu." className={`${input} resize-none`} />
               </label>
 
-              <div id="prilohy" className="scroll-mt-24"><InquiryAttachments attachments={attachments} disabled={sending}/></div>
+              <ProjectSpaceFields value={space} onChange={setSpace} attachments={attachments} disabled={sending}/>
               <div className="mt-7 space-y-3 border-t border-slate-100 pt-6">
                 <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-slate-600">
                   <input required type="checkbox" checked={contactConfirmed} onChange={(event) => setContactConfirmed(event.target.checked)} className="mt-0.5 h-4 w-4 rounded border-slate-300" />

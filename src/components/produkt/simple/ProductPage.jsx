@@ -54,7 +54,7 @@ export default function ProductPage({ product }) {
       <section id="vyber-provedeni" className="scroll-mt-28 border-t border-border pt-10" aria-label="Výběr a konfigurace produktu">
         <ArmistProfileSwitch product={product} />
         <BendyFamilyChoice product={product} onInquiry={openInquiry} />
-        {isGate && <GateVariantHero product={product} onInquiry={openInquiry} embedded />}
+        {isGate && <GateVariantHero product={product} onInquiry={openInquiry} embedded onVariantChange={setVariant} />}
         <KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity}
           control={control} onControl={setControl} onInquiry={openInquiry}
           variants={variants} variant={variant} onVariant={setVariant}

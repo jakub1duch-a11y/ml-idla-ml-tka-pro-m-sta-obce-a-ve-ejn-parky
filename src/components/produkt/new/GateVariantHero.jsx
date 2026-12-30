@@ -30,7 +30,7 @@ function formatDimensions(variant) {
   return `${variant.dimensions} mm`;
 }
 
-export default function GateVariantHero({ product, onInquiry, embedded = false }) {
+export default function GateVariantHero({ product, onInquiry, embedded = false, onVariantChange }) {
   const reducedMotion = useReducedMotion();
   const [params, setParams] = useSearchParams();
   const variants = useMemo(() => {
@@ -61,12 +61,14 @@ export default function GateVariantHero({ product, onInquiry, embedded = false }
 
   useEffect(() => {
     setActive(initial);
-  }, [initial, product.slug]);
+    onVariantChange?.(variants[initial]?.name || "");
+  }, [initial, product.slug, onVariantChange]);
 
   const select = (index) => {
     if (!variants.length) return;
     const chosen = (index + variants.length) % variants.length;
     setActive(chosen);
+    onVariantChange?.(variants[chosen].name);
     const next = new URLSearchParams(params);
     next.set('varianta', variants[chosen].name);
     setParams(next, { replace: true, preventScrollReset: true });

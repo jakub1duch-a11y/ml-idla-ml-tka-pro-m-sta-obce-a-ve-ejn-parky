@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { Loader } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { intake } from '@/components/forms/webIntake';
-import { uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
+import ProjectSpaceFields,{spaceDescription} from '@/components/forms/ProjectSpaceFields';
+import { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import { trackInquirySubmitted } from '@/lib/ga4';
 import {operatingSummary} from '@/lib/productWaterEstimate';
 import { CONTROLS } from '@/components/produkt/kruh/KruhConfigurator';
@@ -16,6 +17,8 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
   const controlInfo = CONTROLS.find(item => item.label === control);
   const controlDisplay = controlInfo?.displayLabel || control;
   const summary=operatingSummary(product,variant,quantity,operatingRequest);
+  const attachments=useInquiryAttachments();
+  const [space,setSpace]=useState({type:'',address:'',point:null});
   const [form, setForm] = useState({ misto: '', poznamka: '', jmeno: '', email: '', telefon: '' });
   const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -27,7 +30,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
     setSending(true);
     setError('');
     try {
-      const uploaded = await uploadInquiryAttachments([]);
+      const uploaded = await uploadInquiryAttachments(attachments.files);
       const created = await intake('project', {
         ...uploaded,
         jmeno: form.jmeno,
@@ -36,7 +39,11 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
         firma: '',
         produkt: product.slug,
         quantity,
-        installation_location: form.misto.slice(0, 200),
+        installation_location: space.address.slice(0,200),
+        space_type:space.type,
+        selected_variant:variant,
+        control_mode:control,
+        operating_request:operatingRequest,
         request_type: 'standard',
         use_google_contact: false,
         google_contact_email: '',
@@ -48,7 +55,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
         zprava: [
           `${product.name} · Počet sestav: ${quantity} · Ovládání: ${controlDisplay}`,
           variant ? `Vybraná varianta: ${variant}` : '',
-          `Místo instalace: ${form.misto}`,
+          spaceDescription(space),
           summary,
           form.poznamka,
         ].filter(Boolean).join('\n'),
@@ -101,9 +108,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
               </label>}
             </div>
           )}
-          <label className={label}>Místo instalace
-            <input required value={form.misto} onChange={change('misto')} placeholder="Např. městský park v Trutnově" className={field} />
-          </label>
+          <ProjectSpaceFields value={space} onChange={setSpace} attachments={attachments} disabled={sending}/>
           <label className={label}>Poznámka k projektu
             <textarea rows={3} value={form.poznamka} onChange={change('poznamka')} placeholder="Přívod vody, typ povrchu, plánovaný termín…" className={field} />
           </label>

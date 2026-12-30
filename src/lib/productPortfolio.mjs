@@ -1,4 +1,4 @@
-import {AURA_MEDIA,GENERAL_NOZZLE,NOZZLE_DETAILS} from './productTechnologyMedia.mjs';
+import {AURA_MEDIA} from './productTechnologyMedia.mjs';
 
 // R01: 31 visible catalogue candidates, all individually visually inspected from the existing sources.
 // A catalogue illustration is not manufacturing CAD or proof of installation.
@@ -164,5 +164,5 @@ export const getPortfolioPrimary = product => PORTFOLIO_PRIMARY[product?.slug] |
 export const getPortfolioEntries = (product, reviewed=[], isDesign=()=>false) => {
  const primary=getPortfolioPrimary(product);const extras=product?.slug==='teepee'?[{url:'/media/optimized/f0a31cb3f_08_teepee_brno_landscape.webp',kind:'design',label:'Kontextová vizualizace',caption:'Letní kontext; dokončená realizace této konkrétní scény není doložena.'},{url:'/media/editorial/teepee-park-soumrak-r387.webp',kind:'design',label:'Návrhová vizualizace · večerní park',caption:'Návrh umístění.'}]:(EXTRA_PRODUCT_PORTFOLIO[product?.slug]||[]);
  const items=[primary,...extras,...reviewed.filter(url=>product?.slug!=='teepee'&&url&&url!==primary?.url&&!/(patka|flange|zemni-vrut|kotvici)/i.test(url)).slice(0,5).map(url=>isDesign(url)?({url,kind:'design',label:'Návrhová vizualizace',caption:'Ilustrační návrh umístění a konfigurace; nejde o doloženou realizaci.'}):({url,kind:'reviewed',label:'Další produktový pohled',caption:'Pohled vybraný z dosavadních produktových podkladů; přesné provedení dle varianty.'}))].filter(Boolean);
- return [...new Map(items.map(item=>[item.url,item])).values()];
+ const seen=new Set();return items.filter(item=>{if(seen.has(item.url))return false;seen.add(item.url);return true;});
 };

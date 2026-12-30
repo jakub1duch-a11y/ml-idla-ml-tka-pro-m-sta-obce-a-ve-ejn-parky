@@ -40,9 +40,9 @@ const verifiedContext=product=>{
  if(design&&isProductMediaAllowed(product,design))return {url:design,label:'Návrhová vizualizace · provedení dle projektu',title:getProductDetailConfig(product).tagline,text:getProductDetailConfig(product).intro};
  return null;
 };
-function SalesImage({url,alt,label,priority=false,contain=false}){
+function SalesImage({url,alt,label,priority=false,contain=false,ringCrop=false}){
  const [failed,setFailed]=useState(false);
- return <figure className={'mlz-sales-image '+(contain?'is-contained':'is-context')}>
+ return <figure className={'mlz-sales-image '+(contain?'is-contained':'is-context')+(ringCrop?' is-aura-ring':'')}>
   <div className="mlz-sales-image-frame">{url&&!failed?<img src={url} alt={alt} srcSet={responsiveProductSrcSet(url)} sizes="(min-width:1000px) 65vw,100vw" loading={priority?'eager':'lazy'} fetchPriority={priority?'high':undefined} decoding="async" onError={()=>setFailed(true)}/>:<div className="mlz-sales-image-missing">Produktový náhled připravujeme.</div>}</div>
   {label&&<figcaption>{label}</figcaption>}
  </figure>;
@@ -69,7 +69,7 @@ export function ProductSalesChapters({product,onInquiry}) {
  return <div id="mlz-predstaveni" className="mlz-sales-chapters">
   <article className="mlz-sales-chapter mlz-sales-shape" data-sales-chapter="design">
    <div className="mlz-sales-copy"><span className="mlz-sales-eyebrow"><i/> 01 / DESIGN A TVAR</span><h2>{design[0]}</h2><p>{design[1]}</p>{features.length>0&&<dl className="mlz-sales-facts">{features.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}</div>
-   <SalesImage key={studio?.url} url={studio?.url||getProductPageMedia(product).scene} alt={product.name+' · celý tvar'} label={studio?.label||'Produktový náhled'} contain={studio?.kind!=='context'}/>
+   <SalesImage key={studio?.url} url={studio?.url||getProductPageMedia(product).scene} alt={product.name+' · celý tvar'} label={product.slug==='aura-mlzitko'?'AURA 700 · zvětšený výřez stejného katalogového pohledu':studio?.label||'Produktový náhled'} contain={studio?.kind!=='context'} ringCrop={product.slug==='aura-mlzitko'}/>
   </article>
   {!isNozzle&&<article className={'mlz-sales-chapter mlz-sales-use'+(product.slug==='aura-mlzitko'?' mlz-sales-dark':'')} data-sales-chapter="use">
    {extra?<SalesImage key={extra.url} url={extra.url} alt={product.name+' · v prostoru'} label={extra.label} contain={extra.contain}/>:<div className="mlz-sales-graphic"><span className="mlz-sales-graphic-mist" aria-hidden="true"/><span className="mlz-sales-graphic-lines" aria-hidden="true"/><span className="mlz-sales-graphic-caption">PRINCIP MLŽENÍ / NÁZORNÉ SCHÉMA</span><dl className="mlz-sales-diagram"><div><dt>01 / Voda</dt><dd>Přívod podle konfigurace.</dd></div><div><dt>02 / Trysky</dt><dd>Rozptyl jemných kapek.</dd></div><div><dt>03 / Vzduch</dt><dd>Proudění, teplota a vlhkost.</dd></div></dl></div>}

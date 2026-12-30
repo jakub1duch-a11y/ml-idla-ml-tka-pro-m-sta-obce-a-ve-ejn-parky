@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import {Link} from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
 import {ProductSalesHero,ProductSalesChapters,ProductSupplement} from '@/components/produkt/simple/ProductSalesStory';
+import MrakFamilyCarousel,{isMrakFamily} from '@/components/produkt/simple/MrakFamilyCarousel';
 import ProductWorkshop from '@/components/produkt/simple/ProductWorkshop';
 import BendyScrollFilm from '@/components/produkt/cinematic/BendyScrollFilm';
 import { CINEMATIC_RELATED } from '@/components/produkt/cinematic/cinematicStories';
@@ -44,7 +45,7 @@ export default function ProductPage({ product }) {
 
   return (
     <div className="arch-product min-h-screen bg-background text-foreground">
-      <ProductSalesHero product={product} onInquiry={openInquiry} onConfigure={toConfigurator} />
+      {isMrakFamily(product.slug)?<MrakFamilyCarousel product={product} onInquiry={openInquiry}/>:<ProductSalesHero product={product} onInquiry={openInquiry} onConfigure={toConfigurator} />}
       <ProductSalesChapters product={product} onInquiry={openInquiry} />
       <ProductWorkshop product={product} />
 

@@ -1,3 +1,5 @@
+import {buildCustomerReceipt} from './customerReceipt.mjs';
+import {eligibleReceipt,collectReceiptFields} from './customerReceiptFields.mjs';
 import { BUSINESS_EMAIL, assertBusinessAccount, getVerifiedGoogleAccount } from './businessWorkflowGuard.mjs';
 
 export const book='1HTy5d4oSHsJNrTC2p9gjBwkVPnia4X1VJkcS0ZzFtNM';
@@ -90,7 +92,7 @@ export async function registerWeb(client,x,entity){
   const status=id=>id?'Koncept':'Ověřit';
   const row=sheetRow(x,entity,x.web_source,
     x.web_internal_message_id?'Odesláno interně':status(x.web_internal_draft),
-    x.web_customer_draft?'Koncept':'Bez automatické odpovědi');
+    x.web_customer_receipt_state==='sent'?'Potvrzení odesláno':x.web_customer_receipt_state?'Potvrzení ověřit':x.web_customer_draft?'Koncept':'Bez automatické odpovědi');
   const values=row.map(stringValue=>({userEnteredValue:{stringValue}}));
   try{
     await batch(token,[marker('MLZ_'+entity+'_'+x.id),
@@ -109,7 +111,30 @@ export async function registerWeb(client,x,entity){
 
 // Called only after the new inquiry is saved. The Sheets repair job calls
 // registerWeb, not syncWeb, so an uncertain Gmail result is not retried.
-export async function syncWeb(client,x,entity,source,_allowReceipt){
+export async function sendCustomerReceiptOnce(client,x,entity,source,allowReceipt){
+  if(!eligibleReceipt(x,entity,source,allowReceipt)||!validAddress(x.email)||x.web_customer_receipt_state)return {state:x.web_customer_receipt_state||'',id:x.web_customer_message_id||''};
+  const records=client.asServiceRole.entities[entity];
+  // Acquire a durable, exclusive named-range marker BEFORE Gmail. Never remove this
+  // reservation after a send attempt, even if its acknowledgement is uncertain.
+  try{
+    const sheetToken=await tokenFor(client,'googlesheets');
+    try{await batch(sheetToken,[marker('RECEIPT_'+entity+'_'+x.id)])}
+    catch(e){if(duplicate(e))return {state:'review',id:''};throw e;}
+    await records.update(x.id,{web_customer_receipt_state:'pending'});
+    const {fields,verifiedRecipient}=await collectReceiptFields(client,x,source);
+    const mail=buildCustomerReceipt({entity,id:x.id,to:x.email,fields,verifiedRecipient});
+    const token=await tokenFor(client,'gmail');
+    const sent=await post('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',token,{raw:mail.raw});
+    if(!sent.id)throw Error('Missing receipt message ID');
+    await records.update(x.id,{web_customer_receipt_state:'sent',web_customer_message_id:sent.id}).catch(()=>console.warn('receipt-marker-review',entity,x.id));
+    return {state:'sent',id:sent.id};
+  }catch{
+    await records.update(x.id,{web_customer_receipt_state:'review'}).catch(()=>{});
+    console.warn('web-customer-receipt-review',entity,x.id);
+    return {state:'review',id:''};
+  }
+}
+export async function syncWeb(client,x,entity,source,allowReceipt){
   const records=client.asServiceRole.entities[entity];
   let internalId=x.web_internal_message_id||'';
   if(!internalId){
@@ -122,8 +147,9 @@ export async function syncWeb(client,x,entity,source,_allowReceipt){
       console.warn('web-intake-check-internal-mail-marker',entity,x.id);
     });
   }
+  const receipt=await sendCustomerReceiptOnce(client,x,entity,source,allowReceipt);
   try{
-    await registerWeb(client,{...x,web_internal_message_id:internalId,web_source:source},entity);
+    await registerWeb(client,{...x,web_internal_message_id:internalId,web_source:source,web_customer_receipt_state:receipt.state,web_customer_message_id:receipt.id},entity);
   }catch{
     await records.update(x.id,{web_sync_state:'review'});
     console.warn('web-intake-reconcile',entity,x.id);

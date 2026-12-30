@@ -226,6 +226,74 @@
     "zprava": {
       "description": "Zpr\u00e1va / popt\u00e1vka",
       "type": "string"
+    },
+    "web_customer_receipt_state": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "sent",
+        "review"
+      ]
+    },
+    "web_customer_message_id": {
+      "type": "string"
+    },
+    "selected_variant": {
+      "type": "string"
+    },
+    "control_mode": {
+      "type": "string",
+      "enum": [
+        "Ru\u010dn\u00ed",
+        "\u010casova\u010d",
+        "SMART SUPLA",
+        "Poradit s v\u00fdb\u011brem"
+      ]
+    },
+    "space_type": {
+      "type": "string",
+      "enum": [
+        "garden",
+        "park",
+        "square",
+        "playground",
+        "school",
+        "restaurant",
+        "zoo",
+        "industrial",
+        "other",
+        "unsure"
+      ]
+    },
+    "operating_request": {
+      "type": "object",
+      "properties": {
+        "hours": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 24
+        },
+        "onMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "offMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "tariff": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2000
+        },
+        "manualNozzles": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      }
     }
   },
   "required": [

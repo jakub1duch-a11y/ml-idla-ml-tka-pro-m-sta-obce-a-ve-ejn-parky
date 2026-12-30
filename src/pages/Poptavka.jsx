@@ -125,6 +125,7 @@ export default function Poptavka({ embedded = false } = {}) {
         zprava: [
           form.zprava,
           spaceDescription(space),
+          attachments.files.length?'Přiložené projektové podklady: '+attachments.files.length:'',
           mrakVariantName ? `Vybraná varianta: ${mrakVariantName}` : '',
           assemblyDescription,
           arSession ? `AR session: ${arSession}` : '',
@@ -183,6 +184,9 @@ export default function Poptavka({ embedded = false } = {}) {
                 <label className="font-mono text-xs uppercase tracking-wider text-slate-500">E-mail *
                   <input required autoComplete="email" type="email" value={form.email} onChange={change('email')} placeholder="jan@firma.cz" className={input} />
                 </label>
+                <label className="font-mono text-xs uppercase tracking-wider text-slate-500">Firma / organizace (nepovinná)
+                  <input autoComplete="organization" value={form.firma} onChange={change('firma')} className={input}/>
+                </label>
                 <label className="font-mono text-xs uppercase tracking-wider text-slate-500">Telefon (nepovinný)
                   <input type="tel" autoComplete="tel" value={form.telefon} onChange={change('telefon')} placeholder="+420 000 000 000" className={input} />
                 </label>
@@ -196,8 +200,8 @@ export default function Poptavka({ embedded = false } = {}) {
               </label>
               {mrakVariantName && <p className="mt-4 rounded-xl bg-teal-50 px-4 py-3 text-sm text-teal-900">Vybraná varianta: <strong>{mrakVariantName}</strong></p>}
               {assembly && !mrakVariantName && <p className="mt-4 text-sm text-slate-600">Vybraná sestava je připojená k poptávce.</p>}
-              <label className="mt-7 block font-mono text-xs uppercase tracking-wider text-slate-500">Popis poptávky *
-                <textarea required value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Například: Chceme v létě osvěžit školní zahradu." className={`${input} resize-none`} />
+              <label className="mt-7 block font-mono text-xs uppercase tracking-wider text-slate-500">Popis poptávky
+                <textarea required={!space.type&&!space.address&&!space.point&&!attachments.files.length} value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Například: Chceme v létě osvěžit školní zahradu." className={`${input} resize-none`} />
               </label>
 
               <ProjectSpaceFields value={space} onChange={setSpace} attachments={attachments} disabled={sending}/>

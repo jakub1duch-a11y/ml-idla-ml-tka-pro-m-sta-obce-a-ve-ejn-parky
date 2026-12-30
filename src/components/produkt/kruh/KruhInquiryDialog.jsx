@@ -19,7 +19,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
   const summary=operatingSummary(product,variant,quantity,operatingRequest);
   const attachments=useInquiryAttachments();
   const [space,setSpace]=useState({type:'',address:'',point:null});
-  const [form, setForm] = useState({ misto: '', poznamka: '', jmeno: '', email: '', telefon: '' });
+  const [form, setForm] = useState({ poznamka: '', jmeno: '', email: '', telefon: '', firma:'' });
   const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
@@ -36,7 +36,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
         jmeno: form.jmeno,
         email: form.email,
         telefon: form.telefon,
-        firma: '',
+        firma: form.firma,
         produkt: product.slug,
         quantity,
         installation_location: space.address.slice(0,200),
@@ -114,6 +114,9 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
           </label>
           <label className={label}>Jméno a příjmení
             <input required autoComplete="name" value={form.jmeno} onChange={change('jmeno')} className={field} />
+          </label>
+          <label className={label}>Firma / organizace (nepovinná)
+            <input autoComplete="organization" value={form.firma} onChange={change('firma')} className={field}/>
           </label>
           <label className={label}>E-mail
             <input required type="email" autoComplete="email" value={form.email} onChange={change('email')} className={field} />

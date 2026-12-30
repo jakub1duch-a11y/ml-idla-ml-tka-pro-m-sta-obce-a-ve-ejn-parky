@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import ExploreNews from '@/components/blog/ExploreNews';
 import HomeFilmHero from '@/components/home/r35/HomeFilmHero';
 import HomeMotionChapter from '@/components/home/new/HomeMotionChapter';
@@ -19,7 +19,7 @@ import HomeGsapMotion from '@/components/home/new/HomeGsapMotion';
 import '@/styles/home-r35.css';
 import '@/styles/darwin-editorial-2027.css';
 
-const HomeInquiryForm = lazy(() => import('@/components/home/new/HomeInquiryForm'));
+import HomeInquiryCTA from '@/components/home/new/HomeInquiryCTA';
 
 const MEDIA = 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
 const collections = [
@@ -92,6 +92,6 @@ export default function Home2026() {
       text="Časté dotazy, servis, zazimování a podklady ke stažení."
       links={[['/podpora', 'Centrum podpory'], ['/servis-udrzba', 'Servis a údržba'], ['/ke-stazeni', 'Ke stažení']]}
     />
-    <Suspense fallback={null}><HomeInquiryForm /></Suspense>
+    <HomeInquiryCTA />
   </MotionConfig></div>;
 }

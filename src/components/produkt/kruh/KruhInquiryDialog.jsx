@@ -5,15 +5,17 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/compone
 import { intake } from '@/components/forms/webIntake';
 import { uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import { trackInquirySubmitted } from '@/lib/ga4';
+import {operatingSummary} from '@/lib/productWaterEstimate';
 import { CONTROLS } from '@/components/produkt/kruh/KruhConfigurator';
 
 const field = 'mt-2 block w-full border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none';
 const label = 'mt-4 block text-sm font-bold text-foreground';
 
-export default function KruhInquiryDialog({ open, onOpenChange, product, quantity, control, variant = '', variants = [], onQuantity, onControl, onVariant }) {
+export default function KruhInquiryDialog({ open, onOpenChange, product, quantity, control, variant = '', variants = [], onQuantity, onControl, onVariant, operatingRequest }) {
   const navigate = useNavigate();
   const controlInfo = CONTROLS.find(item => item.label === control);
   const controlDisplay = controlInfo?.displayLabel || control;
+  const summary=operatingSummary(product,variant,quantity,operatingRequest);
   const [form, setForm] = useState({ misto: '', poznamka: '', jmeno: '', email: '', telefon: '' });
   const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -47,6 +49,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
           `${product.name} · Počet sestav: ${quantity} · Ovládání: ${controlDisplay}`,
           variant ? `Vybraná varianta: ${variant}` : '',
           `Místo instalace: ${form.misto}`,
+          summary,
           form.poznamka,
         ].filter(Boolean).join('\n'),
       });
@@ -73,6 +76,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
           {variant && <p>Varianta – {variant}</p>}
           <p>Počet kusů – {quantity}</p>
           <p>Ovládání – {controlDisplay}</p>
+          {summary&&<p className="mt-3 whitespace-pre-line border-t border-border pt-3 text-sm">{summary}</p>}
         </div>
 
         <form onSubmit={submit}>

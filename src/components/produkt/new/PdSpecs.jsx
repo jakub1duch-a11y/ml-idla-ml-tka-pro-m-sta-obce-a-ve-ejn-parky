@@ -25,12 +25,12 @@ export default function PdSpecs({ product }) {
           <h2 className="mt-3 font-heading text-3xl font-bold tracking-[-.035em] text-[#0A2342] sm:text-4xl">Parametry pro váš projekt</h2>
           <p className="mt-4 text-base text-muted-foreground">Konstrukce a provozní údaje produktu {product.name}. Rozměry a počty trysek jednotlivých provedení najdete ve variantách.</p>
         </div>
-        <details open={!gate} className="group rounded-2xl border border-[#D8E8ED] bg-white p-4 sm:p-5"><summary className="flex cursor-pointer items-center justify-between gap-3 rounded-lg py-2 font-semibold text-[#0A2342]">Spotřeba vody a provozní kalkulátor<ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180"/></summary><div className="pt-3">
+        <details className="group rounded-2xl border border-[#D8E8ED] bg-white p-4 sm:p-5"><summary className="flex cursor-pointer items-center justify-between gap-3 rounded-lg py-2 font-semibold text-[#0A2342]">Spotřeba vody a provozní kalkulátor<ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180"/></summary><div className="pt-3">
         {operation.length > 0 ? <PdSpecTable title="Voda, mlžení a napájení" rows={operation} icon={Gauge} /> : <p className="text-sm text-muted-foreground">Provozní parametry ověříme pro konkrétní variantu.</p>}
         <Link to="/kalkulacka" className="mt-4 inline-flex min-h-11 items-center rounded-full border border-[#BFCAC6] px-4 font-semibold text-[#0D2A2A]">Otevřít provozní kalkulátor</Link>
         </div></details>
         {variants.length > 0 && (
-          <details id="varianty" open={!gate} className="group mt-4 scroll-mt-36 overflow-hidden rounded-2xl border border-[#D8E8ED] bg-white">
+          <details id="varianty" className="group mt-4 scroll-mt-36 overflow-hidden rounded-2xl border border-[#D8E8ED] bg-white">
             <summary className="flex cursor-pointer items-center gap-3 border-b border-[#E6F0F3] p-4 sm:p-5">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E4F6FA] text-[#087E9D]"><Scan size={21} aria-hidden="true" /></span>
               <div><h3 className="font-heading text-xl font-bold text-[#0A2342]">Rozměry a dostupná provedení</h3>
@@ -55,7 +55,7 @@ export default function PdSpecs({ product }) {
             </div>
           </details>
         )}
-        <details open={!gate} className="group mt-4 rounded-2xl border border-[#D8E8ED] bg-white p-4 sm:p-5"><summary className="flex cursor-pointer items-center justify-between gap-3 rounded-lg py-2 font-semibold text-[#0A2342]">Kotvení, přívod vody a stavební připravenost<ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180"/></summary><div className="pt-3">
+        <details className="group mt-4 rounded-2xl border border-[#D8E8ED] bg-white p-4 sm:p-5"><summary className="flex cursor-pointer items-center justify-between gap-3 rounded-lg py-2 font-semibold text-[#0A2342]">Kotvení, přívod vody a stavební připravenost<ChevronDown size={18} aria-hidden="true" className="shrink-0 group-open:rotate-180"/></summary><div className="pt-3">
           {construction.length > 0 && <PdSpecTable title="Konstrukce a provedení" rows={construction} icon={Ruler} />}
           <PdDocuments product={product} />
           <p className="mt-7 border-l-2 border-primary pl-4 text-sm text-muted-foreground">Kotvení, přívod vody, filtrace a případné řízení se upřesňují podle konkrétního místa a zvolené konfigurace. Chybějící údaje potvrdíme v technickém návrhu.</p>

@@ -16,11 +16,12 @@ export default function KruhPage({ product }) {
   const [quantity, setQuantity] = useState(1);
   const [control, setControl] = useState('Poradit s výběrem');
   const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [operatingRequest,setOperatingRequest]=useState(null);
 
   const gallery = (Array.isArray(product.gallery_urls) ? product.gallery_urls : []).filter(Boolean);
   // Široký záběr brány v parku; podle něj jsou odečtené polohy trysek pro mlhu.
   const scene = gallery.find((url) => /cirsle-mlzitko-4/i.test(url)) || product.image_url;
-  const openInquiry = () => setInquiryOpen(true);
+  const openInquiry = (selection) => {setOperatingRequest(selection?.operatingRequest||null);setInquiryOpen(true);};
 
   return (
     <div className="arch-product min-h-screen bg-background text-foreground">
@@ -52,7 +53,7 @@ export default function KruhPage({ product }) {
 
       <ProductNextStep product={product} onInquiry={openInquiry} />
       <KruhModelStrip product={product} />
-      <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product} quantity={quantity} control={control} onQuantity={setQuantity} onControl={setControl} />
+      <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product} quantity={quantity} control={control} onQuantity={setQuantity} onControl={setControl} operatingRequest={operatingRequest} />
     </div>
   );
 }

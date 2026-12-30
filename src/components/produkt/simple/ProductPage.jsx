@@ -34,8 +34,10 @@ export default function ProductPage({ product }) {
   const [control, setControl] = useState('Poradit s výběrem');
   const [variant, setVariant] = useState(variants.length === 1 ? variants[0] : '');
   const [inquiryOpen, setInquiryOpen] = useState(false);
+  const [operatingRequest,setOperatingRequest]=useState(null);
   const openInquiry = (selection) => {
     if (typeof selection === 'string') setVariant(selection);
+    if(selection?.operatingRequest){if(variants.includes(selection.variantName))setVariant(selection.variantName);setOperatingRequest(selection.operatingRequest);}else setOperatingRequest(null);
     setInquiryOpen(true);
   };
   const isGate = product.slug === 'mlzna-brana-gate' && (Boolean(product.visual_master_verified && product.visual_master_reference_url) || (Array.isArray(product.variants) && product.variants.some(v => v?.name)));
@@ -90,7 +92,7 @@ export default function ProductPage({ product }) {
       <KruhModelStrip product={product} />
       <KruhInquiryDialog open={inquiryOpen} onOpenChange={setInquiryOpen} product={product}
         quantity={quantity} control={control} variant={variant} variants={[...new Set([...variants, ...(variant ? [variant] : [])])]}
-        onQuantity={setQuantity} onControl={setControl} onVariant={setVariant} />
+        onQuantity={setQuantity} onControl={setControl} onVariant={setVariant} operatingRequest={operatingRequest} />
     </div>
   );
 }

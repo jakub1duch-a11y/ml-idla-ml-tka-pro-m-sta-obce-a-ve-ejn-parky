@@ -24,3 +24,5 @@ Four actual catalogue routes 1414/1413/1480/2424, each corresponding exact exist
 
 ## QA
 34 unit/contract tests pass. Chromium actual responsive tests at 390, 1440 widths; all 4 MRAK cards visible at y543 mobile without cookie notice; five image requests from local assets decoded; AURA 900 chooses 6 nozzles, 8 h 307–850 litres, 40–110 Kč continuous; 5/2 interval 220–609 litres, 28–79 Kč; popup → correct AURA 900 inquiry, garden selection, no horizontal overflow. All API writes intercepted in browser, no real submission sent. Final main merge and actual publication are separate release steps.
+
+Produkční build test mapy: 0 dlaždic před otevřením, po vyžádání načtení, výběr GPS 49.81406, 15.36987 (fiktivní testovací bod), šířka 390 px, žádná poptávka ani zákaznický zápis. Existující CSP/WASM varování mimo mapu nebylo povoleno ani zeslabeno.

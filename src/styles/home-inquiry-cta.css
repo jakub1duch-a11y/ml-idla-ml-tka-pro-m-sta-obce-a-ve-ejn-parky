@@ -1,0 +1,22 @@
+/* HEKR R01 — single inquiry call-to-action. Real photography, no simulated upload. */
+.mlz-project-cta{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(650px,86svh,920px);display:grid;place-items:center;scroll-margin-top:calc(var(--site-header-height,68px) + 10px);background:#123b45;text-align:center;color:#fff;padding:clamp(54px,8vw,110px) 24px clamp(70px,8vw,96px)}
+.mlz-project-cta__visual{position:absolute;inset:0;z-index:-1;margin:0;overflow:hidden;background:#123b45;display:block}
+.mlz-project-cta__visual img{width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block}
+.mlz-project-cta__visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#071d2ad9 0%,#123b456b 32%,#123b4526 58%,#071d2a99 100%);pointer-events:none}
+.mlz-project-cta__credit{position:absolute;bottom:18px;left:24px;z-index:1;color:#fff;background:#071f29e6;padding:7px 10px;font:600 10px/1.5 monospace;letter-spacing:.07em;text-align:left}
+.mlz-project-cta__inner{width:min(100%,760px);display:grid;justify-items:center;gap:14px;min-width:0}
+.mlz-project-cta__kicker{color:#d8f6f7;font-size:12px;line-height:1.5;letter-spacing:.15em;font-weight:700;margin:0}
+.mlz-project-cta h2{color:#fff;font-size:clamp(3.2rem,7.6vw,7.3rem);line-height:.95;letter-spacing:-.065em;font-weight:650;margin:0 0 clamp(12px,2.2vw,26px);text-wrap:balance;text-shadow:0 3px 22px #071d2a8c}
+.mlz-project-cta__break{display:none}
+.mlz-project-cta__panel{width:min(100%,550px);background:#f9fcfb;color:#123b45;box-shadow:0 20px 70px #071d2a30;border:1px solid #fff9;border-radius:20px;padding:clamp(24px,4.2vw,42px);display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:16px;min-width:0}
+.mlz-project-cta__panel h3{margin:0;color:#123b45;font-size:clamp(1.55rem,3vw,2.05rem);font-weight:680;line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
+.mlz-project-cta__panel>p{margin:0;color:#385761;font-size:1rem;line-height:1.55}
+.mlz-project-cta__prep{list-style:none;padding:14px 0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;border-block:1px solid #cbdcde}
+.mlz-project-cta__prep li{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;line-height:1.35;min-width:0}
+.mlz-project-cta__prep svg{color:#007e8d;flex:none}
+.mlz-project-cta__action{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;min-height:55px;border-radius:7px;color:#fff!important;background:#123b45;text-decoration:none;font-size:16px;font-weight:700;transition:background .2s ease}
+.mlz-project-cta__action:hover{background:#00727c;color:white}
+.mlz-project-cta__action:focus-visible{outline:3px solid #007e8d;outline-offset:4px}
+.mlz-project-cta__panel>p.mlz-project-cta__note{font-size:12px;line-height:1.5;color:#526b70}
+@media(max-width:640px){.mlz-project-cta{padding:60px 20px 68px;min-height:0}.mlz-project-cta__inner{gap:12px}.mlz-project-cta__kicker{font-size:11px;letter-spacing:.1em}.mlz-project-cta h2{font-size:clamp(3rem,12.4vw,5.1rem);margin-bottom:20px}.mlz-project-cta__break{display:block}.mlz-project-cta__panel{padding:23px;border-radius:14px;gap:14px}.mlz-project-cta__prep{grid-template-columns:minmax(0,1fr);gap:10px;padding-block:12px}.mlz-project-cta__prep li{font-size:13px}.mlz-project-cta__credit{left:20px;bottom:16px;font-size:9px}.mlz-project-cta__visual img{object-position:center top}.mlz-project-cta__visual::after{background:linear-gradient(180deg,#071d2ac4,#123b4560 32%,#123b4540 58%,#071d2ab5)}}
+@media(prefers-reduced-motion:reduce){.mlz-project-cta__action{transition:none}}

@@ -1,0 +1,8 @@
+// Synthetic demonstration only; never import a live customer or inquiry here.
+export const PROJECTS = [
+ {id:'DEMO-01',title:'Letní zóna v městském parku',place:'Ukázkové náměstí',type:'Městský prostor',stage:1,offer:'DEMO-N01 / R01',amount:42000,created:'08. 12. 2026',summary:'Modelová poptávka na dva mlžicí prvky v pobytové zóně. Cílem je doplnit letní osvěžení v blízkosti laviček.',items:[['Návrhová sestava – 2 prvky',32000],['Koncepční návrh umístění',6000],['Příslušenství – orientační',4000]],need:'Doplnit fotografii prostoru a orientační situaci přívodu vody.'},
+ {id:'DEMO-02',title:'Osvěžení školní zahrady',place:'Ukázková škola',type:'Školní zahrada',stage:3,offer:'DEMO-N02 / R02',amount:28000,created:'02. 12. 2026',summary:'Modelový příklad potvrzené objednávky v etapě výroby. Nejde o skutečnou zakázku.',items:[['Návrhový mlžicí prvek',22000],['Návrh a ukázkové příslušenství',6000]],need:'Díl je v označeném modelovém výrobním kroku.'}
+];
+export const STEPS=[['Poptávka','Zadání projektu'],['Nabídka','Dokument a cena'],['Objednávka','Potvrzení'],['Výroba','Příprava a výroba'],['Dokončeno','Předání projektu']];
+export const demoMessages = project => [{id:'s1',role:'mlzidla',time:'09. 12. 2026 · 10:30',text:project.stage===3?'Modelový výrobní stav: připravujeme další krok.':'Děkujeme za modelové zadání. K návrhu prosím přidejte fotografii a popis prostoru.'},{id:'s2',role:'client',time:'09. 12. 2026 · 13:15',text:'Děkuji, podklady doplním podle možností.'}];
+export const czk=v=>new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',maximumFractionDigits:0}).format(v);

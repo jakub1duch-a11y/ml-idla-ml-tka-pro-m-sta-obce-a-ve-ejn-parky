@@ -36,6 +36,7 @@ import MlhaVeVetru from '@/pages/MlhaVeVetru';
 import { mistGuides } from '@/lib/mistGuides';
 import ZazimovaniMlzitekClanek from '@/pages/ZazimovaniMlzitekClanek';
 import Poptavka from '@/pages/Poptavka';
+import KlientskeCentrumDemo from '@/pages/KlientskeCentrumDemo';
 import ZadostOPodklady from '@/pages/ZadostOPodklady';
 import Dekujeme from '@/pages/Dekujeme';
 import CustomPageView from '@/pages/CustomPageView';
@@ -397,6 +398,7 @@ const AuthenticatedApp = () => {
         <Route path="*" element={<PageNotFound />} />
       </Route>
 
+      <Route path="/klientske-centrum-demo" element={<KlientskeCentrumDemo />} />
       <Route path="/admin" element={<Admin />} />
       <Route path="/admin-login" element={<AdminLogin />} />
       <Route path="/admin-logout" element={<AdminLogout />} />

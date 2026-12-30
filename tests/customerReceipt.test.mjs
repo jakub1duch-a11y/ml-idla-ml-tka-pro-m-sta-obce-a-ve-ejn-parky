@@ -39,3 +39,18 @@ test('generic contact receipt only uses allowlisted lookup labels',()=>{
  assert.ok(!r.text.includes('PRIVATE')&&!r.text.includes('Počet kusů')&&!r.text.includes('Vizualizace'));
  assert.notEqual(r.messageId,buildCustomerReceipt({...fixture,id:'contactABC'}).messageId);
 });
+test('2026 logo and legal second contact, same sender',()=>{
+ const r=buildCustomerReceipt(fixture);
+ assert.ok(r.html.includes('https://mlzidla.cz/brand/mlzidla-2026-white.png'));
+ assert.ok(r.html.includes('background:#0d2d38'));
+ assert.ok(r.html.includes('Jakub Duch')&&r.html.includes('jakub@mlzidla.cz'));
+ assert.ok(r.text.includes('Jakub Duch')&&r.text.includes('jakub@mlzidla.cz'));
+ assert.ok(!r.html.includes('c3e649a6f'));
+ assert.match(Buffer.from(r.raw,'base64url').toString('utf8'),/Reply-To: meduna@holmtec\.cz/);
+});
+test('exact variant, request, control and constrained operation labels',()=>{
+ const r=buildCustomerReceipt({...fixture,fields:{product:'AURA',variant:'AURA 700',requestType:'custom_design',control:'supla',operating:'Intenzita 40 %; cyklus 10 s / 20 s'}});
+ for(const v of ['AURA 700','Vlastní návrh','SUPLA','Intenzita 40 %; cyklus 10 s / 20 s'])assert.ok(r.text.includes(v));
+ const bad=buildCustomerReceipt({...fixture,fields:{control:'neznámý text',operating:'12 min soukromá poznámka',requestType:'constructor',variant:'https://example.invalid'}});
+ for(const v of ['soukromá','neznámý text','constructor','example.invalid'])assert.ok(!bad.text.includes(v));
+});

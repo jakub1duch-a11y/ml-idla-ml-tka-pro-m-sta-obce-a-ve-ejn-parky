@@ -157,11 +157,10 @@ export const PORTFOLIO_PRIMARY = Object.freeze({
     "label": "Kontextový náhled"
   }
 });
-export const GENERAL_BASE_DETAIL = Object.freeze({url:'/media/portfolio-r01/patka-ilustracni.webp',kind:'hardware',label:'Detail patky · ilustrační ukázka',caption:'Obecný konstrukční detail, ne potvrzené kotvení tohoto produktu. Přesné provedení patky, přípoje a stabilizace závisí na variantě a projektu. Mlžítko není kotvicí bod ani herní prvek; nezavěšujte se na něj.'});
 export const EXTRA_PRODUCT_PORTFOLIO=Object.freeze({'mlzitko-kruh':[{url:'/media/portfolio-r01/kruh-namesti-navrh.webp',kind:'design',label:'KRUH v městském prostoru · návrhová vizualizace',caption:'Ilustrační návrh umístění, nikoli dokončená realizace.'}]});
 export const getPortfolioPrimary = product => PORTFOLIO_PRIMARY[product?.slug] || null;
 export const getPortfolioEntries = (product, reviewed=[], isDesign=()=>false) => {
- const primary=getPortfolioPrimary(product);const extras=EXTRA_PRODUCT_PORTFOLIO[product?.slug]||[];
- const items=[primary,...extras,...reviewed.filter(url=>url&&url!==primary?.url).slice(0,5).map(url=>isDesign(url)?({url,kind:'design',label:'Návrhová vizualizace',caption:'Ilustrační návrh umístění a konfigurace; nejde o doloženou realizaci.'}):({url,kind:'reviewed',label:'Další produktový pohled',caption:'Pohled vybraný z dosavadních produktových podkladů; přesné provedení dle varianty.'})),...(product?.slug==='mlzici-tryska'?[]:[GENERAL_BASE_DETAIL])].filter(Boolean);
+ const primary=getPortfolioPrimary(product);const extras=product?.slug==='teepee'?[{url:'/media/optimized/f0a31cb3f_08_teepee_brno_landscape.webp',kind:'design',label:'Kontextová vizualizace',caption:'Letní kontext; dokončená realizace této konkrétní scény není doložena.'},{url:'/media/editorial/teepee-park-soumrak-r387.webp',kind:'design',label:'Návrhová vizualizace · večerní park',caption:'Návrh umístění.'}]:(EXTRA_PRODUCT_PORTFOLIO[product?.slug]||[]);
+ const items=[primary,...extras,...reviewed.filter(url=>product?.slug!=='teepee'&&url&&url!==primary?.url&&!/(patka|flange|zemni-vrut|kotvici)/i.test(url)).slice(0,5).map(url=>isDesign(url)?({url,kind:'design',label:'Návrhová vizualizace',caption:'Ilustrační návrh umístění a konfigurace; nejde o doloženou realizaci.'}):({url,kind:'reviewed',label:'Další produktový pohled',caption:'Pohled vybraný z dosavadních produktových podkladů; přesné provedení dle varianty.'}))].filter(Boolean);
  return [...new Map(items.map(item=>[item.url,item])).values()];
 };

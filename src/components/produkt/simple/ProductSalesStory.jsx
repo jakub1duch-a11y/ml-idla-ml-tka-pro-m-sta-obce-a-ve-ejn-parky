@@ -4,8 +4,8 @@ import {ArrowDown,ArrowRight} from 'lucide-react';
 import {getProductDetailConfig} from '@/lib/productDetailConfig';
 import {getLine} from '@/lib/productFamilies';
 import {getPortfolioPrimary} from '@/lib/productPortfolio.mjs';
-import {getProductPageMedia,getReviewedViewerPhotos,isAvenueDesignPhoto} from '@/lib/productPageMedia';
-import {getProductDesignHero,isProductDesignPhoto} from '@/lib/productDesignHero';
+import {getProductPageMedia} from '@/lib/productPageMedia';
+import {getProductDesignHero} from '@/lib/productDesignHero';
 import {isProductMediaAllowed} from '@/lib/productMediaGuard';
 import {responsiveProductSrcSet} from '@/lib/responsiveProductMedia';
 import {JICIN_WIDE,GARDEN_WIDE,LINEA_DETAIL} from '@/lib/verifiedProductMotion';
@@ -46,23 +46,22 @@ function SalesImage({url,alt,label,priority=false,contain=false}){
   {label&&<figcaption>{label}</figcaption>}
  </figure>;
 }
-export function ProductSalesHero({product,onInquiry}) {
+export function ProductSalesHero({product,onInquiry,onConfigure}) {
  const studio=getPortfolioPrimary(product),context=verifiedContext(product),cfg=getProductDetailConfig(product),line=getLine(product);
  const source=context||studio||{url:getProductPageMedia(product).scene,label:'Produktový náhled'};
  const lead=product.short_description||cfg.intro;
  return <section id="prehled" className="mlz-sales-hero" aria-labelledby="mlz-sales-title">
   <div className="mlz-sales-hero-copy"><span className="mlz-sales-eyebrow"><i/> MLŽIDLA / {line.label}</span><h1 id="mlz-sales-title">{product.name}</h1><p className="mlz-sales-tagline">{context?.title||cfg.tagline}</p>{lead&&<p className="mlz-sales-lead">{lead}</p>}
-   <div className="mlz-sales-actions"><button className="mlz-sales-button" onClick={onInquiry} type="button">Poptat řešení <ArrowRight size={19}/></button><a href="#mlz-predstaveni" className="mlz-sales-textlink">Poznat produkt <ArrowDown size={17}/></a></div>
+   <div className="mlz-sales-actions"><button className="mlz-sales-button" onClick={onInquiry} type="button">Poptat řešení <ArrowRight size={19}/></button><a href="#mlz-predstaveni" className="mlz-sales-textlink">Poznat produkt <ArrowDown size={17}/></a>{onConfigure&&<button type="button" className="mlz-sales-textlink" onClick={onConfigure}>Vybrat provedení</button>}</div>
    <p className="mlz-sales-small">{source?.label||'Produktový náhled'} · výběr provedení níže</p>
   </div>
   <SalesImage key={source?.url} priority url={source?.url} alt={product.name+' · '+(source?.label||'produktový náhled')} label={source?.label} contain={!context&&studio?.kind!=='context'}/>
  </section>;
 }
 export function ProductSalesChapters({product,onInquiry}) {
- const studio=getPortfolioPrimary(product),context=verifiedContext(product),cfg=getProductDetailConfig(product),line=getLine(product),isNozzle=product.slug==='mlzici-tryska';
+ const studio=getPortfolioPrimary(product),cfg=getProductDetailConfig(product),line=getLine(product),isNozzle=product.slug==='mlzici-tryska';
  const design=DESIGN_WORDS[product.slug==='teepee'?'teepee':line.key]||[line.tagline||'Tvar a účel.',product.short_description||cfg.intro];
  const features=[['Materiál',product.material],['Provozní tlak',product.pressure],['Velikost kapek',product.micron_size]].filter(([,v])=>v);
- const reviewed=getReviewedViewerPhotos(product).filter(url=>url!==studio?.url&&url!==context?.url&&!/(patka|flange|zemni-vrut|kotvici)/i.test(url));
  // Only the explicit exact-product context or approved studio source drives this story.
  const extra=product.slug==='mlzitko-bendy'?{url:GARDEN_WIDE.poster,label:'Skutečný záběr · BENDY a LINEA v zahradě'}:product.slug==='teepee'?{url:'/media/editorial/teepee-park-soumrak-r387.webp',label:'Návrhová vizualizace · večerní park'}:null;
  return <div id="mlz-predstaveni" className="mlz-sales-chapters">

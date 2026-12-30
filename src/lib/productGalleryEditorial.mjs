@@ -21,7 +21,7 @@ export function getUnifiedProductGallery(slug, mediaFiles, verifiedStudio) {
   const primary=[...(NEW[slug]||[]),...(REAL[slug]||[])];
   const seen=new Set(), items=[];
   for(const entry of [...primary,...prior]){
-    if(!entry?.url || seen.has(urlKey(entry.url)))continue;
+    if(!entry?.url || seen.has(urlKey(entry.url)) || /patka|patek|flange|zemni[-_ ]vrut|kotvicich[-_ ]patek/i.test([entry.url,entry.label,entry.title].filter(Boolean).join(' ')))continue;
     seen.add(urlKey(entry.url));items.push(entry);
   }
   // Existing studio source is a safe fallback only when it is marked as a studio

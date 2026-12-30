@@ -13,7 +13,7 @@ import useHomeFilmMotion from '@/components/home/r35/useHomeFilmMotion';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
-import { setSEO } from '@/lib/seo';
+import { setSEO, SEO_PAGES } from '@/lib/seo';
 import '@/styles/home-2026-redesign.css';
 import HomeGsapMotion from '@/components/home/new/HomeGsapMotion';
 import '@/styles/home-r35.css';
@@ -66,12 +66,7 @@ export default function Home2026() {
   const desktop=useFilmViewport();
   useHomeFilmMotion(film);
   useEffect(() => {
-    setSEO({
-      title: 'Designová mlžítka, mlžné brány a mlžné sochy | MLŽIDLA.cz',
-      description: 'Ochlazení, které má tvar. Česká výroba nerezových mlžítek, mlžných bran a mlžných soch od HolmTec. Pro města, parky, školy i zahrady.',
-      keywords: 'mlžítka, mlžné brány, mlžné sochy, městské ochlazování, vodní mlha, česká výroba mlžítek, SUPLA',
-      canonicalPath: '/', robots: 'index, follow',
-    });
+    setSEO({...SEO_PAGES.home, robots:'index, follow'});
   }, []);
 
   return <div className="ml-home26 darwin-home"><MotionConfig reducedMotion="user">

@@ -1,6 +1,7 @@
 import { isArchived } from '@/lib/newMedia';
 import { mergePortalGateProducts } from '@/lib/portalGateProducts';
 import { sortByStructure } from '@/lib/productFamilies';
+import { getPublicProductIdentity } from '@/lib/publicProductIdentity';
 
 const HIDDEN_NAMES = new Set(['smart rizeni mlzitek', 'filtracni a jine moduly', 'trysky m2', 'senzory', 'bendy gate', 'portal linea ce', 'bendy field']);
 const HIDDEN_SLUGS = new Set(['garden-cooling-set', 'bendy-gate', 'portal-linea-ce', 'linea-ce-portal', 'steblo-gate', 'linea-gate']);
@@ -12,7 +13,7 @@ export function isPublicCatalogProduct(product) {
 }
 
 export function preparePublicCatalogProducts(records = []) {
-  const visible = records.filter(isPublicCatalogProduct);
+  const visible = records.filter(isPublicCatalogProduct).map(getPublicProductIdentity);
   const sorted = sortByStructure((mergePortalGateProducts(visible) || []).filter(isPublicCatalogProduct));
   return [...sorted.filter(p => p.slug !== 'mlzitko-kapr'), ...sorted.filter(p => p.slug === 'mlzitko-kapr')];
 }

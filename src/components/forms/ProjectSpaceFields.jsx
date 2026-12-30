@@ -1,6 +1,8 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {MapPin,ImagePlus,Landmark} from 'lucide-react';
 import InquiryAttachments from './InquiryAttachments';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 export const SPACE_TYPES=[
  ['garden','Zahrada / terasa'],['park','Park / veřejná zeleň'],['square','Náměstí / městský prostor'],['playground','Hřiště / sportoviště'],['school','Škola / školka'],['restaurant','Restaurace / hotel'],['zoo','Zoo / volnočasový areál'],['industrial','Firemní / průmyslový prostor'],['other','Jiný prostor'],['unsure','Ještě nevím']
 ];
@@ -13,9 +15,8 @@ function PointPicker({point,onPoint}){
  const onChange=useRef(onPoint);onChange.current=onPoint;
  useEffect(()=>{
   let stopped=false;
-  Promise.all([import('leaflet'),import('leaflet/dist/leaflet.css')]).then(([module])=>{
+  try{
    if(stopped||!host.current)return;
-   const L=module.default??module;
    const start=point?[point.lat,point.lng]:[49.82,15.46];
    const m=L.map(host.current,{scrollWheelZoom:false,keyboard:true,attributionControl:true}).setView(start,point?15:7);
    map.current=m;
@@ -24,7 +25,7 @@ function PointPicker({point,onPoint}){
    if(point)pin(start);
    m.on('click',e=>{pin(e.latlng);onChange.current({lat:e.latlng.lat,lng:e.latlng.lng})});
    m.invalidateSize();
-  }).catch(()=>setErr(true));
+  }catch{setErr(true)}
   return()=>{stopped=true;if(map.current){map.current.remove();map.current=null;marker.current=null}};
  },[]);
  return <div><p className="mb-2 text-xs text-[#49636A]">Klikněte na místo v mapě. Přibližte podle potřeby; nepovolujeme automatické zjišťování polohy.</p><div ref={host} role="region" aria-label="Mapa pro výběr umístění projektu" className="h-60 w-full overflow-hidden rounded-xl border border-[#CBDDDE] bg-[#EAF4F3]"/>{err&&<p role="status" className="mt-2 text-sm">Mapa není dostupná. Místo zadejte textem nebo přiložte snímek.</p>}<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer" className="mt-2 block text-xs text-[#0E4D57] underline">Nahlásit chybu mapy</a></div>

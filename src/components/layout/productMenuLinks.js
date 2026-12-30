@@ -8,7 +8,7 @@ export const PRODUCT_MENU_GROUPS = [
       { label: 'MRAK 2424', path: '/produkt/mlzny-mrak-2424' },
     ] },
     { label: 'STÉBLO', path: '/produkt/mlzitko-steblo' },
-    { label: 'AURA GARDEN', path: '/produkt/aura-mlzitko' },
+    { label: 'AURA', path: '/produkt/aura-mlzitko' },
   ] },
   { title: 'LINEA – sloupová kolekce', links: [
     { label: 'LINEA – rovný sloup', path: '/produkt/linea-mlzitko' },

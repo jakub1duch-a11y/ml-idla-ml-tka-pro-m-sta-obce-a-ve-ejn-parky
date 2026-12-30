@@ -30,7 +30,7 @@ function formatDimensions(variant) {
   return `${variant.dimensions} mm`;
 }
 
-export default function GateVariantHero({ product, onInquiry }) {
+export default function GateVariantHero({ product, onInquiry, embedded = false, onVariantChange }) {
   const reducedMotion = useReducedMotion();
   const [params, setParams] = useSearchParams();
   const variants = useMemo(() => {
@@ -61,12 +61,14 @@ export default function GateVariantHero({ product, onInquiry }) {
 
   useEffect(() => {
     setActive(initial);
-  }, [initial, product.slug]);
+    onVariantChange?.(variants[initial]?.name || "");
+  }, [initial, product.slug, onVariantChange]);
 
   const select = (index) => {
     if (!variants.length) return;
     const chosen = (index + variants.length) % variants.length;
     setActive(chosen);
+    onVariantChange?.(variants[chosen].name);
     const next = new URLSearchParams(params);
     next.set('varianta', variants[chosen].name);
     setParams(next, { replace: true, preventScrollReset: true });
@@ -87,11 +89,12 @@ export default function GateVariantHero({ product, onInquiry }) {
         exit: { opacity: 0, y: -8 },
         transition: { duration: .48, delay, ease: [0.22, 1, 0.36, 1] },
       };
+  const Heading = embedded ? motion.h2 : motion.h1;
   const shapeTitle = kind === 'vee' ? 'Lomený střed' : kind === 'arc'
     ? 'Obloukové provedení' : kind === 'radius' ? 'Zaoblené rohy' : 'Rovné břevno';
 
   return (
-    <section id="prehled" className="min-w-0 overflow-hidden bg-[#F5FAFC]">
+    <section id={embedded ? "gate-variant-selection" : "prehled"} className="min-w-0 overflow-hidden bg-[#F5FAFC]">
       <div className="mx-auto max-w-[1500px] px-4 pb-10 pt-[calc(var(--site-header-height,82px)+1.25rem)] sm:px-8 lg:px-12 lg:pb-16 lg:pt-[calc(var(--site-header-height,88px)+2rem)]">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p className="font-mono text-[11px] font-bold uppercase tracking-[.16em] text-[#07749D]">MLŽNÁ BRÁNA GATE® · varianty provedení</p>
@@ -117,10 +120,10 @@ export default function GateVariantHero({ product, onInquiry }) {
               </motion.div>
             </AnimatePresence>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.h1 key={`name-${current.name}`} {...enter(reducedMotion ? 0 : .08)}
+              <Heading key={`name-${current.name}`} {...enter(reducedMotion ? 0 : .08)}
                 className="max-w-[720px] break-words font-heading text-[clamp(2.1rem,5vw,4.25rem)] font-extrabold leading-[1.04] tracking-[-.045em] text-[#081F32]">
                 {current.name}
-              </motion.h1>
+              </Heading>
             </AnimatePresence>
             <AnimatePresence mode="wait" initial={false}>
               <motion.p key={`description-${current.name}`} {...enter(reducedMotion ? 0 : .12)}

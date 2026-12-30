@@ -227,6 +227,10 @@ export default async function(req) {
       }, { headers: { 'Cache-Control': 'no-store' } });
     }
 
+    // New web intake owns the receipt; even a pending/review state may mean the
+    // provider accepted it. Do not send a second message via the old route.
+    if(inquiry.web_customer_receipt_state || inquiry.web_customer_message_id) return Response.json({ok:true,deduplicated:true,receipt_state:inquiry.web_customer_receipt_state||'sent'},{headers:{'Cache-Control':'no-store'}});
+
     // Dedup — potvrzení pouze jednou
     const existing = await base44.asServiceRole.entities.NotificationLog.filter({ dedup_key: dedupKey }, { limit: 1 }).catch(() => ({ items: [] }));
     if (existing?.items?.[0]?.status === 'sent') {

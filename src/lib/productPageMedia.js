@@ -1,3 +1,4 @@
+import {AURA_MEDIA} from '@/lib/productTechnologyMedia.mjs';
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
 import { getProductDesignHero } from '@/lib/productDesignHero';
 import { JICIN_WIDE, TEEPEE_WIDE, GARDEN_WIDE, LINEA_DETAIL } from '@/lib/verifiedProductMotion';
@@ -33,6 +34,7 @@ const REVIEWED_PRODUCT_IMAGES = {
   'linea-mlzitko': [LINEA_DETAIL.wide, GARDEN_WIDE.poster],
   'mlzitko-bendy': [JICIN_WIDE.poster, GARDEN_WIDE.poster,'/media/reference-stills/r02/jicin-detail.webp','/media/reference-stills/r02/nemojov-detail.webp','https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/eab2827669040d79e42efa3e61d5e779_P08_KAP01_BENDY60-NEMOJOV-R25-REALIZACE_4x5-REAL.webp'],
   'mlzitko-mrak': ['/media/reference-stills/r02/siskova-zahrada.webp','/media/reference-stills/r02/siskova-detail.webp'],
+  'aura-mlzitko': [AURA_MEDIA.studio,AURA_MEDIA.operation],
   'mlzny-mrak-1414': ['/media/reference-stills/r02/mrak-1414-celek.webp','/media/reference-stills/r02/mrak-related-2.webp','/media/reference-stills/r02/mrak-related-3.webp'],
 };
 const IMAGE = /\.(avif|gif|jpe?g|png|webp)([?#]|$)/i;
@@ -79,7 +81,7 @@ const STUDIO_CARD_IMAGES = Object.freeze({
   "mlzitko-volavka": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/a3fd9ac17_a65dc2f97_generated_image.webp",
   "mlzna-brana-steblo": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/7bb4ce199_84aad697d_Steblogate03.webp",
   "mlzici-tryska": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/36ffba389_a1b1dfcd9_generated_image.webp",
-  "aura-mlzitko": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/79ce3655b_AURA700.jpg",
+  "aura-mlzitko": AURA_MEDIA.studio,
   "mlzna-brana-gate": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/5000e95c6_generated_image.png",
   "mlzitko-bendy": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/57644f7e8_BENDY60.png",
   "y-armist-tr60": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/7790503b7_3063e3653_MlzitkoY-ARMISTTR60_3.webp",

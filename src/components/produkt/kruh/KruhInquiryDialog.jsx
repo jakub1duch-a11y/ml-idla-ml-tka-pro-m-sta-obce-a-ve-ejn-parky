@@ -3,18 +3,23 @@ import { useNavigate } from 'react-router-dom';
 import { Loader } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { intake } from '@/components/forms/webIntake';
-import { uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
+import ProjectSpaceFields,{spaceDescription} from '@/components/forms/ProjectSpaceFields';
+import { useInquiryAttachments, uploadInquiryAttachments } from '@/components/forms/InquiryAttachments';
 import { trackInquirySubmitted } from '@/lib/ga4';
+import {operatingSummary} from '@/lib/productWaterEstimate';
 import { CONTROLS } from '@/components/produkt/kruh/KruhConfigurator';
 
 const field = 'mt-2 block w-full border border-input bg-card px-4 py-3 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none';
 const label = 'mt-4 block text-sm font-bold text-foreground';
 
-export default function KruhInquiryDialog({ open, onOpenChange, product, quantity, control, variant = '', variants = [], onQuantity, onControl, onVariant }) {
+export default function KruhInquiryDialog({ open, onOpenChange, product, quantity, control, variant = '', variants = [], onQuantity, onControl, onVariant, operatingRequest }) {
   const navigate = useNavigate();
   const controlInfo = CONTROLS.find(item => item.label === control);
   const controlDisplay = controlInfo?.displayLabel || control;
-  const [form, setForm] = useState({ misto: '', poznamka: '', jmeno: '', email: '', telefon: '' });
+  const summary=operatingSummary(product,variant,quantity,operatingRequest);
+  const attachments=useInquiryAttachments();
+  const [space,setSpace]=useState({type:'',address:'',point:null});
+  const [form, setForm] = useState({ poznamka: '', jmeno: '', email: '', telefon: '', firma:'' });
   const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
@@ -25,16 +30,20 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
     setSending(true);
     setError('');
     try {
-      const uploaded = await uploadInquiryAttachments([]);
+      const uploaded = await uploadInquiryAttachments(attachments.files);
       const created = await intake('project', {
         ...uploaded,
         jmeno: form.jmeno,
         email: form.email,
         telefon: form.telefon,
-        firma: '',
+        firma: form.firma,
         produkt: product.slug,
         quantity,
-        installation_location: form.misto.slice(0, 200),
+        installation_location: space.address.slice(0,200),
+        space_type:space.type,
+        selected_variant:variant,
+        control_mode:control,
+        operating_request:operatingRequest,
         request_type: 'standard',
         use_google_contact: false,
         google_contact_email: '',
@@ -46,7 +55,8 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
         zprava: [
           `${product.name} · Počet sestav: ${quantity} · Ovládání: ${controlDisplay}`,
           variant ? `Vybraná varianta: ${variant}` : '',
-          `Místo instalace: ${form.misto}`,
+          spaceDescription(space),
+          summary,
           form.poznamka,
         ].filter(Boolean).join('\n'),
       });
@@ -73,6 +83,7 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
           {variant && <p>Varianta – {variant}</p>}
           <p>Počet kusů – {quantity}</p>
           <p>Ovládání – {controlDisplay}</p>
+          {summary&&<p className="mt-3 whitespace-pre-line border-t border-border pt-3 text-sm">{summary}</p>}
         </div>
 
         <form onSubmit={submit}>
@@ -97,14 +108,15 @@ export default function KruhInquiryDialog({ open, onOpenChange, product, quantit
               </label>}
             </div>
           )}
-          <label className={label}>Místo instalace
-            <input required value={form.misto} onChange={change('misto')} placeholder="Např. městský park v Trutnově" className={field} />
-          </label>
+          <ProjectSpaceFields value={space} onChange={setSpace} attachments={attachments} disabled={sending}/>
           <label className={label}>Poznámka k projektu
             <textarea rows={3} value={form.poznamka} onChange={change('poznamka')} placeholder="Přívod vody, typ povrchu, plánovaný termín…" className={field} />
           </label>
           <label className={label}>Jméno a příjmení
             <input required autoComplete="name" value={form.jmeno} onChange={change('jmeno')} className={field} />
+          </label>
+          <label className={label}>Firma / organizace (nepovinná)
+            <input autoComplete="organization" value={form.firma} onChange={change('firma')} className={field}/>
           </label>
           <label className={label}>E-mail
             <input required type="email" autoComplete="email" value={form.email} onChange={change('email')} className={field} />

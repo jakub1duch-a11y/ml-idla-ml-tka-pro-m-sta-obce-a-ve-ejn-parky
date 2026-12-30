@@ -62,7 +62,7 @@ export default function HomeFilmHero() {
           </div>
           <div className="h35-architect-side">
             <div className="h35-actions">
-              <Link to="/poptavka" className="ds-btn-primary-dark h35-cta">Navrhnout řešení <ArrowRight size={18} aria-hidden="true"/></Link>
+              <Link to="/poptavka" aria-label="Navrhnout řešení pro mé místo" className="ds-btn-primary-dark h35-cta">Navrhnout řešení <ArrowRight size={18} aria-hidden="true"/></Link>
             </div>
             <span className="h35-architect-explore" aria-hidden="true"><span>POSUŇTE<br/>A OBJEVUJTE</span><ArrowDown size={20}/></span>
           </div>

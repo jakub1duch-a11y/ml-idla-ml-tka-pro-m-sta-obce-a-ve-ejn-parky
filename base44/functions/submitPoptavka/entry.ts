@@ -1,3 +1,4 @@
+import {validateReceiptPreferences} from '../../shared/customerReceiptFields.mjs';
 import { validAddress, syncWeb, reserveWeb } from '../../shared/webIntake.mjs';
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 
@@ -17,7 +18,7 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
     if (body?.operation==='intake_version') {
-      return Response.json({intake_version:2,notification_mode:'internal_email_only',print_mode:'admin_a4'},{headers:{'Cache-Control':'no-store'}});
+      return Response.json({intake_version:2,notification_mode:'internal_and_transactional_customer_receipt',print_mode:'admin_a4'},{headers:{'Cache-Control':'no-store'}});
     }
     const source = clean(body.source, 32);
     const contact = ['contact','category','cooperation','documents','rental','smart'].includes(source);
@@ -95,6 +96,7 @@ Deno.serve(async (req) => {
     } : {
       ...meta,
       ...safeExtra,
+      ...validateReceiptPreferences(body),
       jmeno,
       email,
       zprava,
@@ -119,7 +121,7 @@ Deno.serve(async (req) => {
       throw error;
     }
     try {
-      await syncWeb(base44,{...created,attachment_names:names},entity,source||'project',true);
+      await syncWeb(base44,{...created,attachment_names:names},entity,source||'project',Boolean(source));
     } catch {
       console.warn('web-intake-reconcile',created.id);
     }

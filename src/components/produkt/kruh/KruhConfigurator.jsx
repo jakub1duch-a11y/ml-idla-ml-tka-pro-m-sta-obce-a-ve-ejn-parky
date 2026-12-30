@@ -1,4 +1,5 @@
 import React from 'react';
+import ProductWaterEstimate from '@/components/produkt/simple/ProductWaterEstimate';
 import { FileText, Minus, Plus } from 'lucide-react';
 import MrakCatalogCard,{isMrakCatalogPilot} from './MrakCatalogCard';
 
@@ -52,6 +53,7 @@ export default function KruhConfigurator({ product, quantity, onQuantity, contro
           </div>
         )))}
 
+        <ProductWaterEstimate product={product} variant={variant} quantity={quantity} onInquiry={onInquiry}/>
         <div className="mt-6 border-t border-border pt-6">
           <p id="kruh-ovladani" className="text-base font-bold text-foreground">Ovládání</p>
           <div role="group" aria-labelledby="kruh-ovladani" className="mt-3 flex flex-wrap gap-2">

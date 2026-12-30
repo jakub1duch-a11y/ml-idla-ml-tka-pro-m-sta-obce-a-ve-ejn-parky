@@ -1,5 +1,7 @@
 import usePresentationStill from '@/components/motion/usePresentationStill';
-import React, { useEffect, useRef } from 'react';
+import { approvedFamilyMotion } from '@/lib/approvedFamilyMotion';
+import { useFilmViewport } from '@/components/produkt/cinematic/ProductFilmLibrary';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 const stories = {
@@ -23,7 +25,7 @@ const stories = {
     video: '/media/optimized/3c3e64d18_generated_video.webm',
     steps: [
       ['01 / MÍSTO', 'Cesta, lavička nebo pobytová plocha', 'Vybereme polohu s ohledem na okolní zeleň a provoz.'],
-      ['02 / ATMOSFÉRA', 'Voda a nerezový tvar', 'Představíme mlžení pouze na skutečném ověřeném modelu.'],
+      ['02 / ATMOSFÉRA', 'Voda a nerezový tvar', 'Ukážeme ilustrační atmosféru; skutečné provedení se řídí technickými údaji.'],
       ['03 / NÁVRH', 'Od záměru k realizaci', 'Upřesníme instalaci, řízení, údržbu a podmínky provozu.'],
     ],
   },
@@ -33,32 +35,39 @@ export default function SpaceScrollStory({ variant = 'schools' }) {
   const data = stories[variant] || stories.schools;
   const ref = useRef(null);
   const videoRef = useRef(null);
+  const stageRef=useRef(null);
+  const desktop=useFilmViewport();
+  const proposal=variant==='parks' && desktop!==null?approvedFamilyMotion('ostrev-city',desktop):null;
+  const media=proposal||data;
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>setFailed(false),[media.video]);
   const motionEnabled = !usePresentationStill();
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || reduced || !motionEnabled || !ref.current) { video?.pause(); return; }
+    if (!video || reduced || !motionEnabled || !stageRef.current || !('IntersectionObserver' in window)) { video?.pause(); return; }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) video.play().catch(() => {});
       else video.pause();
     }, { threshold: 0.1 });
-    observer.observe(ref.current);
+    observer.observe(stageRef.current);
     return () => { observer.disconnect(); video.pause(); };
-  }, [reduced, motionEnabled]);
+  }, [reduced, motionEnabled, media.video, failed]);
   return (
     <section ref={ref} aria-label={data.heading} className="relative bg-[#071c28] text-white lg:h-[260vh]">
-      <div className="relative isolate overflow-hidden lg:sticky lg:top-0 lg:h-screen lg:min-h-[620px]">
+      <div ref={stageRef} className="relative isolate overflow-hidden lg:sticky lg:top-0 lg:h-screen lg:min-h-[620px]">
         <motion.div className="absolute inset-0" style={reduced || !motionEnabled ? {} : { scale }}>
-          <img src={data.poster} alt="" loading="lazy" className="h-full w-full object-cover" />
-          <video ref={videoRef} aria-hidden="true" muted loop playsInline preload="none" poster={data.poster} className={`absolute inset-0 h-full w-full object-cover motion-reduce:hidden ${!motionEnabled ? "hidden" : ""}`}>
-            <source src={data.video} type="video/webm" />
-          </video>
+          <img src={media.poster} alt="" loading="lazy" className={'h-full w-full '+(proposal?'object-contain':'object-cover')} />
+          {motionEnabled&&!reduced&&!failed&&<video key={media.video} ref={videoRef} aria-hidden="true" muted loop playsInline preload="none" poster={media.poster} className={'absolute inset-0 h-full w-full motion-reduce:hidden '+(proposal?'object-contain':'object-cover')} onError={()=>setFailed(true)}>
+            <source src={media.video} type="video/webm" />
+          </video>}
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-r from-[#071c28]/95 via-[#071c28]/75 to-[#071c28]/30" />
         <div className="relative mx-auto flex min-h-[680px] max-w-7xl flex-col justify-center px-6 py-20 lg:h-full lg:min-h-0 lg:px-10">
           <p className="mb-5 text-xs font-semibold tracking-[.2em] text-cyan-200">{data.eyebrow}</p>
+          {proposal&&<p className="mb-3 text-xs text-white/85">{proposal.title}</p>}
           <h2 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">{data.heading}</h2>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">{data.text}</p>
           <div className="mt-12 grid max-w-5xl gap-4 md:grid-cols-3">

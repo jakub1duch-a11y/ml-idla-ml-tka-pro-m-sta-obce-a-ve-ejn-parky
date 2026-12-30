@@ -1,6 +1,7 @@
 import { createClient } from '@base44/sdk';
 import { appParams } from '@/lib/app-params';
 import { normalizeProductResult } from '@/lib/optimizedMedia';
+import { publicProductReadResult } from '@/lib/publicProductIdentity';
 
 const { appId, token, functionsVersion, appBaseUrl } = appParams;
 
@@ -44,7 +45,8 @@ const optimizedProductEntity = new Proxy(productEntity, {
     const value = Reflect.get(target, prop, receiver);
     if (typeof value !== 'function' || !['list', 'filter', 'get', 'getById'].includes(String(prop))) return value;
     return async (...args) => {
-      const normalized = normalizeProductResult(await value.apply(target, args));
+      const received = normalizeProductResult(await value.apply(target, args));
+      const normalized = typeof window !== 'undefined' ? publicProductReadResult(received, window.location.pathname) : received;
       if (String(prop) === 'list') return hideVariantsFromPublicLists(normalized);
       if (String(prop) === 'filter') {
         const query = args?.[0] || {};

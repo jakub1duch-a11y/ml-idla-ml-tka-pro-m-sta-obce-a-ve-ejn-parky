@@ -1,3 +1,4 @@
+import {AURA_MEDIA} from './productTechnologyMedia.mjs';
 import { isProductMediaAllowed } from './productMediaGuard.js';
 
 const CDN='https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/';
@@ -5,7 +6,7 @@ const exact=Object.freeze({
   'mlzitko-bendy':{
     'BENDY_60':{url:CDN+'57644f7e8_BENDY60.png',kind:'catalog'}
   },
-  'aura-mlzitko':{'AURA 700':{url:CDN+'79ce3655b_AURA700.jpg',kind:'catalog'}},
+  'aura-mlzitko':{'AURA 700':{url:AURA_MEDIA.studio,kind:'catalog'}},
   'y-armist-tr60':{'Y-ARMIST TR60':{url:'/media/optimized/3063e3653_MlzitkoY-ARMISTTR60_3.webp',kind:'catalog'}},
   'y-armist-j70':{'Y-ARMIST HR70':{url:'/media/optimized/93cd8ff63_MlzitkoY-ARMISTJ70_2.webp',kind:'catalog'}},
 });

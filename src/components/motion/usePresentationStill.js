@@ -10,15 +10,15 @@ export function setManualStill(value) {
   try { window.localStorage.setItem(KEY, value ? '1' : '0'); } catch {}
   window.dispatchEvent(new Event(EVENT));
 }
-export function prefersStill() {
-  return typeof window === 'undefined' || manualStill() || window.matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(navigator.connection?.saveData) || document.hidden;
+export function prefersStill({includeHidden=true}={}) {
+  return typeof window === 'undefined' || manualStill() || window.matchMedia('(prefers-reduced-motion: reduce)').matches || Boolean(navigator.connection?.saveData) || (includeHidden && document.hidden);
 }
-export default function usePresentationStill() {
-  const [still, setStill] = useState(prefersStill);
+export default function usePresentationStill({keepLayoutWhenHidden=false}={}) {
+  const [still, setStill] = useState(()=>prefersStill({includeHidden:!keepLayoutWhenHidden}));
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     const connection = navigator.connection;
-    const sync = () => setStill(prefersStill());
+    const sync = () => setStill(prefersStill({includeHidden:!keepLayoutWhenHidden}));
     sync();
     query.addEventListener?.('change', sync);
     connection?.addEventListener?.('change', sync);
@@ -32,6 +32,6 @@ export default function usePresentationStill() {
       window.removeEventListener('storage', sync);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, []);
+  }, [keepLayoutWhenHidden]);
   return still;
 }

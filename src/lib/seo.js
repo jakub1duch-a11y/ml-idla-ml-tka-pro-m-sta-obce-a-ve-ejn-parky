@@ -1,3 +1,4 @@
+import { getPublicProductIdentity } from './publicProductIdentity.js';
 import { getPublicProductFaq } from './publicProductFaq.js';
 /**
  * SEO utility — sets <title>, <meta name="description">, <meta name="keywords">,
@@ -259,6 +260,7 @@ function getProductSearchContext(product) {
 }
 
 export function getProductSEO(product, reviewStats) {
+  product = getPublicProductIdentity(product);
   const search = getProductSearchContext(product);
   const canonicalPath = '/produkt/' + product.slug;
   const images = [
@@ -499,14 +501,14 @@ export function getReferenceSEO(project) {
 export const SEO_PAGES = {
   ...JOURNEY_SEO,
   home: {
-    title: 'Česká výroba mlžítek pro města, obce a parky',
-    description: 'Česká výroba nerezových mlžítek a mlžných prvků HolmTec. Mlžné brány, mlhoviště a ochlazování měst, obcí, škol i sportovišť. Návrh a servis.',
+    title: 'Designová mlžítka, mlžné brány a mlžné sochy',
+    description: 'Ochlazení, které má tvar. Česká výroba nerezových mlžítek od HolmTec. Vyberte mlžítko, mlžnou bránu nebo mlhoviště pro města, parky, školy i zahrady.',
     keywords: 'mlžítka, nerezová mlžítka, mlžítka pro města, mlžítka pro obce, mlhoviště, mlžiště, mlžné brány, městské ochlazování, vodní mlha, MLŽIDLA',
     canonicalPath: '/',
   },
   kolekce: {
-    title: 'Katalog mlžítek a mlžných systémů',
-    description: 'Katalog nerezových mlžítek, mlžných bran a mlhovišť pro města, parky, dětská hřiště i zahrady. Vyberte řešení a připravte podklady pro návrh.',
+    title: 'Mlžítka a mlžné brány – katalog nerezových systémů',
+    description: 'Vyberte mlžítko pro město, park, hřiště nebo zahradu. Katalog MLŽIDLA.cz představuje nerezová mlžítka, mlžné brány, provedení a možnosti řízení.',
     keywords: 'katalog mlžítek, nerezová mlžítka, městská mlžítka, mlhoviště, mlžiště, mlžné brány, vodní mlha, mlžicí systémy',
     canonicalPath: '/katalog-mlzitek',
   },

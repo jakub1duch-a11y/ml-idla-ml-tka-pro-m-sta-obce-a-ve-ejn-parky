@@ -37,13 +37,13 @@ export function ArmistProfileSwitch({product}) {
 export default function ProductVariantPreview({product,records,variant,onVariant}) {
   const [unavailable,setUnavailable]=useState('');
   if(!records.length)return null;
-  const selected=records.find(r=>r.name===variant);
+  const selected=records.find(r=>r.name===variant)||records[0];
   const media=selected?getVariantMedia(product,selected):null;
   const exactImage=Boolean(media?.url && unavailable!==media.url);
   return <section className="mt-6 border-t border-border pt-6" aria-labelledby="produkt-varianta">
     <p id="produkt-varianta" className="text-base font-bold text-foreground">Vyberte provedení</p>
     <p className="mt-2 text-sm text-muted-foreground">Dostupné parametry odpovídají vybrané katalogové variantě.</p>
-    <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="group" aria-labelledby="produkt-varianta">
+    <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-3" role="group" aria-labelledby="produkt-varianta">
       {records.map((row,i)=><button type="button" key={row.name} onClick={()=>onVariant(row.name)} aria-pressed={variant===row.name} className={'flex min-w-0 items-center gap-3 border p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#087083] '+(variant===row.name?'border-[#087083] bg-[#e6f4f4]':'border-border bg-white hover:border-[#087083]')}>
         <span className="flex size-8 shrink-0 items-center justify-center border border-[#a5bfbe] text-xs font-semibold text-[#087083]">{String.fromCharCode(65+i)}</span>
         <span className="min-w-0 break-words text-sm font-semibold text-[#193e46]">{row.label}</span>
@@ -52,13 +52,14 @@ export default function ProductVariantPreview({product,records,variant,onVariant
     {selected&&<div className={'mt-4 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 border border-[#dbe1de] bg-[#fbfcfa] p-3 sm:p-5 '+(exactImage?'lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]':'')} aria-live="polite">
       {exactImage&&<MediaFrame key={selected.name+'|'+media.url} media={media} name={selected.label} onUnavailable={setUnavailable}/>}
       <div className="min-w-0 self-center px-2 pb-3 sm:p-4">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[#087083]">Vybrané provedení</p>
+        {!exactImage&&<p className="mb-3 text-xs text-[#526b72]">Samostatný katalogový snímek čeká na ověření.</p>}
+        <p className="text-xs font-semibold uppercase tracking-widest text-[#087083]">{variant?"Vybrané provedení":"Náhled provedení"}</p>
         <h3 className="mt-2 break-words text-2xl font-semibold text-[#193e46]">{selected.name}</h3>
         <dl className="mt-4 divide-y divide-[#dbe1de] border-y border-[#dbe1de] text-sm">
           {[['Profil',selected.profile],['Rozměry (katalog)',selected.dimensions_mm||selected.dimensions],['Trysky',selected.nozzle_count??selected.nozzles]].map(([label,value])=><div key={label} className="flex flex-wrap justify-between gap-2 py-2.5"><dt className="text-[#526b72]">{label}</dt><dd className="min-w-0 break-words font-semibold text-[#193e46]">{value===undefined||value===null||value===''?'Neuvedeno':String(value)}</dd></div>)}
         </dl>
       </div>
     </div>}
-    {selected&&<button type="button" onClick={()=>onVariant('')} className="mt-3 min-h-11 text-sm font-medium underline underline-offset-4 text-[#087083]">Zrušit volbu a zobrazit obecné pohledy na produkt</button>}
+    {variant&&<button type="button" onClick={()=>onVariant('')} className="mt-3 min-h-11 text-sm font-medium underline underline-offset-4 text-[#087083]">Zrušit volbu a zobrazit obecné pohledy na produkt</button>}
   </section>;
 }

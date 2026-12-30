@@ -59,12 +59,13 @@ export default function ProductPage({ product }) {
         <AvenueConfigurator product={product} />
       </section>
       <ProductPortfolio product={product} />
+      {product.slug==='aura-mlzitko' && <section className="mx-auto max-w-6xl px-5 py-5"><Link to="/reference/mlzitko-aura-domov-palata-praha-5" className="mlz-sales-inline">Reference AURA · Domov Palata, Praha 5 →</Link></section>}
       {product.slug === 'teepee' && <section className="mx-auto max-w-6xl px-5 py-5"><Link to="/reference/teepee-nove-mesto-na-morave" className="mlz-sales-inline">Doložená realizace TEEPEE v Novém Městě na Moravě →</Link></section>}
-      <ProductSupplement title="Galerie, filmy a interaktivní pohled" subtitle="Další snímky a názorné ukázky podle konkrétního produktu.">
+      {product.slug !== 'aura-mlzitko' && <ProductSupplement title="Galerie, filmy a interaktivní pohled" subtitle="Další snímky a názorné ukázky podle konkrétního produktu.">
         {product.slug === 'mlzitko-bendy' && <BendyScrollFilm onInquiry={openInquiry} />}
-        {product.slug !== 'teepee' && <><ProductFilmLibrary product={product} /><ProductInspirationGallery product={product} /></>}
-        {!isGate && !selectedRecord && <ProductViewer key={product.slug} slug={product.slug} name={product.name} photos={photos} autoMist={false} />}
-      </ProductSupplement>
+        {product.slug !== 'teepee' && product.slug !== 'aura-mlzitko' && <><ProductFilmLibrary product={product} /><ProductInspirationGallery product={product} /></>}
+        {!isGate && !selectedRecord && product.slug !== 'aura-mlzitko' && <ProductViewer key={product.slug} slug={product.slug} name={product.name} photos={photos} autoMist={false} />}
+      </ProductSupplement>}
 
       {product.water_consumption && (
         <section className="arch-product-operation bg-secondary px-5 py-12 text-secondary-foreground sm:px-8 lg:px-10">

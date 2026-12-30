@@ -1,3 +1,5 @@
+import {AURA_MEDIA,GENERAL_NOZZLE,NOZZLE_DETAILS} from './productTechnologyMedia.mjs';
+
 // R01: 31 visible catalogue candidates, all individually visually inspected from the existing sources.
 // A catalogue illustration is not manufacturing CAD or proof of installation.
 export const PORTFOLIO_PRIMARY = Object.freeze({
@@ -107,9 +109,9 @@ export const PORTFOLIO_PRIMARY = Object.freeze({
     "label": "Katalogový produktový náhled"
   },
   "aura-mlzitko": {
-    "url": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/79ce3655b_AURA700.jpg",
+    "url": AURA_MEDIA.studio,
     "kind": "studio",
-    "label": "Katalogový produktový náhled"
+    "label": "AURA 700 · ověřený katalogový pohled"
   },
   "mlzna-brana-gate": {
     "url": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/5000e95c6_generated_image.png",
@@ -157,7 +159,7 @@ export const PORTFOLIO_PRIMARY = Object.freeze({
     "label": "Kontextový náhled"
   }
 });
-export const EXTRA_PRODUCT_PORTFOLIO=Object.freeze({'mlzitko-kruh':[{url:'/media/portfolio-r01/kruh-namesti-navrh.webp',kind:'design',label:'KRUH v městském prostoru · návrhová vizualizace',caption:'Ilustrační návrh umístění, nikoli dokončená realizace.'}]});
+export const EXTRA_PRODUCT_PORTFOLIO=Object.freeze({'aura-mlzitko':[{url:AURA_MEDIA.operation,kind:'reviewed',label:AURA_MEDIA.operationLabel,caption:'Provoz závěsného provedení; nejedná se o studiový snímek 700 nebo 900.'}],'mlzitko-kruh':[{url:'/media/portfolio-r01/kruh-namesti-navrh.webp',kind:'design',label:'KRUH v městském prostoru · návrhová vizualizace',caption:'Ilustrační návrh umístění, nikoli dokončená realizace.'}]});
 export const getPortfolioPrimary = product => PORTFOLIO_PRIMARY[product?.slug] || null;
 export const getPortfolioEntries = (product, reviewed=[], isDesign=()=>false) => {
  const primary=getPortfolioPrimary(product);const extras=product?.slug==='teepee'?[{url:'/media/optimized/f0a31cb3f_08_teepee_brno_landscape.webp',kind:'design',label:'Kontextová vizualizace',caption:'Letní kontext; dokončená realizace této konkrétní scény není doložena.'},{url:'/media/editorial/teepee-park-soumrak-r387.webp',kind:'design',label:'Návrhová vizualizace · večerní park',caption:'Návrh umístění.'}]:(EXTRA_PRODUCT_PORTFOLIO[product?.slug]||[]);

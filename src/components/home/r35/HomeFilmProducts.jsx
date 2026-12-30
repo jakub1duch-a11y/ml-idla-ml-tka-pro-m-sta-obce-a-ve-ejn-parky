@@ -1,76 +1,67 @@
+import React, {useEffect,useMemo,useRef,useState} from 'react';
+import {Link} from 'react-router-dom';
+import {ArrowRight,ArrowUpRight,ArrowDown} from 'lucide-react';
 import usePresentationStill from '@/components/motion/usePresentationStill';
-import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
-import { motion } from 'framer-motion';
-import './home-carousel-editorial.css';
-import { FILM_PRODUCTS } from '@/components/home/r35/homeFilmData';
-import { resolveHomeProductMedia } from '@/components/home/r35/homeProductMedia';
-import HomeProductPanelMedia from '@/components/home/r35/HomeProductPanelMedia';
-import { chooseCarouselMedia } from '@/components/home/r35/homeCarouselAssets';
+import {FILM_PRODUCTS} from '@/components/home/r35/homeFilmData';
+import {resolveHomeProductMedia} from '@/components/home/r35/homeProductMedia';
+import HomeSeriesVisual,{SeriesImage} from '@/components/home/r35/HomeSeriesVisual';
+import {seriesScrollPosition} from './seriesScrollMath';
+import './home-series-scroll.css';
 
-// HEKR R01: one film at a time; the portrait thumbnails and exact catalog
-// illustrations remain intact without filling a wider frame artificially.
-export default function HomeFilmProducts() {
-  const [active,setActive] = useState(0);
-  const [paused,setPaused] = useState(false);
-  const root=useRef(null),strip=useRef(null),frame=useRef(null);
-  const [visible,setVisible]=useState(false);
-  const still = usePresentationStill();
-  const [desktop,setDesktop]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(min-width:1024px)').matches);
-  const [hover,setHover]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(hover: hover)').matches);
+const wideQuery='(min-width: 900px) and (min-height: 560px)';
+const first={index:0,next:0,mix:0,active:0};
+const GROUPS=['01 / Linie a oblouky','02 / Sochy a architektura','03 / Brány a koruny'];
+const family=FILM_PRODUCTS.filter(p=>p.name!=='KATALOG');
+export default function HomeFilmProducts(){
+  const still=usePresentationStill(), section=useRef(null), rows=useRef([]), stage=useRef(null);
+  const [wide,setWide]=useState(false),[position,setPosition]=useState(first),[near,setNear]=useState(false);
+  const cinematic=wide&&!still;
+  const items=useMemo(()=>family.map(p=>({...p,media:resolveHomeProductMedia(p,wide,true)})),[wide]);
   useEffect(()=>{
-    if(!root.current||!('IntersectionObserver' in window))return;
-    const io=new IntersectionObserver(([event])=>setVisible(event.isIntersecting),{threshold:.35});
-    io.observe(root.current);return ()=>io.disconnect();
+    const mq=window.matchMedia(wideQuery),sync=()=>setWide(mq.matches);
+    sync();mq.addEventListener?.('change',sync);return()=>mq.removeEventListener?.('change',sync);
   },[]);
   useEffect(()=>{
-    const wide=window.matchMedia('(min-width:1024px)'), pointer=window.matchMedia('(hover: hover)');
-    const sync=()=>{setDesktop(wide.matches);setHover(pointer.matches);};
-    sync();wide.addEventListener?.('change',sync);pointer.addEventListener?.('change',sync);
-    return()=>{wide.removeEventListener?.('change',sync);pointer.removeEventListener?.('change',sync);};
+    if(!('IntersectionObserver' in window)){setNear(true);return;}
+    const io=new IntersectionObserver(([entry])=>setNear(entry.isIntersecting),{rootMargin:'500px 0px'});
+    if(section.current)io.observe(section.current);return()=>io.disconnect();
   },[]);
-  useEffect(()=>()=>{if(frame.current)cancelAnimationFrame(frame.current);},[]);
-  const allowMotion = !still && !paused && visible && desktop && hover;
-  const allowPhotos = !still && !paused && visible;
-  const move = (delta) => {
-    const next = (active + delta + FILM_PRODUCTS.length) % FILM_PRODUCTS.length;
-    setActive(next);
-    requestAnimationFrame(() => {const track=strip.current, panel=track?.children[next];if(track&&panel)track.scrollTo({left:track.scrollLeft+panel.getBoundingClientRect().left-track.getBoundingClientRect().left-(track.clientWidth-panel.clientWidth)/2,behavior:still?'auto':'smooth'});});
-  };
-  const syncMobileScroll = () => {
-    if(desktop||!strip.current)return;
-    if(frame.current)cancelAnimationFrame(frame.current);
-    frame.current=requestAnimationFrame(()=>{
-      const track=strip.current;if(!track)return;
-      const center=track.getBoundingClientRect().left+track.clientWidth/2;
-      let nearest=0,min=Infinity;
-      Array.from(track.children).forEach((panel,index)=>{const box=panel.getBoundingClientRect();const distance=Math.abs(box.left+box.width/2-center);if(distance<min){min=distance;nearest=index;}});
-      setActive(nearest);frame.current=null;
-    });
-  };
-
-  return (
-    <section ref={root} className="h35-products" id="h35-produkty" aria-labelledby="h35-products-title" data-no-scroll-motion>
-      <div className="h35-head h35-editorial-head">
-        <motion.h2 id="h35-products-title" initial={still?false:{y:22,opacity:.35}} whileInView={{y:0,opacity:1}} viewport={{once:true,amount:.5}} transition={{duration:still?0:.72,ease:[.22,1,.36,1]}}>Devět řad. <span>Jedna myšlenka.</span></motion.h2>
-        <div className="h35-carousel-actions"><button type="button" onClick={()=>move(-1)} aria-label="Předchozí produkt"><ArrowLeft size={20} aria-hidden="true"/></button><button type="button" onClick={()=>move(1)} aria-label="Další produkt"><ArrowRight size={20} aria-hidden="true"/></button>{!still&&<button type="button" onClick={()=>setPaused(p=>!p)} aria-label={paused?'Přehrát střídání fotografií':'Pozastavit střídání fotografií'}>{paused?<Play size={16}/>:<Pause size={16}/>}</button>}<Link className="h35-link" to="/katalog-mlzitek">Všechny produkty <ArrowRight size={16} aria-hidden="true" /></Link></div>
-        <motion.div className="h35-editorial-light" initial={still?false:{scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true,amount:.5}} transition={{duration:still?0:1.05,ease:[.22,1,.36,1]}} aria-hidden="true"/>
-      </div>
-      <div ref={strip} className="h35-strip h35-strip--expanded h35-editorial-strip" onScroll={syncMobileScroll}>
-        {FILM_PRODUCTS.map((product,index)=>{
-          const selected=index===active;
-          const media=chooseCarouselMedia(product,resolveHomeProductMedia(product,desktop,selected),desktop,selected);
-          return <Link key={product.to} to={product.to} className={'h35-panel'+(selected?' is-active':'')+(media.kind==='studio'?' is-studio':'')+(desktop&&selected&&media.width/media.height>1.5?' is-wide':'')}
-            data-product-name={product.name} data-product-media={media.kind}
-            onMouseEnter={()=>{if(desktop&&hover)setActive(index);}} onFocus={()=>setActive(index)}
-            aria-label={product.name + ': ' + product.line + '. ' + media.origin}>
-            <HomeProductPanelMedia key={media.src} media={media} allowVideo={allowMotion&&selected} allowRotate={allowPhotos&&selected}/>
-            <span className="h35-editorial-name">{product.name}</span>
-          </Link>;
+  useEffect(()=>{
+    if(!cinematic||!near)return;
+    let raf=0;
+    const update=()=>{raf=0;const target=window.innerHeight*.55;
+      const centers=rows.current.map(el=>{const b=el.getBoundingClientRect();return b.top+b.height/2;});
+      if(centers.length!==items.length)return;
+      const p=seriesScrollPosition(centers,target);
+      setPosition(old=>old.index===p.index&&old.next===p.next&&old.active===p.active&&Math.abs(old.mix-p.mix)<.008?old:p);
+    };
+    const schedule=()=>{if(!raf)raf=requestAnimationFrame(update);};
+    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();
+    return()=>{removeEventListener('scroll',schedule);removeEventListener('resize',schedule);if(raf)cancelAnimationFrame(raf);};
+  },[cinematic,near,items.length]);
+  const jump=i=>{const el=rows.current[i];if(!el)return;const b=el.getBoundingClientRect();
+    window.scrollTo({top:window.scrollY+b.top+b.height/2-window.innerHeight*.55,behavior:'auto'});};
+  return <section ref={section} className={'h35-products h35-series'+(cinematic?' is-cinematic':' is-static')} id="h35-produkty" aria-labelledby="h35-products-title" data-no-scroll-motion>
+    <div className="h35-head h35-series-head">
+      <div><p className="h35-kicker">Kolekce / MLŽIDLA</p><h2 id="h35-products-title">Devět řad.<br/><span>Jedna myšlenka.</span></h2></div>
+      <div className="h35-series-intro"><p>Od štíhlé nerezové linie po prostorovou sochu. Prolistujte si tvary a najděte řešení, které patří právě k vašemu místu.</p><Link className="h35-link" to="/katalog-mlzitek">Všechny produkty <ArrowRight size={17} aria-hidden="true"/></Link></div>
+    </div>
+    <div className="h35-series-layout">
+      {cinematic&&<div ref={stage} className="h35-series-sticky"><div className="h35-series-rail"><span>Produktové portfolio</span><span><ArrowDown size={14} aria-hidden="true"/> Rolujte pro další řadu</span></div><HomeSeriesVisual items={items} position={position}/></div>}
+      <ol className="h35-series-list">
+        {items.map((product,i)=>{
+          const active=cinematic&&position.active===i;
+          const group=i%3===0?GROUPS[Math.floor(i/3)]:null;
+          return <li ref={el=>{rows.current[i]=el;}} key={product.to} className={'h35-series-row'+(active?' is-current':'')} data-series={product.name}>
+            {group&&<span className="h35-series-group">{group}</span>}
+            {!cinematic&&<div className="h35-series-inline"><SeriesImage media={product.media} name={product.name}/><span>{product.media.origin}</span></div>}
+            <div className="h35-series-line"><span className="h35-series-num">{String(i+1).padStart(2,'0')}</span>
+              <h3>{cinematic?<button type="button" onClick={()=>jump(i)} aria-current={active?'true':undefined} aria-label={'Přejít na '+product.name}>{product.name}</button>:product.name}</h3>
+            </div><div className="h35-series-details"><p>{product.line}</p><Link className="h35-series-detail" to={product.to}>Prohlédnout řadu <ArrowUpRight size={16} aria-hidden="true"/></Link></div>
+          </li>;
         })}
-      </div>
-    </section>
-  );
+      </ol>
+    </div>
+    <div className="h35-series-end"><span>09 / 09 · Objevte všechny varianty</span><Link className="h35-link" to="/katalog-mlzitek">Otevřít katalog <ArrowRight size={17}/></Link></div>
+  </section>;
 }
-

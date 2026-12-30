@@ -23,11 +23,11 @@ export default function HomeSeriesVisual({items,position,near}) {
   const shown=visibleMix>=.5?b:baseReady?a:lastReady;
   useEffect(()=>{if(shown&&ready[shown.media.src])setLastReady(old=>old?.media.src===shown.media.src?old:shown);},[shown,ready]);
   const product=shown||a;
-  const ordinal=shown?String(items.indexOf(product)+1).padStart(2,'0'):'··';
+  const ordinal=shown?String(items.findIndex(item=>item.to===product.to)+1).padStart(2,'0'):'··';
   const caption=shown?ready[shown.media.src]?.origin||shown.media.origin:'Náhled se načítá';
   return <figure className="h35-series-visual" aria-label="Náhled produktové řady">
     <div className="h35-series-aperture">
-      {!baseReady&&lastReady&&lastReady.media.src!==a.media.src&&<div className="h35-series-layer" key={'held:'+lastReady.media.src}><SeriesImage media={lastReady.media} name={lastReady.name} decorative eager={near}/></div>}
+      {!baseReady&&lastReady&&lastReady.media.src!==a.media.src&&<div className="h35-series-layer" key={'held:'+lastReady.media.src}><SeriesImage media={ready[lastReady.media.src]||lastReady.media} name={lastReady.name} decorative eager={near}/></div>}
       <div className="h35-series-layer" key={a.media.src} style={{opacity:baseReady?1:0}}><SeriesImage key={a.media.src} media={a.media} name={a.name} decorative eager={near} onReady={m=>mark(a.media.src,m)}/></div>
       {next!==index&&<div className="h35-series-layer h35-series-layer-next" key={b.media.src} style={{clipPath:'inset(0 0 0 '+(100-visibleMix*100)+'%)'}}><SeriesImage key={b.media.src} media={b.media} name={b.name} decorative eager={near} onReady={m=>mark(b.media.src,m)}/></div>}
       {visibleMix>0&&visibleMix<1&&<div className="h35-series-cut" style={{left:(100-visibleMix*100)+'%'}} aria-hidden="true"/>}

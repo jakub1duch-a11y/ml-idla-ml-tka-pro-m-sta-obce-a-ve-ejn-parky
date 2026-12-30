@@ -12,11 +12,15 @@ const wideQuery='(min-width: 900px) and (min-height: 560px)';
 const first={index:0,next:0,mix:0,active:0};
 const GROUPS=['01 / Linie a oblouky','02 / Sochy a architektura','03 / Brány a koruny'];
 const family=FILM_PRODUCTS.filter(p=>p.name!=='KATALOG');
+function InlineSeriesVisual({product}){
+  const [origin,setOrigin]=useState(product.media.origin);
+  return <div className="h35-series-inline"><SeriesImage media={product.media} name={product.name} onReady={media=>setOrigin(media.origin)}/><span>{origin}</span></div>;
+}
 export default function HomeFilmProducts(){
   const still=usePresentationStill(), section=useRef(null), rows=useRef([]), stage=useRef(null);
   const [wide,setWide]=useState(false),[position,setPosition]=useState(first),[near,setNear]=useState(false);
   const cinematic=wide&&!still;
-  const items=useMemo(()=>family.map(p=>({...p,media:resolveHomeProductMedia(p,wide,true)})),[wide]);
+  const items=useMemo(()=>family.map(p=>{const candidate=resolveHomeProductMedia(p,wide,true);return {...p,media:candidate.kind==='proposal'?resolveHomeProductMedia(p,false,true):candidate};}),[wide]);
   useEffect(()=>{
     const mq=window.matchMedia(wideQuery),sync=()=>setWide(mq.matches);
     sync();mq.addEventListener?.('change',sync);return()=>mq.removeEventListener?.('change',sync);
@@ -41,7 +45,7 @@ export default function HomeFilmProducts(){
   },[cinematic,near,items.length]);
   const jump=i=>{const el=rows.current[i];if(!el)return;const b=el.getBoundingClientRect();
     window.scrollTo({top:window.scrollY+b.top+b.height/2-window.innerHeight*.55,behavior:'auto'});};
-  return <section ref={section} className={'h35-products h35-series'+(cinematic?' is-cinematic':' is-static')} id="h35-produkty" aria-labelledby="h35-products-title" data-no-scroll-motion>
+  return <section ref={section} className={'h35-products h35-series'+(cinematic?' is-cinematic':' is-static')+(!wide&&!still?' is-mobile-motion':'')} id="h35-produkty" aria-labelledby="h35-products-title" data-no-scroll-motion>
     <div className="h35-head h35-series-head">
       <div><p className="h35-kicker">Kolekce / MLŽIDLA</p><h2 id="h35-products-title">Devět řad.<br/><span>Jedna myšlenka.</span></h2></div>
       <div className="h35-series-intro"><p>Od štíhlé nerezové linie po prostorovou sochu. Prolistujte si tvary a najděte řešení, které patří právě k vašemu místu.</p><Link className="h35-link" to="/katalog-mlzitek">Všechny produkty <ArrowRight size={17} aria-hidden="true"/></Link></div>
@@ -54,7 +58,7 @@ export default function HomeFilmProducts(){
           const group=i%3===0?GROUPS[Math.floor(i/3)]:null;
           return <li ref={el=>{rows.current[i]=el;}} key={product.to} className={'h35-series-row'+(active?' is-current':'')} data-series={product.name}>
             {group&&<span className="h35-series-group">{group}</span>}
-            {!cinematic&&<div className="h35-series-inline"><SeriesImage media={product.media} name={product.name}/><span>{product.media.origin}</span></div>}
+            {!cinematic&&<InlineSeriesVisual key={product.media.src} product={product}/>}
             <div className="h35-series-line"><span className="h35-series-num">{String(i+1).padStart(2,'0')}</span>
               <h3>{cinematic?<button type="button" onClick={()=>jump(i)} aria-current={active?'true':undefined} aria-label={'Přejít na '+product.name}>{product.name}</button>:product.name}</h3>
             </div><div className="h35-series-details"><p>{product.line}</p><Link className="h35-series-detail" to={product.to}>Prohlédnout řadu <ArrowUpRight size={16} aria-hidden="true"/></Link></div>

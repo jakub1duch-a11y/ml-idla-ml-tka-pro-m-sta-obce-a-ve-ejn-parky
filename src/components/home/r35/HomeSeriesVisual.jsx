@@ -13,7 +13,7 @@ export function SeriesImage({media, name, onReady, decorative=false, eager=false
     className={'h35-series-photo'+(selected.kind==='studio'?' is-studio':'')}/>;
 }
 
-export default function HomeSeriesVisual({items,position}) {
+export default function HomeSeriesVisual({items,position,near}) {
   const [ready,setReady]=useState({});
   const {index,next,mix}=position;
   const a=items[index], b=items[next];
@@ -24,8 +24,8 @@ export default function HomeSeriesVisual({items,position}) {
   const ordinal=String((visibleMix>=.5?next:index)+1).padStart(2,'0');
   return <figure className="h35-series-visual" aria-label="Náhled produktové řady">
     <div className="h35-series-aperture">
-      <div className="h35-series-layer" key={a.media.src}><SeriesImage key={a.media.src} media={a.media} name={a.name} decorative eager onReady={m=>mark(a.media.src,m)}/></div>
-      {next!==index&&<div className="h35-series-layer h35-series-layer-next" key={b.media.src} style={{clipPath:'inset(0 0 0 '+(100-visibleMix*100)+'%)'}}><SeriesImage key={b.media.src} media={b.media} name={b.name} decorative eager onReady={m=>mark(b.media.src,m)}/></div>}
+      <div className="h35-series-layer" key={a.media.src}><SeriesImage key={a.media.src} media={a.media} name={a.name} decorative eager={near} onReady={m=>mark(a.media.src,m)}/></div>
+      {next!==index&&<div className="h35-series-layer h35-series-layer-next" key={b.media.src} style={{clipPath:'inset(0 0 0 '+(100-visibleMix*100)+'%)'}}><SeriesImage key={b.media.src} media={b.media} name={b.name} decorative eager={near} onReady={m=>mark(b.media.src,m)}/></div>}
       {visibleMix>0&&visibleMix<1&&<div className="h35-series-cut" style={{left:(100-visibleMix*100)+'%'}} aria-hidden="true"/>}
     </div>
     <figcaption className="h35-series-caption">

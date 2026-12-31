@@ -5,7 +5,8 @@ import {chapterProgress,proposalMedia,scrubTarget} from './homeHeroChapters';
 // R04: a single decoded video, driven by native scroll; no loop or timer.
 export default function HomeHeroProposalScene({chapter,index,wide,scrollProgress,paused,enabled}){
  const media=proposalMedia(chapter,wide);
- const ref=useRef(null),frame=useRef(null),latest=useRef(scrollProgress.get());
+ const ref=useRef(null),frame=useRef(null),timer=useRef(null),lastSeek=useRef(0),latest=useRef(scrollProgress.get());
+ const seekInterval=wide?70:95; // display stays native; cap expensive random-access video seeks
  const suspended=useRef(paused);
  suspended.current=paused||!enabled;
  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false);
@@ -13,17 +14,19 @@ export default function HomeHeroProposalScene({chapter,index,wide,scrollProgress
   const v=ref.current;
   if(suspended.current||document.hidden||!v||!Number.isFinite(v.duration)||v.duration<=0||v.seeking)return;
   const target=scrubTarget(chapterProgress(latest.current,index),v.duration);
-  if(Math.abs(v.currentTime-target)>.045){v.currentTime=target;return;}
+  if(Math.abs(v.currentTime-target)>.045){lastSeek.current=performance.now();v.currentTime=target;return;}
   if(v.readyState>=2)setReady(true);
  },[index]);
  const schedule=useCallback(()=>{
-  if(suspended.current||frame.current!==null)return;
-  frame.current=requestAnimationFrame(()=>{frame.current=null;seek();});
- },[seek]);
+  if(suspended.current||frame.current!==null||timer.current!==null)return;
+  const tick=()=>{if(!suspended.current)frame.current=requestAnimationFrame(()=>{frame.current=null;seek();});};
+  const wait=Math.max(0,seekInterval-(performance.now()-lastSeek.current));
+  if(wait>4)timer.current=setTimeout(()=>{timer.current=null;tick();},wait);else tick();
+ },[seek,seekInterval]);
  useMotionValueEvent(scrollProgress,'change',value=>{latest.current=value;schedule();});
  useEffect(()=>{
   if(enabled&&!paused){latest.current=scrollProgress.get();schedule();}
-  return()=>{if(frame.current!==null)cancelAnimationFrame(frame.current);frame.current=null;};
+  return()=>{if(frame.current!==null)cancelAnimationFrame(frame.current);if(timer.current!==null)clearTimeout(timer.current);frame.current=null;timer.current=null;};
  },[enabled,paused,scrollProgress,schedule]);
  return <div className={'h35-architect-design h35-r02-chapter h35-r04-media'+(chapter.contain?' is-contain':'')} data-hero-chapter={chapter.id} aria-hidden="true">
   <img src={media.poster} alt="" decoding="async" fetchPriority={index===0?'high':'auto'}/>

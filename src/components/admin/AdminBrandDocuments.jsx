@@ -1,3 +1,4 @@
+import WorkspaceDocumentHold from '@/components/admin/WorkspaceDocumentHold';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ExternalLink, FileText, FolderOpen, RefreshCw, ShieldCheck, Palette } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
@@ -5,8 +6,6 @@ import { base44 } from '@/api/base44Client';
 // Editor references only. Do not put ADMIN_PRICE or client quote URLs in this frontend.
 // Every record below is a draft; publication is an explicit, separate admin approval.
 const CANVA_FOLDER = 'https://www.canva.com/folder/FAHa8FvAb_Q';
-const DRIVE_FOLDER = 'https://drive.google.com/drive/folders/1l4iK1YrsDCJaaz-yIMMM6Ep-GSlnvn2M';
-const WORKFLOW_DOCUMENT = 'https://drive.google.com/file/d/1u-vuL4G40ADM--3QFR_VixU0uzFCLVuu/view';
 const PREPARED_TEMPLATES = [
   { title: 'Nabídka produktu · originální značková kopie', url: 'https://www.canva.com/d/_-XHlZkPRAv5TED', kind: 'Obchodní nabídka' },
   { title: 'Nabídka z webové poptávky · pracovní kopie', url: 'https://www.canva.com/d/JdrLNA-i6MI11sg', kind: 'Poptávka' },
@@ -62,14 +61,14 @@ export default function AdminBrandDocuments() {
       <div className="mt-4 flex flex-wrap gap-2">
         {[
           { label: 'Otevřít Canva podklady', url: CANVA_FOLDER, Icon: Palette },
-          { label: 'MLŽNÝ DISK · návrhy PDF', url: DRIVE_FOLDER, Icon: FolderOpen },
-          { label: 'Pravidla nabídek (.md)', url: WORKFLOW_DOCUMENT, Icon: FileText },
-        ].map(({ label, url, Icon }) => (
+          { label: 'MLŽNÝ DISK · návrhy PDF', url: null, Icon: FolderOpen },
+          { label: 'Pravidla nabídek (.md)', url: null, Icon: FileText },
+        ].map(({ label, url, Icon }) => url ? (
           <a key={label} href={url} target="_blank" rel="noopener noreferrer"
             className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-[#102b3a] hover:border-[#008ea5]">
             <Icon size={15} />{label}<ExternalLink size={13} />
           </a>
-        ))}
+        ) : <WorkspaceDocumentHold key={label} label={label} />)}
       </div>
       <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {PREPARED_TEMPLATES.map(({ title, url, kind }) => (

@@ -1,8 +1,8 @@
+import WorkspaceDocumentHold from '@/components/admin/WorkspaceDocumentHold';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Database, ExternalLink, RefreshCw, ShieldCheck, Table2, Users } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
-const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1m-NObbjCYDYG6Sg3B-2g-TcLZkkqGzejDFfCKjqQyUE/edit?gid=1776486526#gid=1776486526';
 const safeDate = (v) => {
   const d = new Date(v || '');
   return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString('cs-CZ');
@@ -84,9 +84,7 @@ export default function AdminBusinessSyncPanel() {
         <p className="flex items-center gap-2 text-sm font-bold text-[#102b3a]"><Table2 size={16} className="text-[#008ea5]" /> Google Sheets</p>
         <p className="mt-2 text-sm text-slate-600">Příležitostí: <strong>{report.opportunities}</strong> · Cenových nabídek: <strong>{report.offers}</strong></p>
         <p className="mt-2 text-xs text-slate-500">Načtené řádky: {contacts.rows}. Neplatný či prázdný e-mail: {contacts.invalid_or_blank_email_rows}.</p>
-        <a className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#007b92] hover:underline" href={SHEET_URL} target="_blank" rel="noopener noreferrer">
-          Otevřít hlavní tabulku <ExternalLink size={14}/>
-        </a>
+        <WorkspaceDocumentHold label="Hlavní obchodní tabulka" />
       </div>
       <div className="rounded-xl border border-slate-200 bg-white p-4">
         <p className="flex items-center gap-2 text-sm font-bold text-[#102b3a]"><Users size={16} className="text-[#008ea5]" /> Base44 a Sites</p>

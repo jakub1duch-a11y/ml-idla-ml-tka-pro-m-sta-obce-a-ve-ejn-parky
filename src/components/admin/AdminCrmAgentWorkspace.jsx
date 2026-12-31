@@ -1,12 +1,13 @@
+import WorkspaceDocumentHold from '@/components/admin/WorkspaceDocumentHold';
 import React, { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, ArrowUpRight, CheckCircle2, FileCheck2, FolderOpen, GitBranch, Layers3, Mail, RefreshCw, ShieldCheck, Table2, Workflow } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 const SOURCES = [
   { key: 'hubspot', label: 'HubSpot', detail: 'Firemní CRM · portál 149778217', href: 'https://app-eu1.hubspot.com/contacts/149778217/objects/0-3', Icon: Layers3 },
-  { key: 'sheets', label: 'Google Sheets', detail: 'Kontakty, příležitosti a nabídky', href: 'https://docs.google.com/spreadsheets/d/1m-NObbjCYDYG6Sg3B-2g-TcLZkkqGzejDFfCKjqQyUE/edit', Icon: Table2 },
+  { key: 'sheets', label: 'Google Sheets', detail: 'Kontakty, příležitosti a nabídky', href: null, Icon: Table2 },
   { key: 'gmail', label: 'Gmail', detail: 'meduna@holmtec.cz · pouze koncepty', href: 'https://mail.google.com/mail/u/?authuser=meduna%40holmtec.cz#drafts', Icon: Mail },
-  { key: 'drive', label: 'Mlžný disk', detail: 'MASTER, ceny a schválené PDF', href: 'https://drive.google.com/drive/folders/1WdEakL7O80-ZEgx-9zqeF39HvsC-v3s3', Icon: FolderOpen },
+  { key: 'drive', label: 'Mlžný disk', detail: 'MASTER, ceny a schválené PDF', href: null, Icon: FolderOpen },
 ];
 const WORKFLOW = [
   'Webová poptávka',
@@ -71,7 +72,7 @@ export default function AdminCrmAgentWorkspace() {
             <p className="mt-1 min-h-9 text-xs leading-5 text-slate-600">{detail}</p>
             {health && key === 'hubspot' && current?.pipeline_verified && <p className="mt-1 text-xs text-slate-600">Pipeline: {current.stages} / 8 fází</p>}
             {health && !ready && current?.reason && <p className="mt-1 text-[11px] text-amber-800">{String(current.reason).slice(0,90)}</p>}
-            <a href={href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#007b92] hover:underline">Otevřít <ArrowUpRight size={13}/></a>
+            {href ? <a href={href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#007b92] hover:underline">Otevřít <ArrowUpRight size={13}/></a> : <WorkspaceDocumentHold label={label} className="mt-3" />}
           </div>;
         })}
       </div>

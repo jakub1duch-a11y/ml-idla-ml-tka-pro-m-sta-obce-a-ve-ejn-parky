@@ -1,8 +1,8 @@
+import WorkspaceDocumentHold from '@/components/admin/WorkspaceDocumentHold';
 import React, { useCallback, useState } from 'react';
 import { AlertTriangle, CheckCircle2, DatabaseZap, ExternalLink, RefreshCw, ShieldCheck } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
-const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1m-NObbjCYDYG6Sg3B-2g-TcLZkkqGzejDFfCKjqQyUE/edit?gid=526985334';
 const SITES_URL = 'https://mlzidla-obchodni-centrum.topmodel8.chatgpt.site/';
 const GITLAB_URL = 'https://gitlab.com/holmtec-s-r-o-group/Mlzidla.cz/-/pipeline_schedules';
 
@@ -60,15 +60,15 @@ export default function AdminBusinessSync() {
 
       <nav aria-label="Propojené obchodní systémy" className="mt-5 flex flex-wrap gap-2">
         {[
-          { label: 'Hlavní obchodní tabulka', url: SHEET_URL },
+          { label: 'Hlavní obchodní tabulka', url: null },
           { label: 'Obchodní centrum Sites', url: SITES_URL },
           { label: 'GitLab plánované úlohy', url: GITLAB_URL },
           { label: 'GitLab MR v integracích', url: '/admin?tab=integrations' },
-        ].map(link => <a href={link.url} key={link.label} target={link.url.startsWith('http') ? '_blank' : undefined}
+        ].map(link => link.url ? <a href={link.url} key={link.label} target={link.url.startsWith('http') ? '_blank' : undefined}
           rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
           className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-[#102b3a] hover:border-[#008ea5]">
           {link.label} <ExternalLink size={13} aria-hidden="true" />
-        </a>)}
+        </a> : <WorkspaceDocumentHold key={link.label} label={link.label} />)}
       </nav>
 
       {error && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{error}</p>}

@@ -1,3 +1,4 @@
+import WorkspaceDocumentHold from '@/components/admin/WorkspaceDocumentHold';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Inbox, FileText, ClipboardCheck, Package, Users, Clock, RefreshCw, ExternalLink, ChevronRight, AlertTriangle, ShieldCheck } from 'lucide-react';
@@ -6,7 +7,6 @@ import { base44 } from '@/api/base44Client';
 const SOURCES = { Poptavka: 'Poptávky z webu', ContactInquiry: 'Kontaktní formuláře', WebAdvisorLead: 'Webový poradce', ProjectOrder: 'Nabídky a zakázky', OfferAgentRun: 'Schvalování', ProductionOrder: 'Výroba', CrmContact: 'CRM kontakty', AdminTask: 'Úkoly', SyncRun: 'Synchronizace' };
 const LIMIT = 500;
 const date = v => v && Number.isFinite(new Date(v).getTime()) ? new Date(v).toLocaleString('cs-CZ', { dateStyle:'short', timeStyle:'short' }) : '—';
-const sheets = 'https://docs.google.com/spreadsheets/d/1m-NObbjCYDYG6Sg3B-2g-TcLZkkqGzejDFfCKjqQyUE/edit';
 const drafts = 'https://mail.google.com/mail/u/?authuser=meduna%40holmtec.cz#drafts';
 const panel = 'rounded-xl border border-white/10 bg-[#111820]';
 export default function AdminDashboard() {
@@ -73,7 +73,7 @@ export default function AdminDashboard() {
       <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold text-white">Evidence a synchronizace</h2><Link to="/admin?tab=sales-hub" className="text-sm text-cyan">Správa synchronizace</Link></div>
       <p className="mt-2 text-sm text-white/60">Poslední evidované běhy, nikoli potvrzení aktivního plánovače.</p>
       <div className="mt-4 divide-y divide-white/10">{['gmail','google_sheets','google_drive','combined'].map(source=>{const r=runs.find(x=>x.source===source);return <div key={source} className="flex flex-wrap justify-between gap-2 py-3 text-sm"><span className="text-white/80">{{gmail:'Gmail',google_sheets:'Google Sheets',google_drive:'Google Drive',combined:'Společná synchronizace'}[source]}</span><span className={r?.status==='failed'?'text-amber-200':'text-white/60'}>{r?({completed:'Dokončeno',failed:'Chyba',running:'Probíhá'}[r.status]||r.status)+' · '+date(r.finished_at||r.started_at):'Bez ověřeného běhu'}</span></div>})}</div>
-      <a href={sheets} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm text-cyan"><ExternalLink size={15}/> Otevřít zdrojovou obchodní tabulku</a>
+      <WorkspaceDocumentHold label="Zdrojová obchodní tabulka" />
       <p className="mt-4 flex items-center gap-2 text-xs text-white/60"><ShieldCheck size={16} className="text-cyan"/> Zákaznické zprávy se automaticky neodesílají.</p>
     </section>
   </main>;

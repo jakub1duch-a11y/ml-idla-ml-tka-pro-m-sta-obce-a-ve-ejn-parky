@@ -1,3 +1,5 @@
+import { buildAdminLiveCases } from '@/lib/adminPipelineLive.mjs';
+import WorkspaceDocumentHold from '@/components/admin/WorkspaceDocumentHold';
 import React, { useEffect, useMemo, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import {
@@ -7,7 +9,7 @@ import {
   Search, ShieldCheck, X,
 } from 'lucide-react';
 import {
-  PIPELINE_CASES, PIPELINE_SHEET_URL, PIPELINE_SNAPSHOT_DATE, PIPELINE_STAGES,
+  PIPELINE_STAGES,
 } from '@/data/adminPipelineSnapshot';
 
 const BRAND_NAMES = { mlzidla: 'MLŽIDLA.cz', holmtec: 'HolmTec' };
@@ -16,7 +18,6 @@ const BRAND_FILTERS = [
   { id: 'mlzidla', label: 'MLŽIDLA.cz' },
   { id: 'holmtec', label: 'HolmTec' },
 ];
-const PIPELINE_SHEET_PREVIEW_URL = PIPELINE_SHEET_URL.replace('/edit#gid=', '/preview?gid=');
 const AGENTS = [
   { title: 'Příjem poptávky', Icon: Mail, detail: 'Gmail → ověření firmy → kontrolní evidence BT', state: 'Scénář vytvořen, zatím neaktivní' },
   { title: 'Technické posouzení', Icon: BriefcaseBusiness, detail: 'HolmTec: výkresy, ohýbání a přípravky. MLŽIDLA: parametry, instalace a řízení.', state: 'Vyžaduje ověřené vstupy' },
@@ -25,48 +26,6 @@ const AGENTS = [
 ];
 const FORMAT_CZK = new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: 'CZK', maximumFractionDigits: 0 });
 const normalize = (input) => String(input || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const LIVE_STATUS = {
-  draft: 'calculation',
-  pending_approval: 'calculation',
-  approved: 'offer',
-  sent: 'offer',
-  accepted: 'order',
-  ordered: 'order',
-  in_production: 'order',
-  completed: 'order',
-};
-const CLOSED_STATUSES = new Set(['cancelled', 'canceled', 'rejected', 'archived', 'lost', 'completed']);
-const isTestOrder = (order) => /\b(test|ghost test|duplicita|nepoužívat)\b/i.test(
-  [order.project_name, order.client_company, order.production_notes?.slice(0, 150)].join(' ')
-);
-const validAmount = (value) => typeof value === 'number' && Number.isFinite(value) && value > 0;
-function toLiveCase(order) {
-  const state = String(order.status || '').toLowerCase();
-  const accepted = ['accepted', 'ordered', 'in_production', 'completed'].includes(state);
-  const total = validAmount(order.total_price) ? order.total_price : null;
-  return {
-    key: 'base44-' + order.id,
-    bt: order.quote_number || 'Bez čísla CN',
-    quote: order.quote_number || '',
-    brand: 'mlzidla',
-    customer: order.client_company || order.client_name || 'Neuvedený zákazník',
-    project: order.project_name || 'Neupřesněný projekt',
-    product: order.product_name || order.description?.slice(0, 90) || 'Mlžítko',
-    stage: LIVE_STATUS[state] || 'inquiry',
-    date: order.updated_date ? new Date(order.updated_date).toLocaleDateString('cs-CZ') : '—',
-    nextStep: accepted ? 'Ověřit výrobní a dodací stav podle zakázky.' : 'Ověřit stav nabídky a další komunikaci.',
-    note: 'Živá evidence Base44 (ProjectOrder). Celková hodnota nemá ve schématu jednoznačně doložený režim DPH. Finální smluvní cenu a její DPH potvrďte objednávkou.',
-    source: 'live',
-    amountUnclassified: total,
-    finalPrice: null,
-    offerPrice: null,
-    basePrice: null,
-    priceStatus: total == null ? 'Cena zatím neověřena' : (accepted ? 'Evidovaná částka objednávky – režim DPH ověřit' : 'Evidovaná částka – nepotvrzená finální cena'),
-    orderUrl: order.quote_pdf_url || order.quote_drive_file_url || '',
-    folderUrl: order.drive_case_folder_url || '',
-    gmail: '',
-  };
-}
 
 
 function StageLabel({ stage }) {
@@ -150,7 +109,7 @@ function CaseDetail({ item, onClose }) {
               <dt className="text-slate-500">BT</dt><dd className="font-medium text-slate-800">{item.bt}</dd>
               <dt className="text-slate-500">CN BT</dt><dd className="font-medium text-slate-800">{item.quote || 'Zatím nepřiřazeno'}</dd>
               <dt className="text-slate-500">Finální cena</dt><dd className="font-semibold">{item.finalPrice != null ? FORMAT_CZK.format(item.finalPrice) : 'Nepotvrzena'}</dd>
-              <dt className="text-slate-500">Zdroj</dt><dd>{item.source === 'live' ? 'Base44 – aktuální záznam' : 'Google Sheets – snímek ' + PIPELINE_SNAPSHOT_DATE}</dd>
+              <dt className="text-slate-500">Zdroj</dt><dd>Base44 – aktuální záznam</dd>
               <dt className="text-slate-500">Změna</dt><dd className="font-medium text-slate-800">{item.date}</dd>
               {(item.offerPrice != null || item.basePrice != null || item.amountUnclassified != null) && <>
                 <dt className="text-slate-500">Cena nabídky</dt>
@@ -175,9 +134,9 @@ function CaseDetail({ item, onClose }) {
             {item.gmail && <a href={item.gmail} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#102d3c] px-4 py-3 text-sm font-semibold text-white hover:bg-[#17495e]"><Mail size={17} /> Otevřít komunikaci v Gmailu <ArrowUpRight size={15} /></a>}
             {item.orderUrl && <a href={item.orderUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-cyan-300 bg-white px-4 py-3 text-sm font-semibold text-[#142f3d]"><FileSpreadsheet size={17} /> PDF nabídky <ArrowUpRight size={15} /></a>}
             {item.folderUrl && <a href={item.folderUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-[#142f3d]">Složka projektu <ArrowUpRight size={15} /></a>}
-            <a href={PIPELINE_SHEET_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-[#142f3d] hover:border-cyan-400"><FileSpreadsheet size={17} /> Otevřít záznam v Google Sheets <ArrowUpRight size={15} /></a>
+            <WorkspaceDocumentHold label="Historická evidence BT" />
           </div>
-          <p className="text-xs leading-5 text-slate-500">Historická BT evidence je pouze snímek k {PIPELINE_SNAPSHOT_DATE}; položky Base44 se načítají zvlášť. Zobrazení je pouze pro čtení.</p>
+          <p className="text-xs leading-5 text-slate-500">Historická BT evidence není vložena do klientské aplikace. Položky Base44 jsou samostatný živý zdroj; zobrazení je pouze pro čtení.</p>
         </div>
       </section>
     </div>
@@ -197,20 +156,14 @@ export default function AdminUnifiedPipeline() {
     base44.entities.ProjectOrder.list('-updated_date', 250)
       .then((rows) => {
         if (!active) return;
-        const unique = new Map();
-        (Array.isArray(rows) ? rows : []).forEach((order) => {
-          if (!order?.id || isTestOrder(order) || CLOSED_STATUSES.has(String(order.status || '').toLowerCase())) return;
-          const key = order.quote_number || order.id;
-          if (!unique.has(key)) unique.set(key, toLiveCase(order));
-        });
-        setLiveOrders(Array.from(unique.values()));
+        setLiveOrders(buildAdminLiveCases(rows));
         setLiveError('');
       })
-      .catch(() => { if (active) setLiveError('Živé záznamy Base44 nelze načíst. Zobrazen je pouze historický snímek.'); })
+      .catch(() => { if (active) setLiveError('Živé záznamy Base44 nelze načíst; stav není ověřen.'); })
       .finally(() => { if (active) setLiveLoading(false); });
     return () => { active = false; };
   }, []);
-  const allCases = useMemo(() => [...liveOrders, ...PIPELINE_CASES.map((item) => ({ ...item, source: 'snapshot' }))], [liveOrders]);
+  const allCases = liveOrders;
 
   const filtered = useMemo(() => allCases.filter((item) => {
     if (brand !== 'all' && item.brand !== brand) return false;
@@ -236,13 +189,11 @@ export default function AdminUnifiedPipeline() {
               <h1 className="text-2xl font-semibold tracking-tight md:text-[34px]">Obchodní pipeline</h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-white/65">Zakázky, nabídky, kooperace a objednávky přehledně na jednom místě.</p>
             </div>
-            <a href={PIPELINE_SHEET_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/20">
-              <FileSpreadsheet size={18} /> Zdrojová tabulka <ExternalLink size={14} />
-            </a>
+            <WorkspaceDocumentHold label="Historická evidence BT" />
           </div>
           <div className="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {[
-              { title: 'Aktivní případy', value: filtered.length, Icon: ClipboardList },
+              { title: 'Aktivní případy Base44', value: filtered.length, Icon: ClipboardList },
               { title: 'Doložené nabídky bez DPH', value: FORMAT_CZK.format(counters.confirmedOffers), Icon: CheckCircle2 },
               { title: 'Potvrzené finální ceny', value: counters.finalPrices ? FORMAT_CZK.format(counters.finalPrices) : '—', Icon: BriefcaseBusiness },
               { title: 'Objednávky', value: counters.order, Icon: CalendarDays },
@@ -257,7 +208,7 @@ export default function AdminUnifiedPipeline() {
       <main className="mx-auto max-w-[1440px] space-y-5 px-4 pt-6 md:px-7">
         <div role="status" className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-[#fffbec] px-4 py-3 text-xs leading-5 text-[#7b6125]">
           <CircleAlert size={18} className="mt-0.5 shrink-0" />
-          <div><strong>Smíšené zdroje.</strong> {liveLoading ? 'Načítám živé případy Base44. ' : liveError || ('Načteno ' + liveOrders.length + ' projektů z Base44. ')} Historická BT evidence je snímek k {PIPELINE_SNAPSHOT_DATE} a není online synchronizovaná s Google Sheets. Ceny bez ověřené sazby DPH ani finální smluvní ceny se nezapočítávají jako potvrzené.</div>
+          <div><strong>Živá evidence Base44.</strong> {liveLoading ? 'Načítám živé případy Base44. ' : liveError || ('Načteno ' + liveOrders.length + ' projektů z Base44. ')} Historická Workspace evidence: HOLD – otevřete ji pouze s oprávněním v interním Workspace. Ceny bez ověřené sazby DPH ani finální smluvní ceny se nezapočítávají jako potvrzené.</div>
         </div>
 
         <section className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm lg:flex-row lg:items-center lg:justify-between" aria-label="Filtry pipeline">
@@ -319,10 +270,10 @@ export default function AdminUnifiedPipeline() {
                   <td className="px-4 py-4"><StageLabel stage={item.stage} /></td>
                   <td className="whitespace-nowrap px-4 py-4 text-xs font-semibold tabular-nums text-slate-800">{item.offerPrice != null ? FORMAT_CZK.format(item.offerPrice) : item.basePrice != null ? FORMAT_CZK.format(item.basePrice) + ' *' : '—'}</td>
                   <td className="px-4 py-4 text-xs">{item.finalPrice != null ? FORMAT_CZK.format(item.finalPrice) : '—'}</td>
-                  <td className="px-4 py-4 text-xs">{item.source === 'live' ? 'Base44 · živě' : 'BT · snímek'}</td>
+                  <td className="px-4 py-4 text-xs">Base44 · živě</td>
                   <td className="px-4 py-4"><button type="button" onClick={() => setSelected(item)} className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold text-[#007e92] hover:bg-cyan-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-600">Otevřít <ChevronRight size={14} /></button></td>
                 </tr>)}
-                {filtered.length === 0 && <tr><td colSpan={8} className="px-5 py-12 text-center text-sm text-slate-500">Pro zadané filtry nejsou žádné případy.</td></tr>}
+                {filtered.length === 0 && <tr><td colSpan={8} className="px-5 py-12 text-center text-sm text-slate-500">{liveError ? "Stav nelze ověřit, živá evidence není dostupná." : "Pro zadané filtry nejsou žádné živé případy Base44."}</td></tr>}
               </tbody>
             </table>
             <p className="border-t border-slate-100 p-3 text-xs text-slate-500">* Pouze pracovní základ výrobků. Částky Base44 bez určeného režimu DPH jsou v detailu projektu; finální cena se uvádí až po ověření objednávky.</p>
@@ -333,18 +284,10 @@ export default function AdminUnifiedPipeline() {
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 p-4">
               <h3 className="text-sm font-semibold text-[#142f3d]">Google Sheets – zdrojová evidence</h3>
-              <a href={PIPELINE_SHEET_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#007e92] hover:underline">
-                Otevřít tabulku <ExternalLink size={13} />
-              </a>
+              <WorkspaceDocumentHold label="Historická evidence BT" />
             </div>
-            <iframe
-              title="Zdrojová pipeline v Google Sheets"
-              src={PIPELINE_SHEET_PREVIEW_URL}
-              className="h-[540px] w-full bg-slate-50"
-              loading="lazy"
-              referrerPolicy="no-referrer"
-            />
-            <p className="p-3 text-xs text-slate-500">Náhled může vyžadovat přihlášení. Přístupová práva tabulky se nemění.</p>
+            <div className="min-h-32 bg-slate-50 p-6 text-sm text-slate-600">HOLD – historický zdroj se nevkládá do klienta. Otevřete původní evidenci pouze s oprávněním v interním Workspace.</div>
+            <p className="p-3 text-xs text-slate-500">Přímý odkaz ani náhled nejsou v klientském balíčku. Přístupová práva Workspace se nemění.</p>
           </div>
         )}
 

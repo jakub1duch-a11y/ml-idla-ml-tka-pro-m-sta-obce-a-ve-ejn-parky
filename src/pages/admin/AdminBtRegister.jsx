@@ -1,10 +1,10 @@
+import WorkspaceDocumentHold from '@/components/admin/WorkspaceDocumentHold';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, RefreshCw, Table2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { setSEO } from '@/lib/seo';
 import BtRegisterRow from '@/components/admin/BtRegisterRow';
 
-const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1HTy5d4oSHsJNrTC2p9gjBwkVPnia4X1VJkcS0ZzFtNM/edit';
 const FILTERS = [
   { id: 'all', label: 'Vše' },
   { id: 'missing', label: 'Bez BT' },
@@ -68,9 +68,7 @@ export default function AdminBtRegister() {
           <button type="button" onClick={load} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 px-4 text-sm text-white/70 hover:border-cyan hover:text-cyan">
             <RefreshCw size={15} aria-hidden="true" /> Načíst znovu
           </button>
-          <a href={SHEET_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-cyan px-4 text-sm font-semibold text-ink">
-            <ExternalLink size={15} aria-hidden="true" /> Otevřít tabulku
-          </a>
+          <WorkspaceDocumentHold label="Evidence BT" />
         </div>
       </header>
 

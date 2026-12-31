@@ -28,7 +28,7 @@ export default function ProductPortfolio({product}) {
  const selected=entries[index]||entries[0],count=entries.length;
  const step=delta=>setIndex(i=>count?(i+delta+count)%count:0);
  const key=e=>{if(count>1&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();e.stopPropagation();if(e.key==='Home')setIndex(0);else if(e.key==='End')setIndex(count-1);else step(e.key==='ArrowRight'?1:-1);}};
- useEffect(()=>{const row=strip.current,active=row?.children[index];if(!row||!active)return;const offset=active.offsetLeft-row.offsetLeft;if(offset<row.scrollLeft||offset+active.offsetWidth>row.scrollLeft+row.clientWidth)row.scrollTo({left:Math.max(0,offset-(row.clientWidth-active.offsetWidth)/2),behavior:'instant'});},[index]);
+ useEffect(()=>{const row=strip.current,active=row?.children[index];if(!row||!active)return;const offset=active.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft;if(offset<row.scrollLeft||offset+active.offsetWidth>row.scrollLeft+row.clientWidth)row.scrollTo({left:Math.max(0,offset-(row.clientWidth-active.offsetWidth)/2),behavior:'instant'});},[index]);
  const touchStart=e=>{if(e.pointerType==='touch'||e.pointerType==='pen'){pointer.current={x:e.clientX,y:e.clientY,id:e.pointerId};}};
  const touchEnd=e=>{const start=pointer.current;pointer.current=null;if(!start||start.id!==e.pointerId||count<2)return;const x=e.clientX-start.x,y=e.clientY-start.y;if(Math.abs(x)>36&&Math.abs(x)>Math.abs(y)*1.25){suppress.current=Date.now()+500;step(x<0?1:-1);}};
  const open=()=>{if(Date.now()<suppress.current)return;dialog.current?.showModal();};

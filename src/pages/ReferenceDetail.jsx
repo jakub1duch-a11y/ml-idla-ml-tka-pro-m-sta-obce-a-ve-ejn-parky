@@ -14,7 +14,7 @@ import ZooKidsVideoSection from '@/components/reference/ZooKidsVideoSection';
 import SiskovaVideoSection from '@/components/reference/SiskovaVideoSection';
 import ReferenceVideoGallery from '@/components/reference/ReferenceVideoGallery';
 import { REFERENCE_MEDIA, SISKOVA_RELATED_MEDIA, BENDY_RELATED_MEDIA, MRAK_1414_PHOTOS } from '@/lib/reference-media-r02';
-import PolnaMrkevStory, { POLNA_REPORT_VIDEO } from '@/components/premium/PolnaMrkevStory';
+import PolnaMrkevStory from '@/components/premium/PolnaMrkevStory';
 
 const CATEGORY_LABELS = { mestsky: 'Městský prostor', event: 'Event', soukromy: 'Soukromý', prumyslovy: 'Průmyslový' };
 const ZOO_ID = '6a42491409abbf575447aaeb';
@@ -103,7 +103,7 @@ export default function ReferenceDetail({ fixedId }) {
   const videos = isJicin
     ? JICIN_VIDEOS
     : isPolna
-      ? [POLNA_REPORT_VIDEO]
+      ? [] // The report remains on HOLD until publication rights are verified.
       : [...(place?.clips || []), project.video_url, ...(project.gallery_urls || []).filter(isVideoFile)].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
   const zooCopy = 'Pro Zoologickou zahradu hl. m. Prahy jsme realizovali šest nerezových mlžících soch jako funkční prvek pro ochlazení návštěvníků během horkých letních dnů. Biomorfní tvary inspirované větvením korálů vznikly jako součást širšího architektonického a krajinářského řešení. Systém byl navržen s důrazem na intenzivní veřejný provoz, odolnost, automatizaci a přirozené začlenění do prostředí areálu.';
   const stats = [

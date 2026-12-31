@@ -35,3 +35,6 @@ test('One selected variant controls both operating calculators and quote; disput
  for(const p of ['src/components/produkt/avenue/AvenueConfigurator.jsx','src/components/produkt/avenue/ProductSpaceConfigurator.jsx']){const s=read(p);assert.match(s,/profile.variant===chosen/);assert.match(s,/query.set\('varianta',chosen\)/);assert.match(s,/selectedVariant=\{selectedVariant\} onVariantChange=\{onVariantChange\}/);}
  assert.match(read('src/components/produkt/avenue/ProductSpaceConfigurator.jsx'),/chosen\?\{url:picked\?\.url\|\|''/);
 });
+test('Portrait MRAK documentary hero is contained, not a cropped wide fake',()=>{
+ const s=read('src/components/produkt/simple/ProductSalesStory.jsx');assert.match(s,/mlzny-mrak-1414.*portrait:true/);assert.match(s,/context\?\.portrait\?"mlz-hero-portrait"/);assert.match(read('src/components/produkt/simple/ProductSalesStory.css'),/mlz-hero-portrait[^\n]*object-fit:contain/);
+});

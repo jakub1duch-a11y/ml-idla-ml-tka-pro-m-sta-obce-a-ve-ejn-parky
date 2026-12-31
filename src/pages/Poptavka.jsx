@@ -8,21 +8,24 @@ import { ArrowRight, Loader, Mail, MapPin, Phone } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { trackInquirySubmitted } from '@/lib/ga4';
-import { setSEO } from '@/lib/seo';
+import SpaceProposalStory from '@/components/forms/SpaceProposalStory';
+import { SEO_PAGES, setSEO } from '@/lib/seo';
 
+// Unsaved proposal draft stays only in this tab's JS memory, never URL, storage or backend.
+let storyDraft=null;
 const input = 'mt-2 w-full border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none';
 
-export default function Poptavka({ embedded = false } = {}) {
+export default function Poptavka({ embedded = false, story = false } = {}) {
   const navigate = useNavigate();
-  const attachments = useInquiryAttachments();
+  const attachments = useInquiryAttachments(story?storyDraft?.files||[]:[]);
   const [routeSearchParams] = useSearchParams();
-  const searchParams = embedded ? new URLSearchParams() : routeSearchParams;
+  const searchParams = embedded || story ? new URLSearchParams() : routeSearchParams;
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [useGoogleContact, setUseGoogleContact] = useState(false);
   const [googleContact, setGoogleContact] = useState({ email: '', name: '', imageUrl: '' });
-  const [contactConfirmed, setContactConfirmed] = useState(false);
-  const [privacyConsent, setPrivacyConsent] = useState(false);
+  const [contactConfirmed, setContactConfirmed] = useState(()=>story?Boolean(storyDraft?.contactConfirmed):false);
+  const [privacyConsent, setPrivacyConsent] = useState(()=>story?Boolean(storyDraft?.privacyConsent):false);
   const arSession = searchParams.get('ar_session') || '';
   const intent = resolveInquiryIntent(searchParams);
   const initialProduct = intent.product;
@@ -66,8 +69,10 @@ export default function Poptavka({ embedded = false } = {}) {
     assembly.cenaVody ? `Cena vody: ${assembly.cenaVody} Kč/m³ (zadaná zákazníkem)` : '',
     'Konečné technické řešení a cenu je nutné potvrdit.',
   ].filter(Boolean).join('\n') : '';
-  const [space,setSpace]=useState({type:'',address:assembly?.lokalita||'',point:null});
-  const [form, setForm] = useState(() => ({
+  const [space,setSpace]=useState(()=>story&&storyDraft?storyDraft.space:{type:'',address:assembly?.lokalita||'',point:null});
+  const [projectBrief,setProjectBrief]=useState(()=>story&&storyDraft?storyDraft.projectBrief:{purpose:'',dimensions:'',constraints:'',weather:'',control:'',budget:'',timing:''});
+  const briefDescription=story?[['Účel / způsob využití',projectBrief.purpose],['Rozměry prostoru',projectBrief.dimensions],['Technické podmínky',projectBrief.constraints],['Oslunění, horko a vítr',projectBrief.weather],['Představa řízení mlžení',projectBrief.control],['Představa rozpočtu',projectBrief.budget],['Představa termínu',projectBrief.timing]].filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n'):'';
+  const [form, setForm] = useState(() => story&&storyDraft?storyDraft.form:({
     jmeno: searchParams.get('jmeno') || '',
     email: searchParams.get('email') || '',
     telefon: searchParams.get('telefon') || '',
@@ -76,14 +81,17 @@ export default function Poptavka({ embedded = false } = {}) {
     zprava: intent.message,
   }));
 
+  const [storyStep,setStoryStep]=useState(()=>story&&storyDraft?storyDraft.step||0:0);
+  useEffect(()=>{if(story)storyDraft={form,space,projectBrief,files:attachments.files,contactConfirmed,privacyConsent,step:storyStep};},[story,form,space,projectBrief,attachments.files,contactConfirmed,privacyConsent,storyStep]);
   useEffect(() => {
     if (embedded) return;
+    if (story) { setSEO(SEO_PAGES.navrhDoProstoru); return; }
     setSEO({
-      title: 'Nezávazná poptávka | MLŽIDLA®',
+      title: story?'Návrh mlžení pro váš prostor | MLŽIDLA®':'Nezávazná poptávka | MLŽIDLA®',
       description: 'Navrhneme architektonický mlžicí systém podle typu místa, provozu a technických podmínek.',
-      canonicalPath: '/poptavka',
+      canonicalPath: story?'/navrh-do-prostoru':'/poptavka',
     });
-  }, [embedded]);
+  }, [embedded,story]);
 
   useEffect(() => {
     if (!embedded && window.location.hash === '#prilohy') {
@@ -125,6 +133,7 @@ export default function Poptavka({ embedded = false } = {}) {
         zprava: [
           form.zprava,
           spaceDescription(space),
+          briefDescription,
           attachments.files.length?'Přiložené projektové podklady: '+attachments.files.length:'',
           mrakVariantName ? `Vybraná varianta: ${mrakVariantName}` : '',
           assemblyDescription,
@@ -142,6 +151,7 @@ export default function Poptavka({ embedded = false } = {}) {
         }
       }
       try { trackInquirySubmitted('poptavka', form.produkt, created?.id || ''); } catch { /* Analytics must not invalidate an accepted inquiry. */ }
+      if(story) storyDraft=null;
       navigate('/dekujeme?zdroj=poptavka');
     } catch (submitError) {
       console.error('Inquiry submit failed', submitError);
@@ -158,6 +168,7 @@ export default function Poptavka({ embedded = false } = {}) {
     }
   };
 
+  if (story) return <SpaceProposalStory form={form} change={change} step={storyStep} setStep={setStoryStep} projectBrief={projectBrief} setProjectBrief={setProjectBrief} space={space} setSpace={setSpace} attachments={attachments} sending={sending} error={error} contactConfirmed={contactConfirmed} setContactConfirmed={setContactConfirmed} privacyConsent={privacyConsent} setPrivacyConsent={setPrivacyConsent} onSubmit={submit} initialProduct={initialProduct} lockedProduct={Boolean(assembly||mrakVariantName)}/>;
   return (
     <div className="bg-background">
       <section className={embedded ? "mx-auto max-w-xl px-1 pb-8 pt-2" : "mx-auto max-w-7xl px-6 pb-14 pt-32 lg:px-8 lg:pb-20 lg:pt-36"}>

@@ -612,6 +612,12 @@ export const SEO_PAGES = {
     keywords: 'poptávka mlžná tělesa, nezávazná poptávka mlhoviště, kalkulace mlžení, mlžné skulptury cena',
     canonicalPath: '/poptavka',
   },
+  navrhDoProstoru: {
+    title: 'Návrh mlžení pro váš prostor',
+    description: 'Označte místo, popište jeho využití a přiložte podklady. Tým MLŽIDLA připraví návrh mlžení a nabídku podle konkrétního prostoru a domluveného rozsahu.',
+    keywords: 'návrh mlžení do prostoru, mlžítko na míru, umístění mlžítka, poptávka mlžení',
+    canonicalPath: '/navrh-do-prostoru',
+  },
   kontakt: {
     title: 'Kontakt na výrobce mlžítek',
     description: 'Kontaktujte HolmTec kvůli městskému nebo zahradnímu mlžítku, mlžné bráně či mlhovišti. Domluvíme technické podklady, nabídku a další postup projektu.',

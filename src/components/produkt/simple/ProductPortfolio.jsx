@@ -9,7 +9,7 @@ import './ProductPortfolio.css';
 function PortfolioImage({item,alt,className='',sizes,onLoad}) {
  const [error,setError]=useState(false);
  if(!item?.url||error)return <span className={'mlz-portfolio-unavailable '+className}><ImageOff size={22} aria-hidden="true"/> Náhled připravujeme</span>;
- return <img src={item.url} alt={alt} loading="lazy" decoding="async" srcSet={responsiveProductSrcSet(item.url)} sizes={sizes} onError={()=>setError(true)} onLoad={onLoad} className={className}/>;
+ return <img src={item.url} alt={alt} loading="lazy" decoding="async" srcSet={item.srcSet || responsiveProductSrcSet(item.url)} sizes={sizes} onError={()=>setError(true)} onLoad={onLoad} className={className}/>;
 }
 export function ProductPortfolioCover({product}) {
  const item=getPortfolioPrimary(product);
@@ -38,7 +38,7 @@ export default function ProductPortfolio({product}) {
  const learn=e=>{const img=e.currentTarget;if(img.naturalWidth&&img.naturalHeight){const r=Math.max(.35,Math.min(3.2,img.naturalWidth/img.naturalHeight));setRatios(old=>old[selected.url]===r?old:{...old,[selected.url]:r});}};
  const countLabel=`${String(index+1).padStart(2,'0')} / ${String(count).padStart(2,'0')}`;
  return <section className="mlz-portfolio" id="produktove-portfolio" aria-labelledby={id} data-no-scroll-motion>
-   <div className="mlz-portfolio-head"><div><p className="mlz-portfolio-eyebrow">Produktové portfolio · {product.name}</p><h2 id={id}>Produkt zblízka.</h2></div><p>Prohlédněte si celé mlžítko. Náhledy nejsou výkresy ani potvrzením výbavy konkrétní varianty.</p></div>
+   <div className="mlz-portfolio-head"><div><p className="mlz-portfolio-eyebrow">Produktové portfolio · {product.name}</p><h2 id={id}>Produkt zblízka.</h2></div><p>Prohlédněte si vybrané pohledy a dostupné detaily mlžítka. Náhledy nejsou výkresy ani potvrzením výbavy konkrétní varianty.</p></div>
    <div className="mlz-portfolio-layout">
      <figure className="mlz-portfolio-stage">
       <button ref={trigger} className="mlz-portfolio-open" style={{'--portfolio-aspect':ratio}} type="button" onClick={open} onPointerDown={touchStart} onPointerUp={touchEnd} onPointerCancel={()=>{pointer.current=null}} onKeyDown={key} aria-label={'Zvětšit: '+shortLabel(selected)}>

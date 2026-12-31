@@ -4,11 +4,11 @@ import { base44 } from '@/api/base44Client';
 const MAX = 3, SIZE = 12 * 1024 * 1024;
 const cache = new WeakMap();
 const supported = f => /\.(avif|gif|heic|heif|jpe?g|png|webp|pdf)$/i.test(f.name) && f.size > 0 && f.size <= SIZE;
-export function useInquiryAttachments() {
-  const [files, setFiles] = useState([]);
+export function useInquiryAttachments(initialFiles=[]) {
+  const [files, setFiles] = useState(()=>initialFiles);
   const [error,setError] = useState('');
   // The live list keeps rapid consecutive adds (drop + picker) from overwriting each other.
-  const filesRef = useRef([]);
+  const filesRef = useRef(initialFiles);
   const commit = next => {filesRef.current = next;setFiles(next);};
   const add = incoming => {
     const next = [...filesRef.current];

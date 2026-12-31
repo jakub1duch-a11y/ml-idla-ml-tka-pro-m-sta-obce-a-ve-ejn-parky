@@ -13,8 +13,8 @@ const proposal=PROPOSAL_CHAPTERS[0];
 export const STORY_MEDIA={wide:proposal.wide.poster,tall:proposal.tall.poster,label:proposal.label};
 const stages=['Označte místo','Upřesněte prostor a zadání','Získejte návrh a nabídku'];
 const field='space-input';
-export default function SpaceProposalStory({form,change,projectBrief,setProjectBrief,space,setSpace,attachments,sending,error,contactConfirmed,setContactConfirmed,privacyConsent,setPrivacyConsent,onSubmit,initialProduct,lockedProduct}){
- const [step,setStep]=useState(0),[mapOpen,setMapOpen]=useState(false),[stepError,setStepError]=useState('');
+export default function SpaceProposalStory({form,change,step,setStep,projectBrief,setProjectBrief,space,setSpace,attachments,sending,error,contactConfirmed,setContactConfirmed,privacyConsent,setPrivacyConsent,onSubmit,initialProduct,lockedProduct}){
+ const [mapOpen,setMapOpen]=useState(false),[stepError,setStepError]=useState('');
  const top=useRef(null),heading=useRef(null),description=useRef(null),didNavigate=useRef(false);
  const set=(key,v)=>setSpace(prev=>({...prev,[key]:v}));
  const setBrief=key=>e=>setProjectBrief(prev=>({...prev,[key]:e.target.value}));
@@ -43,7 +43,7 @@ export default function SpaceProposalStory({form,change,projectBrief,setProjectB
  </div>
  {space.point&&<div className="space-point" role="status"><Check size={18}/><label>Zvolený mapový bod GPS<input readOnly aria-label="Zvolený mapový bod GPS" value={space.point.lat.toFixed(5)+', '+space.point.lng.toFixed(5)} className={field}/></label><button type="button" className="space-text-btn" onClick={()=>{set('point',null);setMapOpen(false)}}>Zrušit bod</button></div>}
  <div className="space-fields"><label>Typ prostoru<select aria-label="Typ prostoru" className={field} value={space.type} onChange={e=>set('type',e.target.value)}><option value="">Vyberte typ prostoru</option>{SPACE_TYPES.map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></label><label>Místo / město / adresa<input aria-label="Místo instalace" className={field} value={space.address} onChange={e=>set('address',e.target.value)} maxLength={200} placeholder="Např. školní zahrada v Trutnově"/></label></div>
- <p className="space-privacy">Bod a podklady se použijí pro zpracování zadání, nikoliv jako veřejná galerie. Před odesláním je můžete zkontrolovat. <a href="/gdpr" target="_blank" rel="noreferrer">Ochrana osobních údajů</a>.</p>
+ <p className="space-privacy">Bod a podklady se použijí pro zpracování zadání, nikoliv jako veřejná galerie. Před odesláním je můžete zkontrolovat. <a href="/gdpr" target="_blank" rel="noreferrer">Ochrana osobních údajů</a>. Rozpracované zadání zůstává při návratu v této otevřené kartě, ale po obnovení stránky se smaže.</p>
  <div className="space-actions"><Link to="/#poptavka-home" className="space-text-btn">Zpět na web</Link><button type="button" className="space-primary" onClick={next}>Pokračovat k podkladům <ArrowRight size={20}/></button></div>
  </section>
  <section hidden={step!==1} className="space-stage">

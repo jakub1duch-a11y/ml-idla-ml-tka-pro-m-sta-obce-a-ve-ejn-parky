@@ -2,7 +2,7 @@ import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {useMotionValueEvent} from 'framer-motion';
 import {chapterProgress,proposalMedia,scrubTarget} from './homeHeroChapters';
 
-// R04: a single decoded video, driven by native scroll; no loop or timer.
+// R04: a single decoded video, driven by native scroll; never auto-plays.
 export default function HomeHeroProposalScene({chapter,index,wide,scrollProgress,paused,enabled}){
  const media=proposalMedia(chapter,wide);
  const ref=useRef(null),frame=useRef(null),timer=useRef(null),lastSeek=useRef(0),latest=useRef(scrollProgress.get());
@@ -24,6 +24,7 @@ export default function HomeHeroProposalScene({chapter,index,wide,scrollProgress
   if(wait>4)timer.current=setTimeout(()=>{timer.current=null;tick();},wait);else tick();
  },[seek,seekInterval]);
  useMotionValueEvent(scrollProgress,'change',value=>{latest.current=value;schedule();});
+ useEffect(()=>{if(!enabled){setReady(false);setFailed(false);lastSeek.current=0;}},[enabled]);
  useEffect(()=>{
   if(enabled&&!paused){latest.current=scrollProgress.get();schedule();}
   return()=>{if(frame.current!==null)cancelAnimationFrame(frame.current);if(timer.current!==null)clearTimeout(timer.current);frame.current=null;timer.current=null;};

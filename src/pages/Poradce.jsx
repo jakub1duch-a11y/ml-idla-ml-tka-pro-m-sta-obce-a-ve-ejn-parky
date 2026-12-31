@@ -6,6 +6,7 @@ import { base44 } from '@/api/base44Client';
 import ReactMarkdown from 'react-markdown';
 import MlzeniKalkulator from '@/components/poradce/MlzeniKalkulator';
 import { setSEO } from '@/lib/seo';
+import { prepareInquiryDraft } from '@/lib/inquiryHandoff';
 
 const SUGGESTED_QUESTIONS = [
   'Hledám ochlazení pro veřejný park',
@@ -114,7 +115,8 @@ export default function Poradce() {
       userInputs ? `Zadání zákazníka:\n${userInputs}` : '',
       latestAssistantMessage ? `\nDoporučení AI Projektanta:\n${latestAssistantMessage}` : '',
     ].filter(Boolean).join('\n\n');
-    navigate(`/poptavka?produkt=${encodeURIComponent('AI návrh projektu')}&zprava=${encodeURIComponent(summary)}`);
+    prepareInquiryDraft('AI návrh projektu',summary);
+    navigate('/poptavka');
   };
 
   return (

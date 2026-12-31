@@ -1,3 +1,4 @@
+import { buildSpatialInquiryQuery } from '@/lib/inquiryHandoff';
 import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowRight, MoveHorizontal } from 'lucide-react';
@@ -121,7 +122,7 @@ export default function PdConfigurator({ product }) {
             Náhled ukazuje pouze počet a rozmístění — geometrie výrobku zůstává schválená.
           </p>
           <Link
-            to={`/poptavka?produkt=${product.slug}&sestava=${encodeURIComponent(current.title)}`}
+            to={'/poptavka?'+buildSpatialInquiryQuery(product.slug,current.title,current.count)}
             className="inline-flex items-center gap-2 border border-[#153863] px-4 py-2 font-heading text-[13px] font-semibold text-[#153863] transition hover:bg-[#153863] hover:text-white"
           >
             Poptat sestavu {current.title} <ArrowRight size={14} />

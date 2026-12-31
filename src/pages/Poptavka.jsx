@@ -10,6 +10,7 @@ import { base44 } from '@/api/base44Client';
 import { trackInquirySubmitted } from '@/lib/ga4';
 import SpaceProposalStory from '@/components/forms/SpaceProposalStory';
 import { SEO_PAGES, setSEO } from '@/lib/seo';
+import { peekInquiryDraft, clearInquiryDraft, operatingInquiryDescription } from '@/lib/inquiryHandoff';
 
 // Unsaved proposal draft stays only in this tab's JS memory, never URL, storage or backend.
 let storyDraft=null;
@@ -27,7 +28,8 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
   const [contactConfirmed, setContactConfirmed] = useState(()=>story?Boolean(storyDraft?.contactConfirmed):false);
   const [privacyConsent, setPrivacyConsent] = useState(()=>story?Boolean(storyDraft?.privacyConsent):false);
   const arSession = searchParams.get('ar_session') || '';
-  const intent = resolveInquiryIntent(searchParams);
+  const [intent] = useState(()=> (!embedded && !story && !searchParams.size ? peekInquiryDraft() : null) || resolveInquiryIntent(searchParams));
+  useEffect(()=>{ if(!embedded && !story) clearInquiryDraft(); },[embedded,story]);
   const initialProduct = intent.product;
   const mrakVariantId = initialProduct === 'mlzitko-mrak' ? searchParams.get('varianta') : null;
   const mrakVariantName = mrakVariantId === 'velky'
@@ -51,22 +53,24 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
     prutok: searchParams.get('prutok_l_h_tryska') || '',
     cenaVody: searchParams.get('cena_vody_m3') || '',
   } : null;
+  const operatingDescription = assembly ? operatingInquiryDescription(searchParams) : '';
   const assemblyDescription = assembly ? [
     'Konfigurace sestavy (orientační návrh):',
-    `Počet mlžítek: ${assembly.pocet}`,
+    assembly.pocet ? `Počet mlžítek: ${assembly.pocet}` : '',
     assembly.roztec ? `Rozteč: ${assembly.roztec} m` : '',
-    `Rozmístění: ${assembly.rozmisteni}`,
+    assembly.rozmisteni ? `Rozmístění: ${assembly.rozmisteni}` : '',
     assembly.prostor ? `Typ prostoru: ${assembly.prostor}` : '',
     assembly.delka ? `Délka prostoru: ${assembly.delka} m` : '',
     assembly.sirka ? `Šířka prostoru: ${assembly.sirka} m` : '',
     assembly.lokalita ? `Lokalita: ${assembly.lokalita}` : '',
-    `Řízení SUPLA: ${assembly.supla}`,
+    assembly.supla ? `Řízení SUPLA: ${assembly.supla}` : '',
     assembly.voda ? `Přívod vody: ${assembly.voda}` : '',
     assembly.kotveni ? `Kotvení: ${assembly.kotveni}` : '',
     assembly.tryskyCelkem ? `Požadovaný počet trysek celkem: ${assembly.tryskyCelkem}` : '',
     assembly.trysky ? `Trysky na prvek: ${assembly.trysky}` : '',
     assembly.prutok ? `Průtok trysky: ${assembly.prutok} l/h (zadaný zákazníkem)` : '',
     assembly.cenaVody ? `Cena vody: ${assembly.cenaVody} Kč/m³ (zadaná zákazníkem)` : '',
+    operatingDescription,
     'Konečné technické řešení a cenu je nutné potvrdit.',
   ].filter(Boolean).join('\n') : '';
   const [space,setSpace]=useState(()=>story&&storyDraft?storyDraft.space:{type:'',address:assembly?.lokalita||'',point:null});
@@ -85,12 +89,7 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
   useEffect(()=>{if(story)storyDraft={form,space,projectBrief,files:attachments.files,contactConfirmed,privacyConsent,step:storyStep};},[story,form,space,projectBrief,attachments.files,contactConfirmed,privacyConsent,storyStep]);
   useEffect(() => {
     if (embedded) return;
-    if (story) { setSEO(SEO_PAGES.navrhDoProstoru); return; }
-    setSEO({
-      title: story?'Návrh mlžení pro váš prostor | MLŽIDLA®':'Nezávazná poptávka | MLŽIDLA®',
-      description: 'Navrhneme architektonický mlžicí systém podle typu místa, provozu a technických podmínek.',
-      canonicalPath: story?'/navrh-do-prostoru':'/poptavka',
-    });
+    setSEO(story ? SEO_PAGES.navrhDoProstoru : SEO_PAGES.poptavka);
   }, [embedded,story]);
 
   useEffect(() => {
@@ -112,6 +111,14 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
 
   const submit = async (event) => {
     event.preventDefault();
+    if (!form.jmeno.trim() || !form.email.trim() || !contactConfirmed || !privacyConsent) {
+      setError('Zkontrolujte kontaktní údaje a potvrďte obě zaškrtávací pole.');
+      return;
+    }
+    if (!form.zprava.trim() && !space.type && !space.address.trim() && !space.point && !briefDescription && !assemblyDescription && !mrakVariantName && !attachments.files.length) {
+      setError('Popište svůj projekt nebo přidejte místo či podklady.');
+      return;
+    }
     setSending(true);
     setError('');
     try {
@@ -120,7 +127,7 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
         ...uploaded,
         ...form,
         ...(assembly ? { quantity: Math.min(100, Math.max(1, Number(assembly.pocet) || 1)), installation_location: assembly.lokalita.slice(0, 200), request_type: 'standard' } : {}),
-        installation_location:space.address.slice(0,200)||assembly?.lokalita?.slice(0,200)||'',
+        installation_location:space.address.trim().slice(0,200)||assembly?.lokalita?.slice(0,200)||'',
         space_type:space.type,
         selected_variant:mrakVariantName,
         use_google_contact: useGoogleContact,
@@ -210,9 +217,11 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
                 </select>
               </label>
               {mrakVariantName && <p className="mt-4 rounded-xl bg-teal-50 px-4 py-3 text-sm text-teal-900">Vybraná varianta: <strong>{mrakVariantName}</strong></p>}
-              {assembly && !mrakVariantName && <p className="mt-4 text-sm text-slate-600">Vybraná sestava je připojená k poptávce.</p>}
+              {assembly && <label className="mt-4 block font-mono text-xs uppercase tracking-wider text-slate-500">Orientační konfigurace sestavy
+                <textarea readOnly value={assemblyDescription} rows={Math.min(16,assemblyDescription.split('\n').length)} className={`${input} resize-y`} />
+              </label>}
               <label className="mt-7 block font-mono text-xs uppercase tracking-wider text-slate-500">Popis poptávky
-                <textarea required={!space.type&&!space.address&&!space.point&&!attachments.files.length} value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Například: Chceme v létě osvěžit školní zahradu." className={`${input} resize-none`} />
+                <textarea required={!space.type&&!space.address.trim()&&!space.point&&!attachments.files.length&&!assemblyDescription&&!mrakVariantName} value={form.zprava} onChange={change('zprava')} rows={4} placeholder="Například: Chceme v létě osvěžit školní zahradu." className={`${input} resize-none`} />
               </label>
 
               <ProjectSpaceFields value={space} onChange={setSpace} attachments={attachments} disabled={sending}/>
@@ -227,7 +236,7 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
                 </label>
               </div>
 
-              {error && <p className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">{error}</p>}
+              {error && <p role="alert" className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">{error}</p>}
               <button disabled={sending} className="ds-btn-primary mt-7 inline-flex items-center gap-2 disabled:opacity-60">
                 {sending ? <><Loader size={17} className="animate-spin" /> Odesílám…</> : <>Získat návrh a cenu <ArrowRight size={16} /></>}
               </button>

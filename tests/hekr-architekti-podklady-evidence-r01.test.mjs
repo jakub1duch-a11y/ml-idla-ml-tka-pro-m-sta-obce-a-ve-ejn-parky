@@ -5,6 +5,18 @@ import {URL} from 'node:url';
 import {ARCHITECT_PRODUCT_FAMILIES,isArchitectFamilyProduct} from '../src/lib/architectProductFamilies.mjs';
 
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
+test('Polná reference remains available without exposing unverified report copies',()=>{
+ const premium=read('src/components/premium/PolnaMrkevStory.jsx');
+ const support=read('src/components/reviews/PolnaCaseStudy.jsx');
+ const detail=read('src/pages/ReferenceDetail.jsx');
+ assert.doesNotMatch(premium+support,/drive\.google\.com|<iframe|POLNA_REPORT_VIDEO|DRIVE_PREVIEW|REPORT_ORIGINAL|6ca807ca4/);
+ assert.match(premium,/Video zde momentálně nepřehráváme/);
+ assert.match(support,/video zde nyní nepřehráváme/);
+ assert.match(support,/\/reference\/mesto-polna-mlzitko-mrkev/);
+ assert.match(support,/5c7fc888a_realizace-IMG_5035\.webp/);
+ assert.ok(existsSync(new URL('../public/media/optimized/5c7fc888a_realizace-IMG_5035.webp',import.meta.url)));
+ assert.doesNotMatch(detail,/POLNA_REPORT_VIDEO/);
+});
 test('Mistlab explicit view selection coexists with scroll and reduced motion',()=>{
  const stage=read('src/components/mistlab/MistModelStage.jsx');
  const hud=read('src/components/mistlab/MistHud.jsx');

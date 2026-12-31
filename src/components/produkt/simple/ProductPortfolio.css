@@ -74,3 +74,13 @@
  .mlz-portfolio-dialog-image{height:min(65dvh,720px)}
 }
 @media(prefers-reduced-motion:reduce){.mlz-portfolio *{scroll-behavior:auto!important}}
+
+/* R10: direct arrows outside the zoom trigger; no autoplay. Keep 44px touch targets. */
+.mlz-portfolio-types{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .85rem}
+.mlz-portfolio-types button{border:1px solid #c9d9db;background:hsl(var(--card));border-radius:999px;color:#0e4d57;min-height:44px;padding:.55rem .95rem;font-size:.82rem;font-weight:650;text-align:center}
+.mlz-portfolio-types button[aria-pressed=true]{background:#0e4d57;border-color:#0e4d57;color:white}
+.mlz-portfolio-image-wrap{position:relative;min-width:0}
+.mlz-portfolio-stage-nav{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding-inline:12px}
+.mlz-portfolio-stage-arrow{pointer-events:auto;display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border-radius:50%;border:1px solid #c6d6d7;background:#fff;color:#0e4d57;box-shadow:0 2px 12px #102b3a24}
+.mlz-portfolio-stage .mlz-portfolio-kind{display:inline-block;font-size:.70rem;color:#0e4d57;margin-top:.3rem}
+@media(max-width:767px){.mlz-portfolio-stage-nav{padding-inline:7px}.mlz-portfolio-stage-arrow{width:44px;height:44px;flex-basis:44px}.mlz-portfolio-types{gap:.35rem}.mlz-portfolio-types button{font-size:.77rem;padding:.45rem .7rem}}

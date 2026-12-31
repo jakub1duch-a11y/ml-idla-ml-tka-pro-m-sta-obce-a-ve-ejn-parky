@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import ScrollFilmStage from '@/components/motion/ScrollFilmStage';
 import {useFilmViewport} from './ProductFilmLibrary';
 import {JICIN_WIDE,GARDEN_WIDE} from '@/lib/verifiedProductMotion';
@@ -25,7 +24,6 @@ export default function BendyScrollFilm({onInquiry}) {
   if(desktop===true) chapters.push({ ...GARDEN_WIDE,id:'bendy-linea-garden',kicker:'Zahrada · BENDY a LINEA',title:'Dva tvary, jedna zahrada.',text:'Skutečná kombinace oblouku a rovného sloupu v jednom prostoru.',alt:'BENDY a LINEA vedle sebe v rodinné zahradě'});
   return <ScrollFilmStage chapters={chapters} title="Od tvaru k osvěžení." id="bendy-scroll-film">
     <button type="button" className="ds-btn-primary-dark" onClick={()=>onInquiry?.()}>Poptat cenu mlžítka</button>
-    <Link to="/produkt/teepee" className="scroll-film-related">Objevte také Týpí</Link>
   </ScrollFilmStage>;
 }
 

@@ -4,6 +4,8 @@ import { ArrowRight } from 'lucide-react';
 import ProductOperatingModes, { useProductConfigContactClearance } from '@/components/produkt/ProductOperatingModes';
 import { getProductSpatialConfigurations } from '@/lib/productDetailConfig';
 import { getProductStudioPreview } from '@/lib/productPageMedia';
+import { getVariantMedia } from '@/lib/productVariantMedia.mjs';
+import { operatingVariant } from '@/lib/productWaterEstimate';
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
 import { APPROVED_INSPIRATION } from '@/lib/productInspirationCatalog.mjs';
 
@@ -19,19 +21,23 @@ function specificOptions(product) {
   return base;
 }
 const field = 'mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#0D2F4F] focus:border-cyan-600 focus:outline-none focus:ring-4 focus:ring-cyan-100';
-export default function ProductSpaceConfigurator({ product }) {
+export default function ProductSpaceConfigurator({ product, selectedVariant, onVariantChange }) {
   const [configRef, inView] = useProductConfigContactClearance();
   const options = specificOptions(product);
   const [selection, setSelection] = useState(0);
   const [count, setCount] = useState(1);
-  const [operatingProfile, setOperatingProfile] = useState(null);
-  useEffect(() => setOperatingProfile(null), [product.slug]);
+  const [profile,setOperatingProfile]=useState(null);
+  const chosen=operatingVariant(product,selectedVariant||'');
+  const operatingProfile=profile&&((selectedVariant===undefined)||profile.variant===chosen)?profile:null;
+  useEffect(()=>setOperatingProfile(null),[product.slug]);
   const [smart, setSmart] = useState(false);
   const [option, subtitle, description] = options[selection] || options[0];
   const teepee = product.slug === 'teepee';
-  const preview=getProductStudioPreview(product);
-  const auraScene=product.slug==='aura-mlzitko' && APPROVED_INSPIRATION.find(x=>x.slug===product.slug && x.kind==='image' && x.environment==='rezidencni_zahrada' && x.configuration==='single' && isProductMediaAllowed(product,x.url));
+  const picked=chosen&&getVariantMedia(product,{name:chosen});
+  const preview=chosen?{url:picked?.url||'',kind:picked?.kind==='catalog'?'product':picked?.kind}:getProductStudioPreview(product);
+  const auraScene=!chosen && product.slug==='aura-mlzitko' && APPROVED_INSPIRATION.find(x=>x.slug===product.slug && x.kind==='image' && x.environment==='rezidencni_zahrada' && x.configuration==='single' && isProductMediaAllowed(product,x.url));
   const query = new URLSearchParams({ produkt: product.slug, sestava: '1', pocet: String(count), rozmisteni: option, supla: smart ? 'ano' : 'ne' });
+  if(chosen)query.set('varianta',chosen);
   if (operatingProfile) {
     query.set('rezim', operatingProfile.mode);
     query.set('doba_h', String(operatingProfile.hours));
@@ -59,6 +65,7 @@ export default function ProductSpaceConfigurator({ product }) {
           <p className="text-xs font-semibold uppercase tracking-widest text-cyan-200">Váš koncept · {product.name}</p>
           <h3 className="mt-3 text-3xl font-semibold">{option}</h3><p className="mt-2 text-white/80">{description}</p>
           {auraScene ? <figure className="mt-5"><img src={auraScene.url} alt="AURA jako solitér v zahradním prostoru" loading="lazy" className="aspect-square w-full object-contain rounded-lg"/><p className="mt-2 text-sm text-white/80">Inspirace pro umístění. Počet a přesnou polohu navrhneme podle vašeho prostoru.</p></figure> : preview.url && <figure className="mt-5"><img src={preview.url} alt={product.name} loading="lazy" className="h-48 w-full rounded-2xl bg-white/95 object-contain p-3"/><figcaption className="mt-2 text-xs text-white/80">{preview.kind==='product'?'Katalogový pohled na model':'Ilustrační pohled · konfigurace dle technických údajů'}</figcaption></figure>}
+          {chosen&&<p className="mt-5 text-sm font-semibold">Vybraná varianta: {chosen}{!preview.url?' · samostatný pohled čeká na ověření':''}</p>}
           <p className="mt-5 text-sm font-semibold">{count} ks</p>
           <div className="product-space-actions">
             <a href="#provozni-rezimy" className="product-space-rezim">Nastavit režim mlžení a spočítat spotřebu <span aria-hidden="true">↓</span></a>
@@ -67,7 +74,7 @@ export default function ProductSpaceConfigurator({ product }) {
           </div>
         </aside>
       </div>
-      <div className="mt-4 sm:mt-8"><ProductOperatingModes product={product} units={count} onProfileChange={setOperatingProfile}/></div>
+      <div className="mt-4 sm:mt-8"><ProductOperatingModes product={product} units={count} onProfileChange={setOperatingProfile} selectedVariant={selectedVariant} onVariantChange={onVariantChange}/></div>
     </div>
   </section>;
 }

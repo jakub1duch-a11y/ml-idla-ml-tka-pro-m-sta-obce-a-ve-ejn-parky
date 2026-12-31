@@ -19,5 +19,5 @@ test('selected GATE variant passed directly; advanced configuration remains avai
  assert.match(gate, /onInquiry\(current.name\)/);
  const page=read('src/components/produkt/simple/ProductPage.jsx');
  assert.match(page, /onConfigure=\{toConfigurator\}/);
- assert.match(page, /AvenueConfigurator product=\{product\}/);
+ assert.match(page, /AvenueConfigurator product=\{product\} selectedVariant=\{variant\} onVariantChange=\{setVariant\}/);
 });

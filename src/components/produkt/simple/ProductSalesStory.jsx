@@ -18,7 +18,7 @@ const CONTEXT={
   teepee:{url:TEEPEE_WIDE.poster,label:'Realizace · Nové Město na Moravě; rodina TEEPEE, varianta nepotvrzena',title:'Osvěžení uprostřed letního dění.',text:'Trojnožka přirozeně vymezuje prostor, kam se mohou návštěvníci přijít osvěžit. Hodí se pro letní akce, náměstí i pobytové zóny. Umístění a stabilitu navrhneme podle konkrétního povrchu.'},
   'mlzitko-bendy':{url:JICIN_WIDE.poster,label:'Realizace · Valdštejnovo náměstí, Jičín',title:'Svěžest, která ladí s městem.',text:'Jeden plynulý ohyb, výrazný tvar a jemná vodní mlha. BENDY lze navrhnout pro různé pěší a pobytové prostory.'},
   'linea-mlzitko':{url:LINEA_DETAIL.wide,label:'Skutečný detail v rodinné zahradě',title:'Čistá linie mezi zelení.',text:'Štíhlý sloup doplňuje architekturu i zeleň. Volbu provedení, rozmístění a nastavení mlžení řešíme pro dané místo.'},
-  'mlzny-mrak-1414':{url:'/media/reference-stills/r02/mrak-related-1.webp',label:'Zahradní realizace · MRAK 1414',title:'Jemný oblak v zahradě.',text:'Organická silueta se stává součástí pobytového prostoru. Provoz mlžení přizpůsobíme podmínkám lokality.'},
+  'mlzny-mrak-1414':{url:'/media/reference-stills/r02/mrak-related-1.webp',portrait:true,label:'Zahradní realizace · MRAK 1414, celý dokumentární pohled',title:'Jemný oblak v zahradě.',text:'Organická silueta se stává součástí pobytového prostoru. Provoz mlžení přizpůsobíme podmínkám lokality.'},
   'mlzitko-kruh':{url:'/media/portfolio-r01/kruh-namesti-navrh.webp',label:'Návrhová vizualizace · nikoli realizace',title:'Průchod, který osvěží.',text:'Kruhová forma může vytvořit přirozený mlžný bod na pěší trase nebo v pobytové zóně. Přesné provedení stanovíme podle projektu.'},
 };
 const DESIGN_WORDS={
@@ -51,12 +51,13 @@ export function ProductSalesHero({product,onInquiry,onConfigure}) {
  const source=product.slug==='aura-mlzitko'?{url:AURA_MEDIA.studio,label:'AURA 700 · ověřený katalogový pohled'}:(context||studio||{url:getProductPageMedia(product).scene,label:'Produktový náhled'});
  const lead=product.short_description||cfg.intro;
  const tagline=product.slug==='mlzici-tryska'?'Jemná mlha začíná u trysky.':context?.title||cfg.tagline;
- return <section id="prehled" className="mlz-sales-hero" aria-labelledby="mlz-sales-title">
+ const contextHero=Boolean(context&&product.slug!=='aura-mlzitko');
+ return <section id="prehled" className={"mlz-sales-hero "+(contextHero?(context?.portrait?"mlz-hero-portrait":"mlz-hero-cinematic"):"mlz-hero-studio")} aria-labelledby="mlz-sales-title">
   <div className="mlz-sales-hero-copy"><span className="mlz-sales-eyebrow"><i/> MLŽIDLA / {line.label}</span><h1 id="mlz-sales-title">{product.name}</h1><p className="mlz-sales-tagline">{tagline}</p>{lead&&<p className="mlz-sales-lead">{lead}</p>}
    <div className="mlz-sales-actions"><button className="mlz-sales-button" onClick={onInquiry} type="button">Poptat řešení <ArrowRight size={19}/></button><a href="#mlz-predstaveni" className="mlz-sales-textlink">Poznat produkt <ArrowDown size={17}/></a>{onConfigure&&<button type="button" className="mlz-sales-textlink" onClick={onConfigure}>Vybrat provedení</button>}</div>
    <p className="mlz-sales-small">Provedení a způsob řízení zvolíme podle projektu.</p>
   </div>
-  <SalesImage key={source?.url} priority url={source?.url} alt={product.name+' · '+(source?.label||'produktový náhled')} label={source?.label} contain={(product.slug==='aura-mlzitko'||!context)&&studio?.kind!=='context'}/>
+  <SalesImage key={source?.url} priority url={source?.url} alt={product.name+' · '+(source?.label||'produktový náhled')} label={source?.label} contain={Boolean(context?.portrait)||((product.slug==='aura-mlzitko'||!context)&&studio?.kind!=='context')}/>
  </section>;
 }
 export function ProductSalesChapters({product,onInquiry}) {

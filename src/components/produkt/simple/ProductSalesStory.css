@@ -20,3 +20,42 @@
 @media(max-width:850px){.mlz-sales-nozzle .mlz-sales-image,.mlz-sales-smart .mlz-sales-image{min-height:0}.mlz-sales-smart>.mlz-sales-image{order:2}.mlz-sales-dark .mlz-sales-image.is-contained .mlz-sales-image-frame{aspect-ratio:3/4}}
 
 .mlz-sales-shape .mlz-sales-image.is-aura-ring .mlz-sales-image-frame img{object-fit:cover;object-position:50% 5%;padding:0}.mlz-sales-shape .mlz-sales-image.is-aura-ring .mlz-sales-image-frame{background:#e8ebeb}
+
+/* T01: mobile photo first, preserve the complete actual asset; no synthetic crops. */
+@media(min-width:851px){.arch-product .mlz-sales-hero{min-height:85svh}}
+@media(max-width:850px){.arch-product .mlz-sales-hero>.mlz-sales-image.is-context .mlz-sales-image-frame img{object-fit:contain;object-position:center;background:#142e39}.arch-product .mlz-sales-hero>.mlz-sales-image .mlz-sales-image-frame img{max-width:100%;max-height:100%}}
+
+/* T01 R12 visual direction: full-width documentary context, transitioning into quiet product studio.
+   Existing images retain provenance. The layout changes; no new generative overlay or fake product. */
+@media(min-width:1000px){
+ .arch-product .mlz-sales-hero.mlz-hero-cinematic{position:relative;display:grid;min-height:max(640px,88svh);grid-template-columns:minmax(0,1fr);padding-top:var(--site-header-height,82px);isolation:isolate;background:#102b3a;overflow:hidden}
+ .arch-product .mlz-hero-cinematic>.mlz-sales-image{position:absolute;inset:0;z-index:-2;margin:0;padding:0;min-height:0;display:block}
+ .arch-product .mlz-hero-cinematic>.mlz-sales-image .mlz-sales-image-frame{width:100%;height:100%;min-height:0}
+ .arch-product .mlz-hero-cinematic>.mlz-sales-image .mlz-sales-image-frame img{object-fit:cover;object-position:70% 50%;width:100%;height:100%;padding:0}
+ .arch-product .mlz-sales-hero.mlz-hero-cinematic:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,28,40,.96) 0%,rgba(8,28,40,.82) 23%,rgba(8,28,40,.45) 49%,rgba(8,28,40,.07) 73%,transparent 100%),linear-gradient(0deg,#102b3a9e,transparent 24%);pointer-events:none}
+ .arch-product .mlz-hero-cinematic .mlz-sales-hero-copy{max-width:760px;background:none;min-height:calc(88svh - var(--site-header-height,82px));padding:clamp(2rem,7vw,7.5rem);z-index:1}
+ .architecture-site .arch-product .mlz-hero-cinematic h1{font-size:clamp(4rem,8vw,9rem)!important;margin:1.1rem 0 0;letter-spacing:-.07em!important}
+ .arch-product .mlz-hero-cinematic .mlz-sales-tagline{font-size:clamp(1.7rem,3vw,3rem);line-height:1.12;max-width:560px}
+ .arch-product .mlz-hero-cinematic .mlz-sales-lead{max-width:420px;color:#ecf4f4}
+ .arch-product .mlz-hero-cinematic .mlz-sales-image figcaption{position:absolute;z-index:1;right:clamp(1rem,3vw,3rem);bottom:1.25rem;max-width:60%;width:auto;background:#102b3add;color:#fff;padding:.6rem 1rem;border-radius:4px;box-shadow:none}
+ .arch-product .mlz-hero-cinematic .mlz-sales-small{color:#e1eeee}
+}
+.arch-product .mlz-hero-studio{background:#eef2f1;color:#102b3a}
+.arch-product .mlz-hero-studio .mlz-sales-hero-copy{background:linear-gradient(125deg,#f9faf8 0%,#e6f0ee 100%);color:#102b3a}
+.architecture-site .arch-product .mlz-hero-studio h1{color:#102b3a!important}
+.arch-product .mlz-hero-studio .mlz-sales-eyebrow,.arch-product .mlz-hero-studio .mlz-sales-tagline,.arch-product .mlz-hero-studio .mlz-sales-lead,.arch-product .mlz-hero-studio .mlz-sales-small{color:#254d55}
+.arch-product .mlz-hero-studio .mlz-sales-textlink{color:#0e4d57}
+.arch-product .mlz-hero-studio .mlz-sales-actions .mlz-sales-textlink{color:#0e4d57}
+.arch-product .mlz-sales-shape{background:#f8faf8}
+.arch-product .mlz-sales-shape .mlz-sales-image-frame{background:radial-gradient(ellipse at 50% 45%,#fff 0%,#f0f3f1 62%,#dce7e5 100%)}
+.arch-product .mlz-sales-chapter .mlz-sales-image-frame img{opacity:1}
+@media(max-width:999px){.arch-product .mlz-sales-hero.mlz-hero-cinematic{grid-template-columns:minmax(0,1fr);min-height:0}.arch-product .mlz-hero-cinematic>.mlz-sales-image{grid-row:1}.arch-product .mlz-hero-cinematic>.mlz-sales-image .mlz-sales-image-frame{aspect-ratio:16/10;min-height:0}.arch-product .mlz-hero-cinematic>.mlz-sales-image .mlz-sales-image-frame img{object-fit:contain;object-position:center;background:#142e39}.arch-product .mlz-hero-cinematic .mlz-sales-hero-copy{grid-row:2}}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.arch-product .mlz-sales-chapter .mlz-sales-image-frame img{animation:mlzT01Reveal linear both;animation-timeline:view();animation-range:entry 0% cover 35%}}}
+@keyframes mlzT01Reveal{from{transform:translateY(12px) scale(.99);opacity:.88}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.arch-product .mlz-sales-image-frame img{animation:none!important;transform:none!important;opacity:1!important}}
+
+/* Portrait documentary masters: keep the complete real silhouette instead of cropping into a false hero. */
+@media(min-width:1000px){.arch-product .mlz-sales-hero.mlz-hero-portrait{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:88svh;background:linear-gradient(125deg,#102b3a,#0e4d57)}.arch-product .mlz-hero-portrait>.mlz-sales-image{margin:0;min-height:0;background:#102b3a;align-self:stretch}.arch-product .mlz-hero-portrait>.mlz-sales-image .mlz-sales-image-frame{height:min(78svh,780px);min-height:0;background:#102b3a}.arch-product .mlz-hero-portrait>.mlz-sales-image .mlz-sales-image-frame img{object-fit:contain;padding:0;width:100%;height:100%}.arch-product .mlz-hero-portrait>.mlz-sales-image figcaption{color:#d7eded;background:#102b3a}.arch-product .mlz-hero-portrait .mlz-sales-hero-copy{background:none}.architecture-site .arch-product .mlz-hero-portrait h1{font-size:clamp(3.35rem,6.6vw,7.2rem)!important}}
+@media(max-width:999px){.arch-product .mlz-sales-hero.mlz-hero-portrait{grid-template-columns:minmax(0,1fr);min-height:0}.arch-product .mlz-hero-portrait>.mlz-sales-image{grid-row:1}.arch-product .mlz-hero-portrait>.mlz-sales-image .mlz-sales-image-frame{background:#102b3a;aspect-ratio:4/5;min-height:0}.arch-product .mlz-hero-portrait>.mlz-sales-image .mlz-sales-image-frame img{object-fit:contain;padding:0}.arch-product .mlz-hero-portrait .mlz-sales-hero-copy{grid-row:2}}
+
+@media(max-width:850px){.arch-product .mlz-hero-portrait>.mlz-sales-image .mlz-sales-image-frame{aspect-ratio:auto;flex:none;height:clamp(245px,44svh,380px);min-height:clamp(245px,44svh,380px);max-height:380px}.arch-product .mlz-hero-portrait .mlz-sales-hero-copy{padding-top:1.25rem}}

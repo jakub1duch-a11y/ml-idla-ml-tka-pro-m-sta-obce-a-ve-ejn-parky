@@ -1,5 +1,12 @@
 import { M2_FLOW_RANGE } from './m2OperatingModel.js';
 
+// Czech labels depend on count; 'pro' uses the accusative singular.
+export function nozzleCountLabel(count, accusative = false) {
+  const n = Number(count);
+  if (!Number.isInteger(n) || n < 1) return '';
+  return `${n} ${n === 1 ? (accusative ? 'trysku' : 'tryska') : n <= 4 ? 'trysky' : 'trysek'}`;
+}
+
 export function knownNozzleCount(product, variantIndex = 0) {
   const variants = Array.isArray(product?.variants) ? product.variants : [];
   if (variants.length) {

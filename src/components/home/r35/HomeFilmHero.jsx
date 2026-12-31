@@ -1,77 +1,74 @@
 import usePresentationStill from '@/components/motion/usePresentationStill';
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, Pause, Play } from 'lucide-react';
-import { HOME_FILM } from '@/components/home/r35/homeFilmData';
-import { PROPOSAL_CHAPTERS,getHeroChapter,proposalMedia } from './homeHeroChapters';
+import React,{useEffect,useRef,useState} from 'react';
+import {motion,useScroll,useTransform,useMotionValueEvent} from 'framer-motion';
+import {Link} from 'react-router-dom';
+import {ArrowDown,ArrowRight,Pause,Play} from 'lucide-react';
+import {HOME_HERO_SEQUENCE,getHeroChapter,chapterJumpProgress,proposalMedia} from './homeHeroChapters';
 import HomeHeroProposalScene from './HomeHeroProposalScene';
 
-// Architects-inspired editorial arrival: existing MLŽIDLA film, not template assets.
-// Scroll fades into an explicitly marked design scene. No scroll interception.
-export default function HomeFilmHero() {
-  const videoRef = useRef(null);
-  const heroRef = useRef(null);
-  const [ready,setReady]=useState(false);
-  const [bad,setBad]=useState(false);
-  const [localPause,setLocalPause]=useState(false);
-  const [chapter,setChapter]=useState(0);
-  const [film,setFilm] = useState(() => (typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches ? HOME_FILM.wide : HOME_FILM.tall));
-  const still = usePresentationStill();
-  const paused = still || localPause;
-  const { scrollYProgress }=useScroll({target:heroRef,offset:['start start','end end']});
-  useMotionValueEvent(scrollYProgress,"change",value=>{if(!paused)setChapter(getHeroChapter(value).index);});
-  useEffect(()=>{if(!paused)setChapter(getHeroChapter(scrollYProgress.get()).index);},[paused,scrollYProgress]);
-  const activeChapter=still?0:chapter;
-  const proposal=PROPOSAL_CHAPTERS[activeChapter-1];
-  const wide=film===HOME_FILM.wide;
-  const progress=useTransform(scrollYProgress,[0,1],[0,1]);
-  useEffect(()=>{
-    const q=window.matchMedia('(min-width:1024px)');
-    const sync=()=>{setReady(false);setBad(false);setFilm(q.matches?HOME_FILM.wide:HOME_FILM.tall)};
-    q.addEventListener('change',sync);return()=>q.removeEventListener('change',sync);
-  },[]);
-  useEffect(()=>{
-    const video=videoRef.current;
-    if(!video)return undefined;
-    if(paused||activeChapter!==0){video.pause();return undefined;}
-    if(!('IntersectionObserver' in window)){video.play().catch(()=>{});return undefined;}
-    const io=new IntersectionObserver(([entry])=>{
-      if(entry.isIntersecting)video.play().catch(()=>{});else video.pause();
-    },{threshold:.35});
-    io.observe(video);
-    return()=>{io.disconnect();video.pause()};
-  },[paused,film,activeChapter]);
-
-  return (
-    <section ref={heroRef} className={'h35-hero-scroll h35-r02-hero'+(still?' is-still':'')} aria-labelledby="home-hero-title" data-no-scroll-motion>
-      <div className="h35-hero h35-architect-stage" data-home-hero-chapter={proposal?.id||"real"}>
-        <img className="h35-hero-poster" src={film.poster} alt="" fetchPriority="high" decoding="async" aria-hidden="true"/>
-        {!still&&!bad&&<video key={film.video} ref={videoRef} className={'h35-hero-film'+(ready?' is-ready':'')} src={film.video} poster={film.poster} muted loop playsInline preload="metadata" onLoadedMetadata={e=>{const v=e.currentTarget;if(film===HOME_FILM.wide&&(v.videoWidth<1920||v.videoHeight<1080||Math.abs(v.videoWidth/v.videoHeight-16/9)>.025)){v.pause();setBad(true);setReady(false);}}} onCanPlay={()=>setReady(true)} onError={()=>setReady(false)} aria-hidden="true"/>}
-        {!still&&proposal&&<HomeHeroProposalScene key={proposal.id+wide} chapter={proposal} wide={wide} scrollProgress={scrollYProgress} paused={paused}/>}
-        <div className="h35-hero-shade" aria-hidden="true"/>
-        <div className="h35-architect-mast" aria-hidden="true">
-          <span>{String(activeChapter+1).padStart(2,"0")} / MLŽIDLA.CZ</span><span>Český design<br/>Vlastní výroba HolmTec</span>
-        </div>
-        <motion.div initial={still?false:{y:12,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:still?0:.65,ease:[.22,1,.36,1]}} className="h35-hero-copy">
-          <div className={"h35-architect-copy-main"+(proposal?" h35-r02-chapter-copy":"")}>
-            <p className="h35-kicker">{proposal?proposal.label:"Vodní mlha · architektura prostoru"}</p>
-            <h1 id="home-hero-title" className={proposal?"sr-only":""}>Osvěžení,<br/>které má tvar.</h1>
-            {proposal&&<h2>{proposal.title}</h2>}
-            <p className="h35-hero-lead">{proposal?proposal.description:"Nerezová mlžítka pro náměstí, parky, školy i zahrady. Jemná vodní mlha a tvar navržený pro vaše místo."}</p>
-          </div>
-          <div className="h35-architect-side">
-            <div className="h35-actions">
-              <Link to="/poptavka" aria-label="Navrhnout řešení pro mé místo" className="ds-btn-primary-dark h35-cta">Navrhnout řešení <ArrowRight size={18} aria-hidden="true"/></Link>
-            </div>
-            <span className="h35-architect-explore" aria-hidden="true"><span>POSUŇTE<br/>A OBJEVUJTE</span><ArrowDown size={20}/></span>
-          </div>
-          <div id="mlz-cookie-hero-slot" data-no-scroll-motion/>
-        </motion.div>
-        {!still&&<button type="button" className="h35-architect-pause" aria-pressed={localPause} aria-label={localPause?'Obnovit pohyb hero':'Pozastavit pohyb hero'} onClick={()=>setLocalPause(p=>!p)}>{localPause?<Play size={16}/>:<Pause size={16}/>}</button>}
-        {!still&&<motion.div className="h35-architect-progress" style={{scaleX:progress}} aria-hidden="true"/>}
-      </div>
-      {still&&<div className="h35-r02-static-chapters">{PROPOSAL_CHAPTERS.map(c=><figure key={c.id}><img src={proposalMedia(c,wide).poster} alt={c.label} loading="lazy" decoding="async"/><figcaption>{c.label}</figcaption></figure>)}</div>}
-    </section>
-  );
+// HEKR R04: one native sticky stage, one active asset, reversible scrub.
+export default function HomeFilmHero(){
+ const heroRef=useRef(null),stageRef=useRef(null);
+ const [wide,setWide]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(min-width:1024px)').matches);
+ const [chapter,setChapter]=useState(0),[localPause,setLocalPause]=useState(false);
+ const [near,setNear]=useState(true),[visible,setVisible]=useState(()=>typeof document==='undefined'||!document.hidden);
+ const still=usePresentationStill({keepLayoutWhenHidden:true});
+ const paused=still||localPause||!visible;
+ const {scrollYProgress}=useScroll({target:heroRef,offset:['start start','end end']});
+ const progress=useTransform(scrollYProgress,[0,1],[0,1]);
+ useMotionValueEvent(scrollYProgress,'change',value=>{if(!paused)setChapter(getHeroChapter(value).index);});
+ useEffect(()=>{if(!paused)setChapter(getHeroChapter(scrollYProgress.get()).index);},[paused,scrollYProgress]);
+ useEffect(()=>{
+  const q=window.matchMedia('(min-width:1024px)'),sync=()=>setWide(q.matches),visibility=()=>setVisible(!document.hidden);
+  sync();visibility();q.addEventListener('change',sync);document.addEventListener('visibilitychange',visibility);
+  return()=>{q.removeEventListener('change',sync);document.removeEventListener('visibilitychange',visibility);};
+ },[]);
+ useEffect(()=>{
+  if(!('IntersectionObserver' in window)||!stageRef.current)return;
+  // Release the decoder away from the sticky stage; poster stays in the layout.
+  const io=new IntersectionObserver(([entry])=>setNear(entry.isIntersecting),{rootMargin:'240px 0px'});
+  io.observe(stageRef.current);return()=>io.disconnect();
+ },[]);
+ const activeChapter=still?0:chapter;
+ const scene=HOME_HERO_SEQUENCE[activeChapter],opening=activeChapter===0;
+ const enabled=near&&visible&&!still;
+ useEffect(()=>{
+  if(!enabled||localPause||activeChapter>=HOME_HERO_SEQUENCE.length-1)return;
+  // Warm only the next poster after initial paint, never another video decoder.
+  let cancelled=false;
+  const id=setTimeout(()=>{if(!cancelled){const img=new Image();img.fetchPriority='low';img.src=proposalMedia(HOME_HERO_SEQUENCE[activeChapter+1],wide).poster;}},1400);
+  return()=>{cancelled=true;clearTimeout(id);};
+ },[activeChapter,enabled,wide,localPause]);
+ const jump=index=>{
+  const section=heroRef.current;if(!section)return;
+  const top=section.getBoundingClientRect().top+window.scrollY;
+  const distance=Math.max(0,section.offsetHeight-window.innerHeight);
+  setChapter(index);window.scrollTo({top:top+distance*chapterJumpProgress(index),behavior:'instant'});
+ };
+ return <section ref={heroRef} className={'h35-hero-scroll h35-r02-hero h35-r04-hero'+(still?' is-still':'')} aria-labelledby="home-hero-title" data-no-scroll-motion>
+  <div ref={stageRef} className="h35-hero h35-architect-stage" data-home-hero-chapter={scene.id}>
+   <HomeHeroProposalScene key={scene.id+wide+enabled} chapter={scene} index={activeChapter} wide={wide} scrollProgress={scrollYProgress} paused={paused} enabled={enabled}/>
+   <div className="h35-hero-shade" aria-hidden="true"/>
+   <div className="h35-architect-mast" aria-hidden="true">
+    <span>{String(activeChapter+1).padStart(2,'0')} / MLŽIDLA.CZ</span><span>Český design<br/>Vlastní výroba HolmTec</span>
+   </div>
+   <motion.div initial={still?false:{y:12,opacity:0}} animate={{y:0,opacity:1}} transition={{duration:still?0:.45,ease:[.22,1,.36,1]}} className="h35-hero-copy">
+    <div className={'h35-architect-copy-main'+(!opening?' h35-r02-chapter-copy':'')}>
+     <p className="h35-kicker">{scene.label}</p>
+     <h1 id="home-hero-title" className={!opening?'sr-only':''}>Osvěžení,<br/>které má tvar.</h1>
+     {!opening&&<h2>{scene.title}</h2>}
+     <p className="h35-hero-lead">{opening?'Nerezová mlžítka pro náměstí, parky, školy i zahrady. Jemná vodní mlha a tvar navržený pro vaše místo.':scene.description}</p>
+    </div>
+    <div className="h35-architect-side">
+     <div className="h35-actions"><Link to="/poptavka" aria-label="Navrhnout řešení pro mé místo" className="ds-btn-primary-dark h35-cta">Navrhnout řešení <ArrowRight size={18} aria-hidden="true"/></Link></div>
+     <a className="h35-architect-explore" href="#h35-produkty" aria-label="Přeskočit film a přejít na kolekce"><span>PŘESKOČIT NA<br/>KOLEKCE</span><ArrowDown size={20} aria-hidden="true"/></a>
+    </div>
+    <div id="mlz-cookie-hero-slot" data-no-scroll-motion/>
+   </motion.div>
+   {!still&&<nav className="h35-r04-chapter-nav" aria-label="Kapitoly filmové prezentace">{HOME_HERO_SEQUENCE.map((c,i)=><button type="button" key={c.id} aria-current={i===activeChapter?'step':undefined} aria-label={String(i+1).padStart(2,'0')+' '+c.nav} onClick={()=>jump(i)}><span>{String(i+1).padStart(2,'0')}</span><span className="h35-r04-nav-name">{c.nav}</span></button>)}</nav>}
+   {!still&&<button type="button" className="h35-architect-pause" aria-pressed={localPause} aria-label={localPause?'Obnovit pohyb hero':'Pozastavit pohyb hero'} onClick={()=>setLocalPause(p=>!p)}>{localPause?<Play size={16}/>:<Pause size={16}/>}</button>}
+   {!still&&<motion.div className="h35-architect-progress" style={{scaleX:progress}} aria-hidden="true"/>}
+  </div>
+  {still&&<div className="h35-r02-static-chapters">{HOME_HERO_SEQUENCE.slice(1).map(c=><figure key={c.id}><img src={proposalMedia(c,wide).poster} alt={c.label} loading="lazy" decoding="async"/><figcaption>{c.label}</figcaption></figure>)}</div>}
+ </section>;
 }

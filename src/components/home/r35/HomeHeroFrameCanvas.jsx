@@ -75,8 +75,9 @@ export function createFrameController({canvas,sequence,index,initialProgress,pau
   if(next!==wanted){direction=next>wanted?1:-1;wanted=next;desiredAt=performance.now();}
   scheduleDraw();pump();report();
  };
- const onResize=()=>{if(resize())draw(true);};
- if('ResizeObserver'in window){var observer=new ResizeObserver(onResize);observer.observe(canvas);}
+ const onResize=()=>{if(resize()){canvas.dataset.frameReady='false';draw(true);}};
+ let observer;
+ if('ResizeObserver'in window){observer=new ResizeObserver(onResize);observer.observe(canvas);}
  else window.addEventListener('resize',onResize);
  update(initialProgress);
  return {

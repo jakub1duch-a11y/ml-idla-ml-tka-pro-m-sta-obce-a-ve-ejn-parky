@@ -20,3 +20,7 @@
 @media(max-width:850px){.mlz-sales-nozzle .mlz-sales-image,.mlz-sales-smart .mlz-sales-image{min-height:0}.mlz-sales-smart>.mlz-sales-image{order:2}.mlz-sales-dark .mlz-sales-image.is-contained .mlz-sales-image-frame{aspect-ratio:3/4}}
 
 .mlz-sales-shape .mlz-sales-image.is-aura-ring .mlz-sales-image-frame img{object-fit:cover;object-position:50% 5%;padding:0}.mlz-sales-shape .mlz-sales-image.is-aura-ring .mlz-sales-image-frame{background:#e8ebeb}
+
+/* T01: mobile photo first, preserve the complete actual asset; no synthetic crops. */
+@media(min-width:851px){.arch-product .mlz-sales-hero{min-height:85svh}}
+@media(max-width:850px){.arch-product .mlz-sales-hero>.mlz-sales-image.is-context .mlz-sales-image-frame img{object-fit:contain;object-position:center;background:#142e39}.arch-product .mlz-sales-hero>.mlz-sales-image .mlz-sales-image-frame img{max-width:100%;max-height:100%}}

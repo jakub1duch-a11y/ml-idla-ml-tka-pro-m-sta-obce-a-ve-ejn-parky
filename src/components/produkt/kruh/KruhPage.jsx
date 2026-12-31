@@ -1,3 +1,4 @@
+import ProductDetailNav from '@/components/produkt/simple/ProductDetailNav';
 import React, { useState } from 'react';
 import {ProductSalesHero,ProductSalesChapters} from '@/components/produkt/simple/ProductSalesStory';
 import ProductWorkshop from '@/components/produkt/simple/ProductWorkshop';
@@ -22,6 +23,7 @@ export default function KruhPage({ product }) {
   return (
     <div className="arch-product min-h-screen bg-background text-foreground">
       <ProductSalesHero product={product} onInquiry={openInquiry} />
+      <ProductDetailNav product={product} onInquiry={openInquiry} />
       <ProductSalesChapters product={product} onInquiry={openInquiry} />
       <ProductWorkshop product={product} />
       <div id="vyber-provedeni" className="scroll-mt-28 border-t border-border pt-10"><KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity} control={control} onControl={setControl} onInquiry={openInquiry} /></div>

@@ -1,3 +1,4 @@
+import ProductDetailNav from '@/components/produkt/simple/ProductDetailNav';
 import BendyFamilyChoice from '@/components/produkt/simple/BendyFamilyChoice';
 import ProductInspirationGallery from '@/components/produkt/simple/ProductInspirationGallery';
 import ProductPortfolio from '@/components/produkt/simple/ProductPortfolio';
@@ -43,6 +44,7 @@ export default function ProductPage({ product }) {
   return (
     <div className="arch-product min-h-screen bg-background text-foreground">
       {isMrakFamily(product.slug)?<MrakFamilyCarousel product={product} onInquiry={openInquiry}/>:<ProductSalesHero product={product} onInquiry={openInquiry} onConfigure={toConfigurator} />}
+      <ProductDetailNav product={product} onInquiry={openInquiry} />
       <ProductSalesChapters product={product} onInquiry={openInquiry} />
       <ProductWorkshop product={product} />
 

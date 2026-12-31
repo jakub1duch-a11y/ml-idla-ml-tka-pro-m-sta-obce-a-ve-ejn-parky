@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {relatedProductSlugs} from '../src/lib/productRelated.mjs';
+const read=p=>readFileSync(p,'utf8');
+test('T01 navigation reuses current product inquiry and existing anchors on both route components',()=>{
+ const nav=read('src/components/produkt/simple/ProductDetailNav.jsx');
+ for(const id of ['prehled','mlz-predstaveni','vyroba','vyber-provedeni','produktove-portfolio','parametry','faq','poptat-produkt'])assert.ok(nav.includes(id));
+ assert.match(nav,/onClick=\{\(\)=>onInquiry\?\.\(\)\}/);assert.match(nav,/prefers-reduced-motion/);
+ for(const p of ['src/components/produkt/simple/ProductPage.jsx','src/components/produkt/kruh/KruhPage.jsx'])assert.match(read(p),/<ProductDetailNav product=\{product\} onInquiry=\{openInquiry\}/);
+ assert.match(read('src/components/produkt/simple/ProductNextStep.jsx'),/id="poptat-produkt"/);
+});
+test('Related products are at most four verified slugs and exclude self, preserving MRAK family priority',()=>{
+ for(const id of ['mlzitko-kruh','mlzitko-mrkev','mlzny-mrak-1414','foo','teepee','mlzitko-bendy']){
+ const list=relatedProductSlugs(id);assert.ok(list.length<=4);assert.equal(new Set(list).size,list.length);assert.ok(!list.includes(id));}
+ assert.deepEqual(relatedProductSlugs('mlzny-mrak-1414').slice(0,3),['mlzny-mrak-1413','mlzny-mrak-1480','mlzny-mrak-2424']);
+});
+test('Mobile hero preserves full media and no unverified school image/model or live submission',()=>{
+ assert.match(read('src/components/produkt/simple/ProductSalesStory.css'),/max-width:850px[^\n]*object-fit:contain/);
+ const source=read('src/components/produkt/simple/ProductSalesStory.jsx');
+ assert.doesNotMatch(source,/Školka\.webp|MRKEV_STEP_STUDIO_R02/);
+});

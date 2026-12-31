@@ -5,7 +5,9 @@ const DIRECTIONS = [[0, 'Doprava', ArrowRight], [90, 'Dolů', ArrowDown], [180, 
 
 // Ovládání podmínek prostředí jako kompaktní HUD nad modelem.
 export default function MistHud({ state, set, windName, active, reduced, onReset }) {
-  const { wind, direction, temp, humidity, top } = state;
+  const { wind, direction, temp, humidity, viewMode } = state;
+  const selectedView = reduced && viewMode === 'auto' ? 'side' : viewMode;
+  const viewModes = reduced ? [['side','Z boku'],['top','Shora']] : [['auto','Posunem'],['side','Z boku'],['top','Shora']];
   return <div className="mist-hud">
     <p className="mist-hud-title"><span>Podmínky prostředí</span><span aria-hidden="true">HUD</span></p>
     <label><span className="mist-hud-row">Vítr <b>{windName}</b></span>
@@ -19,10 +21,13 @@ export default function MistHud({ state, set, windName, active, reduced, onReset
     <label><span className="mist-hud-row">Relativní vlhkost <b>{humidity} %</b></span>
       <input type="range" min="20" max="90" value={humidity} onChange={(e) => set({ humidity: +e.target.value })} /></label>
     <p className="mist-hud-brief" aria-live="polite">{wind === 0 ? 'Bez větru se mlha rozptyluje kolem zdroje podle místního proudění.' : 'Vítr odnáší kapky ve směru proudění.'} {humidity >= 65 ? 'Vyšší vlhkost omezuje odpar.' : 'V sušším vzduchu je větší potenciál odparu.'} Výsledek závisí také na tryskách, tlaku a místě.</p>
+    <div><span className="mist-hud-row" id="mist-hud-view">Pohled na proudění</span>
+      <div className="mist-hud-views" role="group" aria-labelledby="mist-hud-view">
+        {viewModes.map(([mode,label]) => <button type="button" key={mode} aria-pressed={selectedView === mode} onClick={() => set({ viewMode: mode })}>{label}</button>)}
+      </div>
+    </div>
     <div className="mist-hud-actions">
-      {reduced
-        ? <button type="button" aria-pressed={top} onClick={() => set({ top: !top })}>{top ? 'Pohled z boku' : 'Pohled shora'}</button>
-        : <button type="button" onClick={() => set({ play: !state.play })}>{active ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />} {active ? 'Pozastavit' : 'Animovat'}</button>}
+      {!reduced && <button type="button" onClick={() => set({ play: !state.play })}>{active ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />} {active ? 'Pozastavit' : 'Animovat'}</button>}
       <button type="button" onClick={onReset}><RotateCcw size={16} aria-hidden="true" /> Výchozí</button>
     </div>
   </div>;

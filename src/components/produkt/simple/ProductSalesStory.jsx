@@ -51,7 +51,8 @@ export function ProductSalesHero({product,onInquiry,onConfigure}) {
  const source=product.slug==='aura-mlzitko'?{url:AURA_MEDIA.studio,label:'AURA 700 · ověřený katalogový pohled'}:(context||studio||{url:getProductPageMedia(product).scene,label:'Produktový náhled'});
  const lead=product.short_description||cfg.intro;
  const tagline=product.slug==='mlzici-tryska'?'Jemná mlha začíná u trysky.':context?.title||cfg.tagline;
- return <section id="prehled" className="mlz-sales-hero" aria-labelledby="mlz-sales-title">
+ const contextHero=Boolean(context&&product.slug!=='aura-mlzitko');
+ return <section id="prehled" className={"mlz-sales-hero "+(contextHero?"mlz-hero-cinematic":"mlz-hero-studio")} aria-labelledby="mlz-sales-title">
   <div className="mlz-sales-hero-copy"><span className="mlz-sales-eyebrow"><i/> MLŽIDLA / {line.label}</span><h1 id="mlz-sales-title">{product.name}</h1><p className="mlz-sales-tagline">{tagline}</p>{lead&&<p className="mlz-sales-lead">{lead}</p>}
    <div className="mlz-sales-actions"><button className="mlz-sales-button" onClick={onInquiry} type="button">Poptat řešení <ArrowRight size={19}/></button><a href="#mlz-predstaveni" className="mlz-sales-textlink">Poznat produkt <ArrowDown size={17}/></a>{onConfigure&&<button type="button" className="mlz-sales-textlink" onClick={onConfigure}>Vybrat provedení</button>}</div>
    <p className="mlz-sales-small">Provedení a způsob řízení zvolíme podle projektu.</p>

@@ -9,3 +9,9 @@
 .arch-product #prehled,.arch-product #mlz-predstaveni,.arch-product #vyroba,.arch-product #vyber-provedeni,.arch-product #produktove-portfolio,.arch-product #parametry,.arch-product #faq,.arch-product #poptat-produkt{scroll-margin-top:calc(var(--site-header-height,82px) + 60px)}
 @media(max-width:600px){.mlz-detail-nav-links>button{font-size:.77rem;padding:.65rem .6rem;min-height:46px}.mlz-detail-nav-cta{padding:.45rem .6rem}.mlz-detail-nav-inner{padding-inline:.5rem}}
 @media(prefers-reduced-motion:reduce){.mlz-detail-nav *{scroll-behavior:auto!important}}
+
+/* BODY overflow prevents CSS sticky in the actual preview; explicit pinned rail with a stable spacer. */
+.mlz-detail-nav-slot{min-height:50px;position:relative}
+.mlz-detail-nav{position:relative;top:auto}
+.mlz-detail-nav.is-pinned{position:fixed;top:var(--pdp-nav-top,0px);inset-inline:0;z-index:45;box-shadow:0 6px 24px #102b3a16}
+@media(max-width:600px){.mlz-detail-nav-slot{min-height:48px}}

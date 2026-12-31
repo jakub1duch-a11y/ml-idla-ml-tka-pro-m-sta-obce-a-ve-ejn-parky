@@ -43,7 +43,8 @@ export default function ProductPage({ product }) {
 
   return (
     <div className="arch-product min-h-screen bg-background text-foreground">
-      {isMrakFamily(product.slug)?<MrakFamilyCarousel product={product} onInquiry={openInquiry}/>:<ProductSalesHero product={product} onInquiry={openInquiry} onConfigure={toConfigurator} />}
+      <ProductSalesHero product={product} onInquiry={openInquiry} onConfigure={toConfigurator} />
+      {isMrakFamily(product.slug)&&<MrakFamilyCarousel product={product} onInquiry={openInquiry} embedded/>}
       <ProductDetailNav product={product} onInquiry={openInquiry} />
       <ProductSalesChapters product={product} onInquiry={openInquiry} />
       <ProductWorkshop product={product} />

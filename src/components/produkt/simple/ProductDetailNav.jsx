@@ -5,8 +5,8 @@ import {getPublicProductFaq} from '@/lib/publicProductFaq';
 import './ProductDetailNav.css';
 
 export default function ProductDetailNav({product,onInquiry}) {
- const [active,setActive]=useState('mlz-predstaveni');
- const nav=useRef(null);
+ const [active,setActive]=useState('prehled'),[pinned,setPinned]=useState(false),[top,setTop]=useState(0);
+ const nav=useRef(null),slot=useRef(null);
  const items=[
   ['prehled','Přehled'],['mlz-predstaveni','Příběh'],
   ...(product.slug==='mlzici-tryska'?[]:[['vyroba','Výroba']]),
@@ -18,13 +18,13 @@ export default function ProductDetailNav({product,onInquiry}) {
  ];
  useEffect(()=>{
   let frame=0;
-  const measure=()=>{frame=0;const top=(nav.current?.getBoundingClientRect().bottom||0)+28;const sections=items.map(([id])=>document.getElementById(id)).filter(Boolean);let current=sections[0]?.id;for(const section of sections){if(section.getBoundingClientRect().top<=top)current=section.id;}if(current)setActive(current);};
+  const measure=()=>{frame=0;const header=document.querySelector('.mlz-site-header');const edge=Math.max(0,header?.getBoundingClientRect().bottom||0);const height=nav.current?.offsetHeight||50;const root=slot.current?.closest('.arch-product');const hit=Boolean(slot.current&&root&&slot.current.getBoundingClientRect().top<=edge&&root.getBoundingClientRect().bottom>edge+height);setPinned(v=>v===hit?v:hit);setTop(v=>v===Math.round(edge)?v:Math.round(edge));const marker=edge+height+40;const sections=items.map(([id])=>document.getElementById(id)).filter(Boolean);let current=sections[0]?.id;for(const section of sections){if(section.getBoundingClientRect().top<=marker)current=section.id;}if(current)setActive(current);};
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure);};
   measure();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);if(frame)cancelAnimationFrame(frame);};
  },[product.slug]);
- const select=id=>{const target=document.getElementById(id);if(!target)return;setActive(id);const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;target.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});};
- return <div ref={nav} className="mlz-detail-nav" data-product-section-nav>
+ const select=id=>{const target=document.getElementById(id);if(!target)return;setActive(id);const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;const edge=Math.max(0,document.querySelector('.mlz-site-header')?.getBoundingClientRect().bottom||0);const offset=id==='prehled'?edge:edge+(nav.current?.offsetHeight||50)+12;window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:reduced?'instant':'smooth'});};
+ return <div ref={slot} className="mlz-detail-nav-slot"><div ref={nav} className={"mlz-detail-nav"+(pinned?" is-pinned":"")} style={{'--pdp-nav-top':top+'px'}} data-product-section-nav>
   <div className="mlz-detail-nav-inner"><nav aria-label="Navigace produktového detailu" className="mlz-detail-nav-links">{items.map(([id,label])=><button type="button" key={id} onClick={()=>select(id)} aria-current={active===id?'location':undefined}>{label}</button>)}</nav>
   <button type="button" className="mlz-detail-nav-cta" onClick={()=>onInquiry?.()}>Poptat <ArrowRight size={15} aria-hidden="true"/></button></div>
- </div>;
+ </div></div>;
 }

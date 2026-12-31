@@ -2,6 +2,7 @@ import AllProductsCatalog from '@/components/kategorie/AllProductsCatalog';
 import React, { useEffect, useState } from 'react';
 import { base44 } from '@/api/base44Client';
 import { isArchived } from '@/lib/newMedia';
+import { ARCHITECT_PRODUCT_FAMILIES as GEOMETRIES, isArchitectFamilyProduct } from '@/lib/architectProductFamilies.mjs';
 import ProductExperience from '@/components/ui/ProductExperience';
 import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
@@ -12,19 +13,12 @@ import B2BPortfolioNavigation from '@/components/kategorie/B2BPortfolioNavigatio
 import SegmentReferenceShowcase from '@/components/kategorie/SegmentReferenceShowcase';
 import { trackFunnelStep } from '@/lib/ga4';
 
-const GEOMETRIES = [
-  { title: 'BENDY', desc: 'Organický ohýbaný tvar — od kompaktního solitéru po alej. Výška 1 800–2 000 mm.', tag: 'Ohýbání trubek' },
-  { title: 'AURA', desc: 'Vertikální skulptura 120–220 cm pro atria, lobby a reprezentativní prostory.', tag: 'Svařovaná konstrukce' },
-  { title: 'GATE70', desc: 'Monumentální mlžná brána — vstupní portál pro náměstí a veřejné budovy.', tag: 'Zakázková geometrie' },
-  { title: 'LINEA', desc: 'Liniový prvek pro promenády, aleje a pěší trasy ve veřejném prostoru.', tag: 'Modulová řada' },
-  { title: 'OSTREV', desc: 'Vertikální mlžící stéblo — minimalistický prvek pro parky a kompozice.', tag: 'Slim profile' },
-  { title: 'MRKEV', desc: 'Zakázkový tvar navržený pro Město Polná — ukázka vlastní geometrie.', tag: 'Výroba na míru' },
-];
+// Geometry families use the verified public product slugs, not name substring matching.
 
 const DOWNLOADS = [
-  { icon: Box, title: 'Katalog geometrií', desc: 'Přehled tvarů, výšek a konfigurací s technickými parametry pro návrh.', tag: 'PDF katalog' },
-  { icon: Ruler, title: 'Technické listy', desc: 'Rozměry, kotvení, přípojky, provozní tlak a požadavky na stavební přípravu.', tag: 'DWG · PDF' },
-  { icon: Layers, title: 'Kotvení a detaily', desc: 'Varianty kotvení patkou do betonu, zemním vrutem i do revizní šachty.', tag: 'Stavební detaily' },
+  { icon: Box, title: 'Katalog geometrií', desc: 'Přehled produktových řad; katalogové a technické podklady si můžete vyžádat podle varianty.', tag: 'Na vyžádání' },
+  { icon: Ruler, title: 'Technické listy', desc: 'Rozměry, přípojky a provozní údaje podle konkrétní varianty a podkladů k projektu.', tag: 'Na vyžádání' },
+  { icon: Layers, title: 'Kotvení a detaily', desc: 'Kotvení a stavební přípravu posoudíme podle dokumentace, místa a konkrétního výrobku.', tag: 'Stavební detaily' },
 ];
 
 export default function Architekti() {
@@ -33,14 +27,14 @@ export default function Architekti() {
     let active = true;
     base44.entities.Product.list('name', 200).then((all) => {
       if (active) setGalleryProducts((all || []).filter((product) => !isArchived(product.slug) &&
-        GEOMETRIES.some(({ title }) => (product.name || '').toUpperCase().includes(title))));
+        isArchitectFamilyProduct(product)));
     }).catch(() => {});
     return () => { active = false; };
   }, []);
   useEffect(() => {
     setSEO({
       title: 'Podklady pro projektanty — MLŽIDLA.cz',
-      description: 'Katalog geometrií, technické listy, DWG/PDF kotvení a zakázkové tvary nerezových mlžících soch pro architekty a projektanty.',
+      description: 'Přehled produktových řad, veřejné provozní dokumenty a individuální technické podklady na vyžádání pro architekty a projektanty.',
       robots: 'index, follow',
     });
     trackFunnelStep('architects', 'landing_view', 'Podklady pro projektanty');
@@ -60,12 +54,12 @@ export default function Architekti() {
             Nástroj pro návrh veřejného prostoru s mlhou.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white lg:text-lg">
-            Katalog geometrií, technické listy, kotvení a zakázkové tvary. Vše, co potřebujete od studie po realizační dokumentaci.
+            Přehled produktových řad a podkladů. Konkrétní geometrii, montáž a technické parametry ověříme podle zadání projektu.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link to="/ke-stazeni" onClick={() => trackFunnelStep('architects', 'downloads_click', 'hero')}
               className="inline-flex items-center gap-2 bg-[#0B5EA8] px-7 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#094d8a]">
-              Stáhnout podklady <Download size={16} />
+              Zobrazit dostupné podklady <Download size={16} />
             </Link>
             <Link to="/poptavka" onClick={() => trackFunnelStep('architects', 'visualizer_click', 'hero')}
               className="inline-flex items-center gap-2 border border-white/30 px-7 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-white/10">
@@ -113,7 +107,7 @@ export default function Architekti() {
           </div>
           <div className="mt-8">
             <Link to="/ke-stazeni" className="inline-flex items-center gap-2 font-heading text-sm font-semibold text-[#0B5EA8] transition-colors hover:text-[#0D2F4F]">
-              Stáhnout podklady <span aria-hidden="true">→</span>
+              Zobrazit dostupné podklady <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>
@@ -147,10 +141,10 @@ export default function Architekti() {
             <div>
               <p className="font-mono text-[11px] tracking-[.18em] uppercase text-[#0B5EA8]">Vizualizace do projektu</p>
               <h2 className="mt-4 max-w-2xl font-heading text-3xl leading-tight text-[#0D2F4F] lg:text-4xl">
-                Produkt ve vašem prostoru do 48 hodin.
+                Návrh mlžítka ve vašem prostoru.
               </h2>
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#0D2F4F]/60">
-                Pošlete půdorys nebo fotografie místa. Připravíme vizualizaci produktu přímo ve vašem kontextu — pro studii, prezentaci klientovi nebo realizační dokumentaci.
+                Pošlete půdorys nebo fotografie místa. Domluvíme rozsah a termín vizualizace pro studii nebo prezentaci klientovi. Návrhový vizuál nenahrazuje schválenou realizační dokumentaci.
               </p>
             </div>
             <Link to="/poptavka" onClick={() => trackFunnelStep('architects', 'visualizer_click', 'vizualizace')}

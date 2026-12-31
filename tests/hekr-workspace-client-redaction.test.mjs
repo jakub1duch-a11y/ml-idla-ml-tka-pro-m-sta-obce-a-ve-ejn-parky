@@ -7,7 +7,9 @@ import {PIPELINE_CASES,PIPELINE_STAGES} from '../src/data/adminPipelineSnapshot.
 import {buildAdminLiveCases} from '../src/lib/adminPipelineLive.mjs';
 
 const internal = new Set(['e55b92eea5','07c302bce3','6d9d54eedc','e5ee5ce16c','4738606bc7','2821edddc1','67b9f7e285','3050a57ea3']);
-const publicIntent = new Set(['18ece828ae','af1d83df1b','19c7635052']);
+// Two previously public-intended project PDFs now require a request: Drive ACL could not be verified.
+const projectDocsWithUnverifiedAccess = new Set(['18ece828ae','af1d83df1b']);
+const publicIntent = new Set(['19c7635052']);
 const urls = /https?:\/\/(?:drive\.google\.com\/(?:drive\/folders|file\/d)\/|docs\.google\.com\/(?:document|spreadsheets|presentation)\/d\/|chatgpt\.com\/space\/)([A-Za-z0-9_-]+)/g;
 function scan(dir){
  const found=new Set();
@@ -43,10 +45,11 @@ test('existing live mapping uses only passed rows and preserves dedupe, closed/t
 test('private document HOLD is a non-link and cannot implicitly select credentials',()=>{
  const hold=readFileSync('src/components/admin/WorkspaceDocumentHold.jsx','utf8');assert.match(hold,/role="status"/);assert.match(hold,/HOLD/);assert.doesNotMatch(hold,/href=|<a\b|<iframe|window\.open/);
 });
-test('source and production bundle exclude 8 internal Workspace URL IDs and preserve the 3 separately public-intended references',()=>{
+test('source and production bundle exclude 8 internal Workspace URL IDs and 2 unverified project PDF IDs, preserving the remaining public-intended reference',()=>{
  for(const root of ['src','public','dist']){
   const found=scan(root);
   for(const id of internal)assert.equal(found.has(id),false,'Internal Workspace ID still present in '+root);
+  for(const id of projectDocsWithUnverifiedAccess)assert.equal(found.has(id),false,'Unverified project PDF ID still present in '+root);
   if(root==='dist')for(const id of publicIntent)assert.equal(found.has(id),true,'Public-intended reference unexpectedly removed');
  }
 });

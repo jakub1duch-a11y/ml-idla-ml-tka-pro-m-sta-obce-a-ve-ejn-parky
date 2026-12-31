@@ -1,4 +1,5 @@
 import { Toaster } from "@/components/ui/toaster";
+import { lazy, Suspense } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClientInstance } from '@/lib/query-client';
 import { BrowserRouter as Router, Route, Routes, Navigate, useParams, useLocation } from 'react-router-dom';
@@ -80,7 +81,6 @@ import MlzneBrany from '@/pages/MlzneBrany';
 import Linea from '@/pages/Linea';
 import CategoryLanding from '@/pages/CategoryLanding';
 import RezidencniMlzeni from '@/pages/RezidencniMlzeni';
-import BendyARPrototype from '@/pages/BendyARPrototype';
 import PrezentaceMlziciProstor from '@/pages/PrezentaceMlziciProstor';
 import GateARPrototype from '@/pages/GateARPrototype';
 import OAuthConsent from '@/pages/OAuthConsent';
@@ -146,6 +146,9 @@ import {
   LocalizedSkFaq,
   LocalizedItFaq,
 } from '@/pages/LocalizedRoutes';
+
+// Keep the AR viewer and its WASM decoder out of the public homepage bundle.
+const BendyARPrototype = lazy(() => import('@/pages/BendyARPrototype'));
 
 function PreserveLegacyRedirect({ to }) {
   const location = useLocation();
@@ -288,7 +291,7 @@ const AuthenticatedApp = () => {
         <Route path="/poradce" element={<Poradce />} />
         <Route path="/pruvodce-vyberem" element={<PruvodceVyberem />} />
         <Route path="/ai-vizualizace" element={<Navigate to="/poptavka" replace />} />
-        <Route path="/ar/bendy-single" element={<BendyARPrototype />} />
+        <Route path="/ar/bendy-single" element={<Suspense fallback={<div role="status" className="min-h-[65vh] flex items-center justify-center">Načítám 3D náhled…</div>}><BendyARPrototype /></Suspense>} />
         <Route path="/ar/gate" element={<GateARPrototype />} />
         <Route path="/kalkulacka" element={<Kalkulacka />} />
         <Route path="/o-nas" element={<ONas />} />

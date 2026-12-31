@@ -9,6 +9,7 @@ test('Polná reference remains available without exposing unverified report copi
  const premium=read('src/components/premium/PolnaMrkevStory.jsx');
  const support=read('src/components/reviews/PolnaCaseStudy.jsx');
  const detail=read('src/pages/ReferenceDetail.jsx');
+ const seo=read('src/lib/seo.js');
  assert.doesNotMatch(premium+support,/drive\.google\.com|<iframe|POLNA_REPORT_VIDEO|DRIVE_PREVIEW|REPORT_ORIGINAL|6ca807ca4/);
  assert.match(premium,/Video zde momentálně nepřehráváme/);
  assert.match(support,/video zde nyní nepřehráváme/);
@@ -16,6 +17,7 @@ test('Polná reference remains available without exposing unverified report copi
  assert.match(support,/5c7fc888a_realizace-IMG_5035\.webp/);
  assert.ok(existsSync(new URL('../public/media/optimized/5c7fc888a_realizace-IMG_5035.webp',import.meta.url)));
  assert.doesNotMatch(detail,/POLNA_REPORT_VIDEO/);
+ assert.doesNotMatch(seo,/6ca807ca4|isPolnaMrkev \? \{ video:/);
 });
 test('Mistlab explicit view selection coexists with scroll and reduced motion',()=>{
  const stage=read('src/components/mistlab/MistModelStage.jsx');

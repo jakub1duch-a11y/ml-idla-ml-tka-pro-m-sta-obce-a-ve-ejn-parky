@@ -1,10 +1,12 @@
 import { isProductMediaAllowed } from '@/lib/productMediaGuard';
 import { getProductDesignHero } from '@/lib/productDesignHero';
+import { JICIN_WIDE, TEEPEE_WIDE, GARDEN_WIDE, LINEA_DETAIL } from '@/lib/verifiedProductMotion';
 
 const HERO_IMAGES = {
   'mlzitko-mrkev': 'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/d80c3f786_8522c6430_mlzitko-mrkev-mesto-polna2.webp',
-  'teepee': 'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp',
-  'mlzitko-bendy': '/media/reference-stills/r02/jicin-namesti.webp',
+  'teepee': TEEPEE_WIDE.poster,
+  'linea-mlzitko': LINEA_DETAIL.wide,
+  'mlzitko-bendy': JICIN_WIDE.poster,
   'mlzitko-mrak': '/media/reference-stills/r02/siskova-confirmed.webp',
   'mlzny-mrak-1414': '/media/reference-stills/r02/mrak-related-1.webp',
   'mlzitko-steblo': '/media/optimized/486dbd1bb_mlzitko-steblo-katalog2.webp',
@@ -24,11 +26,12 @@ const REVIEWED_PRODUCT_IMAGES = {
     'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/9387427a9_596fefdec_MlnsochaMRKEV-mstoPoln.webp',
     'https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/dc31988c8_b18ee5397_mlznesochy---mlzutko---mestsky-vodni-prvek.webp',
   ],
-  'teepee': [
+  'teepee': [TEEPEE_WIDE.poster,
     'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp',
     'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp',
   ],
-  'mlzitko-bendy': ['/media/reference-stills/r02/jicin-detail.webp','/media/reference-stills/r02/nemojov-detail.webp','https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/eab2827669040d79e42efa3e61d5e779_P08_KAP01_BENDY60-NEMOJOV-R25-REALIZACE_4x5-REAL.webp'],
+  'linea-mlzitko': [LINEA_DETAIL.wide, GARDEN_WIDE.poster],
+  'mlzitko-bendy': [JICIN_WIDE.poster, GARDEN_WIDE.poster,'/media/reference-stills/r02/jicin-detail.webp','/media/reference-stills/r02/nemojov-detail.webp','https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/eab2827669040d79e42efa3e61d5e779_P08_KAP01_BENDY60-NEMOJOV-R25-REALIZACE_4x5-REAL.webp'],
   'mlzitko-mrak': ['/media/reference-stills/r02/siskova-zahrada.webp','/media/reference-stills/r02/siskova-detail.webp'],
   'mlzny-mrak-1414': ['/media/reference-stills/r02/mrak-1414-celek.webp','/media/reference-stills/r02/mrak-related-2.webp','/media/reference-stills/r02/mrak-related-3.webp'],
 };
@@ -68,7 +71,6 @@ const STUDIO_CARD_IMAGES = Object.freeze({
   "bendy-radius-m": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/3a1989c1d_b6fd0b135_file_00000000ede481f4914fb4d80c173604.webp",
   "bendy-radius-s": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/cb6c3c0d4_69c22b375_file_00000000fb4c82469c90ac7d4b9f81c9.webp",
   "mlzitko-steblo": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/1a97d09ea_486dbd1bb_mlzitko-steblo-katalog2.webp",
-  "ostrev-city": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/a4f3f6b43_generated_image.png",
   "linea-avenue": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/16850234c_e3e9b011c_generated_image.webp",
   "linea-CE-gate": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/39face80d_ab84deeba_generated_image.webp",
   "bendy-alej": "https://base44.app/api/apps/6a3ee88c10959cd3588c4d68/files/mp/public/6a3ee88c10959cd3588c4d68/631427cc4_f948bad15_generated_image.webp",
@@ -99,6 +101,15 @@ export function getProductStudioPreview(product) {
 }
 
 // Snímky pro produktovou stránku: scéna do úvodu a zbytek do prohlížeče snímků.
+// R04.3: technical viewer no longer exposes the entire legacy raw gallery.
+// Keep the exact catalog studio view and individually reviewed documentary assets.
+export function getReviewedViewerPhotos(product) {
+  const studio=getProductStudioPreview(product);
+  const exact=studio.kind==='product'?[studio.url]:[];
+  const extra=REVIEWED_PRODUCT_IMAGES[product.slug]||[];
+  const design=product.slug==='linea-avenue'?AVENUE_DESIGN_PHOTOS:[];
+  return [...new Set([...exact,...extra,...design].filter(url=>usable(product,url)))];
+}
 export function getProductPageMedia(product) {
   const gallery = Array.isArray(product.gallery_urls) ? product.gallery_urls : [];
   const designs = product.slug === 'linea-avenue' ? AVENUE_DESIGN_PHOTOS : [];

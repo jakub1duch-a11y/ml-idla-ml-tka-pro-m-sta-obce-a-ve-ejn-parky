@@ -18,7 +18,7 @@ export default function PdSpecs({ product }) {
   const variants = Array.isArray(product.variants) ? product.variants.filter((item) => item?.name) : [];
   const gate = product.slug === 'mlzna-brana-gate';
   return (
-    <section className="bg-[#F6FBFD] py-12 sm:py-16 lg:py-20">
+    <section className="arch-product-spec bg-[#F6FBFD] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-10">
         <div className="mb-8 max-w-2xl">
           <p className="text-sm font-semibold text-primary">Technická specifikace</p>

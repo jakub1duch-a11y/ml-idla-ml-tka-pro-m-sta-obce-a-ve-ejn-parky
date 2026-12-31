@@ -7,7 +7,7 @@ test('Cold-start hero retains its sharp poster; offscreen product film does not 
  assert.match(hero,/h35-hero-poster/);assert.match(hero,/onCanPlay/);
  assert.match(hero,/fetchPriority="high"/);
  const films=read('src/components/home/r35/HomeFilmProducts.jsx');
- assert.match(films,/visible && window\.matchMedia/);assert.match(films,/IntersectionObserver/);
+ assert.match(films,/allowMotion = !still && !paused && visible && desktop && hover/);assert.match(films,/allowPhotos = !still && !paused && visible/);assert.match(films,/allowRotate={allowPhotos&&selected}/);assert.match(films,/IntersectionObserver/);
  const cut=read('src/components/home/r35/HomeCutReel.jsx');
  assert.match(cut,/onTimeUpdate/);assert.doesNotMatch(cut,/setTimeout/);
  const seek=read('src/components/motion/useScrollFilm.js');

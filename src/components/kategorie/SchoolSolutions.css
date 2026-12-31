@@ -9,7 +9,7 @@
 .school-solutions-track::-webkit-scrollbar{display:none}
 .school-solutions-track:focus-visible{outline:3px solid var(--school-accent);outline-offset:3px}
 .school-solution-frame{flex:0 0 84%;scroll-snap-align:start;margin:0;min-width:0;background:#fff;border:1px solid var(--school-line);transition:opacity .45s ease}
-.school-solution-frame img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#fff}
+.school-solution-frame img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;background:#fff}
 .school-solution-frame figcaption{font-family:var(--font-mono);font-size:.75rem;color:var(--school-muted);padding:10px 14px;border-top:1px solid var(--school-line)}
 .school-solutions-rail{display:none}
 .school-solution-detail{min-width:0}

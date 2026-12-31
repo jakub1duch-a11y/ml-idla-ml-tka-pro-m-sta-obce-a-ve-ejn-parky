@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import KruhHero from '@/components/produkt/kruh/KruhHero';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import ProductViewer from '@/components/produkt/viewer/ProductViewer';
+import ProductPortfolio from '@/components/produkt/simple/ProductPortfolio';
 import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
 import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
@@ -21,13 +22,15 @@ export default function KruhPage({ product }) {
   const openInquiry = () => setInquiryOpen(true);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="arch-product min-h-screen bg-background text-foreground">
       <KruhHero product={product} image={scene} onInquiry={openInquiry} />
       <KruhModelStrip product={product} />
       <ProductViewer slug={product.slug} name={product.name} photos={gallery.filter((url) => url !== scene)} />
       <KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity} control={control} onControl={setControl} onInquiry={openInquiry} />
 
-      <section className="bg-secondary px-5 py-12 text-secondary-foreground sm:px-8 lg:px-10">
+      <ProductPortfolio product={product} />
+
+      <section className="arch-product-operation bg-secondary px-5 py-12 text-secondary-foreground sm:px-8 lg:px-10">
         <div className="mx-auto max-w-5xl">
           <p className="font-semibold text-accent">Provoz a spotřeba</p>
           <h2 className="mt-3 text-[clamp(1.7rem,6vw,2.4rem)] font-bold text-secondary-foreground">Kolik vody spotřebuje {product.name}?</h2>

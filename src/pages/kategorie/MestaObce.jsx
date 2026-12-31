@@ -1,4 +1,5 @@
 import HeroAtmosphere from '@/components/ui/HeroAtmosphere';
+import { selectUsageProducts } from '@/lib/usagePackages';
 import AllProductsCatalog from '@/components/kategorie/AllProductsCatalog';
 import HeroBackgroundVideo from '@/components/ui/HeroBackgroundVideo';
 import ProductExperience from '@/components/ui/ProductExperience';
@@ -48,13 +49,8 @@ export default function MestaObce() {
   useEffect(() => {
     setSEO(SEO_PAGES.mestOobce);
     trackFunnelStep('cities', 'landing_view', 'Města a obce');
-    const preferredSlugs = ['mlzitko-bendy', 'bendy-alej', 'aura-duo', 'mlzna-brana-gate', 'linea-avenue', 'ostrev-city'];
     base44.entities.Product.list().catch(() => []).then((p) => {
-      const all = p || [];
-      const selected = preferredSlugs
-        .map((slug) => all.find((product) => product.slug === slug))
-        .filter(Boolean);
-      setProducts(selected.length ? selected : all.filter((product) => product.featured).slice(0, 6));
+      setProducts(selectUsageProducts(p || [], 'city'));
     }).finally(() => setLoading(false));
   }, []);
 
@@ -211,7 +207,7 @@ export default function MestaObce() {
               {products.map((p, i) =>
             <motion.div key={p.id} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>
                   <Link to={`/produkt/${p.slug}`} className="group block bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-slate-300 shadow-sm transition-all">
-                    <ProductHoverImage product={p} alt={p.name} className="aspect-[4/3] bg-slate-100" fullBleed cleanPreview />
+                    <ProductHoverImage product={p} alt={p.name} className="aspect-square bg-slate-100" fullBleed cleanPreview />
                     <div className="p-5 flex items-center justify-between">
                       <div>
                         <p className="text-slate-900 font-medium">{p.name}</p>

@@ -4,6 +4,7 @@
 @import url('./styles/brand-logo-system.css');
 @import url('./styles/mobile-premium.css');
 @import url('./styles/brand-ds.css');
+@import url('./styles/hekr-square-media.css');
 
 @tailwind base;
 @tailwind components;
@@ -902,7 +903,12 @@ a.ce-primary-cta:focus-visible {
 .mlz-brand-pair{display:flex;align-items:center;gap:12px;flex-shrink:0;min-width:0}
 .mlz-brand-primary,.mlz-brand-partner{display:inline-flex;align-items:center;min-height:44px}
 .mlz-brand-partner{padding-left:12px;border-left:1px solid rgba(133,163,173,.38);transition:opacity .15s,transform .15s}
+<<<<<<< HEAD
 .mlz-brand-partner img{display:block;width:105px;height:auto;object-fit:contain;box-sizing:border-box;padding:4px 5px;background:#0B1720;border-radius:5px}
+=======
+.mlz-brand-partner img{display:block;width:105px;height:auto;object-fit:contain}
+.mlz-site-header--hero .mlz-brand-partner img{padding:0;background:transparent;filter:brightness(0) invert(1)}
+>>>>>>> e24403582900f5e4c65d12b95c91989e835b178e
 .mlz-brand-partner:hover{opacity:.83;transform:translateY(-1px)}
 .mlz-brand-partner:focus-visible,.mlz-brand-primary:focus-visible{outline:2px solid #1eb7c9;outline-offset:3px;border-radius:4px}
 .mlz-quote-icon{display:none}
@@ -921,6 +927,7 @@ a.ce-primary-cta:focus-visible {
 @media(max-width:360px){.mlz-brand-primary img{height:24px}.mlz-brand-partner img{width:57px}.mlz-brand-pair{gap:5px}.mlz-brand-partner{padding-left:5px}}
 @media(prefers-reduced-motion:reduce){.mlz-brand-partner{transition:none}.mlz-brand-partner:hover{transform:none}}
 
+<<<<<<< HEAD
 /* R39.7: coordinated product workbench, mist visual rhythm and brand navigation. */
 .mist-config-workbench{color:#102a3a;background:#edf5f5 url('/media/brand/textures/mist-flow.svg') right top / min(700px,70vw) auto no-repeat}
 .mist-config-shell{background:#fff;border:1px solid #c5dce1;border-radius:20px;overflow:hidden;box-shadow:0 12px 40px #0c30350c}
@@ -953,3 +960,9 @@ a.ce-primary-cta:focus-visible {
 @media(max-width:600px){.mlz-quote-arrow{display:none}.mist-config-submit{width:100%}.mist-config-footer{align-items:stretch}.mist-simulator-inner{align-items:stretch}.mist-config-stage{height:300px}}
 @media(prefers-reduced-motion:reduce){.mlz-header-cta-r397,.mlz-header-cta-r397::before,.mlz-quote-arrow,.mist-config-submit{transition:none!important}}
 .mist-editorial-season{background:#edf5f5 url('/media/brand/textures/mist-droplets.svg') left bottom/380px auto no-repeat}
+=======
+/* Mobile inquiry action: readily recognizable conversation, 44 px hit target. */
+.mlz-quote-mobile-label{display:none}
+@media(max-width:600px){.mlz-header-cta.ds-btn-secondary{border-radius:50px!important;background:transparent!important;color:inherit!important;border:1px solid currentColor!important;min-width:44px;min-height:44px;gap:4px}.mlz-site-header--hero .mlz-header-cta.ds-btn-secondary{color:#d5faff!important}.mlz-site-header--light .mlz-header-cta.ds-btn-secondary{color:#0d6478!important}.mlz-header-cta.ds-btn-secondary:active{background:rgba(34,211,238,.18)!important}}
+@media(min-width:390px) and (max-width:600px){.mlz-header-cta.ds-btn-secondary{width:auto;min-width:70px;padding:0 10px!important}.mlz-quote-mobile-label{display:inline;font-size:11px;font-weight:650;line-height:1}}
+>>>>>>> e24403582900f5e4c65d12b95c91989e835b178e

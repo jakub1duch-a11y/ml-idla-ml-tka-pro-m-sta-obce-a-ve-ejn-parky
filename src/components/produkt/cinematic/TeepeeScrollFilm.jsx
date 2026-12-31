@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import ScrollFilmStage from '@/components/motion/ScrollFilmStage';
-import { getProductFilms } from './ProductFilmLibrary';
+import { getProductFilms, useFilmViewport } from './ProductFilmLibrary';
+import {TEEPEE_WIDE} from '@/lib/verifiedProductMotion';
 
 // Existing real-world references from Nové Město na Moravě; retain the approved
 // three-legged geometry and existing media on the product, not generic 3D imagery.
@@ -12,7 +13,9 @@ export const TEEPEE_SCROLL_FILMS = [
  { ...mist,id:'teepee-mist',kicker:'Osvěžení · Týpí',title:'Mlha, která zpříjemní místo.',text:'Jemný vodní aerosol se rozptyluje do prostoru. Jeho chování závisí na počasí, nastavení a umístění.',alt:'Týpí při mlžení v Novém Městě na Moravě' },
 ];
 export default function TeepeeScrollFilm({onInquiry,onConfigure}) {
- return <ScrollFilmStage chapters={TEEPEE_SCROLL_FILMS} title="Osvěžení ze tří směrů." id="teepee-scroll-film">
+ const desktop=useFilmViewport();
+ const chapters=TEEPEE_SCROLL_FILMS.map((c,i)=>desktop===true?i===0?{...c,video:TEEPEE_WIDE.video,poster:TEEPEE_WIDE.poster,portrait:false,alt:TEEPEE_WIDE.title}:i===2?{...c,video:undefined}:c:desktop===null?{...c,video:undefined}:c);
+ return <ScrollFilmStage chapters={chapters} title="Osvěžení ze tří směrů." id="teepee-scroll-film">
   <button type="button" className="ds-btn-primary-dark" onClick={()=>onInquiry?.()}>Poptat cenu mlžítka</button>
   {onConfigure && <button type="button" onClick={onConfigure} className="scroll-film-related">Vybrat provedení</button>}
   <Link to="/reference/teepee-nove-mesto-na-morave" className="scroll-film-related">Realizace v Novém Městě na Moravě</Link>

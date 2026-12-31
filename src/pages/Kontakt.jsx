@@ -2,7 +2,11 @@ import ReviewForm from '@/components/forms/ReviewForm';
 import {intake} from '@/components/forms/webIntake';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+<<<<<<< HEAD
 import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle, Instagram } from 'lucide-react';
+=======
+import { ArrowUpRight, Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
+>>>>>>> e24403582900f5e4c65d12b95c91989e835b178e
 import InquiryAttachments, { uploadInquiryAttachments, useInquiryAttachments } from '@/components/forms/InquiryAttachments';
 
 import { trackInquirySubmitted } from '@/lib/ga4';
@@ -87,10 +91,15 @@ export default function Kontakt() {
 
       <address className="mlz-contact-channels" aria-label="Přímé firemní kontakty">
         <a href={CONTACT.phoneLink}><Phone size={20} aria-hidden="true"/><span><small>Zavolejte nám</small><strong>{CONTACT.phone}</strong></span></a>
+<<<<<<< HEAD
         <a href={CONTACT.emailLink}><Mail size={20} aria-hidden="true"/><span><small>Obchodní oddělení · HolmTec</small><strong>{CONTACT.email}</strong></span></a>
         <a href="https://wa.me/420774700390" target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true"/><span><small>WhatsApp · obchodní konzultace</small><strong>+420 774 700 390</strong></span></a>
         <a href="mailto:uctarna@holmtec.cz"><Mail size={20} aria-hidden="true"/><span><small>Účtárna HolmTec · fakturace</small><strong>uctarna@holmtec.cz</strong></span></a>
         <a href="https://www.instagram.com/mlzidla/" target="_blank" rel="noopener noreferrer"><Instagram size={20} aria-hidden="true"/><span><small>Instagram · MLŽIDLA</small><strong>@mlzidla</strong></span></a>
+=======
+        <a href={CONTACT.emailLink}><Mail size={20} aria-hidden="true"/><span><small>Obchodní oddělení · Obchod 1</small><strong>{CONTACT.email}</strong></span></a>
+        <a href="https://wa.me/420774700390" target="_blank" rel="noopener noreferrer"><MessageCircle size={20} aria-hidden="true"/><span><small>WhatsApp</small><strong>Napsat zprávu</strong></span></a>
+>>>>>>> e24403582900f5e4c65d12b95c91989e835b178e
       </address>
 
       <div className="mlz-contact-grid">

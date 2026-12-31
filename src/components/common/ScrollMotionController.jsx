@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { prefersStill } from '@/components/motion/usePresentationStill';
 
 // Animate content, never the full-width section background or sticky navigation.
 export function scrollProfile(path) {
@@ -22,6 +23,27 @@ const PROFILES = {
 
 export default function ScrollMotionController() {
   const { pathname } = useLocation();
+  // Hekr · gentle turquoise click feedback inspired by editorial product sites.
+  // Never changes the click, focus, history, form or route. One transient node.
+  useEffect(() => {
+    let glow, animation;
+    const clear=()=>{animation?.cancel();glow?.remove();glow=null;animation=null;};
+    const feedback=event=>{
+      if(event.button!==0 || event.pointerType==='touch'||prefersStill()||!Element.prototype.animate)return;
+      const control=event.target instanceof Element?event.target.closest('a[href],button:not([disabled])'):null;
+      if(!control||!control.closest('.architecture-site')||control.closest('form,[role="dialog"],[aria-disabled="true"]'))return;
+      clear();
+      const node=document.createElement('span');
+      node.setAttribute('aria-hidden','true');
+      node.setAttribute('data-hekr-click-feedback','');
+      Object.assign(node.style,{position:'fixed',width:'64px',height:'64px',left:event.clientX+'px',top:event.clientY+'px',zIndex:'90',borderRadius:'50%',pointerEvents:'none',background:'radial-gradient(circle,rgba(34,211,238,.32),rgba(34,211,238,.10) 38%,transparent 73%)'});
+      document.body.appendChild(node);glow=node;
+      animation=node.animate([{transform:'translate(-50%,-50%) scale(.48)',opacity:.85},{transform:'translate(-50%,-50%) scale(1.28)',opacity:0}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
+      animation.finished.catch(()=>{}).finally(()=>{node.remove();if(glow===node){glow=null;animation=null;}});
+    };
+    document.addEventListener('pointerdown',feedback,{passive:true});
+    return()=>{document.removeEventListener('pointerdown',feedback);clear();};
+  },[]);
   useEffect(() => {
     if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
     if (/^\/(klient|obchodni-nabidky|obrazove-nabidky|poptavka|kontakt|kalkulacka|poradce|zadost-o-podklady|gdpr)/.test(pathname)) return;

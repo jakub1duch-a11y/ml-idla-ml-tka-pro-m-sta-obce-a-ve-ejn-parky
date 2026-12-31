@@ -1,23 +1,24 @@
 import React from 'react';
+import { guideVariants } from './guideVariantData';
 
-// Vyráběné varianty modelu z produktového katalogu.
 export default function GuideVariants({ variants }) {
+  const rows=guideVariants(variants);
   return (
-    <div>
-      <h4 className="text-base font-semibold text-foreground">Možné varianty výroby</h4>
-      <p className="mt-1 text-sm text-muted-foreground">Rozměr, profil a osazení tryskami upravíme podle místa instalace.</p>
-      <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {variants.map((variant) => (
-          <li key={variant.name} className="border border-border bg-background p-4">
-            <p className="font-semibold text-foreground">{variant.name}</p>
-            <dl className="mt-2 space-y-1 text-sm text-muted-foreground">
-              {variant.dimensions && <div className="flex gap-2"><dt>Rozměr:</dt><dd className="text-foreground">{variant.dimensions} mm</dd></div>}
-              {variant.profile && <div className="flex gap-2"><dt>Profil:</dt><dd className="text-foreground">{variant.profile}</dd></div>}
-              {variant.nozzles && <div className="flex gap-2"><dt>Trysky:</dt><dd className="text-foreground">{variant.nozzles}</dd></div>}
+    <div className="mt-5">
+      <h4 className="text-sm font-semibold text-foreground">Varianty z katalogu</h4>
+      {!rows.length ? <p className="mt-2 text-sm text-muted-foreground">Varianty upřesníme při konzultaci.</p> :
+      <ol className="mt-3 space-y-3">
+        {rows.map(v => (
+          <li key={v.label} className="rounded-sm border border-border bg-background p-3">
+            <div className="flex items-start gap-2"><span className="shrink-0 rounded-sm bg-secondary px-2 py-1 font-mono text-xs font-bold text-secondary-foreground">{v.label}</span><p className="break-all font-semibold text-foreground">{v.name}</p></div>
+            <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+              <dt className="text-muted-foreground">Rozměr (mm)</dt><dd className="break-words text-foreground">{v.dimensions || 'Neuvedeno'}</dd>
+              <dt className="text-muted-foreground">Profil</dt><dd className="break-words text-foreground">{v.profile || 'Neuvedeno'}</dd>
+              <dt className="text-muted-foreground">Trysky</dt><dd className="break-words text-foreground">{v.nozzles || 'Neuvedeno'}</dd>
             </dl>
           </li>
         ))}
-      </ul>
+      </ol>}
     </div>
   );
 }

@@ -60,6 +60,7 @@ const SHARED_MEDIA_ALLOWLIST = Object.freeze({
   'bendy-field-preview.webp': ['mlzitko-bendy-field'],
   '18399510e_generated_image.png': ['mlzitko-bendy'],
   '6af16b6a9_linea---rezidencni-mlzeni.jpg': ['linea-mlzitko'],
+  'b13bbe24033ffb3d422e067bc62e7ff7_MLZ_R053_BENDY_LINEA_REAL_GARDEN_POSTER_1920x1080.webp': ['mlzitko-bendy', 'linea-mlzitko'],
   // This is one documented BENDY + LINEA installation, so it belongs to both cards.
   'e7593e68f_realizace-img_5072.jpg': ['mlzitko-bendy', 'linea-mlzitko'],
   // J70-specific images must not appear on the TR60 variant page.
@@ -86,6 +87,8 @@ function normalizedAssetText(...values) {
 
 /** Reject files whose filename/title explicitly identifies a different product. */
 export function isProductMediaAllowed(product, ...mediaIdentity) {
+  // Geometry mismatch, not just nozzle count: vertical AURA R383 and rejected black OSTREV.
+  if(mediaIdentity.some(value=>typeof value==='string' && /a39cb1a9bda082226b8718cef7461802|d32021d58f7bc7e5b7b12723bc61f010|MLZ_R383_(?:SCROLL_HERO_)?AURA|a4f3f6b43_generated_image/i.test(value))) return false;
   const slug = String(product?.slug || '').toLowerCase();
   const url = mediaIdentity.find((value) => typeof value === 'string' && (value.startsWith('http://') || value.startsWith('https://'))) || '';
   const rawName = String(url).split('/').pop().split('?')[0].split('#')[0];

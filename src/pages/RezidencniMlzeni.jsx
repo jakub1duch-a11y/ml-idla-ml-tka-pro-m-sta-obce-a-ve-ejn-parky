@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Droplets, Gauge, Leaf, ShieldCheck, Smartphone, Sparkles, Wind } from 'lucide-react';
 import { setSEO, SEO_PAGES } from '@/lib/seo';
+import AllProductsCatalog from '@/components/kategorie/AllProductsCatalog';
 
 const HERO_IMAGE = '/media/optimized/b94c771e1_a982a794f_mlzitkosteblo.webp';
 const DETAIL_IMAGE = '/media/optimized/cfc837b23_image.webp';
@@ -201,6 +202,7 @@ export default function RezidencniMlzeni() {
           </motion.div>
         </div>
       </section>
+      <AllProductsCatalog categoryTitle="zahrady a terasy" />
     </div>
   );
 }

@@ -1,6 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+<<<<<<< HEAD
 import { ChevronDown, Building2, Trees, Waves, Palette, Tent, Factory, Flower2, Sparkles, Baby, HelpCircle, ShieldCheck, Wrench, Download, Calculator, PlayCircle, Droplets, Cpu, Wifi, TrainFront, Landmark, Hotel, Equal, X, FileText, ArrowRight } from 'lucide-react';
+=======
+import { ChevronDown, Building2, Trees, Waves, Palette, Tent, Factory, Flower2, Sparkles, Baby, HelpCircle, ShieldCheck, Wrench, Download, Calculator, PlayCircle, Droplets, Cpu, Wifi, TrainFront, Landmark, Hotel, Equal, X, FileText, ArrowUpRight } from 'lucide-react';
+>>>>>>> e24403582900f5e4c65d12b95c91989e835b178e
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '@/components/layout/Logo';
 import MobileMenu from '@/components/layout/MobileMenu';
@@ -292,7 +296,11 @@ export default function Header() {
           {/* CTA right + mobile toggle */}
           <div className="flex items-center gap-2 lg:gap-3 ml-auto">
             <div className="hidden xl:flex items-center gap-2"><LanguageSwitcher /></div>
+<<<<<<< HEAD
             <Link to={inquiryPath} onClick={openMobileInquiry} aria-label={locale === 'cs' ? 'Poptat mlžítko' : internationalCopy.quote} className="mlz-header-cta ds-btn-secondary mlz-header-cta-r397 inline-flex shrink-0 items-center justify-center max-sm:px-4"><span className="mlz-quote-text">{locale === 'cs' ? 'Poptat mlžítko' : internationalCopy.quote}</span><ArrowRight size={17} aria-hidden="true" className="mlz-quote-arrow" /><FileText size={20} aria-hidden="true" className="mlz-quote-icon" /></Link>
+=======
+            <Link to={inquiryPath} onClick={openMobileInquiry} aria-label={locale === 'cs' ? 'Poptat mlžítko' : internationalCopy.quote} className="mlz-header-cta ds-btn-secondary inline-flex shrink-0 items-center justify-center max-sm:px-4"><span className="mlz-quote-text">{locale === 'cs' ? 'Poptat mlžítko' : internationalCopy.quote}</span><ArrowUpRight size={19} strokeWidth={1.8} aria-hidden="true" className="mlz-quote-icon" /><span className="mlz-quote-mobile-label" aria-hidden="true">{locale === 'cs' ? 'Poptat' : 'Quote'}</span></Link>
+>>>>>>> e24403582900f5e4c65d12b95c91989e835b178e
             
             <motion.button
               type="button"

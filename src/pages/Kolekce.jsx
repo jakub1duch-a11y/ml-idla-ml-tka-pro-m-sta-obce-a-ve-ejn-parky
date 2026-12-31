@@ -8,6 +8,7 @@ import { FAMILIES, getLine, getFamily, getFamilyById, sortByStructure } from '@/
 import { SPACE_RECOMMENDATIONS, rankProductsForSpace, isTopSpacePick } from '@/lib/catalogSpaceRecommendations';
 import LineChips from '@/components/kolekce/LineChips';
 import CatalogCard from '@/components/kolekce/CatalogCard';
+import CatalogGuideSection from '@/components/katalog/CatalogGuideSection';
 
 const SPACE_FILTERS = [
   { value: 'all', label: 'Všechny prostory' },
@@ -64,9 +65,10 @@ export default function Kolekce() {
   const selectFamily = (id) => { setFamily(family === id ? null : id); setLine(null); };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <section className="bg-secondary px-5 pb-12 pt-32 text-secondary-foreground sm:px-8 lg:px-10 lg:pt-40">
-        <div className="mx-auto max-w-6xl">
+    <div className="arch-catalog min-h-screen bg-background text-foreground">
+      <section className="arch-catalog-hero bg-secondary px-5 pb-12 pt-32 text-secondary-foreground sm:px-8 lg:px-10 lg:pt-40">
+        <div className="arch-catalog-hero-inner mx-auto max-w-6xl">
+          <div className="arch-catalog-intro">
           <p className="font-mono text-xs uppercase text-accent">// {selectedCategory ? 'Kategorie produktů' : 'Katalog'}</p>
           <h1 className="mt-3 max-w-3xl font-bold text-secondary-foreground">{selectedCategory ? selectedCategory.name : 'Mlžítka, mlžné brány a mlžné prvky'}</h1>
           <p className="mt-4 max-w-2xl text-lg text-secondary-foreground/80">
@@ -76,11 +78,14 @@ export default function Kolekce() {
             <Link to="/poptavka" className="ds-btn-primary-dark inline-flex">Rychlá poptávka</Link>
             <Link to="/pruvodce-vyberem" className="inline-flex min-h-11 items-center text-sm font-semibold text-accent underline underline-offset-4">Nevíte si rady? Průvodce výběrem →</Link>
           </div>
+          </div>
+          <figure className="arch-catalog-visual"><img src="https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/b13bbe24033ffb3d422e067bc62e7ff7_MLZ_R053_BENDY_LINEA_REAL_GARDEN_POSTER_1920x1080.webp" alt="BENDY a LINEA v rodinné zahradě" width="1920" height="1080" decoding="async" fetchPriority="high"/><figcaption>BENDY a LINEA · rodinná zahrada</figcaption></figure>
         </div>
       </section>
 
       <div id="catalog" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:px-8 lg:px-10">
-        <div className="border border-border bg-card p-4">
+        <div className="mb-10"><CatalogGuideSection /></div>
+        <div className="arch-filters border border-border bg-card p-4">
           <p id="katalog-prostor" className="text-sm font-bold text-foreground">Typ prostoru</p>
           <div role="group" aria-labelledby="katalog-prostor" className="mt-3 flex flex-wrap gap-2">
             {SPACE_FILTERS.map(({ value, label }) => (
@@ -122,7 +127,7 @@ export default function Kolekce() {
         ) : displayed.length === 0 ? (
           <p className="py-16 text-center text-sm text-muted-foreground" role="status">{loadError ? 'Produkty se nepodařilo načíst. Obnovte stránku nebo nás kontaktujte s výběrem řešení.' : 'Žádné produkty neodpovídají výběru. Zkuste jiný výraz nebo zrušte filtry.'}</p>
         ) : (
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="arch-catalog-grid mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {displayed.map((product) => (
               <li key={product.id || product.slug}><CatalogCard product={product} recommended={isTopSpacePick(product, space)} /></li>
             ))}

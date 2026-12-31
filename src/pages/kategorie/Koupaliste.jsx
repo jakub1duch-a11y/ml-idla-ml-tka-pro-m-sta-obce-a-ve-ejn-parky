@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
 import { ArrowRight, Waves, Loader } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { sortByStructure } from '@/lib/productFamilies';
+import { selectUsageProducts } from '@/lib/usagePackages';
 import { setSEO, SEO_PAGES } from '@/lib/seo';
 import CategoryInquiryForm from '@/components/kategorie/CategoryInquiryForm';
 import B2BPortfolioNavigation from '@/components/kategorie/B2BPortfolioNavigation';
@@ -27,7 +27,7 @@ export default function Koupaliste() {
   useEffect(() => {
     setSEO(SEO_PAGES.koupaliste);
     base44.entities.Product.list().catch(() => []).then(p => {
-      setProducts(sortByStructure(p || []).slice(0, 6));
+      setProducts(selectUsageProducts(p || [], 'pools'));
     }).finally(() => setLoading(false));
   }, []);
 
@@ -108,7 +108,7 @@ export default function Koupaliste() {
             {products.map((p, i) => (
               <motion.div key={p.id} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>
                 <Link to={`/produkt/${p.slug}`} className="group block bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-slate-300 shadow-sm transition-all">
-                  <ProductHoverImage product={p} alt={p.name} className="aspect-[4/3] bg-slate-100" fullBleed cleanPreview />
+                  <ProductHoverImage product={p} alt={p.name} className="aspect-square bg-slate-100" fullBleed cleanPreview />
                   <div className="p-5 flex items-center justify-between">
                     <div>
                       <p className="text-slate-900 font-medium">{p.name}</p>

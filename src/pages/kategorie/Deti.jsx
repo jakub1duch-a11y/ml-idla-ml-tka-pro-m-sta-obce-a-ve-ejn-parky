@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
 import { ArrowRight, Loader, ShieldCheck } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { sortByStructure } from '@/lib/productFamilies';
+import { selectUsageProducts } from '@/lib/usagePackages';
 import { setSEO, SEO_PAGES } from '@/lib/seo';
 import CategoryInquiryForm from '@/components/kategorie/CategoryInquiryForm';
 import B2BPortfolioNavigation from '@/components/kategorie/B2BPortfolioNavigation';
@@ -34,7 +34,7 @@ export default function Deti() {
   useEffect(() => {
     setSEO(SEO_PAGES.deti);
     base44.entities.Product.list().catch(() => []).then(p => {
-      setProducts(sortByStructure(p || []).filter(product => product.slug === 'mlzitko-mrak').slice(0, 1));
+      setProducts(selectUsageProducts(p || [], 'schools'));
     }).finally(() => setLoading(false));
   }, []);
 
@@ -78,8 +78,8 @@ export default function Deti() {
       </section>
 
       <section className="max-w-7xl mx-auto px-6 lg:px-10 py-16">
-        <p className="text-xs font-mono tracking-widest uppercase text-slate-400 mb-3">Produkt v realizaci</p>
-        <h2 className="text-slate-900 text-3xl mb-8" style={{ fontWeight: 700, letterSpacing: '-0.04em' }}>Mlžítko MRAK.</h2>
+        <p className="text-xs font-mono tracking-widest uppercase text-slate-400 mb-3">Doporučené produkty</p>
+        <h2 className="text-slate-900 text-3xl mb-8" style={{ fontWeight: 700, letterSpacing: '-0.04em' }}>Mlžítka pro školy a školky.</h2>
         {loading ? (
           <div className="flex justify-center py-12"><Loader size={24} className="animate-spin text-slate-300" /></div>
         ) : (
@@ -88,7 +88,7 @@ export default function Deti() {
             {products.map((p, i) => (
               <motion.div key={p.id} initial={{ opacity: 0, y: 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>
                 <Link to={`/produkt/${p.slug}`} className="group block bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-slate-300 shadow-sm transition-all">
-                  <ProductHoverImage product={p} alt={p.name} className="aspect-[4/3] bg-slate-100" fullBleed cleanPreview />
+                  <ProductHoverImage product={p} alt={p.name} className="aspect-square bg-slate-100" fullBleed cleanPreview />
                   <div className="p-5 flex items-center justify-between">
                     <div>
                       <p className="text-slate-900 font-medium">{p.name}</p>

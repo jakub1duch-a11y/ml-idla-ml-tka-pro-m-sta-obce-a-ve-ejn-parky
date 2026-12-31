@@ -303,6 +303,11 @@ body:has(.h35-hero-scroll){overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.h35-hero-scroll.h35-r04-hero{min-height:0}.h35-r04-hero .h35-r04-media video{transition:none}}
 
 /* HEKR R05: native stage + bounded desktop frame canvas; static mobile poster. */
+.h35-r05-poster-deck{position:absolute;inset:0;z-index:-3;pointer-events:none;background:var(--h-deep)}
+.h35-r05-poster-deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0}
+.h35-r05-poster-deck img[data-active="true"]{opacity:1}
+.h35-r05-poster-deck img.is-contain{object-fit:contain}
+.h35-r05-hero .h35-r05-media{background:transparent}
 .h35-r05-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .15s ease}
 .h35-r05-canvas[data-frame-ready="true"]{opacity:1}
 /* The original high-quality plate owns the first paint and exact start. */

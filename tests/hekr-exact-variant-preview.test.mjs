@@ -23,7 +23,7 @@ test('AURA700 has exact catalog media; AURA900 is pending without a variant link
   const rows=getVariantRecords(p);assert.match(getVariantMedia(p,rows[0]).url,/AURA700/);assert.equal(getVariantMedia(p,rows[1],studio).url,'');
 });
 test('explicit variant image is used only if unique, safe and linked to this variant',()=>{
-  const p={slug:'linea-mlzitko',variants:[{name:'LINEA TR 50',image_url:'/media/optimized/linea-tr50.webp'},{name:'LINEA JA 70'}]};
+  const p={slug:'linea-mlzitko',variants:[{name:'LINEA Test A',image_url:'/media/optimized/linea-test-a.webp'},{name:'LINEA Test B'}]};
   assert.equal(getVariantMedia(p,p.variants[0]).url,p.variants[0].image_url);
   assert.equal(getVariantMedia(p,p.variants[1],studio).url,'');
   p.variants[1].image_url=p.variants[0].image_url;

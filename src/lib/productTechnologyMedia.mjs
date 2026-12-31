@@ -1,6 +1,8 @@
 // Evidence-locked public media. A macro is not automatically an exact nozzle of a particular manufactured SKU.
 export const GENERAL_NOZZLE = Object.freeze({url:'/media/optimized/7750acf57_mlzna-tryska-mlzidla.webp',label:'Ilustrační pohled na princip mlžení · konkrétní tryska dle provedení',kind:'principle',width:1024,height:1024});
-export const NOZZLE_DETAILS = Object.freeze({'mlzny-mrak-1414':{url:'/media/reference-stills/r02/mrak-related-3.webp',label:'MRAK 1414 · skutečný záběr mlhy v zahradě; nejde o makro trysky',kind:'operation',width:1050,height:1400}});
-export function getNozzleStory(product){if(product?.slug==='mlzici-tryska')return null;return NOZZLE_DETAILS[product?.slug]||GENERAL_NOZZLE;}
+export const BENDY_NOZZLE = Object.freeze({url:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/881f202688d838bfab9c11a62f2e8b89_BENDY_NEMOJOV_NOZZLE_REAL_R01_1440x2560.webp',srcSet:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/2de8b54a979e39a583d7bc54a0484739_BENDY_NEMOJOV_NOZZLE_REAL_R01_720x1280.webp 720w, https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/881f202688d838bfab9c11a62f2e8b89_BENDY_NEMOJOV_NOZZLE_REAL_R01_1440x2560.webp 1440w',kind:'real-family',label:'BENDY · skutečný detail mlžicí trysky',caption:'Reálné mlžení v Nemojově. Detail řady, nikoli potvrzení konkrétní průměrové varianty.',width:1440,height:2560});
+export const NOZZLE_DETAILS = Object.freeze({'mlzitko-bendy':BENDY_NOZZLE});
+// A general illustration or a soft mist shot is not a verified nozzle detail for another product.
+export function getNozzleStory(product){return NOZZLE_DETAILS[product?.slug]||null;}
 export const SMART_STORY = Object.freeze({url:'/media/optimized/f80b74fc4_ovladani_mlzitek_z_mobilu.webp',label:'Ilustrační ukázka SMART na jiném modelu · obrazovka nenahrazuje skutečné rozhraní',width:1448,height:1086});
 export const AURA_MEDIA = Object.freeze({studio:'/media/aura-r03/AURA700_STUDIO_ORIGINAL_1024x1536.webp',operation:'/media/optimized/442982da0_mlzitkoaura-vysic.webp',operationLabel:'AURA · skutečný záběr závěsného provedení, bez přiřazení k AURA 700/900'});

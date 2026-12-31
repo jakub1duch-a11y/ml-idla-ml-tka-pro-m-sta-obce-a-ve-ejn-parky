@@ -1,0 +1,16 @@
+# MLŽIDLA PDP · Evidence-first R09
+Neveřejný návrh z main a7d74832, žádný nový asset, změna dat, backend, HOME ani publikace. 
+## Zjištěno na main
+Kompaktní galerie již převzata z preview/produkt-galerie-compact-r01: skutečný Nemojov BENDY detail s existujícími 720/1440 WebP, šipky, swipe a dialog. MRAK čtyři samostatné detailové cesty; kalkulačka M2 6,4–17,7 l/h s editovatelným tarifem; AURA 700 samostatný katalogový originál, AURA 900 bez samostatného masteru. 
+## R09
+- V kapitole trysky už není obecné makro podsouváno každému produktu. BENDY Nemojov je jediný doložený detail této rodiny (nikoli potvrzení konkrétního průměru); stejná evidence v kompaktní galerii. MRAK 1414 měkký záběr mlhy zůstává kontextem, není makro. Obecný princip lze číst na samostatné stránce trysky. 
+- TEEPEE hero a portfolio používají již existující dokumentární záběry z Nového Města na Moravě; přesná Ø varianta nedoložena. Aktivní detail znovu zpřístupňuje existující dokumentární ProductFilmLibrary. Návrhový film ani nový model nepřidáváme.
+- Dočasně neukazovat neověřenou 3D skicu / raw gallery na PDP, včetně KRUHU. Schválené existující kontextové galerie a produktové filmy zachovány. Princip mlhy stále vysvětluje samostatný simulátor, nikoli domnělá přesná geometrie.
+- R01 master audit uzavírá samostatné chybějící variantní zdroje, i kdyby záznam připojil unikátní URL bez důkazu: AURA 900, BENDY_76, TEEPEE_60, LINEA TR50/TR60/TR76/JA70, VOLAVKA Gigantea. Vizuální 2D reference AURA700 není výrobní CAD. Stávající rodinné katalogové obrázky jsou označené katalog, ne výrobní master. 
+- Kalkulačka nevybírá první variantu u vícevariantního produktu. Pouze explicitní volba nebo jediná katalogová varianta. Výpočet neodvozuje konflikt aliasů STÉBLO BACK-TO-BACK, ALEJ, LINEA AVENUE, MRAK1480. Hypotetický počet lze zadat ručně. Neznámé nebo cizí jméno se nepropíše jako SKU. MRAK CTA výslovně jmenuje produkt aktuální stránky; náhled jiné karty má samostatný odkaz; rychlé přepnutí route nemůže přepsat starší AJAX odpovědí.
+## Priorita zbývajících podkladů
+Použít stávající HEKR_MLZIDLA_MODEL_MASTER_AUDIT_R01 (43 karet/32 slugů, nula uvolněných CAD, 5 pracovních CAD kandidátů, 7 foto-rekonstrukcí, 1 přesný 2D originál, 21 katalogových kandidátů, 9 MISSING_EXACT).
+1. AURA900 samostatný 2D/CAD; BENDY76; TEEPEE60; VOLAVKA Gigantea; všechny čtyři LINEA varianty; SKU trysky a technický list. Doložit přesný zdroj bez odvozování z rodiny.
+2. Schválit rozhodné výrobní revize TEEPEE50 R500/R1000 TR50×2, GATE60_2130, MRKEV, VOLAVKA Gracilis, KAPR. Pro MRAK 1413/1414/1480/2424 potvrdit vlastní profily a osazení každého modelu zvlášť. MRAK R04 je rekonstrukce, nikoli výroba. 
+3. Nafotit skutečné makro každé řady a variantní detail, pokud odlišný; zdroj, datum, slug, varianta, práva, schvalovatel, skutečné osazení. BENDY Nemojov je doložen rodinně, nikoli SKU. 
+Zdroj [HOL55 CAD](https://docs.google.com/spreadsheets/d/1sNBKlY6vaHLgWFuK8QLTSJ5rdXzAB9BQ1VArDpnmrY4/edit#gid=103120850) / [FOTO](https://docs.google.com/spreadsheets/d/1sNBKlY6vaHLgWFuK8QLTSJ5rdXzAB9BQ1VArDpnmrY4/edit#gid=2026120724) / [Media Index](https://docs.google.com/spreadsheets/d/1DwLSauDrSU7guqvXSQ-eCIfdKcqX0gcOREMtHaslnUk/edit); žádný druhý živý registr.

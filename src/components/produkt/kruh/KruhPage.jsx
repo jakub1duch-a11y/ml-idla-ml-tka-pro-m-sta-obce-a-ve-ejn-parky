@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import {ProductSalesHero,ProductSalesChapters,ProductSupplement} from '@/components/produkt/simple/ProductSalesStory';
+import {ProductSalesHero,ProductSalesChapters} from '@/components/produkt/simple/ProductSalesStory';
 import ProductWorkshop from '@/components/produkt/simple/ProductWorkshop';
 import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
-import ProductViewer from '@/components/produkt/viewer/ProductViewer';
 import ProductPortfolio from '@/components/produkt/simple/ProductPortfolio';
 import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
 import KruhInquiryDialog from '@/components/produkt/kruh/KruhInquiryDialog';
@@ -18,9 +17,6 @@ export default function KruhPage({ product }) {
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [operatingRequest,setOperatingRequest]=useState(null);
 
-  const gallery = (Array.isArray(product.gallery_urls) ? product.gallery_urls : []).filter(Boolean);
-  // Široký záběr brány v parku; podle něj jsou odečtené polohy trysek pro mlhu.
-  const scene = gallery.find((url) => /cirsle-mlzitko-4/i.test(url)) || product.image_url;
   const openInquiry = (selection) => {setOperatingRequest(selection?.operatingRequest||null);setInquiryOpen(true);};
 
   return (
@@ -30,7 +26,7 @@ export default function KruhPage({ product }) {
       <ProductWorkshop product={product} />
       <div id="vyber-provedeni" className="scroll-mt-28 border-t border-border pt-10"><KruhConfigurator product={product} quantity={quantity} onQuantity={setQuantity} control={control} onControl={setControl} onInquiry={openInquiry} /></div>
       <ProductPortfolio product={product} />
-      <ProductSupplement title="Interaktivní pohled" subtitle="Orientační 3D skica a další snímky."><ProductViewer slug={product.slug} name={product.name} photos={gallery.filter((url) => url !== scene && !/(patka|flange|zemni-vrut)/i.test(url))} /></ProductSupplement>
+
 
       <section className="arch-product-operation bg-secondary px-5 py-12 text-secondary-foreground sm:px-8 lg:px-10">
         <div className="mx-auto max-w-5xl">

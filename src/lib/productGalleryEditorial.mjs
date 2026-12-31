@@ -11,7 +11,7 @@ const NEW = Object.freeze({
 });
 const REAL=Object.freeze({
   'mlzitko-bendy':[film(JICIN_WIDE,'BENDY · Valdštejnovo náměstí'),photo(GARDEN_WIDE.poster,'BENDY + LINEA · zahrada',{environment:'rezidencni_zahrada',width:1920,height:1080})],
-  'linea-mlzitko':[film(GARDEN_WIDE,'BENDY + LINEA · zahrada'),photo(LINEA_DETAIL.wide,'LINEA · detail trysky',{mobileUrl:LINEA_DETAIL.mobile,width:1920,height:1080})],
+  'linea-mlzitko':[film(GARDEN_WIDE,'BENDY + LINEA · zahrada'),photo(LINEA_DETAIL.wide,'LINEA · skutečný detail řady, varianta nepotvrzena',{mobileUrl:LINEA_DETAIL.mobile,width:1920,height:1080})],
   'teepee':[film(TEEPEE_WIDE,'TEEPEE · Nové Město na Moravě',{mobilePoster:TEEPEE_PORTRAIT})],
   'mlzny-mrak-1414':[photo('/media/reference-stills/r02/mrak-related-1.webp','MRAK 1414 · zahradní realizace'),photo('/media/reference-stills/r02/mrak-related-2.webp','MRAK 1414 · tvar mezi stromy'),photo('/media/reference-stills/r02/mrak-related-3.webp','MRAK 1414 · detail mlhy')],
 });

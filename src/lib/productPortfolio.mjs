@@ -1,4 +1,4 @@
-import {AURA_MEDIA} from './productTechnologyMedia.mjs';
+import {AURA_MEDIA,BENDY_NOZZLE} from './productTechnologyMedia.mjs';
 
 // R01: 31 visible catalogue candidates, all individually visually inspected from the existing sources.
 // A catalogue illustration is not manufacturing CAD or proof of installation.
@@ -111,7 +111,8 @@ export const PORTFOLIO_PRIMARY = Object.freeze({
   "aura-mlzitko": {
     "url": AURA_MEDIA.studio,
     "kind": "studio",
-    "label": "AURA 700 · ověřený katalogový pohled"
+    "label": "AURA 700 · ověřený katalogový pohled",
+    "caption": "Tento katalogový snímek není AURA 900; závěsné provedení má samostatný snímek."
   },
   "mlzna-brana-gate": {
     "url": "https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/5000e95c6_generated_image.png",
@@ -159,10 +160,10 @@ export const PORTFOLIO_PRIMARY = Object.freeze({
     "label": "Kontextový náhled"
   }
 });
-export const EXTRA_PRODUCT_PORTFOLIO=Object.freeze({'mlzitko-bendy':[{url:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/881f202688d838bfab9c11a62f2e8b89_BENDY_NEMOJOV_NOZZLE_REAL_R01_1440x2560.webp',srcSet:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/2de8b54a979e39a583d7bc54a0484739_BENDY_NEMOJOV_NOZZLE_REAL_R01_720x1280.webp 720w, https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/881f202688d838bfab9c11a62f2e8b89_BENDY_NEMOJOV_NOZZLE_REAL_R01_1440x2560.webp 1440w',kind:'reviewed',label:'BENDY · skutečný detail mlžicí trysky',caption:'Reálné mlžení v Nemojově. Detail řady, nikoli potvrzení konkrétní průměrové varianty.'}],'aura-mlzitko':[{url:AURA_MEDIA.operation,kind:'reviewed',label:AURA_MEDIA.operationLabel,caption:'Provoz závěsného provedení; nejedná se o studiový snímek 700 nebo 900.'}],'mlzitko-kruh':[{url:'/media/portfolio-r01/kruh-namesti-navrh.webp',kind:'design',label:'KRUH v městském prostoru · návrhová vizualizace',caption:'Ilustrační návrh umístění, nikoli dokončená realizace.'}]});
+export const EXTRA_PRODUCT_PORTFOLIO=Object.freeze({'mlzitko-bendy':[{...BENDY_NOZZLE,kind:'reviewed'}],'aura-mlzitko':[{url:AURA_MEDIA.operation,kind:'reviewed',label:AURA_MEDIA.operationLabel,caption:'Provoz závěsného provedení; nejedná se o studiový snímek 700 nebo 900.'}],'mlzitko-kruh':[{url:'/media/portfolio-r01/kruh-namesti-navrh.webp',kind:'design',label:'KRUH v městském prostoru · návrhová vizualizace',caption:'Ilustrační návrh umístění, nikoli dokončená realizace.'}]});
 export const getPortfolioPrimary = product => PORTFOLIO_PRIMARY[product?.slug] || null;
 export const getPortfolioEntries = (product, reviewed=[], isDesign=()=>false) => {
- const primary=getPortfolioPrimary(product);const extras=product?.slug==='teepee'?[{url:'/media/optimized/f0a31cb3f_08_teepee_brno_landscape.webp',kind:'design',label:'Kontextová vizualizace',caption:'Letní kontext; dokončená realizace této konkrétní scény není doložena.'},{url:'/media/editorial/teepee-park-soumrak-r387.webp',kind:'design',label:'Návrhová vizualizace · večerní park',caption:'Návrh umístění.'}]:(EXTRA_PRODUCT_PORTFOLIO[product?.slug]||[]);
+ const primary=getPortfolioPrimary(product);const extras=product?.slug==='teepee'?[{url:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp',kind:'reviewed',label:'TEEPEE · skutečná realizace v Novém Městě na Moravě',caption:'Čelní pohled ze skutečného provozu; průměrová varianta se tím nepotvrzuje.'},{url:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp',kind:'reviewed',label:'TEEPEE · skutečné mlžení',caption:'Nové Město na Moravě; fotografie provozu řady, nikoli technický doklad konkrétní varianty.'}]:(EXTRA_PRODUCT_PORTFOLIO[product?.slug]||[]);
  const items=[primary,...extras,...reviewed.filter(url=>product?.slug!=='teepee'&&url&&url!==primary?.url&&!/(patka|flange|zemni-vrut|kotvici)/i.test(url)).slice(0,5).map(url=>isDesign(url)?({url,kind:'design',label:'Návrhová vizualizace',caption:'Ilustrační návrh umístění a konfigurace; nejde o doloženou realizaci.'}):({url,kind:'reviewed',label:'Další produktový pohled',caption:'Pohled vybraný z dosavadních produktových podkladů; přesné provedení dle varianty.'}))].filter(Boolean);
  const seen=new Set();return items.filter(item=>{if(seen.has(item.url))return false;seen.add(item.url);return true;});
 };

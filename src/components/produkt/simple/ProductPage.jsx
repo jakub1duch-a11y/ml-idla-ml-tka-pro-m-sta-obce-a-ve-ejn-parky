@@ -10,7 +10,6 @@ import ProductWorkshop from '@/components/produkt/simple/ProductWorkshop';
 import BendyScrollFilm from '@/components/produkt/cinematic/BendyScrollFilm';
 import { CINEMATIC_RELATED } from '@/components/produkt/cinematic/cinematicStories';
 import ProductFilmLibrary from '@/components/produkt/cinematic/ProductFilmLibrary';
-import ProductViewer from '@/components/produkt/viewer/ProductViewer';
 import MistSimulatorTeaser from '@/components/produkt/simple/MistSimulatorTeaser';
 import GateVariantHero from '@/components/produkt/new/GateVariantHero';
 import AvenueConfigurator from '@/components/produkt/avenue/AvenueConfigurator';
@@ -18,8 +17,6 @@ import KruhModelStrip from '@/components/produkt/kruh/KruhModelStrip';
 import PdSpecs from '@/components/produkt/new/PdSpecs';
 import PdFaq from '@/components/produkt/new/PdFaq';
 import ProductNextStep from '@/components/produkt/simple/ProductNextStep';
-import { getPortfolioPrimary } from '@/lib/productPortfolio.mjs';
-import { getReviewedViewerPhotos } from '@/lib/productPageMedia';
 import KruhConfigurator from '@/components/produkt/kruh/KruhConfigurator';
 import ProductVariantPreview,{ArmistProfileSwitch} from '@/components/produkt/simple/ProductVariantPreview';
 import { getVariantRecords } from '@/lib/productVariantMedia.mjs';
@@ -36,13 +33,11 @@ export default function ProductPage({ product }) {
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [operatingRequest,setOperatingRequest]=useState(null);
   const openInquiry = (selection) => {
-    if (typeof selection === 'string') setVariant(selection);
+    if (typeof selection === 'string' && variants.includes(selection)) setVariant(selection);
     if(selection?.operatingRequest){if(variants.includes(selection.variantName))setVariant(selection.variantName);setOperatingRequest(selection.operatingRequest);}else setOperatingRequest(null);
     setInquiryOpen(true);
   };
   const isGate = product.slug === 'mlzna-brana-gate' && (Boolean(product.visual_master_verified && product.visual_master_reference_url) || (Array.isArray(product.variants) && product.variants.some(v => v?.name)));
-  const photos=product.slug==='teepee'?[getPortfolioPrimary(product)?.url].filter(Boolean):getReviewedViewerPhotos(product).filter(url=>!/(patka|flange|zemni-vrut)/i.test(url));
-  const selectedRecord=variantRecords.find(row=>row.name===variant);
   const toConfigurator = () => document.getElementById('vyber-provedeni')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
 
   return (
@@ -64,10 +59,10 @@ export default function ProductPage({ product }) {
       <ProductPortfolio product={product} />
       {product.slug==='aura-mlzitko' && <section className="mx-auto max-w-6xl px-5 py-5"><Link to="/reference/mlzitko-aura-domov-palata-praha-5" className="mlz-sales-inline">Reference AURA · Domov Palata, Praha 5 →</Link></section>}
       {product.slug === 'teepee' && <section className="mx-auto max-w-6xl px-5 py-5"><Link to="/reference/teepee-nove-mesto-na-morave" className="mlz-sales-inline">Doložená realizace TEEPEE v Novém Městě na Moravě →</Link></section>}
-      {product.slug !== 'aura-mlzitko' && <ProductSupplement title="Galerie, filmy a interaktivní pohled" subtitle="Další snímky a názorné ukázky podle konkrétního produktu.">
+      {product.slug !== 'aura-mlzitko' && <ProductSupplement title="Galerie a doložené filmy" subtitle="Další dostupné pohledy na řadu; návrhové ukázky jsou označeny.">
         {product.slug === 'mlzitko-bendy' && <BendyScrollFilm onInquiry={openInquiry} />}
-        {product.slug !== 'teepee' && product.slug !== 'aura-mlzitko' && <><ProductFilmLibrary product={product} /><ProductInspirationGallery product={product} /></>}
-        {!isGate && !selectedRecord && product.slug !== 'aura-mlzitko' && <ProductViewer key={product.slug} slug={product.slug} name={product.name} photos={photos} autoMist={false} />}
+        <ProductFilmLibrary product={product} />
+        {product.slug !== 'teepee' && <ProductInspirationGallery product={product} />}
       </ProductSupplement>}
 
       {product.water_consumption && (

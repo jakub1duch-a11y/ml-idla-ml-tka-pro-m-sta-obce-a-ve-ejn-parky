@@ -38,3 +38,6 @@ test('One selected variant controls both operating calculators and quote; disput
 test('Portrait MRAK documentary hero is contained, not a cropped wide fake',()=>{
  const s=read('src/components/produkt/simple/ProductSalesStory.jsx');assert.match(s,/mlzny-mrak-1414.*portrait:true/);assert.match(s,/context\?\.portrait\?"mlz-hero-portrait"/);assert.match(read('src/components/produkt/simple/ProductSalesStory.css'),/mlz-hero-portrait[^\n]*object-fit:contain/);
 });
+test('MRAK1414 photographic story is exact-model only and contains no unverified video/mesh',()=>{
+ const s=read('src/components/produkt/simple/ProductMotionScene.jsx');assert.match(s,/product.slug!==\'mlzny-mrak-1414\'/);assert.match(s,/mrak-related-2.webp/);assert.match(s,/mrak-related-3.webp/);assert.doesNotMatch(s,/\.glb|\.mp4|\.webm/);
+});

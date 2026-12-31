@@ -1,3 +1,4 @@
+import ProductMotionScene from '@/components/produkt/simple/ProductMotionScene';
 import ProductDetailNav from '@/components/produkt/simple/ProductDetailNav';
 import BendyFamilyChoice from '@/components/produkt/simple/BendyFamilyChoice';
 import ProductInspirationGallery from '@/components/produkt/simple/ProductInspirationGallery';
@@ -48,6 +49,7 @@ export default function ProductPage({ product }) {
       <ProductDetailNav product={product} onInquiry={openInquiry} />
       {product.slug === 'mlzitko-bendy' && <BendyScrollFilm onInquiry={openInquiry} />}
       {(['teepee','linea-mlzitko'].includes(product.slug)) && <ProductFilmLibrary product={product} />}
+      <ProductMotionScene product={product} />
       <ProductSalesChapters product={product} onInquiry={openInquiry} />
       <ProductWorkshop product={product} />
 

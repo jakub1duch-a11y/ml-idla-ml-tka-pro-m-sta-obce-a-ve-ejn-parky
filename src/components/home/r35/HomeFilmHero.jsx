@@ -50,7 +50,7 @@ export default function HomeFilmHero(){
  };
  return <section ref={heroRef} className={'h35-hero-scroll h35-r02-hero h35-r04-hero'+(still?' is-still':'')} aria-labelledby="home-hero-title" data-no-scroll-motion>
   <div ref={stageRef} className="h35-hero h35-architect-stage" data-home-hero-chapter={scene.id}>
-   <HomeHeroProposalScene key={scene.id+wide+enabled} chapter={scene} index={activeChapter} wide={wide} scrollProgress={scrollYProgress} paused={paused} enabled={enabled}/>
+   <HomeHeroProposalScene key={scene.id+wide} chapter={scene} index={activeChapter} wide={wide} scrollProgress={scrollYProgress} paused={paused} enabled={enabled}/>
    <div className="h35-hero-shade" aria-hidden="true"/>
    <div className="h35-architect-mast" aria-hidden="true">
     <span>{String(activeChapter+1).padStart(2,'0')} / MLŽIDLA.CZ</span><span>Český design<br/>Vlastní výroba HolmTec</span>

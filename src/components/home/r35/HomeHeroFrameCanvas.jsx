@@ -73,6 +73,7 @@ export function createFrameController({canvas,sequence,index,initialProgress,pau
   if(destroyed||suspended)return;
   const next=frameIndex(chapterProgress(progress,index),sequence.count);
   if(next!==wanted){direction=next>wanted?1:-1;wanted=next;desiredAt=performance.now();}
+  if(failed.has(wanted)){onFatal();return;}
   scheduleDraw();pump();report();
  };
  const onResize=()=>{if(resize()){canvas.dataset.frameReady='false';draw(true);}};

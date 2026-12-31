@@ -9,7 +9,7 @@ import MistModelScene from '@/components/mistlab/MistModelScene';
 import MistHud from '@/components/mistlab/MistHud';
 import MistLaunchButton from '@/components/mistlab/MistLaunchButton';
 
-const DEFAULTS = { wind: 1, direction: 0, humidity: 45, temp: 30, play: false, top: false };
+const DEFAULTS = { wind: 1, direction: 0, humidity: 45, temp: 30, play: false, viewMode: 'auto' };
 const WIND_NAMES = ['Bezvětří', 'Slabý vítr', 'Mírný vítr', 'Silnější vítr'];
 
 // Jeden model přes celou šířku: začíná z boku a scroll plynule přechází do pohledu shora.
@@ -22,7 +22,7 @@ export default function MistModelStage() {
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    const mix = (value) => view.current?.style.setProperty('--mix', value.toFixed(3));
+    const mix = (value) => view.current?.style.setProperty('--scroll-mix', value.toFixed(3));
     const media = gsap.matchMedia();
     media.add('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)', () => {
       pin.current.classList.add('is-pinned');
@@ -46,6 +46,8 @@ export default function MistModelStage() {
     active: state.play && !reduced,
   };
   const windName = WIND_NAMES[wind];
+  const manualMix = state.viewMode === 'top' ? 1 : (state.viewMode === 'side' || reduced ? 0 : undefined);
+  const viewLabel = manualMix === 1 ? 'Pohled shora.' : manualMix === 0 ? 'Pohled z boku.' : 'Pohled se při posouvání mění z bočního na horní.';
 
   return <section id="mist-model" className="mist-model" data-no-scroll-motion aria-labelledby="mist-model-title">
     <MistDesignFilm>
@@ -56,7 +58,7 @@ export default function MistModelStage() {
     <div className="mist-model-pin" ref={pin}>
       <div className="mist-model-stage">
         <div>
-          <div className="mist-view" ref={view} style={reduced ? { '--mix': state.top ? 1 : 0 } : undefined} role="img" aria-label={'Schematické proudění mlhy: ' + windName + '. Pohled se při posouvání mění z bočního na horní.'}>
+          <div className="mist-view" ref={view} style={manualMix === undefined ? undefined : { '--mix': manualMix }} role="img" aria-label={'Schematické proudění mlhy: ' + windName + '. ' + viewLabel}>
             <MistModelScene view="side" {...scene} />
             <MistModelScene view="top" {...scene} />
             <p className="mist-view-tag" aria-hidden="true"><span>Pohled z boku</span><span>Pohled shora</span></p>

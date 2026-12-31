@@ -9,7 +9,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { trackInquirySubmitted } from '@/lib/ga4';
 import SpaceProposalStory from '@/components/forms/SpaceProposalStory';
-import { setSEO } from '@/lib/seo';
+import { SEO_PAGES, setSEO } from '@/lib/seo';
 
 // Unsaved proposal draft stays only in this tab's JS memory, never URL, storage or backend.
 let storyDraft=null;
@@ -19,7 +19,7 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
   const navigate = useNavigate();
   const attachments = useInquiryAttachments(story?storyDraft?.files||[]:[]);
   const [routeSearchParams] = useSearchParams();
-  const searchParams = embedded ? new URLSearchParams() : routeSearchParams;
+  const searchParams = embedded || story ? new URLSearchParams() : routeSearchParams;
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [useGoogleContact, setUseGoogleContact] = useState(false);
@@ -85,6 +85,7 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
   useEffect(()=>{if(story)storyDraft={form,space,projectBrief,files:attachments.files,contactConfirmed,privacyConsent,step:storyStep};},[story,form,space,projectBrief,attachments.files,contactConfirmed,privacyConsent,storyStep]);
   useEffect(() => {
     if (embedded) return;
+    if (story) { setSEO(SEO_PAGES.navrhDoProstoru); return; }
     setSEO({
       title: story?'Návrh mlžení pro váš prostor | MLŽIDLA®':'Nezávazná poptávka | MLŽIDLA®',
       description: 'Navrhneme architektonický mlžicí systém podle typu místa, provozu a technických podmínek.',

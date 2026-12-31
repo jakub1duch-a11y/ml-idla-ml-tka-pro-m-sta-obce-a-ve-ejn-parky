@@ -35,3 +35,42 @@
 @media(min-width:768px){.catalog-product-card:hover .mlz-portfolio-cover-image{transform:scale(1.025)}}
 @media(max-width:767px){.mlz-portfolio-head{grid-template-columns:1fr;gap:.7rem}.mlz-portfolio-layout{grid-template-columns:1fr}.mlz-portfolio-thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}.mlz-portfolio-open{aspect-ratio:1/1}.mlz-portfolio-dialog{border-radius:.7rem}.mlz-portfolio-cover-tag{font-size:.65rem}}
 @media(prefers-reduced-motion:reduce){.mlz-portfolio-cover-image,.mlz-portfolio-thumb{transition:none!important}}
+
+/* R01 compact portfolio – one viewport, exact intrinsic ratio, one horizontal strip. */
+.mlz-portfolio{scroll-margin-top:100px}
+.mlz-portfolio-layout{display:block;width:100%;max-width:980px;margin-inline:auto}
+.mlz-portfolio-stage{border:0;border-radius:0;background:transparent;overflow:visible}
+.mlz-portfolio-open{aspect-ratio:var(--portfolio-aspect,1);min-height:110px;max-height:min(61svh,600px);background:#eff2f2;border-radius:12px;touch-action:pan-y}
+.mlz-portfolio-main-image{padding:0;object-fit:contain;display:block;width:100%;height:100%;min-height:0}
+.mlz-portfolio-counter,.mlz-portfolio-zoom{position:absolute;top:10px;display:inline-flex;align-items:center;justify-content:center;min-height:34px;background:rgba(255,255,255,.96);color:#102b3a;padding:.4rem .65rem;font-size:.73rem;line-height:1;font-weight:650;font-variant-numeric:tabular-nums;border:1px solid #d5e0df;border-radius:4px}
+.mlz-portfolio-counter{left:10px}.mlz-portfolio-zoom{right:10px;gap:.45rem}
+.mlz-portfolio-stage figcaption{padding:.75rem 0 .45rem;gap:.25rem;display:block}
+.mlz-portfolio-stage figcaption>strong{font-size:.94rem;line-height:1.4;display:block}
+.mlz-portfolio-stage figcaption>p{font-size:.78rem;line-height:1.45;margin:.25rem 0 0}
+.mlz-portfolio-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:.55rem;margin-top:.3rem}
+.mlz-portfolio-arrow{width:44px;height:44px;display:grid;place-items:center;background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:50%;color:#0e4d57}
+.mlz-portfolio-thumbs{position:relative;display:flex;gap:.45rem;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:4px;scroll-padding-inline:4px;min-width:0;overscroll-behavior-x:contain}
+.mlz-portfolio-thumb{width:80px;height:72px;flex:0 0 80px;display:grid;place-items:center;border:1px solid #cbd9d9;border-radius:5px;overflow:hidden;background:#eff2f2;padding:2px;box-shadow:none}
+.mlz-portfolio-thumb[aria-pressed=true]{border:2px solid #0e4d57;box-shadow:none;padding:1px}
+.mlz-portfolio-thumb-image{aspect-ratio:auto;width:100%;height:100%;max-height:68px;object-fit:contain;padding:0;display:block}
+.mlz-portfolio-thumb>span:last-child{padding:0;min-height:0;font-size:.6rem;line-height:1.2}
+.mlz-portfolio-dialog-media{touch-action:pan-y}
+.mlz-portfolio-dialog .mlz-portfolio-pager{justify-content:center;margin:.6rem 0 0}
+.mlz-portfolio-dialog .mlz-portfolio-pager>span{min-width:60px;text-align:center}
+@media(max-width:767px){
+ .mlz-portfolio{scroll-margin-top:88px;padding:2rem clamp(1rem,3.8vw,1.25rem)}
+ .mlz-portfolio-head{gap:.4rem;margin-bottom:1rem}
+ .mlz-portfolio-head h2{font-size:clamp(1.8rem,7vw,2.4rem)}
+ .mlz-portfolio-head>p{font-size:.85rem;line-height:1.45}
+ .mlz-portfolio-open{aspect-ratio:var(--portfolio-aspect,1);max-height:min(48svh,360px);border-radius:8px}
+ .mlz-portfolio-counter,.mlz-portfolio-zoom{top:8px;min-height:30px;font-size:.72rem;padding:.3rem .45rem}
+ .mlz-portfolio-counter{left:8px}.mlz-portfolio-zoom{right:8px}.mlz-portfolio-zoom>span{display:none}
+ .mlz-portfolio-controls{gap:.3rem;margin-top:.2rem}
+ .mlz-portfolio-thumbs{gap:.4rem}
+ .mlz-portfolio-thumb{width:62px;height:60px;flex-basis:62px}
+ .mlz-portfolio-thumb-image{max-height:56px}
+ .mlz-portfolio-stage figcaption{padding:.5rem 0 .25rem}
+ .mlz-portfolio-stage figcaption>strong{font-size:.92rem}.mlz-portfolio-stage figcaption>p{font-size:.78rem}
+ .mlz-portfolio-dialog-image{height:min(65dvh,720px)}
+}
+@media(prefers-reduced-motion:reduce){.mlz-portfolio *{scroll-behavior:auto!important}}

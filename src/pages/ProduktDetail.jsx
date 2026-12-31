@@ -18,10 +18,12 @@ export default function ProduktDetail() {
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
   useEffect(() => {
+    let active=true;
     setLoading(true);
     setNotFound(false);
     base44.entities.Product.filter({ slug })
       .then((results) => {
+        if (!active) return;
         if (!results || results.length === 0) { setNotFound(true); return; }
         const p = getPublicProductIdentity({ ...results[0], material: getPublicProductMaterial(results[0]) });
         if (isArchived(p.slug)) { setNotFound(true); return; }
@@ -29,8 +31,9 @@ export default function ProduktDetail() {
         trackProductView(p.name, p.slug, p.category_id);
         setSEO({ ...getProductSEO(p), robots: 'index, follow' });
       })
-      .catch(() => setNotFound(true))
-      .finally(() => setLoading(false));
+      .catch(() => {if(active)setNotFound(true);})
+      .finally(() => {if(active)setLoading(false);});
+    return ()=>{active=false;};
   }, [slug]);
 
   if (loading) return (
@@ -54,6 +57,6 @@ export default function ProduktDetail() {
     </section>
   );
 
-  if (product.slug === 'mlzitko-kruh') return <KruhPage product={product} />;
+  if (product.slug === 'mlzitko-kruh') return <KruhPage key={product.slug} product={product} />;
   return <ProductPage key={product.slug} product={product} />;
 }

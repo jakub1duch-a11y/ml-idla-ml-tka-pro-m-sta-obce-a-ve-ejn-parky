@@ -9,14 +9,13 @@ import {getProductPageMedia} from '@/lib/productPageMedia';
 import {getProductDesignHero} from '@/lib/productDesignHero';
 import {isProductMediaAllowed} from '@/lib/productMediaGuard';
 import {responsiveProductSrcSet} from '@/lib/responsiveProductMedia';
-import {JICIN_WIDE,GARDEN_WIDE,LINEA_DETAIL} from '@/lib/verifiedProductMotion';
+import {JICIN_WIDE,GARDEN_WIDE,LINEA_DETAIL,TEEPEE_WIDE} from '@/lib/verifiedProductMotion';
 import './ProductSalesStory.css';
 
 // Revised product page: the visitor sees the purpose and the form first. The exact
 // selected SKU remains in the configuration area; no family asset is a SKU proof.
-const TEEPEE_SCENE='/media/optimized/f0a31cb3f_08_teepee_brno_landscape.webp';
 const CONTEXT={
-  teepee:{url:TEEPEE_SCENE,label:'Kontextová vizualizace · realizace nedoložena',title:'Osvěžení uprostřed letního dění.',text:'Trojnožka přirozeně vymezuje prostor, kam se mohou návštěvníci přijít osvěžit. Hodí se pro letní akce, náměstí i pobytové zóny. Umístění a stabilitu navrhneme podle konkrétního povrchu.'},
+  teepee:{url:TEEPEE_WIDE.poster,label:'Realizace · Nové Město na Moravě; rodina TEEPEE, varianta nepotvrzena',title:'Osvěžení uprostřed letního dění.',text:'Trojnožka přirozeně vymezuje prostor, kam se mohou návštěvníci přijít osvěžit. Hodí se pro letní akce, náměstí i pobytové zóny. Umístění a stabilitu navrhneme podle konkrétního povrchu.'},
   'mlzitko-bendy':{url:JICIN_WIDE.poster,label:'Realizace · Valdštejnovo náměstí, Jičín',title:'Svěžest, která ladí s městem.',text:'Jeden plynulý ohyb, výrazný tvar a jemná vodní mlha. BENDY lze navrhnout pro různé pěší a pobytové prostory.'},
   'linea-mlzitko':{url:LINEA_DETAIL.wide,label:'Skutečný detail v rodinné zahradě',title:'Čistá linie mezi zelení.',text:'Štíhlý sloup doplňuje architekturu i zeleň. Volbu provedení, rozmístění a nastavení mlžení řešíme pro dané místo.'},
   'mlzny-mrak-1414':{url:'/media/reference-stills/r02/mrak-related-1.webp',label:'Zahradní realizace · MRAK 1414',title:'Jemný oblak v zahradě.',text:'Organická silueta se stává součástí pobytového prostoru. Provoz mlžení přizpůsobíme podmínkám lokality.'},
@@ -40,10 +39,10 @@ const verifiedContext=product=>{
  if(design&&isProductMediaAllowed(product,design))return {url:design,label:'Návrhová vizualizace · provedení dle projektu',title:getProductDetailConfig(product).tagline,text:getProductDetailConfig(product).intro};
  return null;
 };
-function SalesImage({url,alt,label,priority=false,contain=false,ringCrop=false}){
+function SalesImage({url,alt,label,priority=false,contain=false,ringCrop=false,srcSet}){
  const [failed,setFailed]=useState(false);
  return <figure className={'mlz-sales-image '+(contain?'is-contained':'is-context')+(ringCrop?' is-aura-ring':'')}>
-  <div className="mlz-sales-image-frame">{url&&!failed?<img src={url} alt={alt} srcSet={responsiveProductSrcSet(url)} sizes="(min-width:1000px) 65vw,100vw" loading={priority?'eager':'lazy'} fetchPriority={priority?'high':undefined} decoding="async" onError={()=>setFailed(true)}/>:<div className="mlz-sales-image-missing">Produktový náhled připravujeme.</div>}</div>
+  <div className="mlz-sales-image-frame">{url&&!failed?<img src={url} alt={alt} srcSet={srcSet||responsiveProductSrcSet(url)} sizes="(min-width:1000px) 65vw,100vw" loading={priority?'eager':'lazy'} fetchPriority={priority?'high':undefined} decoding="async" onError={()=>setFailed(true)}/>:<div className="mlz-sales-image-missing">Produktový náhled připravujeme.</div>}</div>
   {label&&<figcaption>{label}</figcaption>}
  </figure>;
 }
@@ -65,7 +64,7 @@ export function ProductSalesChapters({product,onInquiry}) {
  const design=DESIGN_WORDS[product.slug==='teepee'?'teepee':line.key]||[line.tagline||'Tvar a účel.',product.short_description||cfg.intro];
  const features=[['Materiál',product.material],['Provozní tlak',product.pressure],['Velikost kapek',product.micron_size]].filter(([,v])=>v);
  // Only the explicit exact-product context or approved studio source drives this story.
- const extra=product.slug==='aura-mlzitko'?{url:AURA_MEDIA.operation,label:AURA_MEDIA.operationLabel,contain:true}:product.slug==='mlzitko-bendy'?{url:GARDEN_WIDE.poster,label:'Skutečný záběr · BENDY a LINEA v zahradě'}:product.slug==='teepee'?{url:'/media/editorial/teepee-park-soumrak-r387.webp',label:'Návrhová vizualizace · večerní park'}:null;
+ const extra=product.slug==='aura-mlzitko'?{url:AURA_MEDIA.operation,label:AURA_MEDIA.operationLabel,contain:true}:product.slug==='mlzitko-bendy'?{url:GARDEN_WIDE.poster,label:'Skutečný záběr · BENDY a LINEA v zahradě'}:product.slug==='teepee'?{url:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp',label:'Skutečné mlžení · Nové Město na Moravě, bez určení varianty'}:null;
  return <div id="mlz-predstaveni" className="mlz-sales-chapters">
   <article className="mlz-sales-chapter mlz-sales-shape" data-sales-chapter="design">
    <div className="mlz-sales-copy"><span className="mlz-sales-eyebrow"><i/> 01 / DESIGN A TVAR</span><h2>{design[0]}</h2><p>{design[1]}</p>{features.length>0&&<dl className="mlz-sales-facts">{features.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}</div>
@@ -88,6 +87,8 @@ export function ProductSupplement({title,subtitle,children}){
 }
 
 function ProductNozzleStory({product}){
- const detail=getNozzleStory(product);if(!detail)return null;return <article className="mlz-sales-chapter mlz-sales-nozzle" data-sales-chapter="nozzle"><div className="mlz-sales-copy"><span className="mlz-sales-eyebrow"><i/> 03 / TECHNOLOGIE MLŽENÍ</span><h2>Malá tryska.<br/>Jemná vodní mlha.</h2><p>{detail.kind==='operation'?'Skutečný záběr z provozu ukazuje rozptyl vodní mlhy u výrobku. Samostatný makro detail trysky této varianty zatím není doložen.':'Detail ukazuje princip mlžení, nikoli potvrzené osazení tohoto modelu. Typ, počet a poloha trysek se řídí zvoleným provedením a technickými podklady.'}</p><Link to="/produkt/mlzici-tryska" className="mlz-sales-inline">Prohlédnout mlžicí trysku <ArrowRight size={17}/></Link></div><SalesImage key={detail.url} url={detail.url} alt={detail.label} label={detail.label} contain={detail.kind==='operation'}/></article>
+ const detail=getNozzleStory(product);
+ if(!detail)return <article className="mlz-sales-control" data-sales-chapter="nozzle-info"><div><span className="mlz-sales-eyebrow"><i/> 03 / TECHNOLOGIE MLŽENÍ</span><h2>Trysky podle provedení.</h2></div><div><p>Detail trysky tohoto modelu zatím nemáme samostatně doložený. Typ, počet a polohu trysek upřesníme při výběru provedení.</p><Link to="/produkt/mlzici-tryska" className="mlz-sales-inline">Jak funguje mlžicí tryska <ArrowRight size={17}/></Link></div></article>;
+ return <article className="mlz-sales-chapter mlz-sales-nozzle" data-sales-chapter="nozzle"><div className="mlz-sales-copy"><span className="mlz-sales-eyebrow"><i/> 03 / TECHNOLOGIE MLŽENÍ</span><h2>Malá tryska.<br/>Jemná vodní mlha.</h2><p>{detail.caption} Typ, počet a poloha trysek se řídí zvoleným provedením a technickými podklady.</p><Link to="/produkt/mlzici-tryska" className="mlz-sales-inline">Prohlédnout mlžicí trysku <ArrowRight size={17}/></Link></div><SalesImage key={detail.url} url={detail.url} srcSet={detail.srcSet} alt={detail.label} label={detail.label} contain/></article>;
 }
 function ProductSmartStory({product}){return <article className="mlz-sales-chapter mlz-sales-use mlz-sales-dark mlz-sales-smart" data-sales-chapter="smart"><SalesImage url={SMART_STORY.url} alt="Ilustrační scéna: mobil v ruce a aktivní vodní mlha v zahradě" label={SMART_STORY.label}/><div className="mlz-sales-copy"><span className="mlz-sales-eyebrow"><i/> 04 / VOLITELNÉ SMART ŘÍZENÍ</span><h2>Ovládání v ruce.<br/>Mlha podle potřeby.</h2><p>Podle vhodné konfigurace lze mlžení doplnit o chytré řízení, například časové intervaly nebo vzdálené ovládání. Konkrétní jednotku a funkce zvolíme podle provozu a místa.</p><Link to="/smart-ovladani" className="mlz-sales-inline">Poznat možnosti SMART <ArrowRight size={17}/></Link></div></article>}

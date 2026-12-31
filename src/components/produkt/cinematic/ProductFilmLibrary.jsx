@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { approvedFamilyMotion, familyMotionFrame } from '@/lib/approvedFamilyMotion';
 import { JICIN_WIDE, TEEPEE_WIDE, GARDEN_WIDE } from '@/lib/verifiedProductMotion';
 
-const TEEPEE_R03={...TEEPEE_WIDE,video:'https://media.base44.com/videos/public/6b335159cdd4d7d321eaeb67/58467289d3e9f2694c7cfb9165ba40d8_MLZ_TEEPEE_NMNM_2UHLY_1920x1080_WEB_R03.webm'};
+const TEEPEE_R03={...TEEPEE_WIDE,title:'TEEPEE · Nové Město na Moravě (rodina, varianta nepotvrzena)',video:'https://media.base44.com/videos/public/6b335159cdd4d7d321eaeb67/58467289d3e9f2694c7cfb9165ba40d8_MLZ_TEEPEE_NMNM_2UHLY_1920x1080_WEB_R03.webm'};
 const clip=(name,title)=>({title,video:'/media/reference-videos/r02/'+name+'.mp4',poster:'/media/reference-stills/r02/'+name+'.webp'});
 // Verified references, not a generic gallery of media assets.
 export const PRODUCT_FILMS = {
@@ -14,9 +14,9 @@ export const PRODUCT_FILMS = {
   'mlzna-brana-gate': [approvedFamilyMotion('mlzna-brana-gate',false)].filter(Boolean),
   'linea-mlzitko': [clip('bendy-linea-zahrada','LINEA a BENDY v zahradě')],
   teepee: [
-    { title:'Nové Město na Moravě · TEEPEE v provozu',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/3aa81e2b80362e8702136cf2ab847e65_TeePee_Nov_Msto_na_Morav.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp' },
-    { title:'TEEPEE · čelní pohled',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/ed3776b15fe2a555c7a5f6291943409e_teepee-nmnm-front.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp'},
-    { title:'TEEPEE · pohled ze strany',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/a13f227d0e858d62939e465de4c920c8_teepee-nmnm-side.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp'},
+    { title:'Nové Město na Moravě · TEEPEE v provozu (varianta nepotvrzena)',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/3aa81e2b80362e8702136cf2ab847e65_TeePee_Nov_Msto_na_Morav.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/1d68590463f681bd2a7c0db3c07e79f0_teepee-nmnm-mist.webp' },
+    { title:'TEEPEE · skutečný čelní pohled (varianta nepotvrzena)',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/ed3776b15fe2a555c7a5f6291943409e_teepee-nmnm-front.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/7ef0ca79c310ae0e3f76413a3fd2ba63_teepee-nmnm-front.webp'},
+    { title:'TEEPEE · skutečný pohled ze strany (varianta nepotvrzena)',video:'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/a13f227d0e858d62939e465de4c920c8_teepee-nmnm-side.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/8166931455be092d9c176d38dcfc3884_teepee-nmnm-side.webp'},
   ],
   'mlzitko-bendy': [
     { title:'BENDY · Valdštejnovo náměstí',video:'/media/reference-videos/bendy-jicin-hero.mp4',poster:'https://media.base44.com/images/public/6a3ee88c10959cd3588c4d68/f72bb1c7b22392d49dab2dba486a9282_bendy-jicin-hd.webp' },

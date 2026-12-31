@@ -15,6 +15,15 @@ const labels={
   'BENDY_76':'BENDY 76 – městské'
 };
 const pending=()=>({url:'',kind:'pending'});
+// MASTER audit R01: these variants have no independently proven separate source.
+const MISSING_EXACT=Object.freeze({
+ 'aura-mlzitko':['AURA 900'],'teepee':['TEEPEE_60'],'mlzitko-bendy':['BENDY_76'],
+ 'linea-mlzitko':['LINEA TR 50','LINEA TR 60','LINEA TR 76','LINEA JA 70'],
+ 'mlzitko-volavka':['VOLAVKA Gigantea','Gigantea']
+});
+const variantKey=v=>String(v||'').trim().toUpperCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');
+export function isMissingExactVariant(slug,name){return (MISSING_EXACT[slug]||[]).some(v=>variantKey(v)===variantKey(name));}
+
 const rows=product=>Array.isArray(product?.variants)?product.variants.filter(v=>typeof v?.name==='string'&&v.name.trim()):[];
 const safeImage=url=>{
   if(typeof url!=='string'||! /\.(avif|gif|jpe?g|png|webp)(?:[?#].*)?$/i.test(url)) return false;
@@ -37,6 +46,7 @@ export function getVariantMedia(product,variant) {
   if(!current)return pending();
   const verified=exact[product.slug]?.[current.name];
   if(verified)return {...verified};
+  if(isMissingExactVariant(product.slug,current.name))return pending();
   const url=current.image_url;
   if (typeof url==='string' && /r388|r383|r042|r043|d7aba6ef|d4c0d1f2/i.test(url)) return pending();
   if(safeImage(url)&&all.filter(v=>v.image_url===url).length===1&&isProductMediaAllowed(product,url)){

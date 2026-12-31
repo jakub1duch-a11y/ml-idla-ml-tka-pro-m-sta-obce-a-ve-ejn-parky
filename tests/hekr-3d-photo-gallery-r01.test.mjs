@@ -23,3 +23,14 @@ test('direct stage arrows are sibling controls of the zoom button; existing swip
  assert.match(s,/ArrowLeft.*ArrowRight/);assert.match(s,/onPointerUp=\{touchEnd\}/);
  assert.doesNotMatch(s,/setInterval|autoPlay/);
 });
+test('Variant selection never borrows BENDY60 or AURA700 studio when exact view is missing',async()=>{
+ const {selectedPortfolioEntries}=await import('../src/lib/productPortfolio.mjs');
+ for(const [slug,selected,other] of [['mlzitko-bendy','BENDY_76','BENDY_60'],['aura-mlzitko','AURA 900','AURA 700']]){
+ const p={slug,variants:[{name:other},{name:selected}]};
+ const rows=getPortfolioEntries(p);const selectedRows=selectedPortfolioEntries(p,selected,rows);
+ assert.ok(!selectedRows.some(r=>r.kind==='studio'||r.kind==='render'));
+ assert.ok(selectedRows.every(r=>/nikoli doklad zvolené varianty/.test(r.caption)));
+ const exact=selectedPortfolioEntries(p,other,rows);
+ assert.equal(exact[0].kind,'studio');assert.match(exact[0].label,/vybrané varianty/);
+ }
+});

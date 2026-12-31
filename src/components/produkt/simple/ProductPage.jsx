@@ -61,10 +61,10 @@ export default function ProductPage({ product }) {
           variantPreview={!isGate&&variantRecords.length>0?<ProductVariantPreview product={product} records={variantRecords} variant={variant} onVariant={setVariant}/>:null} />
         <AvenueConfigurator product={product} selectedVariant={variant} onVariantChange={setVariant} />
       </section>
-      <ProductPortfolio product={product} />
+      <ProductPortfolio product={product} variant={variant} />
       {product.slug==='aura-mlzitko' && <section className="mx-auto max-w-6xl px-5 py-5"><Link to="/reference/mlzitko-aura-domov-palata-praha-5" className="mlz-sales-inline">Reference AURA · Domov Palata, Praha 5 →</Link></section>}
       {product.slug === 'teepee' && <section className="mx-auto max-w-6xl px-5 py-5"><Link to="/reference/teepee-nove-mesto-na-morave" className="mlz-sales-inline">Doložená realizace TEEPEE v Novém Městě na Moravě →</Link></section>}
-      {product.slug !== 'aura-mlzitko' && <ProductSupplement title="Galerie a doložené filmy" subtitle="Další dostupné pohledy na řadu; návrhové ukázky jsou označeny.">
+      {!['aura-mlzitko','teepee'].includes(product.slug) && <ProductSupplement title="Galerie a doložené filmy" subtitle="Další dostupné pohledy na řadu; návrhové ukázky jsou označeny.">
         {!(['mlzitko-bendy','teepee','linea-mlzitko'].includes(product.slug)) && <ProductFilmLibrary product={product} />}
         {product.slug !== 'teepee' && <ProductInspirationGallery product={product} />}
       </ProductSupplement>}

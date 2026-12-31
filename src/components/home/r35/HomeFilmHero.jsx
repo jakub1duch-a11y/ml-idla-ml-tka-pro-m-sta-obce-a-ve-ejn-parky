@@ -12,11 +12,12 @@ export default function HomeFilmHero(){
  const [wide,setWide]=useState(()=>typeof window!=='undefined'&&window.matchMedia('(min-width:1024px)').matches);
  const [chapter,setChapter]=useState(0),[localPause,setLocalPause]=useState(false);
  const [near,setNear]=useState(true),[visible,setVisible]=useState(()=>typeof document==='undefined'||!document.hidden);
+ const [warm,setWarm]=useState(false);
  const still=usePresentationStill({keepLayoutWhenHidden:true});
  const paused=still||localPause||!visible;
  const {scrollYProgress}=useScroll({target:heroRef,offset:['start start','end end']});
  const progress=useTransform(scrollYProgress,[0,1],[0,1]);
- useMotionValueEvent(scrollYProgress,'change',value=>{if(!paused)setChapter(getHeroChapter(value).index);});
+ useMotionValueEvent(scrollYProgress,'change',value=>{if(!paused){if(!warm&&value>.004)setWarm(true);setChapter(getHeroChapter(value).index);}});
  useEffect(()=>{if(!paused)setChapter(getHeroChapter(scrollYProgress.get()).index);},[paused,scrollYProgress]);
  useEffect(()=>{
   const q=window.matchMedia('(min-width:1024px)'),sync=()=>setWide(q.matches),visibility=()=>setVisible(!document.hidden);
@@ -31,7 +32,9 @@ export default function HomeFilmHero(){
  },[]);
  const activeChapter=still?0:chapter;
  const scene=HOME_HERO_SEQUENCE[activeChapter],opening=activeChapter===0;
- const enabled=near&&visible&&!still;
+ // Initial high-priority still can paint before loading the first motion decoder.
+ useEffect(()=>{if(still||!near||!visible||warm)return;const t=setTimeout(()=>setWarm(true),700);return()=>clearTimeout(t);},[still,near,visible,warm]);
+ const enabled=warm&&near&&visible&&!still;
  useEffect(()=>{
   if(!enabled||localPause||activeChapter>=HOME_HERO_SEQUENCE.length-1)return;
   // Warm only the next poster after initial paint, never another video decoder.

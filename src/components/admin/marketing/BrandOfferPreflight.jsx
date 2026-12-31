@@ -1,3 +1,4 @@
+import WorkspaceDocumentHold from '@/components/admin/WorkspaceDocumentHold';
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, ClipboardCheck, ExternalLink, Loader2, ShieldCheck } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
@@ -68,10 +69,7 @@ export default function BrandOfferPreflight({ products = [] }) {
             target="_blank" rel="noopener noreferrer" href="https://www.canva.com/brand/brand-templates/EAHZTN-hiGc">
             Otevřít originální šablonu v Canvě <ExternalLink size={12}/>
           </a>
-          <a className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs text-white/65"
-            target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/folders/1KJqen97HpD9yAmo7yMBpaFZI8iqk0mdE">
-            Produktový katalog na MLŽNÉM DISKU <ExternalLink size={12}/>
-          </a>
+          <WorkspaceDocumentHold label="Produktový katalog na MLŽNÉM DISKU" />
         </div>}
       </div>}
     </section>

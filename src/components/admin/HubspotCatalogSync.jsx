@@ -1,11 +1,10 @@
+import WorkspaceDocumentHold from '@/components/admin/WorkspaceDocumentHold';
 import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle2, ExternalLink, Package, RefreshCw, ShieldCheck } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 const HUBSPOT_PORTAL_ID = 149778217;
 const HUBSPOT_PRODUCTS_URL = `https://app-eu1.hubspot.com/contacts/${HUBSPOT_PORTAL_ID}/objects/0-7`;
-const SHEET_URL = 'https://docs.google.com/spreadsheets/d/1m-NObbjCYDYG6Sg3B-2g-TcLZkkqGzejDFfCKjqQyUE/edit';
-
 export default function HubspotCatalogSync() {
   const [report, setReport] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -71,9 +70,7 @@ export default function HubspotCatalogSync() {
         <a href={HUBSPOT_PRODUCTS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
           Otevřít produkty v HubSpotu <ExternalLink size={14} />
         </a>
-        <a href={SHEET_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline">
-          Hlavní evidence kontaktů <ExternalLink size={14} />
-        </a>
+        <WorkspaceDocumentHold label="Hlavní evidence kontaktů" />
       </nav>
 
       {error && <p role="alert" className="mt-4 flex gap-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">

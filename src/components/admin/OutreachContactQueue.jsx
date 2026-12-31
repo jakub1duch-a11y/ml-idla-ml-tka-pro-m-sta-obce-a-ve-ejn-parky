@@ -1,8 +1,8 @@
+import WorkspaceDocumentHold from '@/components/admin/WorkspaceDocumentHold';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, CheckCircle2, ClipboardCopy, ExternalLink, MailPlus, RefreshCw, Search, ShieldCheck, Users } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
-const SOURCE_URL = 'https://docs.google.com/spreadsheets/d/1m-NObbjCYDYG6Sg3B-2g-TcLZkkqGzejDFfCKjqQyUE/edit#gid=1776486526';
 const GMAIL_DRAFTS = 'https://mail.google.com/mail/u/?authuser=meduna%40holmtec.cz#drafts';
 const STATUS = {
   new: 'Neoslovený – k ověření',
@@ -120,7 +120,7 @@ export default function OutreachContactQueue() {
             {preflight.can_create_draft && <label className="flex gap-2 text-xs leading-5 text-slate-700"><input type="checkbox" checked={legalBasis} onChange={e=>setLegalBasis(e.target.checked)} /> Ověřil jsem oprávněnost oslovení, příjemce, přílohy a historii komunikace. Založím pouze koncept, bez odeslání.</label>}
             <button type="button" onClick={draft} disabled={busy||!preflight.can_create_draft||!legalBasis} className="flex min-h-11 items-center gap-2 rounded-lg bg-[#008ea5] px-4 text-sm font-semibold text-white disabled:opacity-40"><MailPlus size={17}/> Vytvořit Gmail koncept s PDF a obrázkem</button>
           </div>}
-          <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold text-[#007e94]"><a href={GMAIL_DRAFTS} target="_blank" rel="noopener noreferrer" className="inline-flex gap-1"><ExternalLink size={14}/> Gmail koncepty</a><a href={SOURCE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex gap-1"><ExternalLink size={14}/> Zdrojová tabulka</a>{current.thread_url&&<a href={current.thread_url} target="_blank" rel="noopener noreferrer" className="inline-flex gap-1"><ExternalLink size={14}/> Předchozí vlákno</a>}</div>
+          <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold text-[#007e94]"><a href={GMAIL_DRAFTS} target="_blank" rel="noopener noreferrer" className="inline-flex gap-1"><ExternalLink size={14}/> Gmail koncepty</a><WorkspaceDocumentHold label="Zdrojová tabulka" />{current.thread_url&&<a href={current.thread_url} target="_blank" rel="noopener noreferrer" className="inline-flex gap-1"><ExternalLink size={14}/> Předchozí vlákno</a>}</div>
         </>}
       </article>
     </div>

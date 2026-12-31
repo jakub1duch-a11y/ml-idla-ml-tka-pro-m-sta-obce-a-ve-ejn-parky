@@ -26,3 +26,12 @@ test('R12 truthful cinematic hero layout and sticky fallback do not mount unveri
  assert.match(read('src/components/produkt/simple/ProductDetailNav.css'),/\.mlz-detail-nav\.is-pinned\{position:fixed/);
  const p=read('src/components/produkt/simple/ProductPage.jsx');assert.ok(p.indexOf('<ProductSalesHero')<p.indexOf('<MrakFamilyCarousel'));assert.match(p,/<MrakFamilyCarousel[^>]*embedded/);
 });
+test('R13 scroll navigation drives the existing Lenis instance, and BENDY documentary story is visible before studio',()=>{
+ const nav=read('src/components/produkt/simple/ProductDetailNav.jsx');assert.match(nav,/window\.__lenis\.scrollTo\(y/);
+ const p=read('src/components/produkt/simple/ProductPage.jsx');assert.ok(p.indexOf('<BendyScrollFilm')<p.indexOf('<ProductSalesChapters'));assert.equal((p.match(/<BendyScrollFilm/g)||[]).length,1);
+});
+test('One selected variant controls both operating calculators and quote; disputed nozzles cannot be inferred',()=>{
+ const m=read('src/components/produkt/ProductOperatingModes.jsx');assert.match(m,/const known = exactNozzles\(product, chosen\)/);assert.match(m,/onVariantChange\?\.\(name\)/); assert.doesNotMatch(m,/knownNozzleCount/);
+ for(const p of ['src/components/produkt/avenue/AvenueConfigurator.jsx','src/components/produkt/avenue/ProductSpaceConfigurator.jsx']){const s=read(p);assert.match(s,/profile.variant===chosen/);assert.match(s,/query.set\('varianta',chosen\)/);assert.match(s,/selectedVariant=\{selectedVariant\} onVariantChange=\{onVariantChange\}/);}
+ assert.match(read('src/components/produkt/avenue/ProductSpaceConfigurator.jsx'),/chosen\?\{url:picked\?\.url\|\|''/);
+});

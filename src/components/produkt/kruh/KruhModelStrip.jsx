@@ -20,9 +20,9 @@ export default function KruhModelStrip({ product }) {
 
   useEffect(() => {
     let active=true;setSelected([]);const slugs=relatedProductSlugs(product.slug);
-    base44.entities.Product.filter({ slug: { $in: slugs } }).then((found) => {
-      if(active)setSelected(slugs.map((slug) => (found||[]).find((item) => item.slug === slug)).filter(Boolean));
-    }).catch(() => {if(active)setSelected([])});
+    Promise.allSettled(slugs.map(slug=>base44.entities.Product.filter({slug}))).then(results=>{
+      if(active)setSelected(results.map((result,index)=>result.status==='fulfilled'?(result.value||[]).find(item=>item.slug===slugs[index]):null).filter(Boolean));
+    });
     return()=>{active=false};
   }, [product.slug]);
   const models=selected.filter(m=>m.slug!==product.slug).slice(0,4);

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Clock3, Droplets, SlidersHorizontal } from 'lucide-react';
-import { knownNozzleCount, estimateM2Water } from '@/lib/productOperationCalculator';
+import { estimateM2Water } from '@/lib/productOperationCalculator';
+import { exactNozzles, operatingVariant } from '@/lib/productWaterEstimate';
 import './product-configurator-layout.css';
 
 const number = value => new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 1 }).format(value);
@@ -25,19 +26,24 @@ export function useProductConfigContactClearance() {
  * Comparison of operating regimes. Only M2 nozzle flow is currently known in the verified
  * library model. Do not silently substitute M2 for a different nozzle family.
  */
-export default function ProductOperatingModes({ product, units = 1, onProfileChange }) {
+export default function ProductOperatingModes({ product, units = 1, onProfileChange, selectedVariant, onVariantChange }) {
   const [configRef, inView] = useProductConfigContactClearance();
   const variants = (Array.isArray(product?.variants) ? product.variants : []).filter(v => v?.name);
-  const [variantIndex, setVariantIndex] = useState(0);
+  const [localVariant, setLocalVariant] = useState('');
+  const controlled=selectedVariant!==undefined;
+  const chosen=operatingVariant(product,controlled?selectedVariant:localVariant);
+  const variantIndex=variants.findIndex(v=>v.name===chosen);
+  const selectVariant=index=>{const name=variants[index]?.name||'';if(controlled)onVariantChange?.(name);else setLocalVariant(name);};
   const [mode, setMode] = useState('continuous');
   const [hours, setHours] = useState(8);
   const [onMinutes, setOnMinutes] = useState(5);
   const [offMinutes, setOffMinutes] = useState(2);
   const [sessions, setSessions] = useState(10);
   const [manualNozzles, setManualNozzles] = useState('');
-  useEffect(() => { setVariantIndex(0); setManualNozzles(''); }, [product?.slug]);
+  useEffect(() => { setLocalVariant(''); }, [product?.slug]);
+  useEffect(() => { setManualNozzles(''); }, [product?.slug,chosen]);
 
-  const known = knownNozzleCount(product, variantIndex);
+  const known = exactNozzles(product, chosen);
   const count = known ?? (/^\d+$/.test(manualNozzles) ? Number(manualNozzles) : null);
   const m2Documented = /\bM2\b/i.test(String(product?.water_consumption || ''));
   const estimate = useMemo(() => m2Documented ? estimateM2Water({
@@ -46,7 +52,7 @@ export default function ProductOperatingModes({ product, units = 1, onProfileCha
 
   useEffect(() => {
     onProfileChange?.({
-      variant: variants[variantIndex]?.name || '',
+      variant: chosen,
       mode,
       hours,
       onMinutes: mode === 'continuous' ? null : onMinutes,
@@ -58,7 +64,7 @@ export default function ProductOperatingModes({ product, units = 1, onProfileCha
       activeMinutes: estimate?.activeMinutes ?? null,
       litres: estimate?.litres ?? null,
     });
-  }, [product?.slug, variantIndex, mode, hours, onMinutes, offMinutes, sessions, count, known, estimate, onProfileChange]);
+  }, [product?.slug, chosen, mode, hours, onMinutes, offMinutes, sessions, count, known, estimate, onProfileChange]);
 
   const presets = [
     { id: 'continuous', title: 'Nepřetržitý provoz', subtitle: 'Například 8 hodin v kuse' },
@@ -71,8 +77,9 @@ export default function ProductOperatingModes({ product, units = 1, onProfileCha
     <div className="flex items-start gap-3 sm:items-center"><span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E4F6FA] text-[#087E9D] sm:h-11 sm:w-11"><SlidersHorizontal size={21}/></span><div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wider text-[#087E9D]">Provozní kalkulátor</p><h3 id="operating-modes-title" className="text-xl font-bold sm:text-2xl">Kolik vody spotřebuje mlžení?</h3></div></div>
     <p className="mt-4 max-w-2xl text-sm leading-6 text-[#4C6776]">Zvolte variantu mlžítka, délku provozu a režim spínání. Kalkulátor ukazuje modelové rozpětí spotřeby, nikoliv garantovaný průtok.</p>
     {variants.length > 1 && <label className="mt-6 block text-sm font-bold">Varianta produktu
-      <select className={inputClass} value={variantIndex} onChange={event => setVariantIndex(Number(event.target.value))}>
-        {variants.map((v, i) => <option key={v.name} value={i}>{v.name}{knownNozzleCount(product, i) ? ' · ' + knownNozzleCount(product, i) + ' trysek' : ''}</option>)}
+      <select className={inputClass} value={variantIndex} onChange={event => selectVariant(Number(event.target.value))}>
+        <option value={-1}>Vyberte provedení</option>
+        {variants.map((v, i) => <option key={v.name} value={i}>{v.name}{exactNozzles(product, v.name) ? ' · ' + exactNozzles(product, v.name) + ' trysek' : ''}</option>)}
       </select>
     </label>}
     {count === null && <label className="mt-5 block text-sm font-bold">Počet trysek na jeden kus (podle dokumentace)

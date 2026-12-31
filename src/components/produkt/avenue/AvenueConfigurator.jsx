@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Droplets, Ruler, SlidersHorizontal } from 'lucide-react';
 
 import ProductOperatingModes from '@/components/produkt/ProductOperatingModes';
-import { knownNozzleCount } from '@/lib/productOperationCalculator';
+import { exactNozzles, operatingVariant } from '@/lib/productWaterEstimate';
 import ProductSpaceConfigurator from './ProductSpaceConfigurator';
 
 const CONFIGS = {
@@ -18,22 +18,24 @@ const LAYOUTS = [
 const integer = (v, min, max) => Math.min(max, Math.max(min, Number(v) || min));
 const format = (v) => new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 2 }).format(v);
 
-export default function AvenueConfigurator({ product }) {
+export default function AvenueConfigurator({ product,selectedVariant,onVariantChange }) {
   const config = CONFIGS[product?.slug];
   const [count, setCount] = useState(5);
   const [spacing, setSpacing] = useState(3);
   const [layout, setLayout] = useState('single');
-  const [operatingProfile, setOperatingProfile] = useState(null);
+  const [profile,setOperatingProfile]=useState(null);
+  const chosen=operatingVariant(product,selectedVariant||'');
+  const operatingProfile=profile&&((selectedVariant===undefined)||profile.variant===chosen)?profile:null;
   const [supla, setSupla] = useState(true);
   const [customNozzles, setCustomNozzles] = useState('');
-  const nozzlesPerUnit = customNozzles ? integer(customNozzles, 1, 100) : knownNozzleCount(product);
+  const nozzlesPerUnit = customNozzles ? integer(customNozzles, 1, 100) : exactNozzles(product,chosen);
   const totalNozzles = operatingProfile?.totalNozzles ?? (nozzlesPerUnit === null ? null : count * nozzlesPerUnit);
   const span = layout === 'double' ? (Math.ceil(count / 2) - 1) * spacing : (count - 1) * spacing;
   const positions = useMemo(() => Array.from({ length: count }, (_, index) => {
     if (layout === 'double') return { x: Math.floor(index / 2), y: index % 2 ? 1 : 0 };
     return { x: index, y: layout === 'alternate' ? index % 2 : 0 };
   }), [count, layout]);
-  if (!config) return <ProductSpaceConfigurator key={product.slug} product={product} />;
+  if (!config) return <ProductSpaceConfigurator key={product.slug} product={product} selectedVariant={selectedVariant} onVariantChange={onVariantChange} />;
   const maxX = Math.max(...positions.map(p => p.x), 1);
   const query = new URLSearchParams({
     produkt: product.slug,
@@ -43,6 +45,7 @@ export default function AvenueConfigurator({ product }) {
     rozmisteni: LAYOUTS.find(item => item.id === layout)?.label || layout,
     supla: supla ? 'ano' : 'ne',
   });
+  if(chosen)query.set('varianta',chosen);
   if (operatingProfile) {
     query.set('rezim', operatingProfile.mode);
     query.set('doba_h', String(operatingProfile.hours));
@@ -100,7 +103,7 @@ export default function AvenueConfigurator({ product }) {
             <p className="mt-3 text-xs text-slate-500">V poptávce stačí kontakt a krátký popis. Fotku místa můžete přiložit.</p>
           </div>
         </div>
-        <div className="mt-8"><ProductOperatingModes product={product} units={count} onProfileChange={setOperatingProfile}/></div>
+        <div className="mt-8"><ProductOperatingModes product={product} units={count} onProfileChange={setOperatingProfile} selectedVariant={selectedVariant} onVariantChange={onVariantChange}/></div>
       </div>
     </section>
   );

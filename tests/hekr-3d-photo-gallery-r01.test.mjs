@@ -6,8 +6,8 @@ test('MRKEV has separate catalog and real Polna evidence; no unapproved new R02 
  const rows=getPortfolioEntries({slug:'mlzitko-mrkev'});
  assert.deepEqual(getPortfolioGroups(rows),['all','studio','photo']);
  assert.equal(filterPortfolioEntries(rows,'studio').length,1);
- const photos=filterPortfolioEntries(rows,'photo');assert.equal(photos.length,3); assert.ok(photos.every(x=>x.kind==='reviewed'&&x.caption));
- assert.ok(!rows.some(x=>/R02_STUDIO_KANDIDAT|drive.google|libfile|523484f2d/i.test(x.url)));
+ const photos=filterPortfolioEntries(rows,'photo');assert.equal(photos.length,2); assert.ok(photos.every(x=>x.kind==='reviewed'&&x.caption));
+ assert.ok(!rows.some(x=>/R02_STUDIO_KANDIDAT|drive.google|libfile|523484f2d|d80c3f786/i.test(x.url)));
 });
 test('reviewed image is not automatically a photo or exact 3D source',()=>{
  assert.equal(getPortfolioMediaGroup({kind:'reviewed'}),'other');

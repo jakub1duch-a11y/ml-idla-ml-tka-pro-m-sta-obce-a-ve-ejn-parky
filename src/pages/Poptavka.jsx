@@ -68,6 +68,8 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
     'Konečné technické řešení a cenu je nutné potvrdit.',
   ].filter(Boolean).join('\n') : '';
   const [space,setSpace]=useState({type:'',address:assembly?.lokalita||'',point:null});
+  const [projectBrief,setProjectBrief]=useState({purpose:'',dimensions:'',constraints:'',timing:''});
+  const briefDescription=story?[['Účel / způsob využití',projectBrief.purpose],['Rozměry prostoru',projectBrief.dimensions],['Technické podmínky',projectBrief.constraints],['Představa termínu',projectBrief.timing]].filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n'):'';
   const [form, setForm] = useState(() => ({
     jmeno: searchParams.get('jmeno') || '',
     email: searchParams.get('email') || '',
@@ -126,6 +128,7 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
         zprava: [
           form.zprava,
           spaceDescription(space),
+          briefDescription,
           attachments.files.length?'Přiložené projektové podklady: '+attachments.files.length:'',
           mrakVariantName ? `Vybraná varianta: ${mrakVariantName}` : '',
           assemblyDescription,
@@ -159,7 +162,7 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
     }
   };
 
-  if (story) return <SpaceProposalStory form={form} change={change} space={space} setSpace={setSpace} attachments={attachments} sending={sending} error={error} contactConfirmed={contactConfirmed} setContactConfirmed={setContactConfirmed} privacyConsent={privacyConsent} setPrivacyConsent={setPrivacyConsent} onSubmit={submit} initialProduct={initialProduct} lockedProduct={Boolean(assembly||mrakVariantName)}/>;
+  if (story) return <SpaceProposalStory form={form} change={change} projectBrief={projectBrief} setProjectBrief={setProjectBrief} space={space} setSpace={setSpace} attachments={attachments} sending={sending} error={error} contactConfirmed={contactConfirmed} setContactConfirmed={setContactConfirmed} privacyConsent={privacyConsent} setPrivacyConsent={setPrivacyConsent} onSubmit={submit} initialProduct={initialProduct} lockedProduct={Boolean(assembly||mrakVariantName)}/>;
   return (
     <div className="bg-background">
       <section className={embedded ? "mx-auto max-w-xl px-1 pb-8 pt-2" : "mx-auto max-w-7xl px-6 pb-14 pt-32 lg:px-8 lg:pb-20 lg:pt-36"}>

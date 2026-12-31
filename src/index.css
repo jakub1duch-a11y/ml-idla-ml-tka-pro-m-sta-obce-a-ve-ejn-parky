@@ -882,7 +882,8 @@ html.lenis { scroll-behavior: auto; }
 }
 .mlz-site-header--light .mlz-header-bar a.mlz-header-cta,
 .mlz-site-header--light .mlz-header-bar a.mlz-header-cta:hover {
-  color: var(--brand-on-primary);
+  /* Cyan CTA needs dark ink in both header themes. Mobile outline keeps its own rule. */
+  color: #071f29;
 }
 .mlz-site-header--light .mlz-header-bar .mlz-lang-panel a,
 .mlz-site-header--light .mlz-header-bar .mlz-lang-panel a:hover {

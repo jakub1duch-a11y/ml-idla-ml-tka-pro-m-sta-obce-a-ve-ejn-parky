@@ -20,3 +20,9 @@ test('Mobile hero preserves full media and no unverified school image/model or l
  const source=read('src/components/produkt/simple/ProductSalesStory.jsx');
  assert.doesNotMatch(source,/Školka\.webp|MRKEV_STEP_STUDIO_R02/);
 });
+test('R12 truthful cinematic hero layout and sticky fallback do not mount unverified CAD',()=>{
+ const s=read('src/components/produkt/simple/ProductSalesStory.jsx');assert.match(s,/contextHero/);assert.match(s,/mlz-hero-cinematic/);assert.match(s,/mlz-hero-studio/);
+ const nav=read('src/components/produkt/simple/ProductDetailNav.jsx');assert.match(nav,/slot.current.getBoundingClientRect/);assert.match(nav,/root.getBoundingClientRect/);assert.match(nav,/header\?\.addEventListener\('transitionend'/);
+ assert.match(read('src/components/produkt/simple/ProductDetailNav.css'),/\.mlz-detail-nav\.is-pinned\{position:fixed/);
+ const p=read('src/components/produkt/simple/ProductPage.jsx');assert.ok(p.indexOf('<ProductSalesHero')<p.indexOf('<MrakFamilyCarousel'));assert.match(p,/<MrakFamilyCarousel[^>]*embedded/);
+});

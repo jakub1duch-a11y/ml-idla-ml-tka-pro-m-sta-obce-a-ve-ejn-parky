@@ -5,6 +5,22 @@ import {URL} from 'node:url';
 import {ARCHITECT_PRODUCT_FAMILIES,isArchitectFamilyProduct} from '../src/lib/architectProductFamilies.mjs';
 
 const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
+test('Mistlab explicit view selection coexists with scroll and reduced motion',()=>{
+ const stage=read('src/components/mistlab/MistModelStage.jsx');
+ const hud=read('src/components/mistlab/MistHud.jsx');
+ const css=read('src/styles/mistlab.css');
+ assert.match(stage,/viewMode: 'auto'/);
+ assert.match(stage,/style.setProperty\('--scroll-mix', value.toFixed\(3\)\)/);
+ assert.match(stage,/state.viewMode === 'top' \? 1 : \(state.viewMode === 'side' \|\| reduced \? 0 : undefined\)/);
+ assert.match(stage,/style=\{manualMix === undefined \? undefined : \{ '--mix': manualMix \}\}/);
+ assert.match(stage,/active: state.play && !reduced/);
+ assert.match(stage,/onReset=\{\(\) => setState\(DEFAULTS\)\}/);
+ assert.match(hud,/reduced \? \[\['side','Z boku'\],\['top','Shora'\]\] : \[\['auto','Posunem'\],\['side','Z boku'\],\['top','Shora'\]\]/);
+ assert.match(hud,/aria-pressed=\{selectedView === mode\}/);
+ assert.match(hud,/set\(\{ viewMode: mode \}\)/);
+ assert.match(css,/--mix:var\(--scroll-mix,0\)/);
+ assert.match(css,/\.mist-hud-views\{display:flex;flex-wrap:wrap/);
+});
 test('architect family selection accepts exact public catalogue slugs, not names or archived aliases',()=>{
  const slugs=ARCHITECT_PRODUCT_FAMILIES.flatMap(f=>f.slugs);
  assert.equal(new Set(slugs).size,slugs.length);

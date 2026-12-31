@@ -27,8 +27,8 @@ export default function HomeInquiryCTA() {
             <li><PencilLine size={19} aria-hidden="true" /><span>Krátký popis</span></li>
             <li><ImageIcon size={19} aria-hidden="true" /><span>Fotografie (nepovinná)</span></li>
           </ul>
-          <Link className="mlz-project-cta__action" to="/poptavka">Poptat řešení <ArrowRight size={21} aria-hidden="true" /></Link>
-          <p className="mlz-project-cta__note">Otevře se poptávkový formulář. Fotografie a výkresy můžete přiložit tam, nikoli zde.</p>
+          <Link className="mlz-project-cta__action" to="/navrh-do-prostoru">Navrhnout řešení <ArrowRight size={21} aria-hidden="true" /></Link>
+          <p className="mlz-project-cta__note">Označte místo na mapě, přiložte fotku nebo ho popište.</p>
         </div>
       </div>
     </section>

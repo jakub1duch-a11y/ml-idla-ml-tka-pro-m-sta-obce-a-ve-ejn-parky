@@ -10,7 +10,7 @@ export function spaceDescription({type='',address='',point=null}={}){
  const label=SPACE_TYPES.find(([key])=>key===type)?.[1];
  return [label?'Typ prostoru: '+label:'',address?'Místo instalace: '+address.trim().slice(0,200):'',point?'Mapový bod (GPS): '+point.lat.toFixed(5)+', '+point.lng.toFixed(5):''].filter(Boolean).join('\n');
 }
-function PointPicker({point,onPoint}){
+export function PointPicker({point,onPoint,immersive=false}){
  const host=useRef(null),map=useRef(null),marker=useRef(null),[err,setErr]=useState(false);
  const onChange=useRef(onPoint);onChange.current=onPoint;
  useEffect(()=>{
@@ -20,15 +20,18 @@ function PointPicker({point,onPoint}){
    const start=point?[point.lat,point.lng]:[49.82,15.46];
    const m=L.map(host.current,{scrollWheelZoom:false,keyboard:true,attributionControl:true}).setView(start,point?15:7);
    map.current=m;
-   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',referrerPolicy:'strict-origin-when-cross-origin'}).addTo(m);
+   const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',referrerPolicy:'strict-origin-when-cross-origin'}).addTo(m);
+   tiles.on('tileerror',()=>setErr(true));
    const pin=(latlng)=>{if(marker.current)marker.current.setLatLng(latlng);else marker.current=L.circleMarker(latlng,{radius:9,color:'#fff',weight:3,fillColor:'#0E4D57',fillOpacity:1}).addTo(m)};
    if(point)pin(start);
-   m.on('click',e=>{pin(e.latlng);onChange.current({lat:e.latlng.lat,lng:e.latlng.lng})});
+   const choose=(latlng)=>{pin(latlng);onChange.current({lat:latlng.lat,lng:latlng.lng})};
+   m.on('click',e=>choose(e.latlng));
+   m.on('keypress',e=>{if(immersive&&e.originalEvent?.key==='Enter')choose(m.getCenter())});
    m.invalidateSize();
   }catch{setErr(true)}
   return()=>{stopped=true;if(map.current){map.current.remove();map.current=null;marker.current=null}};
  },[]);
- return <div><p className="mb-2 text-xs text-[#49636A]">Klikněte na místo v mapě. Přibližte podle potřeby; nepovolujeme automatické zjišťování polohy.</p><div ref={host} role="region" aria-label="Mapa pro výběr umístění projektu" className="h-60 w-full overflow-hidden rounded-xl border border-[#CBDDDE] bg-[#EAF4F3]"/>{err&&<p role="status" className="mt-2 text-sm">Mapa není dostupná. Místo zadejte textem nebo přiložte snímek.</p>}<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer" className="mt-2 block text-xs text-[#0E4D57] underline">Nahlásit chybu mapy</a></div>
+ return <div><p className="mb-2 text-xs text-[#49636A]">Klikněte na místo v mapě. Přibližte podle potřeby; nepovolujeme automatické zjišťování polohy.</p><div ref={host} role="region" aria-label="Mapa pro výběr umístění projektu" className={immersive?'space-map-canvas':'h-60 w-full overflow-hidden rounded-xl border border-[#CBDDDE] bg-[#EAF4F3]'}/>{immersive&&<button type="button" className="space-center-pin" onClick={()=>{const m=map.current;if(m&&!err)m.fire('click',{latlng:m.getCenter()})}} disabled={err}>Označit střed mapy</button>}{err&&<p role="status" className="mt-2 text-sm">Mapa není dostupná. Místo zadejte textem nebo přiložte snímek.</p>}<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer" className="mt-2 block text-xs text-[#0E4D57] underline">Nahlásit chybu mapy</a></div>
 }
 export default function ProjectSpaceFields({value,onChange,attachments,disabled=false}){
  const [showMap,setShowMap]=useState(false);

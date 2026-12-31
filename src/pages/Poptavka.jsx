@@ -8,11 +8,12 @@ import { ArrowRight, Loader, Mail, MapPin, Phone } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { trackInquirySubmitted } from '@/lib/ga4';
+import SpaceProposalStory from '@/components/forms/SpaceProposalStory';
 import { setSEO } from '@/lib/seo';
 
 const input = 'mt-2 w-full border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none';
 
-export default function Poptavka({ embedded = false } = {}) {
+export default function Poptavka({ embedded = false, story = false } = {}) {
   const navigate = useNavigate();
   const attachments = useInquiryAttachments();
   const [routeSearchParams] = useSearchParams();
@@ -79,11 +80,11 @@ export default function Poptavka({ embedded = false } = {}) {
   useEffect(() => {
     if (embedded) return;
     setSEO({
-      title: 'Nezávazná poptávka | MLŽIDLA®',
+      title: story?'Návrh mlžení pro váš prostor | MLŽIDLA®':'Nezávazná poptávka | MLŽIDLA®',
       description: 'Navrhneme architektonický mlžicí systém podle typu místa, provozu a technických podmínek.',
-      canonicalPath: '/poptavka',
+      canonicalPath: story?'/navrh-do-prostoru':'/poptavka',
     });
-  }, [embedded]);
+  }, [embedded,story]);
 
   useEffect(() => {
     if (!embedded && window.location.hash === '#prilohy') {
@@ -158,6 +159,7 @@ export default function Poptavka({ embedded = false } = {}) {
     }
   };
 
+  if (story) return <SpaceProposalStory form={form} change={change} space={space} setSpace={setSpace} attachments={attachments} sending={sending} error={error} contactConfirmed={contactConfirmed} setContactConfirmed={setContactConfirmed} privacyConsent={privacyConsent} setPrivacyConsent={setPrivacyConsent} onSubmit={submit} initialProduct={initialProduct} lockedProduct={Boolean(assembly||mrakVariantName)}/>;
   return (
     <div className="bg-background">
       <section className={embedded ? "mx-auto max-w-xl px-1 pb-8 pt-2" : "mx-auto max-w-7xl px-6 pb-14 pt-32 lg:px-8 lg:pb-20 lg:pt-36"}>

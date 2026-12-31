@@ -328,6 +328,7 @@ const AuthenticatedApp = () => {
         <Route path="/blog/:slug" element={<BlogDetail />} />
 
         <Route path="/poptavka" element={<Poptavka />} />
+        <Route path="/navrh-do-prostoru" element={<Poptavka story />} />
         <Route path="/zadost-o-podklady" element={<ZadostOPodklady />} />
         <Route path="/ppc/mlzitka-pro-mesta-obce" element={<PpcLanding variant="mesta" />} />
         <Route path="/ppc/mlzitka-namesti-parky" element={<PpcLanding variant="parky" />} />

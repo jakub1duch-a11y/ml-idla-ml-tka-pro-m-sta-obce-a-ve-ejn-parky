@@ -30,10 +30,10 @@ test('LINEA zachovává vlastní detail R053, společný film jasně označí',(
 test('LÍZÁTKO nový schválený typ návrhu R042 pouze jako návrh',()=>{
  const p=find('LÍZÁTKO');
  assert.match(p.desktopPoster,/LIZATKO.*R042_NAVRH/);
- assert.match(p.desktopOrigin,/Návrh/);
+ assert.match(p.desktopOrigin,/^Ilustrační vizualizace/);assert.equal(p.desktopKind,'proposal');
  assert.match(p.origin,/Katalogový/);
 });
-test('Pouze 3 doložené filmy přes široký desktop, mobil a neaktivní karty bez videa',()=>{
+test('Registr médií: pouze 3 doložené filmy mají široký zdroj, mobil a neaktivní bez videa',()=>{
  assert.deepEqual(FILM_PRODUCTS.filter(p=>p.video).map(p=>p.name),['BENDY','TEEPEE','LINEA']);
  for(const p of FILM_PRODUCTS){
   const mobile=resolveHomeProductMedia(p,false,true);
@@ -54,8 +54,12 @@ test('Native FHD kontrola odmítá portrét, nízké rozlišení i vadné hodnot
 });
 test('Komponenta zachovává viditelný původ, ovládání a záměrný fallback',()=>{
  const s=fs.readFileSync('src/components/home/r35/HomeFilmProducts.jsx','utf8');
- const panel=fs.readFileSync('src/components/home/r35/HomeProductPanelMedia.jsx','utf8');
- assert.match(s,/onScroll=/);assert.match(s,/usePresentationStill/);
- assert.match(panel,/onLoadedMetadata=/);assert.match(panel,/onError=/);
- assert.match(panel,/h35-panel-origin/);assert.match(panel,/Náhled dočasně nedostupný/);
+ const panel=fs.readFileSync('src/components/home/r35/HomeSeriesVisual.jsx','utf8');
+ assert.match(s,/usePresentationStill/); assert.match(s,/seriesScrollPosition/);
+ assert.match(s,/if\(!cinematic\|\|!near\)return/);
+ assert.match(s,/addEventListener\('scroll',schedule,\{passive:true\}\)/);
+ assert.match(s,/removeEventListener\('scroll',schedule\)/); assert.match(s,/cancelAnimationFrame/);
+ assert.match(s,/candidate\.kind==='proposal'\?resolveHomeProductMedia\(p,false,true\):candidate/);
+ assert.match(panel,/onLoad=/); assert.match(panel,/onError=/); assert.match(panel,/media\.fallback\?\.src/);
+ assert.match(panel,/lastReady/); assert.match(panel,/h35-series-caption/); assert.match(panel,/Náhled není dostupný/);
 });

@@ -17,13 +17,12 @@ test('MRAK and LINEA alternate distinct original approved family images',()=>{
   assert.ok(item.alternates.length>0);assert.ok(item.alternates.every(x=>x.src!==item.src));
  }
 });
-test('active visible motion only, no label overlays, pause and static controls',()=>{
+test('active 9-series uses deterministic scroll, static fallback and visible provenance',()=>{
  const layout=fs.readFileSync('src/components/home/r35/HomeFilmProducts.jsx','utf8');
- const media=fs.readFileSync('src/components/home/r35/HomeProductPanelMedia.jsx','utf8');
- assert.match(layout,/allowPhotos = !still && !paused && visible/);
- assert.match(layout,/allowRotate={allowPhotos&&selected}/);
- assert.doesNotMatch(layout,/h35-panel-shade|h35-panel-copy/);
- assert.match(layout,/Pozastavit střídání fotografií/);
- assert.match(media,/if\(!allowRotate\|\|cycle<2\)return/);
- assert.match(media,/img\.onload/);assert.doesNotMatch(media,/Náhled dočasně nedostupný/);
+ const media=fs.readFileSync('src/components/home/r35/HomeSeriesVisual.jsx','utf8');
+ assert.match(layout,/cinematic=wide&&!still/); assert.match(layout,/!cinematic&&<InlineSeriesVisual/);
+ assert.match(layout,/aria-current=\{active\?'true':undefined\}/);
+ assert.doesNotMatch(layout,/setTimeout|autoPlay|onMouseEnter|chooseCarouselMedia/);
+ assert.match(media,/clipPath/); assert.match(media,/lastReady/); assert.match(media,/h35-series-caption/);
+ assert.doesNotMatch(media,/<video/);
 });

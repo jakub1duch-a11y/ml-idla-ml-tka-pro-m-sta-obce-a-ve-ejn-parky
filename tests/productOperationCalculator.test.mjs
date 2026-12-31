@@ -31,3 +31,13 @@ test('session count never exceeds the selected event duration', () => {
   assert.equal(estimateM2Water({ nozzles: null, hours: 8 }), null);
   assert.equal(estimateM2Water({ nozzles: 0, hours: 8 }), null);
 });
+
+import { nozzleCountLabel } from '../src/lib/productOperationCalculator.js';
+test('Czech nozzle labels are grammatical for 1, 2–4 and 5+ and do not invent invalid counts', () => {
+  assert.equal(nozzleCountLabel(1), '1 tryska');
+  assert.equal(nozzleCountLabel(1, true), '1 trysku');
+  assert.equal(nozzleCountLabel(3), '3 trysky');
+  assert.equal(nozzleCountLabel(4, true), '4 trysky');
+  assert.equal(nozzleCountLabel(10), '10 trysek');
+  assert.equal(nozzleCountLabel(null), '');
+});

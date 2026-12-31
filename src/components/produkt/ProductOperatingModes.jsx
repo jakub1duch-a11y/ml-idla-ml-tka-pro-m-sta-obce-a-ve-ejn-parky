@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Clock3, Droplets, SlidersHorizontal } from 'lucide-react';
-import { estimateM2Water } from '@/lib/productOperationCalculator';
+import { estimateM2Water, nozzleCountLabel } from '@/lib/productOperationCalculator';
 import { exactNozzles, operatingVariant } from '@/lib/productWaterEstimate';
 import './product-configurator-layout.css';
 
@@ -79,7 +79,7 @@ export default function ProductOperatingModes({ product, units = 1, onProfileCha
     {variants.length > 1 && <label className="mt-6 block text-sm font-bold">Varianta produktu
       <select className={inputClass} value={variantIndex} onChange={event => selectVariant(Number(event.target.value))}>
         <option value={-1}>Vyberte provedení</option>
-        {variants.map((v, i) => <option key={v.name} value={i}>{v.name}{exactNozzles(product, v.name) ? ' · ' + exactNozzles(product, v.name) + ' trysek' : ''}</option>)}
+        {variants.map((v, i) => <option key={v.name} value={i}>{v.name}{exactNozzles(product, v.name) ? ' · ' + nozzleCountLabel(exactNozzles(product, v.name)) : ''}</option>)}
       </select>
     </label>}
     {count === null && <label className="mt-5 block text-sm font-bold">Počet trysek na jeden kus (podle dokumentace)
@@ -100,7 +100,7 @@ export default function ProductOperatingModes({ product, units = 1, onProfileCha
     </div>
     <div aria-live="polite" className="mt-6 rounded-2xl bg-[#EAF7FA] p-4 sm:p-5">
       {estimate ? <>
-        <p className="flex items-center gap-2 text-sm font-bold text-[#087E9D]"><Droplets size={18}/> Modelová spotřeba pro {estimate.totalNozzles} trysek M2</p>
+        <p className="flex items-center gap-2 text-sm font-bold text-[#087E9D]"><Droplets size={18}/> Modelová spotřeba pro {nozzleCountLabel(estimate.totalNozzles, true)} M2</p>
         <p className="mt-3 text-3xl font-bold tabular-nums sm:text-4xl">{number(estimate.litres[0])}–{number(estimate.litres[1])} <span className="text-base">litrů</span></p>
         <div className="mt-4 grid grid-cols-2 gap-3 text-sm"><div className="rounded-xl bg-white p-3"><Clock3 size={16} className="text-[#087E9D]"/><span className="mt-2 block text-[#4C6776]">Skutečná doba mlžení</span><strong>{number(estimate.activeMinutes)} minut</strong></div><div className="rounded-xl bg-white p-3"><Droplets size={16} className="text-[#087E9D]"/><span className="mt-2 block text-[#4C6776]">Spotřeba v m³</span><strong>{number(estimate.cubicMeters[0])}–{number(estimate.cubicMeters[1])} m³</strong></div></div>
       </> : <p className="text-sm leading-6 text-[#35546B]">Pro výpočet chybí potvrzený počet trysek nebo typ trysek M2. Bez těchto údajů spotřebu neodhadujeme. Údaje doplníme podle technické dokumentace konkrétní varianty.</p>}

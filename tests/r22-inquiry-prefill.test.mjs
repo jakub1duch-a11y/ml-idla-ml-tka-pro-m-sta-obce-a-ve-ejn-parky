@@ -5,7 +5,12 @@ test('Project form binds campaign selection, displays selected product and ancho
  const source=fs.readFileSync(new URL('../src/pages/Poptavka.jsx',import.meta.url),'utf8');
  assert.match(source,/resolveInquiryIntent\(searchParams\)/);
  assert.match(source,/value=\{form\.produkt\}[^>]*onChange=\{change\('produkt'\)\}/);
- assert.match(source,/id="prilohy"/);
+ const fields=fs.readFileSync(new URL('../src/components/forms/ProjectSpaceFields.jsx',import.meta.url),'utf8');
+ assert.match(source,/<ProjectSpaceFields value=\{space\} onChange=\{setSpace\} attachments=\{attachments\} disabled=\{sending\}\/>/);
+ assert.match(fields,/id="prilohy"[\s\S]*?<InquiryAttachments attachments=\{attachments\} disabled=\{disabled\}/);
+ assert.match(source,/window\.location\.hash === '#prilohy'/);
+ assert.match(source,/document\.getElementById\('prilohy'\)\?\.scrollIntoView/);
+ assert.match(source,/const searchParams = embedded \|\| story \? new URLSearchParams\(\) : routeSearchParams/);
  assert.match(source,/service_type: form\.produkt/);
 });
 import {resolveInquiryIntent} from '../src/lib/inquiryIntent.js';

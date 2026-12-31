@@ -40,6 +40,7 @@ test('one stage, no live video seek, opt-in player, QA manifest explicit, access
  assert.equal((s.match(/<HomeHeroProposalScene/g)||[]).length,1);assert.equal((m.match(/<video/g)||[]).length,1);
  assert.match(s,/hekr-r05-motion-qa/);assert.match(s,/scene.sequence\?\.status==='approved'/);
  assert.match(s,/aria-current=/);assert.match(s,/href="#h35-produkty"/);assert.match(s,/HOME_HERO_SEQUENCE.slice\(1\)/);
+ assert.match(s,/posterReady.includes\(targetKey\)/);assert.match(s,/<HomeHeroPosterDeck/);
  assert.equal((s.match(/to="\/poptavka"/g)||[]).length,1);
  assert.match(m,/videoRequested&&!failed&&!sequence/);assert.match(m,/if\(playing\)v.play\(\)/);
  assert.match(f,/createImageBitmap/);assert.match(f,/bitmap.close\(\)/);assert.match(f,/FRAME_PENDING_LIMIT/);

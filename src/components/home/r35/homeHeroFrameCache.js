@@ -8,8 +8,11 @@ export function frameWindow(index,direction,count,max=FRAME_CACHE_LIMIT){
  const want=clamp(index,0,count-1),dir=direction<0?-1:1,items=[];
  const add=n=>{if(n>=0&&n<count&&!items.includes(n)&&items.length<max)items.push(n);};
  add(want);
+ for(let offset=1;offset<=5;offset++)add(want+offset*dir);
+ for(let offset=1;offset<=2;offset++)add(want-offset*dir);
+ // At either end, fill the remaining slots on the available side.
  for(let offset=1;items.length<Math.min(max,count)&&offset<count;offset++){
-  add(want+offset*dir);if(offset<3||items.length<max-2)add(want-offset*dir);
+  add(want+offset*dir);add(want-offset*dir);
  }
  return items;
 }

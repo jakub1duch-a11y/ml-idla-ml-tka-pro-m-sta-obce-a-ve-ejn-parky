@@ -12,3 +12,20 @@ export function seriesScrollPosition(centers, target) {
   const mix=blend*blend*(3-2*blend);
   return {index,next,mix,active:mix>=.5?next:index};
 }
+
+// R02: a reversible interface wipe; no scaling or compositing of source photos.
+export function seriesWipeGeometry(mix) {
+  const p=Number.isFinite(mix)?Math.max(0,Math.min(1,mix)):0;
+  const edge=(1-p)*100;
+  const bevel=(p===0||p===1)?0:3*Math.sin(Math.PI*p);
+  const clamp=value=>Math.round(Math.max(0,Math.min(100,value))*10000)/10000;
+  const top=clamp(edge+bevel), bottom=clamp(edge-bevel);
+  return {
+    clipPath:`polygon(${top}% 0, 100% 0, 100% 100%, ${bottom}% 100%)`,
+    seamClip:`polygon(${clamp(top-.12)}% 0, ${clamp(top+.12)}% 0, ${clamp(bottom+.12)}% 100%, ${clamp(bottom-.12)}% 100%)`,
+  };
+}
+export function seriesRowFocus(position, rowIndex) {
+  const cursor=position.index+(position.next===position.index?0:position.mix);
+  return Math.max(0,1-Math.abs(rowIndex-cursor));
+}

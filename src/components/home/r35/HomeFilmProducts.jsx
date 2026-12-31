@@ -6,7 +6,7 @@ import {FILM_PRODUCTS} from '@/components/home/r35/homeFilmData';
 import {resolveHomeProductMedia} from '@/components/home/r35/homeProductMedia';
 import {PORTFOLIO_PRIMARY} from '@/lib/productPortfolio.mjs';
 import HomeSeriesVisual,{SeriesImage} from '@/components/home/r35/HomeSeriesVisual';
-import {seriesScrollPosition} from './seriesScrollMath';
+import {seriesRowFocus,seriesScrollPosition} from './seriesScrollMath';
 import './home-series-scroll.css';
 
 const wideQuery='(min-width: 900px) and (min-height: 560px)';
@@ -50,17 +50,17 @@ export default function HomeFilmProducts(){
   const jump=i=>{const el=rows.current[i];if(!el)return;const b=el.getBoundingClientRect();
     window.scrollTo({top:window.scrollY+b.top+b.height/2-window.innerHeight*.55,behavior:'auto'});};
   return <section ref={section} className={'h35-products h35-series'+(cinematic?' is-cinematic':' is-static')+(!wide&&!still?' is-mobile-motion':'')} id="h35-produkty" aria-labelledby="h35-products-title" data-no-scroll-motion>
-    <div className="h35-head h35-series-head">
+    <div className="h35-series-paper h35-series-paper--intro"><div className="h35-head h35-series-head">
       <div><p className="h35-kicker">Kolekce / MLŽIDLA</p><h2 id="h35-products-title">Devět řad.<br/><span>Jedna myšlenka.</span></h2></div>
       <div className="h35-series-intro"><p>Od štíhlé nerezové linie po prostorovou sochu. Prolistujte si tvary a najděte řešení, které patří právě k vašemu místu.</p><Link className="h35-link" to="/katalog-mlzitek">Všechny produkty <ArrowRight size={17} aria-hidden="true"/></Link></div>
-    </div>
+    </div></div>
     <div className="h35-series-layout">
       {cinematic&&<div className="h35-series-sticky"><div className="h35-series-rail"><span>Produktové portfolio</span><span><ArrowDown size={14} aria-hidden="true"/> Rolujte pro další řadu</span></div><HomeSeriesVisual items={items} position={position} near={near}/></div>}
       <ol className="h35-series-list">
         {items.map((product,i)=>{
           const active=cinematic&&position.active===i;
           const group=i%3===0?GROUPS[Math.floor(i/3)]:null;
-          return <li ref={el=>{rows.current[i]=el;}} key={product.to} className={'h35-series-row'+(active?' is-current':'')} data-series={product.name}>
+          return <li ref={el=>{rows.current[i]=el;}} key={product.to} className={'h35-series-row'+(active?' is-current':'')} data-series={product.name} style={cinematic?{'--series-focus':seriesRowFocus(position,i)}:undefined}>
             {group&&<span className="h35-series-group">{group}</span>}
             {!cinematic&&<InlineSeriesVisual key={product.media.src} product={product}/>}
             <div className="h35-series-line"><span className="h35-series-num">{String(i+1).padStart(2,'0')}</span>
@@ -70,6 +70,6 @@ export default function HomeFilmProducts(){
         })}
       </ol>
     </div>
-    <div className="h35-series-end"><span>09 / 09 · Objevte všechny varianty</span><Link className="h35-link" to="/katalog-mlzitek">Otevřít katalog <ArrowRight size={17}/></Link></div>
+    <div className="h35-series-paper h35-series-paper--outro"><div className="h35-series-end"><span>09 / 09 · Objevte všechny varianty</span><Link className="h35-link" to="/katalog-mlzitek">Otevřít katalog <ArrowRight size={17}/></Link></div></div>
   </section>;
 }

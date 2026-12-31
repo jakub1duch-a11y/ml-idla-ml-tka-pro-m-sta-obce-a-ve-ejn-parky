@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import { seriesWipeGeometry } from './seriesScrollMath';
 
 export function SeriesImage({media, name, onReady, decorative=false, eager=false}) {
   const [failed,setFailed]=useState(false);
@@ -20,6 +21,7 @@ export default function HomeSeriesVisual({items,position,near}) {
   const mark=(src,media)=>setReady(prev=>prev[src]?.origin===media.origin&&prev[src]?.src===media.src?prev:{...prev,[src]:media});
   const baseReady=Boolean(ready[a.media.src]), nextReady=Boolean(ready[b.media.src]);
   const visibleMix=nextReady?(baseReady?mix:mix>=.5?1:0):0;
+  const wipe=seriesWipeGeometry(visibleMix);
   const shown=visibleMix>=.5?b:baseReady?a:lastReady;
   useEffect(()=>{if(shown&&ready[shown.media.src])setLastReady(old=>old?.media.src===shown.media.src?old:shown);},[shown,ready]);
   const product=shown||a;
@@ -29,8 +31,8 @@ export default function HomeSeriesVisual({items,position,near}) {
     <div className="h35-series-aperture">
       {!baseReady&&lastReady&&lastReady.media.src!==a.media.src&&<div className="h35-series-layer" key={'held:'+lastReady.media.src}><SeriesImage media={ready[lastReady.media.src]||lastReady.media} name={lastReady.name} decorative eager={near}/></div>}
       <div className="h35-series-layer" key={a.media.src} style={{opacity:baseReady?1:0}}><SeriesImage key={a.media.src} media={a.media} name={a.name} decorative eager={near} onReady={m=>mark(a.media.src,m)}/></div>
-      {next!==index&&<div className="h35-series-layer h35-series-layer-next" key={b.media.src} style={{clipPath:'inset(0 0 0 '+(100-visibleMix*100)+'%)'}}><SeriesImage key={b.media.src} media={b.media} name={b.name} decorative eager={near} onReady={m=>mark(b.media.src,m)}/></div>}
-      {visibleMix>0&&visibleMix<1&&<div className="h35-series-cut" style={{left:(100-visibleMix*100)+'%'}} aria-hidden="true"/>}
+      {next!==index&&<div className="h35-series-layer h35-series-layer-next" key={b.media.src} style={{clipPath:wipe.clipPath}}><SeriesImage key={b.media.src} media={b.media} name={b.name} decorative eager={near} onReady={m=>mark(b.media.src,m)}/></div>}
+      {visibleMix>0&&visibleMix<1&&<div className="h35-series-cut" style={{clipPath:wipe.seamClip}} aria-hidden="true"/>}
     </div>
     <figcaption className="h35-series-caption">
       <div><span className="h35-series-code">{ordinal} / 09</span><strong>{product.name}</strong><small>{caption}</small></div>

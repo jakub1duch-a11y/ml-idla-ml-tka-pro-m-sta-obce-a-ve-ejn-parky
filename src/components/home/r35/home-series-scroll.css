@@ -59,3 +59,30 @@
 @supports(animation-timeline:view()){@media(max-width:899px){.h35-series.is-mobile-motion .h35-series-inline{animation:hekr-series-mobile-open linear both;animation-timeline:view();animation-range:entry 0% entry 75%}}}
 @keyframes hekr-series-mobile-open{from{clip-path:inset(0 0 25% 0);opacity:.86}to{clip-path:inset(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){.h35-series *{transition:none!important;animation:none!important;clip-path:none!important}}
+
+/* R02 — brushed-metal editorial: clean reading surfaces around the petrol film. */
+.h35 .h35-series{padding-block:0;background:#102b3a}
+.h35 .h35-series::before{opacity:1;animation:none;transform:none;background:repeating-linear-gradient(105deg,rgba(214,243,243,.022) 0px,rgba(214,243,243,.022) 1px,transparent 1px,transparent 6px),radial-gradient(ellipse at 10% 18%,rgba(27,138,153,.18),transparent 54%),linear-gradient(180deg,#102b3a,#0c2836 55%,#102b3a)}
+.h35 .h35-series-paper{position:relative;background:#f2f7f8;color:#102b3a}
+.h35 .h35-series-paper--intro{padding-block:clamp(54px,8vw,108px) clamp(42px,5vw,75px);border-bottom:1px solid #c8d6d5}
+.h35 .h35-series-paper--intro h2{color:#102b3a}
+.h35 .h35-series-paper--intro h2 span,.h35 .h35-series-paper .h35-kicker{color:#0e4d57}
+.h35 .h35-series-paper .h35-series-intro p{color:#375763}
+.h35 .h35-series-paper .h35-link{color:#0e4d57;border-color:#0e4d57}
+.h35 .h35-series-paper .h35-link:hover{color:#102b3a;border-color:#102b3a}
+.h35 .h35-series-paper :is(a,button):focus-visible{outline:2px solid #0e4d57;outline-offset:3px}
+.h35 .h35-series-layout{margin:0 auto;padding-block:clamp(42px,6vw,90px) clamp(36px,5vw,74px)}
+.h35-series-visual{outline:1px solid #799a9e;box-shadow:0 24px 70px rgba(6,25,35,.28)}
+.h35-series-aperture{height:clamp(248px,min(48svh,42vw),580px)}
+.h35-series-photo.is-studio{padding:clamp(0px,.8vw,12px)}
+.h35-series-caption{background:#f2f7f8;border-top:1px solid #bdcdcf}
+.h35-series-cut{inset:0;width:auto;height:auto;background:#a5f3f5;box-shadow:none}
+.h35 .h35-series.is-cinematic .h35-series-row .h35-series-details{opacity:calc(.78 + var(--series-focus,0)*.22);transform:translateY(calc((1 - var(--series-focus,0))*4px));transition:none}
+.h35 .h35-series.is-cinematic .h35-series-row:focus-within .h35-series-details{opacity:1;transform:none}
+.h35 .h35-series.is-cinematic .h35-series-row::before{content:"";position:absolute;left:-12px;width:3px;top:20px;bottom:20px;background:#a7eff2;opacity:var(--series-focus,0);transform-origin:center;transform:scaleY(calc(.28 + var(--series-focus,0)*.72));pointer-events:none}
+.h35 .h35-series-paper--outro{background:#fff;border-top:1px solid #c8d6d5}
+.h35 .h35-series-paper .h35-series-end{margin:0 auto;padding-block:clamp(22px,3vw,42px);color:#375763}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.h35 .h35-series-paper .h35-series-head,.h35 .h35-series-paper .h35-series-end{animation:hekr-series-paper-enter linear both;animation-timeline:view();animation-range:entry 0% entry 75%}}}
+@keyframes hekr-series-paper-enter{from{transform:translateY(12px);opacity:.88}to{transform:none;opacity:1}}
+/* Mobile reveals the interface without clipping true product shapes. */
+@keyframes hekr-series-mobile-open{from{transform:translateY(8px);opacity:.9}to{transform:none;opacity:1}}

@@ -35,7 +35,7 @@ export default function HomeFilmHero(){
  },[]);
  useEffect(()=>{
   if(!('IntersectionObserver' in window)||!stageRef.current)return;
-  const io=new IntersectionObserver(([entry])=>setNear(entry.isIntersecting),{rootMargin:'240px 0px'});
+  const io=new IntersectionObserver(([entry])=>setNear(entry.isIntersecting),{rootMargin:'0px'});
   io.observe(stageRef.current);return()=>io.disconnect();
  },[]);
  useEffect(()=>{
@@ -48,6 +48,7 @@ export default function HomeFilmHero(){
   return()=>controller.abort();
  },[wide,still]);
  useEffect(()=>{if(!near||!visible||still)setPlayback(EMPTY_PLAYBACK);},[near,visible,still]);
+ useEffect(()=>{setPlayback(old=>old.id&&old.id!==scene.id?EMPTY_PLAYBACK:old);},[scene.id]);
  useEffect(()=>{
   if(!near||!visible||still||activeChapter>=HOME_HERO_SEQUENCE.length-1)return;
   const id=setTimeout(()=>{if(near&&visible){const img=new Image();img.fetchPriority='low';img.src=proposalMedia(HOME_HERO_SEQUENCE[activeChapter+1],wide).poster;}},1400);

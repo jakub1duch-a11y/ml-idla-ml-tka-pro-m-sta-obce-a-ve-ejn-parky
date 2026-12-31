@@ -1,6 +1,6 @@
 import React,{useEffect,useId,useRef,useState} from 'react';
 import {ChevronLeft,ChevronRight,Maximize2,X,ImageOff} from 'lucide-react';
-import {getPortfolioPrimary,getPortfolioEntries} from '@/lib/productPortfolio.mjs';
+import {getPortfolioPrimary,getPortfolioEntries,getPortfolioGroups,filterPortfolioEntries,getPortfolioMediaGroup,PORTFOLIO_GROUP_LABELS} from '@/lib/productPortfolio.mjs';
 import {getReviewedViewerPhotos,isAvenueDesignPhoto} from '@/lib/productPageMedia';
 import {isProductDesignPhoto} from '@/lib/productDesignHero';
 import {responsiveProductSrcSet} from '@/lib/responsiveProductMedia';
@@ -21,10 +21,14 @@ export function ProductPortfolioCover({product}) {
 
 const shortLabel=item=>item.label==='Další produktový pohled'?'Produktový pohled':item.label==='Katalogový produktový náhled'?'Katalogový pohled':item.label;
 export default function ProductPortfolio({product}) {
- const entries=getPortfolioEntries(product,getReviewedViewerPhotos(product),url=>isAvenueDesignPhoto(url)||isProductDesignPhoto(url));
+ const allEntries=getPortfolioEntries(product,getReviewedViewerPhotos(product),url=>isAvenueDesignPhoto(url)||isProductDesignPhoto(url));
+ const groups=getPortfolioGroups(allEntries);
  const id=useId(),dialog=useRef(null),trigger=useRef(null),strip=useRef(null),pointer=useRef(null),suppress=useRef(0);
- const [index,setIndex]=useState(0),[ratios,setRatios]=useState({});
- useEffect(()=>{setIndex(0);setRatios({});},[product.slug]);
+ const [index,setIndex]=useState(0),[ratios,setRatios]=useState({}),[filter,setFilter]=useState('all');
+ const currentFilter=groups.includes(filter)?filter:'all';
+ const entries=filterPortfolioEntries(allEntries,currentFilter);
+ useEffect(()=>{setIndex(0);setRatios({});setFilter('all');},[product.slug]);
+ const chooseFilter=group=>{setFilter(group);setIndex(0);};
  const selected=entries[index]||entries[0],count=entries.length;
  const step=delta=>setIndex(i=>count?(i+delta+count)%count:0);
  const key=e=>{if(count>1&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();e.stopPropagation();if(e.key==='Home')setIndex(0);else if(e.key==='End')setIndex(count-1);else step(e.key==='ArrowRight'?1:-1);}};
@@ -40,12 +44,20 @@ export default function ProductPortfolio({product}) {
  return <section className="mlz-portfolio" id="produktove-portfolio" aria-labelledby={id} data-no-scroll-motion>
    <div className="mlz-portfolio-head"><div><p className="mlz-portfolio-eyebrow">Produktové portfolio · {product.name}</p><h2 id={id}>Produkt zblízka.</h2></div><p>Prohlédněte si vybrané pohledy a dostupné detaily mlžítka. Náhledy nejsou výkresy ani potvrzením výbavy konkrétní varianty.</p></div>
    <div className="mlz-portfolio-layout">
+     {groups.length>2&&<div className="mlz-portfolio-types" role="group" aria-label="Typ pohledu">
+      {groups.map(group=><button type="button" key={group} aria-pressed={currentFilter===group} onClick={()=>chooseFilter(group)}>{PORTFOLIO_GROUP_LABELS[group]}</button>)}
+     </div>}
      <figure className="mlz-portfolio-stage">
-      <button ref={trigger} className="mlz-portfolio-open" style={{'--portfolio-aspect':ratio}} type="button" onClick={open} onPointerDown={touchStart} onPointerUp={touchEnd} onPointerCancel={()=>{pointer.current=null}} onKeyDown={key} aria-label={'Zvětšit: '+shortLabel(selected)}>
+      <div className="mlz-portfolio-image-wrap"><button ref={trigger} className="mlz-portfolio-open" style={{'--portfolio-aspect':ratio}} type="button" onClick={open} onPointerDown={touchStart} onPointerUp={touchEnd} onPointerCancel={()=>{pointer.current=null}} onKeyDown={key} aria-label={'Zvětšit: '+shortLabel(selected)}>
        <PortfolioImage key={selected.url} item={selected} alt={product.name+' · '+selected.label} className="mlz-portfolio-main-image" sizes="(min-width:1024px) 920px, 100vw" onLoad={learn}/>
        <span className="mlz-portfolio-counter" aria-hidden="true">{countLabel}</span><span className="mlz-portfolio-zoom"><Maximize2 size={18}/><span>Zvětšit</span></span>
       </button>
-      <figcaption aria-live="polite"><span className="sr-only">Pohled {index+1} z {count}</span><strong>{shortLabel(selected)}</strong>{selected.caption&&<p>{selected.caption}</p>}</figcaption>
+      {count>1&&<div className="mlz-portfolio-stage-nav" role="group" aria-label="Přímé listování galerií" onKeyDown={key}>
+        <button type="button" className="mlz-portfolio-stage-arrow is-prev" aria-label="Předchozí pohled" onClick={()=>step(-1)}><ChevronLeft size={24} aria-hidden="true"/></button>
+        <button type="button" className="mlz-portfolio-stage-arrow is-next" aria-label="Další pohled" onClick={()=>step(1)}><ChevronRight size={24} aria-hidden="true"/></button>
+      </div>}
+      </div>
+      <figcaption aria-live="polite"><span className="sr-only">Pohled {index+1} z {count}</span><strong>{shortLabel(selected)}</strong><span className="mlz-portfolio-kind">{PORTFOLIO_GROUP_LABELS[getPortfolioMediaGroup(selected)]}</span>{selected.caption&&<p>{selected.caption}</p>}</figcaption>
      </figure>
      {count>1&&<div className="mlz-portfolio-controls" onKeyDown={key}>
        <button className="mlz-portfolio-arrow" type="button" aria-label="Předchozí náhled" onClick={()=>step(-1)}><ChevronLeft size={20}/></button>

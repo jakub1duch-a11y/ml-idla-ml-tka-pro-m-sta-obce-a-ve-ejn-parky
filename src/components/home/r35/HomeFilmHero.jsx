@@ -25,6 +25,21 @@ export default function HomeFilmHero() {
   const activeChapter=still?0:chapter;
   const proposal=PROPOSAL_CHAPTERS[activeChapter-1];
   const wide=film===HOME_FILM.wide;
+  // Warm the two approved chapter posters after the first hero has had priority.
+  // Never prefetch motion video, alternate viewport assets or static/Save-Data mode.
+  useEffect(()=>{
+    if(still||navigator.connection?.saveData)return undefined;
+    const posters=[];
+    const warm=()=>{
+      for(const chapter of PROPOSAL_CHAPTERS){
+        const img=new Image(); img.fetchPriority='low'; img.decoding='async';
+        img.src=proposalMedia(chapter,wide).poster; posters.push(img);
+      }
+    };
+    const idle=typeof window.requestIdleCallback==='function';
+    const handle=idle?window.requestIdleCallback(warm,{timeout:700}):window.setTimeout(warm,350);
+    return()=>{if(idle)window.cancelIdleCallback(handle);else window.clearTimeout(handle);posters.length=0;};
+  },[still,wide]);
   const progress=useTransform(scrollYProgress,[0,1],[0,1]);
   useEffect(()=>{
     const q=window.matchMedia('(min-width:1024px)');

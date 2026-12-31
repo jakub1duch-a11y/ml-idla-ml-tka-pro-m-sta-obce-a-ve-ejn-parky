@@ -9,6 +9,7 @@ import UsageMenu from '@/components/layout/UsageMenu';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import { getLocaleFromPath, ROUTE_MAP } from '@/lib/i18n';
 import { mistGuides } from '@/lib/mistGuides';
+import { headerScrollState } from '@/lib/headerScrollState';
 
 const PRODUCT_LINKS = [
 { label: 'Všechny produkty', sub: 'Kompletní katalog MLŽIDLA®', path: '/katalog-mlzitek', image: '/media/optimized/cfc837b23_image.webp', featured: true },
@@ -88,6 +89,7 @@ function hasLightPageTop(pathname = '/') {
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [headerVisible, setHeaderVisible] = useState(true);
+  const [inHeroStory, setInHeroStory] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileInquiry, setMobileInquiry] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
@@ -98,8 +100,9 @@ export default function Header() {
   const location = useLocation();
   const locale = getLocaleFromPath(location.pathname);
   const productDetail = location.pathname.startsWith('/produkt/');
-  const anyMenuOpen = mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen;
-  const lightHeader = scrolled || anyMenuOpen || hasLightPageTop(location.pathname);
+  const anyMenuOpen = mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen || accountOpen;
+  const onHomeStory = location.pathname === '/' && inHeroStory;
+  const lightHeader = (scrolled && !onHomeStory) || anyMenuOpen || hasLightPageTop(location.pathname);
   const referenceDetail = location.pathname.startsWith('/reference/');
   const internationalCopy = INTERNATIONAL_NAV[locale];
   const homePath = ROUTE_MAP.home[locale];
@@ -110,7 +113,6 @@ export default function Header() {
   const cancelClose = () => clearTimeout(timeoutRef.current);
   const mobileTriggerRef = useRef(null);
   const productTriggerRef = useRef(null);
-  const lastScrollYRef = useRef(0);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -136,15 +138,42 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      const currentY = window.scrollY;
-      setScrolled(currentY > 24);
-      setHeaderVisible(currentY < lastScrollYRef.current || currentY < 24);
-      lastScrollYRef.current = currentY;
+    // Main HOME and the future cinematic hero use one shared story boundary.
+    const isHome = location.pathname === '/';
+    let story = null;
+    let previous = { scrollY: Math.max(0, window.scrollY), visible: true, inStory: false };
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const nextStory = isHome ? document.querySelector('.h35 > .h35-hero-scroll') : null;
+      if (nextStory !== story) {
+        if (story) observer?.unobserve(story);
+        story = nextStory;
+        if (story) observer?.observe(story);
+      }
+      previous = headerScrollState(previous, {
+        scrollY: window.scrollY,
+        heroRect: story?.getBoundingClientRect(),
+        viewportHeight: window.innerHeight,
+      });
+      setScrolled(previous.scrolled);
+      setHeaderVisible(previous.visible);
+      setInHeroStory(previous.inStory);
     };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(sync); };
+    const observer = isHome && typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null;
+    const page = isHome ? document.querySelector('main.site-footer-page-cover') : null;
+    if (page) observer?.observe(page);
+    sync();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      observer?.disconnect();
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [location.pathname]);
 
   useEffect(() => {setMobileOpen(false);setMobileInquiry(false);setMegaOpen(false);setUsageOpen(false);setInfoOpen(false);setTechnologyOpen(false);setAccountOpen(false);}, [location]);
   useEffect(() => {
@@ -187,7 +216,7 @@ export default function Header() {
 
 
 
-      <header ref={headerRef} className={`mlz-site-header fixed left-3 right-3 top-3 z-50 mx-auto max-w-[1560px] rounded-[10px] border text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none ${lightHeader ? 'mlz-site-header--light' : 'mlz-site-header--hero'} ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-[160%]'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
+      <header ref={headerRef} data-home-story={onHomeStory ? 'true' : undefined} className={`mlz-site-header fixed left-3 right-3 top-3 z-50 mx-auto max-w-[1560px] rounded-[10px] border text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none ${lightHeader ? 'mlz-site-header--light' : 'mlz-site-header--hero'} ${headerVisible || anyMenuOpen ? 'translate-y-0' : '-translate-y-[160%]'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
         <div className="mlz-header-bar mx-auto flex h-[60px] max-w-[1560px] xl:h-[68px] items-center justify-between gap-3 px-4 xl:px-6 lg:gap-4">
 
           {/* Logo */}

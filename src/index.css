@@ -862,6 +862,10 @@ html.lenis { scroll-behavior: auto; }
   color: #ffffff;
 }
 
+.mlz-site-header.mlz-site-header--hero[data-home-story="true"] {
+  background-color: rgba(6, 26, 40, 0.82);
+}
+
 /* Světlá hlavička při scrollu, otevřeném menu nebo na světlých podstránkách */
 .mlz-site-header.mlz-site-header--light {
   background-color: rgba(255, 255, 255, 0.96);

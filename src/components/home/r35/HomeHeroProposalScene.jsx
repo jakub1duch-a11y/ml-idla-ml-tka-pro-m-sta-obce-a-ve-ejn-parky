@@ -15,7 +15,6 @@ export default function HomeHeroProposalScene({chapter,index,wide,scrollProgress
   return()=>v.pause();
  },[showVideo,playing,onVideoFailed]);
  return <div className={'h35-architect-design h35-r02-chapter h35-r04-media h35-r05-media'+(chapter.contain?' is-contain':'')} data-hero-chapter={chapter.id} aria-hidden="true">
-  <img src={media.poster} alt="" decoding="async" fetchPriority={index===0?'high':'auto'}/>
   {sequence&&<HomeHeroFrameCanvas sequence={sequence} index={index} scrollProgress={scrollProgress} paused={paused} onFatal={onFrameFatal}/>}
   {showVideo&&<video ref={ref} src={media.video} poster={media.poster} className={ready?'is-ready':''} muted playsInline preload="metadata" disablePictureInPicture aria-hidden="true"
    onLoadedMetadata={e=>{const v=e.currentTarget;if(v.videoWidth!==media.width||v.videoHeight!==media.height){v.pause();setFailed(true);onVideoFailed();}}}

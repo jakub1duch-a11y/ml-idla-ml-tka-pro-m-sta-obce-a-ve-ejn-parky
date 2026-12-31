@@ -10,6 +10,10 @@ test('BENDY labels are tied to the exact catalog variant and correct media',()=>
   assert.match(a.url,/BENDY60\.png/);assert.equal(b.url,'');
   assert.equal(b.kind,'pending');assert.notEqual(a.url,b.url);
 });
+test('BENDY CTA must require exact catalogue identifiers',()=>{
+  const names=new Set(getVariantRecords({slug:'mlzitko-bendy',variants:[{name:'BENDY_60'},{name:'BENDY RADIUS 76'}]}).map(row=>row.name));
+  assert.equal(names.has('BENDY_60'),true);assert.equal(names.has('BENDY_76'),false);assert.equal(names.has('BENDY RAMENO'),false);
+});
 test('LINEA multi-variant cannot fall back to generic studio or gallery',()=>{
   const p={slug:'linea-mlzitko',variants:[{name:'LINEA TR 50'},{name:'LINEA JA 70'}]};
   for(const row of getVariantRecords(p)) assert.equal(getVariantMedia(p,row,studio).kind,'pending');

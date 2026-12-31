@@ -1,6 +1,6 @@
 // R26. Analytics must never count previews, private routes or unconfirmed writes.
 const HOSTS = new Set(['mlzidla.cz', 'www.mlzidla.cz']);
-const PRIVATE_ROUTE = /^\/(?:admin(?:[-\/]|$)|portal(?:[-\/]|$)|oauth(?:[-\/]|$)|auth(?:[-\/]|$)|login(?:[-\/]|$)|reset(?:[-\/]|$)|account(?:[-\/]|$)|klient-prihlaseni(?:\/|$)|klientsky-portal(?:\/|$)|forgot-password(?:\/|$)|register(?:\/|$))/i;
+const PRIVATE_ROUTE = /^\/(?:admin(?:[-\/]|$)|portal(?:[-\/]|$)|oauth(?:[-\/]|$)|auth(?:[-\/]|$)|login(?:[-\/]|$)|reset(?:[-\/]|$)|account(?:[-\/]|$)|klient-prihlaseni(?:\/|$)|klientsky-portal(?:\/|$)|forgot-password(?:\/|$)|register(?:\/|$)|(?:obrazove-nabidky|obchodni-nabidky|search-analytics|vyvoj-systemu|muj-projekt|connect)(?:\/|$))/i;
 const CAMPAIGN = /^(?:utm_(?:source|medium|campaign|id|term|content)|gclid|dclid|gbraid|wbraid|fbclid)$/i;
 const ROUTE_KEYS = new Set(['produkt','reseni','model','pouziti','varianta','sestava','pocet','roztec','rozmisteni','prostor','delka','sirka','supla','voda','kotveni','trysky_na_kus','trysky_celkem','prutok_l_h_tryska','cena_vody_m3','zdroj','page','category','tema','topic']);
 const SAFE_VALUE = /^[a-z0-9._~-]{1,150}$/i;

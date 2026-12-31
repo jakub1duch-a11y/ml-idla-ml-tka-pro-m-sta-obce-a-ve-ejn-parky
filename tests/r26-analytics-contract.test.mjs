@@ -8,6 +8,11 @@ test('allow only real public domain, not preview, admin or lookalike',()=>{
  assert.deepEqual(publicAnalyticsUrl(good),{href:'https://mlzidla.cz/poptavka?utm_source=facebook',path:'/poptavka',origin:'https://mlzidla.cz'});
  for(const url of ['https://preview.base44.app/','http://127.0.0.1:4173/','https://mlzidla.cz.evil.com/','https://mlzidla.cz/admin-login','https://mlzidla.cz/admin','https://mlzidla.cz/portal','https://mlzidla.cz/oauth/consent']) assert.equal(publicAnalyticsUrl(url),null,url);
 });
+test('exclude internal offers, search analytics, project and connection paths',()=>{
+ for(const path of ['/obrazove-nabidky','/obchodni-nabidky','/search-analytics','/vyvoj-systemu','/muj-projekt','/connect','/muj-projekt/']) assert.equal(publicAnalyticsUrl('https://mlzidla.cz'+path),null,path);
+ assert.ok(publicAnalyticsUrl('https://mlzidla.cz/katalog-mlzitek'));
+ assert.ok(publicAnalyticsUrl('https://mlzidla.cz/poptavka'));
+});
 test('block free/PII query including names, emails, phone and encoded request',()=>{
  for(const x of ['?jmeno=Jan','?email=user%40example.org','?telefon=123456789','?zprava=Soukrome','?utm_source=user%40example.org'])assert.equal(publicAnalyticsUrl('https://mlzidla.cz/poptavka'+x),null);
 });

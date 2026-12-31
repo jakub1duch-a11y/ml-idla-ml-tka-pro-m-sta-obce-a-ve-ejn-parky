@@ -47,6 +47,21 @@
 /search-analytics
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
 
+/connect
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/brand-identity
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/obrazove-nabidky
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/ar/bendy-single
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
+/ar/gate
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
+
 /dekujeme
   X-Robots-Tag: noindex, nofollow, noarchive, nosnippet
 

@@ -68,8 +68,8 @@ export default function Poptavka({ embedded = false, story = false } = {}) {
     'Konečné technické řešení a cenu je nutné potvrdit.',
   ].filter(Boolean).join('\n') : '';
   const [space,setSpace]=useState({type:'',address:assembly?.lokalita||'',point:null});
-  const [projectBrief,setProjectBrief]=useState({purpose:'',dimensions:'',constraints:'',timing:''});
-  const briefDescription=story?[['Účel / způsob využití',projectBrief.purpose],['Rozměry prostoru',projectBrief.dimensions],['Technické podmínky',projectBrief.constraints],['Představa termínu',projectBrief.timing]].filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n'):'';
+  const [projectBrief,setProjectBrief]=useState({purpose:'',dimensions:'',constraints:'',weather:'',control:'',budget:'',timing:''});
+  const briefDescription=story?[['Účel / způsob využití',projectBrief.purpose],['Rozměry prostoru',projectBrief.dimensions],['Technické podmínky',projectBrief.constraints],['Oslunění, horko a vítr',projectBrief.weather],['Představa řízení mlžení',projectBrief.control],['Představa rozpočtu',projectBrief.budget],['Představa termínu',projectBrief.timing]].filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n'):'';
   const [form, setForm] = useState(() => ({
     jmeno: searchParams.get('jmeno') || '',
     email: searchParams.get('email') || '',

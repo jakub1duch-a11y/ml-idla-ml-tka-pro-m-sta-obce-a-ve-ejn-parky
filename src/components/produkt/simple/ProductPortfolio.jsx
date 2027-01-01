@@ -44,7 +44,7 @@ export default function ProductPortfolio({product,variant="",embedded=false}) {
  const ratio=ratios[selected.url]|| (selected.kind==='studio'?1:1.5);
  const learn=e=>{const img=e.currentTarget;if(img.naturalWidth&&img.naturalHeight){const r=Math.max(.35,Math.min(3.2,img.naturalWidth/img.naturalHeight));setRatios(old=>old[selected.url]===r?old:{...old,[selected.url]:r});}};
  const countLabel=`${String(index+1).padStart(2,'0')} / ${String(count).padStart(2,'0')}`;
- return <section className={"mlz-portfolio"+(embedded?" mlz-portfolio-embedded":"")} id={embedded?undefined:"produktove-portfolio"} aria-labelledby={id} data-no-scroll-motion>
+ return <section className={"mlz-portfolio"+(embedded?" mlz-portfolio-embedded":"")} id={embedded?undefined:"produktove-portfolio"} aria-labelledby={embedded?undefined:id} aria-label={embedded?"Galerie tvaru produktu "+product.name:undefined} data-no-scroll-motion>
    {!embedded&&<div className="mlz-portfolio-head"><div><p className="mlz-portfolio-eyebrow">Produktové portfolio · {product.name}</p><h2 id={id}>Produkt zblízka.</h2></div><p>{variant?<><strong>Vybrané provedení: {variant}.</strong> Přesný pohled zobrazíme jen je-li přiřazený; ostatní snímky jsou označené jako podklady řady.</>:<>Prohlédněte si vybrané pohledy a dostupné detaily mlžítka. Náhledy nejsou výkresy ani potvrzením výbavy konkrétní varianty.</>}</p></div>}
    <div className="mlz-portfolio-layout">
      {groups.length>2&&<div className="mlz-portfolio-types" role="group" aria-label="Typ pohledu">

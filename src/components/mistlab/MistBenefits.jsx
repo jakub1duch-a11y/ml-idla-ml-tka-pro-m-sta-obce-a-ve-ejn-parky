@@ -19,7 +19,7 @@ export default function MistBenefits() {
       <p className="mist-kicker" data-mist-reveal>02 / Nízkotlaké mlžení</p>
       <h2 id="mist-benefits-title" data-mist-reveal>Proč mlžit nízkým tlakem.</h2>
       <div className="mist-split mist-split-benefits">
-        <MistClip tall video="/media/reference-videos/r02/siskova-detail.mp4" still="/media/reference-stills/r02/siskova-detail.webp" alt="Detail mlžení mlžítka MRAK na zahradě MŠ Šiškova" caption="Skutečný detail mlžení · MRAK, MŠ Šiškova" />
+        <MistClip tall video="/media/reference-videos/r02/nemojov-slunce.mp4" still="/media/reference-stills/r02/nemojov-slunce.webp" alt="Mlžítko v provozu za slunečného dne v Nemojově" caption="Skutečný záběr mlžení · Nemojov" />
         <div>
           <ol className="mist-steps">
             {BENEFITS.map(([title, text], index) => <li key={title} data-mist-reveal><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}

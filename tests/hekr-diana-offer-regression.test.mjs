@@ -35,7 +35,7 @@ source=source.replace(/import \{ CUSTOM_COST_KEYS[^\n]+?from '[^']+';/, 'const {
 source=source.replace("'../../shared/offerQuantityGuard.mjs'",JSON.stringify(new URL('../base44/shared/offerQuantityGuard.mjs',import.meta.url).href));
 const compiled=await transform(source,{loader:'ts',format:'esm',target:'es2022'});
 let handler;globalThis.Deno={serve(fn){handler=fn;}};
-globalThis.__hekrPricing={CUSTOM_COST_KEYS:[],estimateCustomConceptPricing:async()=>({matched:false}),findPricingForProduct:async()=>({matched:true,offer_price_ex_vat:64750,sheet_key:'MRAK 13R 2424',source:'mock verified catalog'}),findVolumePricing:async()=>({2:123050,3:173900}),findSmartControlPricing:async()=>({complete_supla_ex_vat:39000,complete_supla_inc_vat:47190,source:'mock'})};
+globalThis.__hekrPricing={CUSTOM_COST_KEYS:[],estimateCustomConceptPricing:async()=>({matched:false}),findPricingForProduct:async()=>ctx.price?({matched:true,offer_price_ex_vat:ctx.price,sheet_key:'MRAK 13R 2424',source:'mock verified catalog'}):({matched:false}),findVolumePricing:async()=>({2:123050,3:173900}),findSmartControlPricing:async()=>({complete_supla_ex_vat:39000,complete_supla_inc_vat:47190,source:'mock'})};
 let ctx;
 globalThis.__hekrStubClient=()=>ctx.client;
 await import('data:text/javascript;base64,'+Buffer.from(compiled.code).toString('base64'));
@@ -44,7 +44,7 @@ function fixture({text='1 ks MRAK 2424 pro školní dvůr včetně montáže',qu
  let calls={ai:0,image:0,email:0,writes:[]};
  const record={id:'synthetic-diana-01',jmeno:'TEST Diana',produkt:'mlzny-mrak-2424',quantity,request_type,zprava:text};
  const product={id:'synthetic-product',name:'MRAK 2424',slug:'mlzny-mrak-2424',price_from:64750,visual_master_verified:false,material:'AISI 316L'};
- globalThis.__hekrPricing.findPricingForProduct=async()=>price?({matched:true,offer_price_ex_vat:price,sheet_key:'MRAK 13R 2424',source:'mock verified catalog'}):({matched:false});
+
  const entityWrite=(name)=>(async(data)=>{calls.writes.push({name,data});return {id:'mock-'+name,...data};});
  const client={auth:{me:async()=>({role})},asServiceRole:{entities:{
  Poptavka:{get:async()=>record,update:async(id,data)=>entityWrite('Poptavka.update')(data)},
@@ -55,7 +55,7 @@ function fixture({text='1 ks MRAK 2424 pro školní dvůr včetně montáže',qu
  OfferVariant:{create:entityWrite('OfferVariant.create')},
  VisualizationAsset:{create:async()=>{throw Error('Visualization must not be written');}}
  },integrations:{Core:{InvokeLLM:async()=>{calls.ai++;return {product_mode:'catalog',product_id:product.id,product_name:'MRAK 2424',audience_variant:'city_public',project_title:'TEST školní dvůr',client_summary:'TEST',solution_summary:'TEST',space_analysis:'TEST',visual_scene:'TEST',requested_quantity:2424,requested_variants:['MRAK 2424'],requested_quantities:[2424]};},GenerateImage:async()=>{calls.image++;throw Error('Paid generation forbidden in test');}}}},functions:{invoke:async()=>{calls.email++;throw Error('email forbidden in test');}}};
- return {client,calls};
+ return {client,calls,price};
 }
 async function run(options={}){ctx=fixture(options);const response=await handler(new Request('https://test.invalid',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({inquiry_id:'synthetic-diana-01'})}));return {status:response.status,body:await response.json(),calls:ctx.calls};}
 test('real handler mock: Diana AI hallucinates 2424, result one unit and installation HOLD',async()=>{const r=await run();assert.equal(r.status,200);assert.equal(r.body.requested_quantity,1);assert.equal(r.body.requested_variants[0].quantity,1);assert.equal(r.body.requested_variants[0].price,64750);assert.equal(r.body.pricing_status,'manual_required');assert.equal(r.body.installation_price,null);assert.equal(r.body.visual_gate.reason,'MASTER_NOT_VERIFIED');assert.equal(r.calls.image,0);assert.equal(r.calls.email,0);assert.equal(r.body.offer_variants.length,1);assert.equal(r.body.offer_variants[0].price_status,'manual_required');});

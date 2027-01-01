@@ -10,6 +10,7 @@ import {getProductDesignHero} from '@/lib/productDesignHero';
 import {isProductMediaAllowed} from '@/lib/productMediaGuard';
 import {responsiveProductSrcSet} from '@/lib/responsiveProductMedia';
 import {JICIN_WIDE,GARDEN_WIDE,LINEA_DETAIL,TEEPEE_WIDE} from '@/lib/verifiedProductMotion';
+import ProductPortfolio from './ProductPortfolio';
 import './ProductSalesStory.css';
 
 // Revised product page: the visitor sees the purpose and the form first. The exact
@@ -52,7 +53,7 @@ export function ProductSalesHero({product,onInquiry,onConfigure}) {
  const lead=product.short_description||cfg.intro;
  const tagline=product.slug==='mlzici-tryska'?'Jemná mlha začíná u trysky.':context?.title||cfg.tagline;
  const contextHero=Boolean(context&&product.slug!=='aura-mlzitko');
- return <section id="prehled" className={"mlz-sales-hero "+(contextHero?(context?.portrait?"mlz-hero-portrait":"mlz-hero-cinematic"):"mlz-hero-studio")} aria-labelledby="mlz-sales-title">
+ return <section id="prehled" className={"mlz-sales-hero mlz-hero-r17 "+(contextHero?(context?.portrait?"mlz-hero-portrait":"mlz-hero-cinematic"):"mlz-hero-studio")} aria-labelledby="mlz-sales-title">
   <div className="mlz-sales-hero-copy"><span className="mlz-sales-eyebrow"><i/> MLŽIDLA / {line.label}</span><h1 id="mlz-sales-title">{product.name}</h1><p className="mlz-sales-tagline">{tagline}</p>{lead&&<p className="mlz-sales-lead">{lead}</p>}
    <div className="mlz-sales-actions"><button className="mlz-sales-button" onClick={onInquiry} type="button">Poptat řešení <ArrowRight size={19}/></button><a href="#mlz-predstaveni" className="mlz-sales-textlink">Poznat produkt <ArrowDown size={17}/></a>{onConfigure&&<button type="button" className="mlz-sales-textlink" onClick={onConfigure}>Vybrat provedení</button>}</div>
    <p className="mlz-sales-small">Provedení a způsob řízení zvolíme podle projektu.</p>
@@ -69,7 +70,7 @@ export function ProductSalesChapters({product,onInquiry}) {
  return <div id="mlz-predstaveni" className="mlz-sales-chapters">
   <article className="mlz-sales-chapter mlz-sales-shape" data-sales-chapter="design">
    <div className="mlz-sales-copy"><span className="mlz-sales-eyebrow"><i/> 01 / DESIGN A TVAR</span><h2>{design[0]}</h2><p>{design[1]}</p>{features.length>0&&<dl className="mlz-sales-facts">{features.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}</div>
-   <SalesImage key={studio?.url} url={studio?.url||getProductPageMedia(product).scene} alt={product.name+' · celý tvar'} label={product.slug==='aura-mlzitko'?'AURA 700 · zvětšený výřez stejného katalogového pohledu':studio?.label||'Produktový náhled'} contain={studio?.kind!=='context'} ringCrop={product.slug==='aura-mlzitko'}/>
+   <div className="mlz-sales-design-gallery">{studio?<ProductPortfolio key={product.slug} product={product} embedded/>:<SalesImage key={studio?.url} url={studio?.url||getProductPageMedia(product).scene} alt={product.name+' · celý tvar'} label={studio?.label||'Produktový náhled'} contain/>}<a href="#produktove-portfolio" className="mlz-sales-inline">Zobrazit portfolio a vybrané provedení <ArrowRight size={17}/></a></div>
   </article>
   {!isNozzle&&<article className={'mlz-sales-chapter mlz-sales-use'+(product.slug==='aura-mlzitko'?' mlz-sales-dark':'')} data-sales-chapter="use">
    {extra?<SalesImage key={extra.url} url={extra.url} alt={product.name+' · v prostoru'} label={extra.label} contain={extra.contain}/>:<div className="mlz-sales-graphic"><span className="mlz-sales-graphic-mist" aria-hidden="true"/><span className="mlz-sales-graphic-lines" aria-hidden="true"/><span className="mlz-sales-graphic-caption">PRINCIP MLŽENÍ / NÁZORNÉ SCHÉMA</span><dl className="mlz-sales-diagram"><div><dt>01 / Voda</dt><dd>Přívod podle konfigurace.</dd></div><div><dt>02 / Trysky</dt><dd>Rozptyl jemných kapek.</dd></div><div><dt>03 / Vzduch</dt><dd>Proudění, teplota a vlhkost.</dd></div></dl></div>}

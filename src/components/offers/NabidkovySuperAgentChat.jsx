@@ -81,7 +81,31 @@ function MessageBubble({ message }) {
   );
 }
 
+// The canonical server agent is paused. Never mount the live chat while that
+// remains true: its initialization creates a conversation and calls addMessage.
 export default function NabidkovySuperAgentChat({ inquiryId, inquiryType }) {
+  const [planned, setPlanned] = useState(false);
+  useEffect(() => setPlanned(false), [inquiryId, inquiryType]);
+  const roles = [
+    ['HEKR', 'Jednotný koncept, zdroj, revize, množství a vlastník'],
+    ['ATLAS', 'Veřejná kalkulace 2027, varianty a rozsah'],
+    ['FORGE', 'Technika, montáž, přesný model a případné rozpory'],
+    ['VISION', 'Schválená geometrie, podklad místa a vizualizace'],
+    ['MERLIN', 'Kontrola stejné revize, PDF, e-mail a schválení'],
+  ];
+  return <section className="mt-10 rounded-3xl border border-slate-300 bg-white p-5 text-slate-900">
+    <h3 className="text-xl font-semibold">HEKR · Koncept před spuštěním nabídky</h3>
+    <p className="mt-2 text-sm">Živý agent je pozastaven. Zde lze sestavit pouze místní plán. Nevytváří konverzaci, nabídku, zápis ani Gmail koncept, nespouští placené modely a nic neodesílá.</p>
+    <button type="button" disabled={!inquiryId} onClick={() => setPlanned(true)} className="mt-4 rounded-lg bg-slate-900 px-4 py-2 text-white disabled:opacity-50">Připravit plán této poptávky</button>
+    {!inquiryId && <p className="mt-2 text-sm">Nejprve vyberte případ z evidence.</p>}
+    {planned && <div role="status" className="mt-4 rounded-xl border border-slate-200 p-3">
+      <strong>NÁVRH · HOLD · žádný agent nebyl spuštěn</strong>
+      <ul className="mt-3 space-y-3">{roles.map(([role,detail]) => <li key={role}><b>{role}</b> — {detail}<br/><span className="text-sm text-slate-600">Čeká na ověřený vstup nebo potvrzený adaptér runtime.</span></li>)}</ul>
+    </div>}
+  </section>;
+}
+// Kept as historical reference for a separately approved runtime activation.
+function LegacyNabidkovySuperAgentChat({ inquiryId, inquiryType }) {
   const [conversationId, setConversationId] = useState(null);
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);

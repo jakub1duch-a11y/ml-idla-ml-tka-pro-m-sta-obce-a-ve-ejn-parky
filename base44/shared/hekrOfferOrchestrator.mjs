@@ -95,4 +95,3 @@ export function renderDraftHtml(concept,result) {
   const a=result.outputs.ATLAS?.result;
   return '<!doctype html><html lang="cs"><meta charset="utf-8"><title>TEST / NÁVRH</title><body><h1>TEST / NÁVRH – NEODESÍLAT</h1><h2>'+esc(concept.brand)+' · '+esc(concept.productName)+'</h2><p>'+esc(concept.template)+'</p><p>Osvěžení veřejného prostoru</p><p>Množství: '+esc(concept.quantity ?? 'k upřesnění')+'</p><p>'+ (a?esc(a.totalNetCZK)+' Kč bez DPH':'Cena finálního rozsahu k upřesnění')+'</p><p>Rozsah a termín doplníme po ověření podkladů.</p><p>Dodavatel: HolmTec s.r.o.</p></body></html>';
 }
-

@@ -74,3 +74,11 @@ Read skills/mlzidla-merlin-fable-workflow/SKILL.md and docs/MLZIDLA_MERLIN_FABLE
 
 ## MLŽIDLA cinematic standard R29
 Před úpravou produktových detailů, hero, motion, simulátoru, obrazového průvodce nebo magazínu načti skills/mlzidla-cinematic-product-previs/SKILL.md. Ověřená geometrie, skutečné podklady, přístupnost a schválení přesné revize mají přednost před staršími konfliktními marketingovými tvrzeními.
+
+## HEKR Workspace R02 / HOME R07 (31.12.2026)
+Aktuální interní provoz a release gate: `docs/standards/WORKSPACE_RELEASE_GOVERNANCE_R02.md`. Tento doplněk má přednost před rozpornými historickými doporučeními; není oprávněním k publikaci, placené generaci, externímu odeslání ani novému OAuth.
+- Jeden kanonický případ, stabilní zdrojový klíč/revize, aktivní vlastník a audit. MERLIN/Radek je jediný pověřený koordinátor autoritativního BT/CRM/kanonických Workspace složek. HEKR/ATLAS připravuje a kontroluje, specialista jen přidělený díl; žádný druhý BT, přepsání schváleného originálu nebo falešný ACK.
+- Oddělit PŘIPRAVENO, QA, SCHVÁLENO K PŘEDÁNÍ, PŘEVZATO, NASAZENO/ODESLÁNO. Jakub schvaluje přesný balíček a předání; zákaznické odeslání, release i náklad každý samostatně. Bez konkrétního oprávnění pouze koncept, ne Send.
+- Interní Workspace URL/ID, CRM/BT a interní ceny, OAuth/tokeny, neveřejné podklady a zákaznická data nepatří do src/public, klientských chunků, statických manifestů ani veřejných uploadů. Autorizovaný backend a allowlist jen po prokázání přístupu; noindex ani admin UI nejsou bezpečnost. Kontroluj skutečný bundle.
+- HOME R07: skutečný schválený produkt a varianta, aktuální logo, saténový broušený nerez, tmavý strukturovaný petrol a čisté světlé plochy, návrh/realizace rozlišeny; bez šachty, fake trysek, placeného kroku bez souhlasu. Nativní 2560×1440 kvalitní hero stále HOLD do vizuální a formátové přejímky; žádné FHD mezinasazení ani upscale vydaný za 2K.
+- Žádné automatické vydání nové revize, překrývající se merge nebo skutečné testovací odeslání/poptávka. Preview, checkpoint, targeted + full QA; schválení přesné revize a samostatná produkční publikace. Billing blokace není důvod k platbě nebo zvýšení tarifu.

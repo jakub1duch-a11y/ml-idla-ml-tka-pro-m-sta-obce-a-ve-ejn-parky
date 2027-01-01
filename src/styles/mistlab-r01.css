@@ -1,0 +1,76 @@
+/* MLŽIDLA / Mlha ve větru R01. Page-local; never affects HOME or the shared CTA outside MistLab. */
+.mistlab{
+ --m-deep:#0b2239;--m-slate:#102e39;--m-mid:#113f48;--m-teal:#0e4d57;--m-cyan:#69dce1;
+ --m-text:#edf8f8;--m-dim:#bdd2d5;--m-line:rgba(177,208,210,.26);--mist-paper:#f6f7f3;--mist-ink:#123b45;
+}
+.mistlab .mist-editorial-hero{min-height:0;display:block;padding:calc(var(--site-header-height,82px) + 56px) 0 clamp(56px,8vw,112px);background:radial-gradient(ellipse at 82% 18%,#18525d 0,transparent 58%),linear-gradient(134deg,#0b2239 0%,#102e39 64%,#113f48 100%);overflow:hidden}
+.mistlab .mist-editorial-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(90deg,rgba(169,227,231,.045) 1px,transparent 1px),linear-gradient(rgba(169,227,231,.045) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(100deg,transparent 25%,#000)}
+.mist-editorial-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,6vw,92px);align-items:center}
+.mistlab .mist-editorial-grid .mist-hero-copy{padding:0;min-width:0}
+.mistlab .mist-editorial-grid h1{font-size:clamp(2.85rem,5.25vw,6.2rem);line-height:1.04;max-width:12ch;letter-spacing:-.058em;margin:24px 0}
+.mistlab .mist-editorial-grid h1 span{display:block;color:#a6e5e3}
+.mistlab .mist-editorial-grid .mist-hero-copy>p:not(.mist-kicker){line-height:1.65;max-width:48ch;margin-bottom:26px}
+.mist-status-dot,.mist-caption-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#69dce1;flex:0 0 8px;vertical-align:1px;margin-right:6px}
+.mist-hero-factors{list-style:none;padding:18px 0 0;margin:28px 0 0;border-top:1px solid var(--m-line);display:flex;flex-wrap:wrap;gap:12px 22px;color:#d9ecee;font-size:13px}
+.mist-hero-factors li{display:inline-flex;align-items:center;gap:7px}.mist-hero-factors svg{color:#69dce1}
+.mist-hero-frame{position:relative;min-width:0;margin:0;padding:10px;border:1px solid #47676f;border-radius:24px;background:#183642;box-shadow:0 32px 85px -48px #000}
+.mist-editorial-media{overflow:hidden;aspect-ratio:4/3;background:#183642;border-radius:16px}
+.mist-editorial-media :is(img,video){display:block;width:100%;height:100%;object-fit:contain}
+.mist-hero-frame figcaption{padding:15px 7px 5px;color:#d0e7e8;font-size:12px;line-height:1.5}
+.mist-editorial-photo-index{position:absolute;top:24px;left:24px;padding:8px 11px;background:#0b2239;color:white;font:600 10px/1.3 var(--font-mono,monospace);letter-spacing:.08em;border-radius:8px}
+.mistlab .mist-actions{gap:12px}.mistlab .mist-ghost{font-weight:650;line-height:1.45}
+.mistlab .mist-launch{background:#69dce1;color:#0b2239;border-radius:10px;box-shadow:none;padding:10px 16px 10px 10px;min-height:58px;font-family:inherit;text-transform:none;letter-spacing:0;font-size:15px}
+.mistlab .mist-launch:hover{background:#b4edec}.mistlab .mist-launch::after{animation:none}
+.mistlab .mist-launch-wave{border-radius:7px;background:#0b2239;color:#69dce1;width:40px;height:40px}
+.mistlab .mist-waypoints{background:#102e39;padding:0 0 24px}
+.mistlab .mist-waypoints ol{border-radius:14px;background:#0b2239;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px}
+.mistlab .mist-waypoints a{width:100%;border-radius:8px;line-height:1.3;font-size:13px}.mistlab .mist-waypoints a[aria-current]{background:#69dce1;color:#0b2239}
+.mistlab .mist-band-slate,.mistlab .mist-band-teal,.mistlab .mist-band-deep{color:var(--mist-ink);background:var(--mist-paper)}
+.mistlab .mist-band-teal{background:#fff}
+.mistlab .mist-band::before,.mistlab .mist-band .mist-drops,.mistlab .mist-band .mist-fog{display:none}
+.mistlab .mist-band{padding-block:clamp(64px,8vw,124px)}
+.mistlab .mist-band h2{color:#0b2239;max-width:18ch;letter-spacing:-.045em}
+.mistlab .mist-band .mist-kicker{color:#076b7b}
+.mistlab .mist-band .mist-lede,.mistlab .mist-band .mist-steps p,.mistlab .mist-band .mist-note,.mistlab .mist-band .mist-film figcaption,.mistlab .mist-band .mist-clip figcaption{color:#36545c}
+.mistlab .mist-band .mist-steps h3{color:#102e39}
+.mistlab .mist-band .mist-steps span{color:#076b7b}
+.mistlab .mist-band .mist-steps li{border-color:#d4e2e0;grid-template-columns:34px minmax(0,1fr);gap:0 12px;padding:20px 0}
+.mistlab .mist-band .mist-note{border-color:#0e7887}
+.mistlab .mist-band .mist-ghost{color:#075b6a;border-color:#789da1}
+.mistlab .mist-band :is(a,button):focus-visible{outline-color:#076b7b}
+.mistlab .mist-film video,.mistlab .mist-clip-frame{border-radius:18px;background:#0b2239;outline:1px solid #d5e0dc;box-shadow:0 24px 65px -49px #0b2239}
+.mistlab .mist-film video,.mistlab .mist-clip-frame :is(img,video){object-fit:contain}
+.mistlab .mist-clip-frame:hover img{transform:none}
+.mistlab .mist-clip figcaption{font-size:13px;font-weight:650;letter-spacing:.015em}
+.mistlab .mist-footage-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.mistlab .mist-footage-grid .mist-clip:nth-child(2){margin:0}
+.mistlab .mist-model{background:radial-gradient(ellipse at 20% 5%,#1b4e56,#0b2239 76%);isolation:isolate;padding-top:clamp(56px,7vw,100px)}
+.mist-model-intro{padding-bottom:clamp(24px,4vw,48px)}
+.mistlab .mist-model-intro h2{font-size:clamp(2rem,4.2vw,4rem);max-width:20ch;color:white;margin:16px 0}
+.mistlab .mist-model-stage{max-width:1320px;margin:auto;background:transparent;align-items:start;gap:18px;padding-block:0 30px}
+.mistlab .mist-model-display{background:#102e39;border:1px solid #45656d;border-radius:20px;padding:clamp(12px,2vw,22px);min-width:0}
+.mist-model-display-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 14px;color:#b9dddd;font:600 11px/1.5 var(--font-mono,monospace);letter-spacing:.06em;flex-wrap:wrap}
+.mist-model-display-head strong{font:500 12px/1.5 inherit;color:#d8e6e8}
+.mistlab .mist-view{max-height:none;min-height:180px;background:#0b2239;border-radius:12px;overflow:hidden;border:1px solid #32515d;aspect-ratio:480/340}
+.mistlab .mist-view-tag{font-size:11px;right:9px;bottom:9px}.mistlab .mist-view-tag span{padding:6px;background:#0b2239;color:#a6e5e3}
+.mistlab .mist-hud{border:1px solid #45656d;background:#102e39;border-radius:20px;padding:20px;box-shadow:none;backdrop-filter:none}
+.mistlab .mist-hud-title{font-size:12px}.mistlab .mist-hud button{border-radius:8px;min-width:44px}
+.mistlab .mist-hud input[type=range]{min-height:44px;cursor:pointer}
+.mistlab .mist-hud-actions{gap:10px}.mistlab .mist-hud-dirs{gap:8px}
+.mistlab .mist-model-note{line-height:1.6;margin:14px 0 0}
+.mistlab .mist-launch-zone{background:transparent;padding-block:40px 72px}
+.mistlab .mist-launch-zone::before{display:none}
+.mistlab .mist-final::before{background:linear-gradient(90deg,#0b2239 0%,rgba(11,34,57,.90) 55%,rgba(11,34,57,.60))}
+.mistlab .mist-final .journey-cta{border-radius:10px;text-transform:none;letter-spacing:0}
+@media(min-width:900px){.mistlab .mist-model-stage{grid-template-columns:minmax(0,1fr) minmax(300px,340px)}}
+@media(max-width:899px){
+ .mistlab .mist-editorial-hero{padding-top:calc(var(--site-header-height,82px) + 40px)}.mist-editorial-grid{grid-template-columns:1fr}
+ .mistlab .mist-editorial-grid h1{font-size:clamp(2.6rem,9vw,4.8rem);max-width:14ch;margin:20px 0}
+ .mistlab .mist-actions{align-items:flex-start}.mistlab .mist-actions .mist-launch{width:auto;max-width:100%}
+ .mist-hero-factors{margin-top:20px}.mist-editorial-media{aspect-ratio:16/10}.mist-hero-frame{border-radius:16px}.mist-editorial-media{border-radius:10px}
+ .mistlab .mist-waypoints ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mistlab .mist-footage-grid,.mistlab .mist-model-stage{grid-template-columns:1fr}
+ .mistlab .mist-hud{padding:15px}.mistlab .mist-model-display{padding:12px}.mistlab .mist-hud-actions,.mistlab .mist-hud-views{gap:8px}
+}
+@media(max-width:360px){.mistlab .mist-waypoints a{font-size:12px;padding:8px;gap:5px}.mistlab .mist-hero-factors{gap:12px}.mistlab .mist-hud-views button{flex-basis:65px}.mist-hero-frame figcaption{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.mistlab *,.mistlab *::before,.mistlab *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

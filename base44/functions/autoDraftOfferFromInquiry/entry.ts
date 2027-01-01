@@ -1,6 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { CUSTOM_COST_KEYS, estimateCustomConceptPricing, findPricingForProduct, findVolumePricing, findSmartControlPricing } from '../../shared/pricingSheet.ts';
 
+import { resolveOfferQuantities, automaticOfferVisualGate } from '../../shared/offerQuantityGuard.mjs';
+
 const AUDIENCES = ['city_public', 'residential', 'wellness_hospitality', 'architecture_design', 'custom'];
 
 const clean = (value: unknown) => String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -31,6 +33,10 @@ Deno.serve(async (req) => {
       zprava: sourceRecord.message || sourceRecord.description || '',
       attachment_urls: [] as string[],
     } : sourceRecord;
+
+    const confirmedQuantity = inquiryType === 'poptavka' && (sourceRecord?.request_type === 'multi_unit_avenue' || Number(sourceRecord?.quantity) > 1);
+    const quantityDecision = resolveOfferQuantities({ text: inquiry.zprava, structuredQuantity: sourceRecord?.quantity, structuredConfirmed: confirmedQuantity });
+    if (!quantityDecision.ok) return Response.json({ ok: false, hold: true, reason: quantityDecision.reason, auto_send_blocked: true }, { status: 422 });
 
     // ── FÁZE 1: Sběr fotek prostoru od zákazníka (Poptavka.attachment_urls + OfferAsset) ──
     const customerPhotoUrls: string[] = [];
@@ -137,13 +143,15 @@ Pravidla návrhu mlžítka: minimalistické, čisté, reálně vyrobitelné. Pro
     let product: any = null;
 
     if (!customMode) {
-      product = products.find((item) => item.id === analysis?.product_id);
+      const selectedProduct = clean(inquiry.produkt).toLowerCase();
+      product = selectedProduct ? products.find((item) => [item.id, item.slug, item.name].some(v => clean(v).toLowerCase() === selectedProduct)) : null;
+      if (!product) product = products.find((item) => item.id === analysis?.product_id);
       if (!product && analysis?.product_name) product = products.find((item) => clean(item.name).toLowerCase() === clean(analysis.product_name).toLowerCase());
       if (!product && inquiry.produkt) {
         const needle = clean(inquiry.produkt).toLowerCase();
         product = products.find((item) => `${item.name || ''} ${item.slug || ''}`.toLowerCase().includes(needle));
       }
-      if (!product) product = products[0];
+      if (!product) return Response.json({ ok: false, hold: true, reason: 'PRODUCT_REVIEW_REQUIRED', auto_send_blocked: true }, { status: 422 });
     } else {
       const customName = clean(customSpec?.name) || 'Mlžítko na míru';
       const customSlugBase = customName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'mlzitko-na-miru';
@@ -202,9 +210,10 @@ Pravidla návrhu mlžítka: minimalistické, čisté, reálně vyrobitelné. Pro
     const sourcePhoto = (earlyAssets || []).find((item) => item.asset_type === 'source_photo' && item.file_url)
       || (earlyAssets || []).find((item) => String(item.file_type || '').startsWith('image/') && item.asset_type !== 'generated_visualization' && item.file_url);
 
+    const visualGate = automaticOfferVisualGate(product);
     let customMasterUrl = '';
     let customMasterAsset: any = null;
-    if (customMode) {
+    if (customMode && visualGate.allowed) {
       try {
         const customMaster = await base44.asServiceRole.integrations.Core.GenerateImage({
           prompt: `MASTER PRODUCT CONCEPT pro MLŽIDLA.cz. Vytvoř čistý, fotorealistický studiový produktový render jednoho kusu zakázkového mlžítka na světlém neutrálním pozadí. Žádní lidé, žádné město, zahrada ani dekorace. Návrh musí být reálně vyrobitelný z běžné nerezové trubky/profilu a odpovídat této výrobní specifikaci:\n\nNázev: ${clean(customSpec?.name)}\nDesign: ${short(customSpec?.design_description, 1200)}\nProfil: ${clean(customSpec?.primary_profile)}\nRozměry: ${clean(customSpec?.dimensions_summary)}\nOhýbání: ${clean(customSpec?.bend_strategy)}\nSvařování: ${clean(customSpec?.weld_strategy)}\nTrysky: ${clean(customSpec?.nozzle_strategy)}\nPřívod vody: ${clean(customSpec?.water_connection_strategy)}\n\nVÝROBNÍ PRAVIDLA: co nejméně dílů, ideálně jeden souvislý profil; ohyby pokud možno v jedné rovině; plynulé rádiusy; žádné nereálné ostré zlomy; minimum svarů; žádná dekorativní ramena bez funkce; trysky jako malé kovové komponenty přímo v konstrukci; připojení skryté a servisovatelné. Profesionální minimalistická linie, saténový nerez, přesné proporce. Tento obrázek bude MASTER reference pro další vizualizace, proto je důležitější výrobní přesnost než efektní stylizace.`,
@@ -248,32 +257,14 @@ Pravidla návrhu mlžítka: minimalistické, čisté, reálně vyrobitelné. Pro
         ? `BENDY PRODUCT LOCK: zachovej čistý reálný výrobek podle referencí. Jedna štíhlá broušená nerezová trubka, rovný svislý dřík a jediný plynulý horní oblouk. U každého samostatného BENDY zobraz maximálně 2 malé reálné kovové trysky, pouze pokud jejich poloha odpovídá referenčním fotografiím skutečného produktu. Pokud je poloha trysek na referenci čitelná, kopíruj ji přesně. Nevymýšlej další trysky. Jemná mlha musí vycházet fyzicky pouze z otvorů těchto trysek a ve směru jejich skutečné orientace; žádná mlha nesmí vznikat z povrchu trubky, spojů, patky ani z volného prostoru. Žádné výhonky, větve, hadice, kabely, boční trubky, přídavná ramena, dekorace ani sekundární konstrukce.`
         : `PRODUCT LOCK: zachovej siluetu, proporce, materiál a konstrukční charakter skutečného produktu podle referenčních obrázků. Produkt kreativně nepřepracovávej. Zachovej počet nosných trubek/profilů, typ ohybů, spoje, patku nebo kotvení a skutečné umístění trysek. Nevytvářej hybrid více různých výrobků.`;
 
-    // The confirmed quantity from the website configurator is authoritative.
-    // Do not let an LLM reinterpret a structured multi-unit request.
-    const structuredQuantity = inquiryType === 'poptavka' && sourceRecord?.request_type === 'multi_unit_avenue'
-      && Number.isInteger(Number(sourceRecord.quantity)) && Number(sourceRecord.quantity) >= 2 && Number(sourceRecord.quantity) <= 20
-      ? Number(sourceRecord.quantity) : null;
-    const requestedQuantity = structuredQuantity ?? Math.max(1, Math.min(100, Number(analysis?.requested_quantity || 1)));
-    const requestedVariants = Array.isArray(analysis?.requested_variants) ? analysis.requested_variants.map(clean).filter(Boolean).slice(0, 4) : [];
-    const requestedQuantities = Array.isArray(analysis?.requested_quantities)
-      ? analysis.requested_quantities.map((value) => Math.max(1, Math.min(100, Number(value || 1)))).filter((value, index, all) => all.indexOf(value) === index).slice(0, 4)
-      : [];
+    const requestedQuantity = quantityDecision.quantity;
+    const allRequestedQuantities = quantityDecision.quantities;
     const visualizationScenes = Array.isArray(analysis?.visualization_scenes) && analysis.visualization_scenes.length
       ? analysis.visualization_scenes.map(clean).filter(Boolean).slice(0, 4)
       : [clean(analysis?.visual_scene)].filter(Boolean);
-    // Pokud klient uvede více počtů (např. „nacenit 1 ks a 3 ks“), každý počet je samostatná cenová i vizuální varianta.
-    // Pokud LLM vrátí jen textové varianty, množství vytěžíme i z jejich názvů.
-    const quantityVariantsFromLabels = requestedVariants.map((label) => {
-      const match = label.match(/(\d+)\s*(?:ks|kus|kusy|kusů)?/i);
-      return match ? Math.max(1, Math.min(100, Number(match[1]))) : null;
-    }).filter(Boolean) as number[];
-    const allRequestedQuantities = [...(structuredQuantity ? [structuredQuantity] : requestedQuantities), ...(structuredQuantity ? [] : quantityVariantsFromLabels)]
-      .filter((value, index, all) => all.indexOf(value) === index);
-    const variantLabels = requestedVariants.length
-      ? requestedVariants
-      : allRequestedQuantities.length > 1
-        ? allRequestedQuantities.map((quantity) => `${quantity} ks ${product.name}`)
-        : [`${requestedQuantity} ks ${product.name}`];
+    const variantLabels = allRequestedQuantities.map(quantity => `${quantity} ks ${product.name}`);
+    const smartRequested = /\bsupla\b/i.test(clean(inquiry.zprava)) && !/\bbez\s+supla\b/i.test(clean(inquiry.zprava));
+    const installationRequested = /montáž|montaz|instalac|kotven/i.test(clean(inquiry.zprava));
     const buildLineItems = (quantity: number) => {
       const items: Array<{ label: string; quantity: number; unit: string; unit_price: number; total: number; source: string }> = [];
       // 1. Hlavní mlžný produkt
@@ -289,7 +280,7 @@ Pravidla návrhu mlžítka: minimalistické, čisté, reálně vyrobitelné. Pro
         }
       }
       // 2. Smart řízení SUPLA (chytrý ventil + vodoměr + senzory)
-      if (smartControlPrice > 0) {
+      if (smartRequested && smartControlPrice > 0) {
         items.push({ label: 'Smart řízení SUPLA (chytrý ventil PEVEKO + vodoměr LIW-01 + senzor THW-01)', quantity: 1, unit: 'set', unit_price: smartControlPrice, total: smartControlPrice, source: smartPricing.source });
       }
       // 3. Technologie vodní mlhy (redukční ventil + filtr + hadice + fitinky)
@@ -301,14 +292,13 @@ Pravidla návrhu mlžítka: minimalistické, čisté, reálně vyrobitelné. Pro
       return items.reduce((sum, item) => sum + item.total, 0);
     };
     const variantSpecs = variantLabels.map((label, index) => {
-      const quantityMatch = label.match(/(\d+)\s*(?:ks|kus|kusy|kusů)?/i);
-      const quantity = quantityMatch ? Math.max(1, Number(quantityMatch[1])) : (allRequestedQuantities[index] || requestedQuantity);
+      const quantity = allRequestedQuantities[index];
       const totalPrice = calcVariantTotal(quantity);
       return { label, quantity, unit_price: unitPrice, price: totalPrice, line_items: buildLineItems(quantity) };
     });
 
     const generatedVisualizations: any[] = [];
-    for (let variantIndex = 0; variantIndex < variantSpecs.length; variantIndex += 1) {
+    for (let variantIndex = 0; visualGate.allowed && variantIndex < variantSpecs.length; variantIndex += 1) {
       const variant = variantSpecs[variantIndex];
       try {
         const mistVariants = [
@@ -364,9 +354,10 @@ Architektonický styl: klidný, prémiový, realistický, český veřejný nebo
       product_slug: product.slug || '',
       product_name: product.name,
       presentation_variant: audienceVariant,
-      smart_control_included: false,
+      smart_control_included: smartRequested && smartControlPrice > 0,
       status: 'draft_ready_for_review',
       total_price: calcVariantTotal(requestedQuantity),
+      // The subtotal is not a final installation quote; missing services require human review.
       sender_email: 'meduna@holmtec.cz',
       bcc_recipients: ['jakub1duch@gmail.com', 'duch@holmtec.cz', 'meduna@holmtec.cz'],
       supplier_name: 'HolmTec s.r.o. — MLŽIDLA.cz',
@@ -456,6 +447,21 @@ Architektonický styl: klidný, prémiový, realistický, český veřejný nebo
         console.warn('Variant / visualization DB indexing failed', dbError);
       }
     }
+    if (!generatedVisualizations.length) {
+      for (let i=0; i<variantSpecs.length; i++) {
+        const variant=variantSpecs[i];
+        const offerVariant=await base44.asServiceRole.entities.OfferVariant.create({
+          project_order_id:order.id, inquiry_id:inquiryId,
+          variant_key:`${String.fromCharCode(65+i)}-${variant.quantity}ks`,
+          variant_name:variant.label, product_slug:product.slug||'', product_name:product.name,
+          quantity:variant.quantity, unit_price:unitPrice, total_price:variant.price,
+          price_status: installationRequested || !unitPrice || (smartRequested && !smartControlPrice) ? 'manual_required' : 'catalog',
+          visualization_url:'', visualization_prompt:'HOLD: precise approved master and separate generation approval required',
+          line_items:variant.line_items, status:'needs_review', sort_order:i
+        });
+        offerVariants.push(offerVariant);
+      }
+    }
     const asset = visualAssets[0] || null;
 
     try {
@@ -463,10 +469,7 @@ Architektonický styl: klidný, prémiový, realistický, český veřejný nebo
       else await base44.asServiceRole.entities.Poptavka.update(inquiryId, { status: 'v_reseni' });
     } catch (_) {}
 
-    // Send internal review email to Jakub1duch@gmail.com (best-effort, not blocking)
-    try {
-      await base44.functions.invoke('sendOfferForReview', { project_id: order.id });
-    } catch (_) { /* best-effort */ }
+    // No automatic e-mail; review delivery is a separately approved action.
 
     return Response.json({
       ok: true,
@@ -493,6 +496,10 @@ Architektonický styl: klidný, prémiový, realistický, český veřejný nebo
       },
       smart_control_pricing: { ex_vat: smartControlPrice, inc_vat: smartControlPriceIncVat, source: smartPricing.source },
       requested_quantity: requestedQuantity,
+      quantity_source: quantityDecision.source,
+      visual_gate: visualGate,
+      pricing_status: installationRequested || !unitPrice || (smartRequested && !smartControlPrice) ? 'manual_required' : 'catalog',
+      installation_price: installationRequested ? null : undefined,
       requested_variants: variantSpecs.map((variant) => ({ ...variant, price_source: pricingSource, pricing_label: pricingSource === 'custom_sheet_estimate' ? `${customPricing?.source || 'MLŽNÝ DISK'} · zakázkový výrobní odhad` : pricingSource === 'mlzny_disk' ? pricing.source : pricingSource })),
       visualization_urls: generatedVisualizations.map((item) => item.url),
       visualization_assets: visualAssets,
@@ -531,9 +538,9 @@ Architektonický styl: klidný, prémiový, realistický, český veřejný nebo
         technical_specification: {
           product: product.name,
           material: clean(product.material) || (customMode ? clean(customSpec?.material) : 'Nerez AISI 316L (doporučeno pro venkovní instalace)'),
-          technology: 'Nízkotlaké mlžení (2–6 bar) — bezpečné pro pobytové zóny, jemná mlha 50–100 μm',
+          technology: 'Nízkotlaké mlžení; konkrétní parametry a podmínky instalace ověřit podle výrobních podkladů a místa.',
           smart_control: smartControlPrice > 0 ? `SUPLA IoT — chytrý ventil, vodoměr, teplotní senzor, dálkové ovládání, časové plány (${new Intl.NumberFormat('cs-CZ').format(smartControlPrice)} Kč bez DPH)` : 'SUPLA IoT — dálkové ovládání, teplotní automatika, časové plány (cena na vyžádání)',
-          scope_of_delivery: customMode ? (customSpec?.manufacture_steps || []).map(clean).filter(Boolean) : ['Mlžítko (nerez konstrukce + trysky)', 'Přívodní potrubí', 'Redukční ventil + filtr 5μm', 'Smart řídicí jednotka SUPLA', 'Senzory (teplota, vlhkost)', 'Projektová dokumentace', 'Certifikát materiálu'],
+          scope_of_delivery: customMode ? (customSpec?.manufacture_steps || []).map(clean).filter(Boolean) : ['Mlžítko (nerez konstrukce + trysky)', ...(installationRequested ? ['Montáž a napojení: rozsah a cena k ověření'] : []), ...(smartRequested ? ['Smart řízení: ověřit rozsah a cenu'] : [])],
         },
         pricing_overview: {
           variants: variantSpecs.map((variant) => ({
@@ -545,7 +552,7 @@ Architektonický styl: klidný, prémiový, realistický, český veřejný nebo
             total_inc_vat: variant.price + Math.round(variant.price * 0.21),
           })),
           pricing_source: pricingSource === 'custom_sheet_estimate' ? 'MLŽNÝ DISK · Kalkulace 2026 · zakázkový odhad' : pricingSource === 'mlzny_disk' ? `${pricing.source}` : pricingSource === 'catalog' ? 'Katalog Product.price_from' : 'Ruční nacenění vyžadováno',
-          note: pricing.note || (unitPrice === 0 ? 'Cena vyžaduje ruční nacenění — AI koncept je připraven k revizi.' : ''),
+          note: [pricing.note, installationRequested ? 'Montáž, kotvení a doprava nejsou v doloženém mezisoučtu; nutná samostatná kalkulace.' : '', unitPrice === 0 ? 'Cena vyžaduje ruční nacenění.' : ''].filter(Boolean).join(' '),
         },
         cta_and_contacts: {
           primary_cta: { label: 'Potvrdit zájem a upřesnit zadání', url: 'https://mlzidla.cz/poptavka' },

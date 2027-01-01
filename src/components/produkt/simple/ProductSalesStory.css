@@ -82,3 +82,8 @@
 @keyframes mlzHeroDepth{from{transform:translateY(0)}to{transform:translateY(-1.25%)}}
 @media(max-width:850px){.mlz-hero-r17{grid-template-columns:minmax(0,1fr);min-height:0}.mlz-hero-r17 .mlz-sales-image{order:-1}.mlz-hero-r17 .mlz-sales-hero-copy{padding:2rem 1.3rem}.mlz-sales-design-gallery .mlz-portfolio-open{max-height:500px}}
 @media(prefers-reduced-motion:reduce){.mlz-hero-r17 .mlz-sales-image-frame img{animation:none!important;transform:none!important}}
+
+.mlz-portfolio-crop-modes{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.65rem}
+.mlz-portfolio-crop-modes button{min-height:44px;background:white;color:#0e4d57;border:1px solid #c9d9db;padding:.5rem .85rem;border-radius:999px;font-weight:650;font-size:.81rem}
+.mlz-portfolio-crop-modes button[aria-pressed=true]{color:white;background:#0e4d57;border-color:#0e4d57}
+.mlz-portfolio-embedded .is-design-crop .mlz-portfolio-main-image{transform:scale(1.7);transform-origin:62% 35%}

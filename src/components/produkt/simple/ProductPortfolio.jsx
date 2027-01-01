@@ -25,12 +25,13 @@ export default function ProductPortfolio({product,variant="",embedded=false}) {
  const allEntries=selectedPortfolioEntries(product,variant,sourceEntries);
  const groups=getPortfolioGroups(allEntries);
  const id=useId(),dialog=useRef(null),trigger=useRef(null),strip=useRef(null),pointer=useRef(null),suppress=useRef(0);
- const [index,setIndex]=useState(0),[ratios,setRatios]=useState({}),[filter,setFilter]=useState('all');
+ const [index,setIndex]=useState(0),[ratios,setRatios]=useState({}),[filter,setFilter]=useState('all'),[crop,setCrop]=useState(false);
  const currentFilter=groups.includes(filter)?filter:'all';
  const entries=filterPortfolioEntries(allEntries,currentFilter);
- useEffect(()=>{setIndex(0);setRatios({});setFilter('all');},[product.slug,variant]);
+ useEffect(()=>{setIndex(0);setRatios({});setFilter('all');setCrop(false);},[product.slug,variant]);
  const chooseFilter=group=>{setFilter(group);setIndex(0);};
  const selected=entries[index]||entries[0],count=entries.length;
+ const cropAvailable=embedded&&product.slug==='mlzitko-steblo'&&selected?.kind==='studio';
  const step=delta=>setIndex(i=>count?(i+delta+count)%count:0);
  const key=e=>{if(count>1&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();e.stopPropagation();if(e.key==='Home')setIndex(0);else if(e.key==='End')setIndex(count-1);else step(e.key==='ArrowRight'?1:-1);}};
  useEffect(()=>{const row=strip.current,active=row?.children[index];if(!row||!active)return;const offset=active.getBoundingClientRect().left-row.getBoundingClientRect().left+row.scrollLeft;if(offset<row.scrollLeft||offset+active.offsetWidth>row.scrollLeft+row.clientWidth)row.scrollTo({left:Math.max(0,offset-(row.clientWidth-active.offsetWidth)/2),behavior:'instant'});},[index]);
@@ -49,7 +50,8 @@ export default function ProductPortfolio({product,variant="",embedded=false}) {
      {groups.length>2&&<div className="mlz-portfolio-types" role="group" aria-label="Typ pohledu">
       {groups.map(group=><button type="button" key={group} aria-pressed={currentFilter===group} onClick={()=>chooseFilter(group)}>{PORTFOLIO_GROUP_LABELS[group]}</button>)}
      </div>}
-     <figure className={"mlz-portfolio-stage mlz-stage-"+selected.kind}>
+     {cropAvailable&&<div className="mlz-portfolio-crop-modes" role="group" aria-label="Zobrazení stejného katalogového snímku"><button type="button" aria-pressed={!crop} onClick={()=>setCrop(false)}>Celý tvar</button><button type="button" aria-pressed={crop} onClick={()=>setCrop(true)}>Výřez ohybu</button></div>}
+     <figure className={"mlz-portfolio-stage mlz-stage-"+selected.kind+(cropAvailable&&crop?" is-design-crop":"")}>
       <div className="mlz-portfolio-image-wrap"><button ref={trigger} className="mlz-portfolio-open" style={{'--portfolio-aspect':embedded?1.18:ratio}} type="button" onClick={open} onPointerDown={touchStart} onPointerUp={touchEnd} onPointerCancel={()=>{pointer.current=null}} onKeyDown={key} aria-label={'Zvětšit: '+shortLabel(selected)}>
        <PortfolioImage key={selected.url} item={selected} alt={product.name+' · '+selected.label} className="mlz-portfolio-main-image" sizes="(min-width:1024px) 920px, 100vw" onLoad={learn}/>
        <span className="mlz-portfolio-counter" aria-hidden="true">{countLabel}</span><span className="mlz-portfolio-zoom"><Maximize2 size={18}/><span>Zvětšit</span></span>
@@ -59,7 +61,7 @@ export default function ProductPortfolio({product,variant="",embedded=false}) {
         <button type="button" className="mlz-portfolio-stage-arrow is-next" aria-label="Další pohled" onClick={()=>step(1)}><ChevronRight size={24} aria-hidden="true"/></button>
       </div>}
       </div>
-      <figcaption aria-live="polite"><span className="sr-only">Pohled {index+1} z {count}</span><strong>{shortLabel(selected)}</strong><span className="mlz-portfolio-kind">{PORTFOLIO_GROUP_LABELS[getPortfolioMediaGroup(selected)]}</span>{selected.caption&&<p>{selected.caption}</p>}</figcaption>
+      <figcaption aria-live="polite"><span className="sr-only">Pohled {index+1} z {count}</span><strong>{shortLabel(selected)}</strong><span className="mlz-portfolio-kind">{PORTFOLIO_GROUP_LABELS[getPortfolioMediaGroup(selected)]}</span>{selected.caption&&<p>{selected.caption}</p>}{cropAvailable&&crop&&<p>Zvětšený výřez stejného katalogového snímku. Nejde o nový pohled ani technický detail trysky.</p>}</figcaption>
      </figure>
      {count>1&&<div className="mlz-portfolio-controls" onKeyDown={key}>
        <button className="mlz-portfolio-arrow" type="button" aria-label="Předchozí náhled" onClick={()=>step(-1)}><ChevronLeft size={20}/></button>

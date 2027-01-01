@@ -59,3 +59,26 @@
 @media(max-width:999px){.arch-product .mlz-sales-hero.mlz-hero-portrait{grid-template-columns:minmax(0,1fr);min-height:0}.arch-product .mlz-hero-portrait>.mlz-sales-image{grid-row:1}.arch-product .mlz-hero-portrait>.mlz-sales-image .mlz-sales-image-frame{background:#102b3a;aspect-ratio:4/5;min-height:0}.arch-product .mlz-hero-portrait>.mlz-sales-image .mlz-sales-image-frame img{object-fit:contain;padding:0}.arch-product .mlz-hero-portrait .mlz-sales-hero-copy{grid-row:2}}
 
 @media(max-width:850px){.arch-product .mlz-hero-portrait>.mlz-sales-image .mlz-sales-image-frame{aspect-ratio:auto;flex:none;height:clamp(245px,44svh,380px);min-height:clamp(245px,44svh,380px);max-height:380px}.arch-product .mlz-hero-portrait .mlz-sales-hero-copy{padding-top:1.25rem}}
+
+/* R17 – premium restrained editorial hero and inline evidence gallery; no duplicative media library. */
+.mlz-hero-r17{position:relative;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-height: min(840px,89svh);padding-bottom:0}
+.mlz-hero-r17 .mlz-sales-hero-copy{background:radial-gradient(ellipse at 18% 0%,#1b8a9938 0,transparent 58%),linear-gradient(150deg,#102b3a 25%,#0e4d57);padding:clamp(2rem,4.7vw,5.5rem)}
+.mlz-hero-r17 .mlz-sales-image-frame{margin:0;isolation:isolate}
+.mlz-hero-r17 .mlz-sales-image-frame:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 80px #102b3a15}
+.mlz-hero-r17 .mlz-sales-image.is-contained .mlz-sales-image-frame{background:radial-gradient(ellipse at 48% 42%,#fff,#edf4f5 60%,#dce8e9)}
+.mlz-hero-r17 .mlz-sales-image.is-contained img{padding:clamp(.65rem,2vw,2.4rem)}
+.mlz-hero-r17 .mlz-sales-image.is-context img{object-fit:contain;background:#e8eff0}
+.mlz-sales-design-gallery{min-width:0}
+.mlz-sales-design-gallery .mlz-portfolio-embedded{width:100%;margin:0;padding:0;max-width:none;min-width:0}
+.mlz-sales-design-gallery .mlz-portfolio-layout{display:block;min-width:0}
+.mlz-sales-design-gallery .mlz-portfolio-stage{background:#edf4f5;min-width:0}
+.mlz-sales-design-gallery .mlz-portfolio-image-wrap{overflow:hidden}
+.mlz-sales-design-gallery .mlz-portfolio-open{background:radial-gradient(ellipse at 50% 40%,#fff,#edf4f5 64%,#dce8e9);min-height:0;max-height:650px}
+.mlz-sales-design-gallery .mlz-portfolio-main-image{object-fit:contain}
+.mlz-sales-design-gallery .mlz-portfolio-controls{min-width:0}
+.mlz-sales-design-gallery .mlz-portfolio-types{margin:0 0 .6rem}
+.mlz-sales-design-gallery .mlz-portfolio-stage figcaption{line-height:1.55}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.mlz-hero-r17 .mlz-sales-image-frame img{animation:mlzHeroDepth linear both;animation-timeline:view();animation-range:cover 0% exit 100%}}}
+@keyframes mlzHeroDepth{from{transform:translateY(0)}to{transform:translateY(-1.25%)}}
+@media(max-width:850px){.mlz-hero-r17{grid-template-columns:minmax(0,1fr);min-height:0}.mlz-hero-r17 .mlz-sales-image{order:-1}.mlz-hero-r17 .mlz-sales-hero-copy{padding:2rem 1.3rem}.mlz-sales-design-gallery .mlz-portfolio-open{max-height:500px}}
+@media(prefers-reduced-motion:reduce){.mlz-hero-r17 .mlz-sales-image-frame img{animation:none!important;transform:none!important}}

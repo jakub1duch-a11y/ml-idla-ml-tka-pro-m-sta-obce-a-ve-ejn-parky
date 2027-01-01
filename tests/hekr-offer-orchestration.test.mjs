@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createOfferConcept,runOfferConcept,renderDraftHtml,PRICE_SOURCE} from '../base44/shared/hekrOfferOrchestrator.mjs';
+const seed={brand:'MLŽIDLA.cz',caseKey:'TEST-BT000001',revision:'R01',productSlug:'mlzny-mrak-2424',productName:'MRAK 2424',sourceRef:'fixture:inquiry',sourceVerified:true,quantity:1,quantityConfirmed:true,installationRequested:false,locationVerified:true,locationRef:'fixture:site',visualMasterVerified:true,technicalConflicts:[]};
+const now='2027-01-01T10:00:00Z';
+const wrap=(role,result)=>async t=>({caseKey:t.caseKey,revision:t.revision,role,mode:'TEST_FIXTURE',evidenceRef:'fixture:'+role,workerIdentity:'fixture:'+role,completedAt:now,status:'COMPLETE',result});
+const price={sheetId:PRICE_SOURCE.sheetId,tab:PRICE_SOURCE.tab,column:'H',cell:'H23',totalNetCZK:64750,quantity:1,priceVerified:true};
+const forge={technicalVerified:true,technicalSource:'fixture:technical'};
+const visual={geometryVerified:true,siteVerified:true,synthetic:true,paidGeneration:false,productSlug:seed.productSlug,visualRef:'fixture:visual'};
+const merlin={qaPassed:true,template:'mlzidla_offer_system_v2',pdfFixtureRef:'fixture:pdf',emailDraft:'Dobrý den, v příloze návrh.',totalNetCZK:64750,sent:false};
+const adapters=()=>({ATLAS:wrap('ATLAS',price),FORGE:wrap('FORGE',forge),VISION:wrap('VISION',visual),MERLIN:wrap('MERLIN',merlin)});
+const run=(input={},a=adapters())=>runOfferConcept(createOfferConcept({...seed,...input}),{mode:'TEST_FIXTURE',adapters:a});
+test('synthetic case through four roles in order and receipt evidence, no send',async()=>{const r=await run();assert.equal(r.status,'TEST_COMPLETE');assert.deepEqual(r.tasks.map(t=>t.owner),['ATLAS','FORGE','VISION','MERLIN']);assert.equal(r.sendAllowed,false);assert.equal(r.productionReady,false);assert.equal(r.outputs.ATLAS.result.totalNetCZK,64750);assert.match(renderDraftHtml(r.concept,r),/64750 Kč bez DPH/);});
+test('concept-only safe default, does not call injected adapter',async()=>{let calls=0;const r=await runOfferConcept(createOfferConcept(seed),{adapters:{ATLAS:()=>calls++}});assert.equal(calls,0);assert.equal(r.status,'HOLD');});
+test('live mode refused',async()=>assert.rejects(runOfferConcept(createOfferConcept(seed),{mode:'LIVE'}),/LIVE_DISPATCH_DISABLED/));
+test('Diana with missing site/master and installation holds explicit one, no VISION/MERLIN',async()=>{const r=await run({installationRequested:true,visualMasterVerified:false,locationVerified:false,technicalConflicts:['8/9 trysky','TR40x2/x3']});assert.equal(r.concept.quantity,1);assert.equal(r.status,'HOLD');assert.equal(r.outputs.ATLAS,undefined);assert.equal(r.outputs.VISION,undefined);assert.equal(r.outputs.MERLIN,undefined);assert.equal(r.sendAllowed,false)});
+test('model digits cannot serve as confirmed quantity',async()=>{const r=await run({quantity:2424,quantityConfirmed:false});assert.equal(r.concept.quantity,null);assert.ok(r.tasks.every(t=>t.status==='HOLD'));});
+test('missing verified source refused',()=>assert.throws(()=>createOfferConcept({...seed,sourceVerified:false}),/UNVERIFIED_INTAKE/));
+test('wrong revision receipt blocked',async()=>{const a=adapters();a.ATLAS=async t=>({...await wrap('ATLAS',price)(t),revision:'R00'});assert.equal((await run({},a)).tasks[0].reason,'INVALID_RECEIPT')});
+test('wrong price source blocked',async()=>{const a=adapters();a.ATLAS=wrap('ATLAS',{...price,sheetId:'fake'});assert.equal((await run({},a)).tasks[0].reason,'PRICE_OR_INSTALLATION_HOLD')});
+test('partner price column denied',async()=>{const a=adapters();a.ATLAS=wrap('ATLAS',{...price,column:'I'});assert.equal((await run({},a)).tasks[0].reason,'PRICE_OR_INSTALLATION_HOLD')});
+test('paid or wrong visual blocked',async()=>{for(const x of [{paidGeneration:true},{productSlug:'other'}]) {const a=adapters();a.VISION=wrap('VISION',{...visual,...x});assert.equal((await run({},a)).tasks[2].reason,'VISUAL_HOLD')}});
+test('MERLIN cannot send or vary amount',async()=>{for(const x of [{sent:true},{totalNetCZK:1}]) {const a=adapters();a.MERLIN=wrap('MERLIN',{...merlin,...x});assert.equal((await run({},a)).tasks[3].reason,'DOCUMENT_QA_HOLD')}});
+test('draft escapes text and excludes location/user identifiers',async()=>{const r=await run({productName:'<script>bad</script>'});const html=renderDraftHtml(r.concept,r);assert.doesNotMatch(html,/<script>/);assert.doesNotMatch(html,/fixture:site/);assert.match(html,/NEODESÍLAT/)});
+test('unknown runtime stays HOLD even if active profile exists',async()=>{const r=await run({},{});assert.equal(r.status,'HOLD');assert.equal(Object.keys(r.outputs).length,0)});
+

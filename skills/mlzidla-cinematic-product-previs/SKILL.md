@@ -14,3 +14,6 @@ Platí pouze pro MLŽIDLA.cz; navazuje na schválenou identitu, Scrollcraft/Figm
 
 ## Ověřená zkušenost z provozu – podmíněná formulace
 Radek popsal vlastní pozorování za slunečného teplého počasí při vhodném intervalovém mlžení nebo řízení senzorem: jemné kapky se v konkrétních českých podmínkách odpařily před dopadem, při zatažené obloze se objevil mírný dopad na zem. Přibližně 26,5 °C je vzpomínkový údaj, nikoli garantovaný práh. Ve veřejném textu použij podmíněnou formulaci: „Za teplého slunečného počasí a vhodně nastavených krátkých intervalů se značná část jemné mlhy odpařuje ještě ve vzduchu. Při vyšší vlhkosti, oblačnosti či nevhodném nastavení se může povrch mírně zvlhčit.“ Neuváděj nulový odkap ani číselný práh bez konkrétního protokolu. Senzor/intervaly jen v doložené variantě řízení. Ověř tlak, trysku, vítr, vlhkost, slunce a zvolené nastavení pro daný projekt.
+
+## Mlha ve větru — bezpečný ambient & model R01
+Použij [ověřený vzor ambient editorial / názorného simulátoru](../mlzidla-scrollcraft-astra/references/mistlab-ambient-r01.md) pro technické stránky. Zachovej model, podmínky, údaj o ilustrační povaze, skutečné podklady a přístupnost.

@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const read=(p)=>fs.readFileSync(p,'utf8');
+const hero=read('src/components/mistlab/MistHero.jsx');
+const model=read('src/components/mistlab/MistModelStage.jsx');
+const hud=read('src/components/mistlab/MistHud.jsx');
+const clip=read('src/components/mistlab/MistClip.jsx');
+const motion=read('src/components/mistlab/useMistMotion.js');
+const css=read('src/styles/mistlab-r01.css');
+test('hero uses existing Jičín public assets and explicit real caption',()=>{assert.match(hero,/jicin-namesti\.mp4/);assert.match(hero,/jicin-namesti\.webp/);assert.match(hero,/Skutečný záběr z provozu · Jičín/);assert.ok(fs.existsSync('public/media/reference-stills/r02/jicin-namesti.webp'));assert.ok(fs.existsSync('public/media/reference-videos/r02/jicin-namesti.mp4'));assert.match(hero,/onError/);assert.match(hero,/usePresentationStill/)});
+test('existing simulator navigation and model anchor retained',()=>{assert.match(hero,/#mist-model/);assert.match(read('src/components/mistlab/MistLaunchButton.jsx'),/\/aplikace\/mlha-ve-vetru.html#vitr/);assert.match(model,/id="mist-model"/);assert.match(model,/MistModelScene view="side"/);assert.match(model,/MistModelScene view="top"/)});
+test('illustrative state and limits are unchanged',()=>{assert.match(model,/wind: 1, direction: 0, humidity: 45, temp: 30, play: false, viewMode: 'auto'/);assert.match(model,/\[0, 48, 100, 152\]/);assert.match(hud,/min="0" max="3"/);assert.match(hud,/min="18" max="38"/);assert.match(hud,/min="20" max="90"/);assert.match(hud,/aria-pressed/);assert.match(model,/setState\(DEFAULTS\)/)});
+test('model and clip stop when off screen; manual still respected',()=>{assert.match(model,/usePresentationStill\(\)/);assert.match(model,/state.play && !reduced && inView/);assert.doesNotMatch(model,/pin: pin\.current/);assert.match(model,/observer\.disconnect/);assert.match(clip,/!entry\.isIntersecting\)node\.pause/);assert.match(clip,/if\(reduce\)ref\.current\?\.pause/);assert.match(motion,/usePresentationStill/);assert.doesNotMatch(motion,/autoAlpha:\s*0/)});
+test('no product geometry claims in schematic model',()=>{assert.match(model,/Ilustrační model bez připojení k zařízení/);assert.match(model,/nikoli geometrie skutečného mlžítka/);assert.match(model,/není podkladem pro dimenzování/);assert.match(model,/Bez měření \/ bez zařízení/);assert.doesNotMatch(model,/MistDesignFilm/)});
+test('localized styles and 44px interactive targets; no package change required',()=>{assert.match(css,/\.mistlab \.mist-hud button\{[^}]*min-width:44px/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/max-width:899px/);assert.match(css,/max-width:360px/);assert.match(css,/object-fit:contain/);assert.match(css,/\.mistlab \.mist-waypoints/);assert.match(css,/\.mistlab \.mist-band/)});

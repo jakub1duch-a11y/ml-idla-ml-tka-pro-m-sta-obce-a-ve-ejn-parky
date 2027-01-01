@@ -50,7 +50,7 @@
 .mistlab .mist-model-stage{max-width:1320px;margin:auto;background:transparent;align-items:start;gap:18px;padding-block:0 30px}
 .mistlab .mist-model-display{background:#102e39;border:1px solid #45656d;border-radius:20px;padding:clamp(12px,2vw,22px);min-width:0}
 .mist-model-display-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 14px;color:#b9dddd;font:600 11px/1.5 var(--font-mono,monospace);letter-spacing:.06em;flex-wrap:wrap}
-.mist-model-display-head strong{font:500 12px/1.5 inherit;color:#d8e6e8}
+.mist-model-display-head strong{font-size:12px;font-weight:500;line-height:1.5;color:#d8e6e8}
 .mistlab .mist-view{max-height:none;min-height:180px;background:#0b2239;border-radius:12px;overflow:hidden;border:1px solid #32515d;aspect-ratio:480/340}
 .mistlab .mist-view-tag{font-size:11px;right:9px;bottom:9px}.mistlab .mist-view-tag span{padding:6px;background:#0b2239;color:#a6e5e3}
 .mistlab .mist-hud{border:1px solid #45656d;background:#102e39;border-radius:20px;padding:20px;box-shadow:none;backdrop-filter:none}

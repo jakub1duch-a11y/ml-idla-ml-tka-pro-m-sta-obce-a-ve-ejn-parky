@@ -4,6 +4,8 @@ import { clientMessageView } from '../../shared/clientPortal.ts';
 const TEAM_RECIPIENTS = ['meduna@holmtec.cz', 'info@mlzidla.cz', 'jakub1duch@gmail.com'];
 const CATEGORY_LABELS = {
   question: 'Dotaz k nabídce',
+  order_request: 'Požadavek na objednání',
+  cancellation_request: 'Žádost o zrušení',
   solution_change: 'Požadavek na úpravu řešení',
   technical: 'Technický dotaz',
   delivery: 'Dotaz k termínu / dodání',
@@ -11,6 +13,11 @@ const CATEGORY_LABELS = {
 };
 
 const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[char] as string));
+
+async function hashParts(parts: string[]) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(parts)));
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+}
 
 export default async function(req) {
   try {
@@ -40,9 +47,44 @@ export default async function(req) {
       return Response.json({ error: 'forbidden' }, { status: 403 });
     }
 
-    const created = await base44.asServiceRole.entities.OfferMessage.create({
+    const entities = base44.asServiceRole.entities;
+    const clientRequestId = String(body.submission_id || '').trim().toLowerCase();
+    if (clientRequestId && !uuidRegex.test(clientRequestId)) {
+      return Response.json({ error: 'invalid_submission_id' }, { status: 400 });
+    }
+    const key = await hashParts([
+      project.id, project.quote_number || '', String(session.email).trim().toLowerCase(),
+      ...(clientRequestId ? [clientRequestId] : ['legacy', category, message]),
+    ]);
+    const matching = () => entities.OfferMessage.filter({
+      project_order_id: project.id, portal_submission_key: key,
+    }, 'created_date', 2);
+    const success = async (item, duplicate = false) => {
+      const messages = (await entities.OfferMessage.filter({ project_order_id: project.id }, 'created_date', 100)
+        .catch(() => [item])).map(clientMessageView).filter(Boolean);
+      return Response.json({ ok: true, duplicate, message: clientMessageView(item), messages });
+    };
+    const repeated = async () => {
+      const records = await matching();
+      if (records.length !== 1) return Response.json({ error: 'submission_pending' }, { status: 409 });
+      if (records[0].category !== category || records[0].message !== message) {
+        return Response.json({ error: 'submission_conflict' }, { status: 409 });
+      }
+      return success(records[0], true);
+    };
+
+    // Single database operation, not a read-then-create lock.
+    // Unknown outcome stays claimed; never re-create blindly.
+    const claimed = await entities.ProjectOrder.updateMany(
+      { id: project.id, quote_number: project.quote_number || '', portal_reply_claims: { $ne: key } },
+      { $addToSet: { portal_reply_claims: key } },
+    );
+    if (claimed?.updated !== 1) return repeated();
+
+    const created = await entities.OfferMessage.create({
       project_order_id: project.id,
       quote_number: project.quote_number || '',
+      portal_submission_key: key,
       sender_type: 'customer',
       sender_name: project.client_name || '',
       sender_email: project.client_email || session.email,
@@ -56,7 +98,7 @@ export default async function(req) {
     await base44.asServiceRole.entities.ProjectOrder.update(project.id, {
       customer_message: message.slice(0, 1000),
       last_customer_action_at: new Date().toISOString(),
-    });
+    }).catch(() => null);
 
     const subject = `${CATEGORY_LABELS[category]} ${project.quote_number ? `· ${project.quote_number}` : ''} | MLŽIDLA®`.replace('  ', ' ');
     const bodyHtml = `
@@ -77,10 +119,7 @@ export default async function(req) {
     // Globální zákaz automatického odesílání (18. 11. 2026): zpráva se uloží do portálu, email nikoli.
     if (false) await Promise.all(TEAM_RECIPIENTS.map((to) => base44.asServiceRole.integrations.Core.SendEmail({ to, subject, body: bodyHtml }).catch(() => null)));
 
-    const messages = (await base44.asServiceRole.entities.OfferMessage.filter({ project_order_id: project.id }, 'created_date', 100).catch(() => []))
-      .map(clientMessageView)
-      .filter(Boolean);
-    return Response.json({ ok: true, message: clientMessageView(created), messages });
+    return success(created);
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }

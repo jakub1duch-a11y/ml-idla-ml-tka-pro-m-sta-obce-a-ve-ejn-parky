@@ -1,9 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
 import { Loader, AlertCircle, FileText, CheckCircle, Clock, Download, Share2, MessageSquare, X, Hash, Mail, ShieldCheck, Image, ArrowRight, ExternalLink, Plus, Paperclip, ReceiptText, Shapes, ShoppingBag, UploadCloud, KeyRound, Eye, EyeOff } from 'lucide-react';
 import { setSEO } from '@/lib/seo';
 
+
+function offerReplyThanks(category) {
+  if (category === 'order_request') return 'Děkujeme. Požadavek na objednání jsme přijali. Ozveme se s potvrzením a dalším postupem.';
+  if (category === 'cancellation_request') return 'Děkujeme. Žádost o zrušení i její důvod jsme přijali. Po posouzení vám potvrdíme další postup.';
+  return 'Děkujeme za zprávu. Odpověď jsme přijali a ozveme se vám.';
+}
 
 const STATUS_MAP = {
   draft: { label: 'Koncept', color: 'bg-slate-100 text-slate-500', icon: '📝' },
@@ -48,6 +54,7 @@ export default function CustomerPortal() {
   const [intentForms, setIntentForms] = useState({});
   const [intentSaved, setIntentSaved] = useState({});
   const [messageBusy, setMessageBusy] = useState(null);
+  const sendingOffer = useRef(false);
   const [messageForms, setMessageForms] = useState({});
   const [messageSaved, setMessageSaved] = useState({});
   const [extraChargeBusy, setExtraChargeBusy] = useState(null);
@@ -329,23 +336,41 @@ export default function CustomerPortal() {
   const sendOfferMessage = async (project) => {
     const form = messageForms[project.id] || {};
     const text = String(form.message || '').trim();
-    if (!text) return;
+    if (!text || sendingOffer.current) return;
+    sendingOffer.current = true;
     setMessageBusy(project.id);
     setError('');
+    let storageKey;
     try {
+      const fingerprint = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify([
+        project.id, project.quote_number, form.category || 'question', text,
+      ])));
+      storageKey = 'portal-reply:' + Array.from(new Uint8Array(fingerprint), byte => byte.toString(16).padStart(2, '0')).join('');
+      let submissionId = sessionStorage.getItem(storageKey);
+      if (!submissionId) {
+        submissionId = crypto.randomUUID();
+        sessionStorage.setItem(storageKey, submissionId);
+      }
       const res = await base44.functions.invoke('sendOfferMessage', {
+        submission_id: submissionId,
         project_id: project.id,
         session_token: sessionToken,
         category: form.category || 'question',
         message: text,
       });
+      if (!res.data?.ok || !res.data?.message?.id) throw new Error('unconfirmed_write');
       const messages = res.data?.messages || [];
       setProjects(prev => prev.map(p => p.id === project.id ? { ...p, offer_messages: messages } : p));
       setMessageForms(prev => ({ ...prev, [project.id]: { category: form.category || 'question', message: '' } }));
-      setMessageSaved(prev => ({ ...prev, [project.id]: true }));
-    } catch (_e) {
-      setError('Zprávu se nepodařilo odeslat. Zkuste to prosím znovu.');
+      setMessageSaved(prev => ({ ...prev, [project.id]: form.category || 'question' }));
+      if (res.data?.ok) sessionStorage.removeItem(storageKey);
+    } catch (e) {
+      const reason = e?.response?.data?.error;
+      setError(reason === 'submission_pending'
+        ? 'Uložení zatím nemáme potvrzené. Obsah neměňte; stejným odesláním můžete ověřit, zda už odpověď máme.'
+        : 'Zprávu se nepodařilo potvrdit. Stejnou zprávu můžete zkusit znovu.');
     } finally {
+      sendingOffer.current = false;
       setMessageBusy(null);
     }
   };
@@ -798,7 +823,7 @@ export default function CustomerPortal() {
               {focusedProject ? <div className="mt-4 border-t border-slate-100 pt-4">
                 <textarea value={(messageForms[focusedProject.id] || {}).message || ''} onChange={(event) => setMessageForms((current) => ({ ...current, [focusedProject.id]: { ...(current[focusedProject.id] || {}), category: (current[focusedProject.id] || {}).category || 'question', message: event.target.value } }))} rows={4} placeholder="Napište zprávu k projektu…" className="w-full resize-y rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-800 outline-none focus:border-cyan-400"/>
                 <button type="button" onClick={() => sendOfferMessage(focusedProject)} disabled={messageBusy === focusedProject.id || !String((messageForms[focusedProject.id] || {}).message || '').trim()} className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0d2d38] px-4 py-3 text-xs font-bold text-white disabled:opacity-40"><MessageSquare size={14}/>{messageBusy === focusedProject.id ? 'Odesílám…' : 'Odeslat do projektového chatu'}</button>
-                {messageSaved[focusedProject.id] && <p className="mt-2 text-center text-[11px] font-semibold text-emerald-700">Zpráva byla předána týmu.</p>}
+                {messageSaved[focusedProject.id] && <p role="status" className="mt-2 text-sm font-medium text-emerald-800">{offerReplyThanks(messageSaved[focusedProject.id])}</p>}
               </div> : <p className="mt-4 rounded-xl bg-amber-50 px-3 py-3 text-[11px] leading-5 text-amber-800">Projektový chat se propojí s konkrétní obchodní nabídkou. Do té doby můžete použít kontaktní e-maily výše.</p>}
             </div>
 
@@ -1118,19 +1143,21 @@ export default function CustomerPortal() {
                           ['question','Mám dotaz'],
                           ['solution_change','Chci upravit řešení'],
                           ['technical','Technický dotaz'],
-                          ['delivery','Termín / dodání']
+                          ['delivery','Termín / dodání'],
+                          ['order_request','Chci objednat'],
+                          ['cancellation_request','Žádám o zrušení']
                         ].map(([value,label]) => <button key={value} type="button" onClick={() => setMessageForms(prev => ({ ...prev, [project.id]: { ...(prev[project.id] || {}), category: value } }))} className={`rounded-full border px-3 py-2 text-[11px] font-semibold transition ${(messageForms[project.id]?.category || 'question') === value ? 'border-[#0b4860] bg-[#0b4860] text-white' : 'border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300'}`}>{label}</button>)}
                       </div>
                       <textarea value={(messageForms[project.id] || {}).message || ''}
                         onChange={(e) => setMessageForms((prev) => ({ ...prev, [project.id]: { ...(prev[project.id] || {}), message: e.target.value } }))}
-                        placeholder="Napište dotaz nebo upřesnění k této nabídce…" rows={4}
+                        placeholder={(messageForms[project.id] || {}).category === 'cancellation_request' ? 'Uveďte důvod žádosti o zrušení (povinné)…' : 'Napište vybranou variantu, dotaz nebo požadovanou úpravu…'} rows={4}
                         className="mt-3 w-full resize-y rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-900 outline-none focus:border-cyan-400" />
                       <div className="mt-3 flex flex-wrap items-center gap-3">
                         <button onClick={() => sendOfferMessage(project)} disabled={messageBusy === project.id || !String((messageForms[project.id] || {}).message || '').trim()}
                           className="rounded-full bg-[#0b4860] px-5 py-2.5 text-xs font-semibold text-white disabled:opacity-40">
                           {messageBusy === project.id ? 'Odesílám…' : 'Odeslat zprávu k nabídce'}
                         </button>
-                        {messageSaved[project.id] && <span className="text-xs font-medium text-emerald-700">Zpráva byla odeslána našemu týmu.</span>}
+                        {messageSaved[project.id] && <p role="status" className="mt-2 text-sm font-medium text-emerald-800">{offerReplyThanks(messageSaved[project.id])}</p>}
                       </div>
 
                       {(project.offer_messages || []).length > 0 && <div className="mt-5 border-t border-slate-100 pt-4"><p className="text-[10px] font-mono uppercase tracking-widest text-slate-400">Komunikace k nabídce</p><div className="mt-3 space-y-2">{project.offer_messages.map((item) => <div key={item.id} className={`rounded-xl p-3 ${item.sender_type === 'customer' ? 'ml-6 bg-cyan-50 text-slate-700' : 'mr-6 bg-slate-100 text-slate-700'}`}><div className="flex items-center justify-between gap-3"><span className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{item.sender_type === 'customer' ? 'Vy' : 'MLŽIDLA®'}</span><span className="text-[10px] text-slate-400">{item.created_date ? new Date(item.created_date).toLocaleString('cs-CZ') : ''}</span></div><p className="mt-1 whitespace-pre-line text-xs leading-5">{item.message}</p></div>)}</div></div>}

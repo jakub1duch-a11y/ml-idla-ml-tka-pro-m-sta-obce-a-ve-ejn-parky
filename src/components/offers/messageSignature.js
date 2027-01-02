@@ -1,10 +1,10 @@
-export const MESSAGE_SIGNATURE = `S pozdravem a přáním klidného dne,
+export const MESSAGE_SIGNATURE = `S pozdravem,
 
 Ing. Radek Meduna
-MLŽIDLA® · HolmTec s.r.o.
-Tel.: +420 774 700 390
-meduna@holmtec.cz · info@mlzidla.cz
-mlzidla.cz`;
+Technická řešení na míru vašim projektům
+meduna@holmtec.cz · +420 774 700 390
+https://www.holmtec.cz/ · https://www.mlzidla.cz/
+HolmTec, s.r.o. | Horní Staré Město 698 | 541 02 Trutnov | Czech Republic`;
 
 export const withSignature = (text = '') => text.includes('Ing. Radek Meduna')
   ? text.trim()

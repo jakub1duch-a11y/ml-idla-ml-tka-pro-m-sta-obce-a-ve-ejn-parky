@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ShieldCheck, PackageX, RotateCcw } from 'lucide-react';
+import { setSEO, SEO_PAGES } from '@/lib/seo';
 
 export default function VraceniZbozi() {
+  useEffect(() => {
+    setSEO(SEO_PAGES.vraceniZbozi);
+  }, []);
   return (
     <div className="min-h-screen bg-white pt-32 pb-24">
       <div className="max-w-3xl mx-auto px-6 lg:px-10">

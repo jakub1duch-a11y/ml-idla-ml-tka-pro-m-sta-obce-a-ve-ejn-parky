@@ -233,11 +233,11 @@ export default function LocalizedLanding({ routeKey = 'home' }) {
 
   return (
     <div className="min-h-screen bg-white text-slate-950">
-      <section className="relative min-h-[650px] overflow-hidden bg-[#061f2b] pt-16 text-white sm:min-h-[680px] lg:min-h-[760px]">
+      <section className="relative min-h-[650px] overflow-hidden bg-[#061f2b] text-white sm:min-h-[680px] lg:min-h-[760px]">
         <img src={HERO_IMAGES[routeKey]} alt="MLŽIDLA® outdoor misting system" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#041c28]/96 via-[#082f3f]/80 to-[#041c28]/22" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#041c28]/82 via-transparent to-[#041c28]/15" />
-        <div className="relative mx-auto flex min-h-[590px] max-w-7xl items-end px-5 pb-14 pt-24 sm:min-h-[620px] sm:px-6 lg:min-h-[700px] lg:px-8 lg:pb-20">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#041c28]/82 via-transparent to-[#041c28]/40" />
+        <div className="relative mx-auto flex min-h-[650px] max-w-7xl items-end px-5 pb-14 pt-28 sm:min-h-[680px] sm:px-6 sm:pt-32 lg:min-h-[760px] lg:px-8 lg:pb-20 lg:pt-36">
           <div className="max-w-4xl">
             <motion.div initial={{ opacity: 0, y: reduceMotion ? 0 : 7 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .3 }} className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-md">
               <Factory size={14} className="shrink-0 text-cyan-300" />

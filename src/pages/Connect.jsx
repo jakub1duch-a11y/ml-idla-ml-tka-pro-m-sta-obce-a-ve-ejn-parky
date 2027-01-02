@@ -67,6 +67,8 @@ export default function Connect() {
     setSEO({
       title: 'Připojení AI asistenta | MLŽIDLA®',
       description: 'Jak připojit Claude, ChatGPT, Gemini, Cursor nebo vlastního AI klienta k datům MLŽIDLA®.',
+      canonicalPath: '/connect',
+      robots: 'noindex, nofollow',
     });
   }, []);
 
@@ -79,7 +81,7 @@ export default function Connect() {
   const activeClient = CLIENTS.find((c) => c.id === active);
 
   return (
-    <div className="bg-background py-16 lg:py-24">
+    <div className="min-h-screen bg-background pb-16 pt-28 lg:pb-24 lg:pt-36">
       <div className="mx-auto max-w-4xl px-6 lg:px-8">
         <p className="font-mono text-[11px] uppercase tracking-[.2em] text-primary">// AI konektor</p>
         <h1 className="mt-4 font-heading text-4xl tracking-[-.03em] text-secondary">Připojte svého AI asistenta</h1>

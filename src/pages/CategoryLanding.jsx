@@ -114,9 +114,9 @@ export default function CategoryLanding({ variant }) {
   }, [page, variant]);
 
   return (
-    <main className="bg-white pt-16">
+    <main className="bg-white">
       <section className="bg-slate-950 text-white">
-        <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-16">
+        <div className="mx-auto max-w-7xl px-5 pb-14 pt-28 sm:px-8 lg:pb-20 lg:pt-36">
           <nav aria-label="Drobečková navigace" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-slate-200"><Link to="/">Úvod</Link><span aria-hidden="true">/</span><Link to="/katalog-mlzitek">Katalog</Link><span aria-hidden="true">/</span><span aria-current="page">{variant === 'atelier' ? 'Ateliérové prvky' : 'Sloupková mlžítka'}</span></nav>
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div><p className="font-mono text-xs uppercase tracking-[.18em] text-cyan-200">{page.eyebrow}</p>

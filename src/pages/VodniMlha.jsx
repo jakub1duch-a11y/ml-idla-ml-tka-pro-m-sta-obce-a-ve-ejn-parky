@@ -125,7 +125,7 @@ export default function VodniMlha() {
           aria-hidden="true"
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(4,24,36,.94)_0%,rgba(4,24,36,.82)_45%,rgba(4,24,36,.38)_100%)] sm:bg-[linear-gradient(90deg,rgba(4,24,36,.95)_0%,rgba(4,24,36,.72)_52%,rgba(4,24,36,.22)_100%)]" />
-        <div className="mx-auto flex min-h-[76svh] max-w-7xl items-end px-5 pb-12 pt-20 sm:min-h-[680px] sm:items-center sm:px-6 sm:pb-20 sm:pt-[calc(var(--site-header-height)+3rem)] lg:px-10">
+        <div className="mx-auto flex min-h-[78svh] max-w-7xl items-end px-5 pb-12 pt-28 sm:min-h-[680px] sm:items-center sm:px-6 sm:pb-20 sm:pt-[calc(var(--site-header-height)+3rem)] lg:px-10">
           <div className="max-w-4xl">
             <p className="font-mono text-[10px] font-semibold uppercase tracking-[.18em] text-cyan-200 sm:text-xs sm:tracking-[.2em]">JAK FUNGUJÍ · TECHNOLOGIE · VODNÍ MLHA</p>
             <h1 className="mt-4 max-w-4xl font-heading text-[clamp(2.5rem,11vw,5.4rem)] font-semibold leading-[.94] tracking-[-.04em] text-white">

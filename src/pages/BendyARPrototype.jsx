@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import '@google/model-viewer';
 import { ArrowLeft, Box, Camera, Check, Cuboid, Loader2, Move3D, Ruler, ScanLine, Smartphone, TriangleAlert, Upload } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { setSEO } from '@/lib/seo';
 
 const MODEL_URL = '/ar/bendy-single/bendy-single-ar-base-v1.glb';
 const PRODUCT = {
@@ -34,6 +35,7 @@ export default function BendyARPrototype() {
   const [savedKey, setSavedKey] = useState('');
 
   useEffect(() => {
+    setSEO({ title: 'AR náhled MLŽÍTKO BENDY®', canonicalPath: '/ar/bendy-single', robots: 'noindex, nofollow' });
     trackAR('ar_product_view', { product: PRODUCT.slug, model: PRODUCT.arVersion });
     const viewer = modelRef.current;
     if (!viewer) return;
@@ -128,7 +130,7 @@ export default function BendyARPrototype() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f4f7f8] pt-24 pb-16 text-slate-900">
+    <main className="min-h-screen bg-[#f4f7f8] pb-16 pt-28 text-slate-900 lg:pt-32">
       <section className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <Link to="/produkt/mlzitko-bendy" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-slate-950">

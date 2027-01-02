@@ -348,7 +348,7 @@ export default function MunicipalProjectStudio() {
                 </dl>
 
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Link to="/ai-vizualizace" onClick={() => trackFunnelStep('cities', 'visualizer_click', scenario.id)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0b2d38] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#124350]">
+                  <Link to="/poptavka" onClick={() => trackFunnelStep('cities', 'visualizer_click', scenario.id)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0b2d38] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#124350]">
                     Vytvořit vizualizaci místa <ArrowRight size={14} />
                   </Link>
                   <a href="#poptavka" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">

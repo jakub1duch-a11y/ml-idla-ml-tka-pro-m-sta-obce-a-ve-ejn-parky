@@ -48,10 +48,10 @@ export default function Architekti() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white pt-20">
+    <div className="min-h-screen bg-white">
       {/* Hero */}
       <MotionConfig reducedMotion="user">
-<section className="hero-motion-surface bg-[#0D2F4F] py-20 text-white lg:py-28">
+<section className="hero-motion-surface bg-[#0D2F4F] pb-20 pt-28 text-white lg:pb-28 lg:pt-36">
         <HeroAtmosphere />
         <div className="hero-content relative mx-auto max-w-7xl px-6 lg:px-10">
           <p className="font-mono text-[11px] tracking-[.18em] uppercase text-[#7FC4E8]">Podklady pro projektanty</p>
@@ -66,7 +66,7 @@ export default function Architekti() {
               className="inline-flex items-center gap-2 bg-[#0B5EA8] px-7 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#094d8a]">
               Stáhnout podklady <Download size={16} />
             </Link>
-            <Link to="/ai-vizualizace" onClick={() => trackFunnelStep('architects', 'visualizer_click', 'hero')}
+            <Link to="/poptavka" onClick={() => trackFunnelStep('architects', 'visualizer_click', 'hero')}
               className="inline-flex items-center gap-2 border border-white/30 px-7 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-white/10">
               Vizualizace do projektu
             </Link>
@@ -152,7 +152,7 @@ export default function Architekti() {
                 Pošlete půdorys nebo fotografie místa. Připravíme vizualizaci produktu přímo ve vašem kontextu — pro studii, prezentaci klientovi nebo realizační dokumentaci.
               </p>
             </div>
-            <Link to="/ai-vizualizace" onClick={() => trackFunnelStep('architects', 'visualizer_click', 'vizualizace')}
+            <Link to="/poptavka" onClick={() => trackFunnelStep('architects', 'visualizer_click', 'vizualizace')}
               className="inline-flex items-center gap-2 self-start bg-[#0B5EA8] px-7 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#094d8a]">
               Otevřít vizualizaci <ArrowRight size={16} />
             </Link>

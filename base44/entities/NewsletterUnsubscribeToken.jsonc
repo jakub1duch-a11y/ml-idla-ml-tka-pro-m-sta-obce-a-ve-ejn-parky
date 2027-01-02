@@ -1,0 +1,54 @@
+{
+  "name": "NewsletterUnsubscribeToken",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string"
+    },
+    "token_hash": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "cs",
+        "sk",
+        "pl"
+      ]
+    },
+    "created_for_campaign": {
+      "type": "string"
+    },
+    "consumed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "email",
+    "token_hash",
+    "language"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

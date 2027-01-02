@@ -25,8 +25,8 @@ export default function ProductPage({ product }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {isGate
-        ? <div className="pt-[var(--site-header-height)]"><GateVariantHero product={product} onTechnical={openTechnical} /></div>
-        : <ProductSceneHero key={product.slug} product={product} image={scene} eveningImage={eveningScene?.url} eveningLabel={eveningScene?.label} onInquiry={openInquiry} onTechnical={openTechnical} />}
+        ? <GateVariantHero product={product} onTechnical={openTechnical} />
+        : <ProductSceneHero key={product.slug} product={product} image={scene} photos={photos} eveningImage={eveningScene?.url} eveningLabel={eveningScene?.label} onInquiry={openInquiry} onTechnical={openTechnical} />}
       <KruhModelStrip product={product} />
       {!isGate && <ProductViewer slug={product.slug} name={product.name} photos={photos} />}
       {isGate && <GateWorkshopGallery />}

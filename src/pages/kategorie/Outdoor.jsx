@@ -39,11 +39,11 @@ export default function Outdoor() {
   return (
     <div className="min-h-screen bg-white">
       <MotionConfig reducedMotion="user">
-<section className="hero-motion-surface hero-category relative h-[80vh] min-h-[560px] w-full overflow-hidden bg-slate-900">
+<section className="hero-motion-surface hero-category relative h-[82svh] min-h-[600px] w-full overflow-hidden bg-slate-900">
         <HeroAtmosphere />
         <HeroBackgroundVideo src="/media/optimized/da5bb1cbb_mlzitko-mrak-oblak.webm" poster="/media/hero-posters/outdoor.webp" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-slate-900/20" />
-        <div className="relative h-full flex items-end">
+        <div className="relative flex h-full items-end pt-28">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-7xl mx-auto px-6 lg:px-10 pb-16 w-full">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
@@ -86,7 +86,7 @@ export default function Outdoor() {
             ))}
           </div>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link to="/ai-vizualizace" onClick={() => trackFunnelStep('residential', 'visualizer_click', 'funnel')}
+            <Link to="/poptavka" onClick={() => trackFunnelStep('residential', 'visualizer_click', 'funnel')}
               className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800 transition-colors">
               Vyzkoušet AI vizualizaci <ArrowRight size={14} />
             </Link>

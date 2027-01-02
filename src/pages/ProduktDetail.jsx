@@ -5,6 +5,7 @@ import { base44 } from '@/api/base44Client';
 import { trackProductView } from '@/lib/ga4';
 import { setSEO, getProductSEO } from '@/lib/seo';
 import { isArchived } from '@/lib/newMedia';
+import { getPublicProductMaterial } from '@/lib/publicProductFaq';
 import KruhPage from '@/components/produkt/kruh/KruhPage';
 import ProductPage from '@/components/produkt/simple/ProductPage';
 import '@/styles/darwin-editorial-2027.css';
@@ -21,7 +22,7 @@ export default function ProduktDetail() {
     base44.entities.Product.filter({ slug })
       .then((results) => {
         if (!results || results.length === 0) { setNotFound(true); return; }
-        const p = results[0];
+        const p = { ...results[0], material: getPublicProductMaterial(results[0]) };
         if (isArchived(p.slug)) { setNotFound(true); return; }
         setProduct(p);
         trackProductView(p.name, p.slug, p.category_id);

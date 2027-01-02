@@ -98,7 +98,7 @@ export default function PrezentaceMlziciProstor() {
       </div>
 
       {/* SLIDE 1 — Úvod */}
-      <Slide id="uvod" className="relative overflow-hidden bg-[#0A1628] text-white">
+      <Slide id="uvod" className="relative overflow-hidden bg-[#0A1628] pt-28 text-white lg:pt-36">
         <img src={HERO_IMG} alt="Mlžící systém v akci" className="absolute inset-0 w-full h-full object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-br from-[#0A1628]/90 via-[#0A1628]/60 to-[#041c28]/80" />
         <div className="relative z-10">

@@ -1,6 +1,6 @@
 .mlz-partner-r01{--ink:#2B3A42;--muted:#52636E;--green:#006C82;--paper:#F6F8F9;--line:#DCE5E9;--mint:#EAF7FA;--partner-heading:var(--font-heading, 'Quicksand', 'Nunito', system-ui, sans-serif);}
 .mlz-partner-r01 *{box-sizing:border-box}
-.mlz-partner-r01{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body, 'Nunito', system-ui, sans-serif);font-size:16px;line-height:1.55}
+.mlz-partner-r01{margin:0;padding-top:var(--site-header-height,82px);background:var(--paper);color:var(--ink);font-family:var(--font-body, 'Nunito', system-ui, sans-serif);font-size:16px;line-height:1.55}
 .mlz-partner-r01 img{display:block;width:100%;height:auto}
 .mlz-partner-r01 a{color:inherit}
 .mlz-partner-r01 button, .mlz-partner-r01 input, .mlz-partner-r01 textarea{font:inherit}

@@ -29,7 +29,7 @@ export default function MestskeOchlazovani() {
     <main className="min-h-screen bg-white text-slate-900">
       <section className="relative overflow-hidden bg-slate-950 text-white">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(34,211,238,.22),transparent_35%),radial-gradient(circle_at_20%_80%,rgba(14,116,144,.18),transparent_35%)]" />
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
+        <div className="relative max-w-7xl mx-auto px-6 pb-20 pt-28 lg:px-10 lg:pb-28 lg:pt-36">
           <p className="text-xs font-mono uppercase tracking-[.22em] text-cyan-300 mb-5">MLŽIDLA® · MĚSTA A OBCE</p>
           <h1 className="max-w-5xl font-heading text-4xl lg:text-7xl font-bold tracking-tight leading-[.98]">Městská mlžítka pro ochlazení <span className="italic text-cyan-200">veřejného prostoru.</span></h1>
           <p className="max-w-2xl mt-7 text-lg lg:text-xl leading-relaxed text-white/70">Jak navrhnout příjemnější veřejný prostor pomocí mlžných zón, bran, alejí a architektonických mlžítek.</p>

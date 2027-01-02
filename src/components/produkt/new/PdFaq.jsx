@@ -1,15 +1,8 @@
 import React from 'react';
+import { getPublicProductFaq } from '@/lib/publicProductFaq';
 
 export default function PdFaq({ product }) {
-  const explicitItems = Array.isArray(product?.faq_items)
-    ? product.faq_items.filter((item) => item?.question && item?.answer)
-    : [];
-  const derivedItems = [
-    { question: 'Co potřebujete pro návrh instalace?', answer: 'Pošlete fotografii místa, typ povrchu a informaci o dostupnosti vody. Podle zvolené varianty upřesníme kotvení, připojení a stavební připravenost.' },
-    { question: 'Lze mlžení ovládat automaticky?', answer: 'HolmTec a Mlžidla.cz mohou navrhnout řízení od zahradní varianty po městský systém. Časové scénáře a případná čidla se vybírají podle provozu; řízení není automaticky součástí základní dodávky.' },
-    { question: 'Jak vybrat vhodné provedení?', answer: 'Do poptávky uveďte zamýšlené využití a zda má být instalace stálá nebo přenosná. Ověříme vhodnou variantu konkrétního produktu a dostupné příslušenství.' },
-  ];
-  const items = explicitItems.length ? explicitItems : derivedItems.slice(0, 5);
+  const items = getPublicProductFaq(product);
 
   if (!items.length) return null;
 
@@ -17,7 +10,7 @@ export default function PdFaq({ product }) {
     <section id="faq" className="scroll-mt-36 bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-5xl px-6 lg:px-10">
         <p className="font-mono text-[10px] font-semibold uppercase tracking-[.2em] text-[#0B97E8] sm:text-[11px]">FAQ · technické odpovědi</p>
-        <h2 className="mt-3 max-w-3xl font-heading text-3xl font-bold leading-[1.05] tracking-[-.03em] text-[#0A2342] sm:text-4xl">Nejčastější otázky k {product.name}.</h2>
+        <h2 className="mt-3 max-w-3xl font-heading text-3xl font-bold leading-[1.05] tracking-[-.03em] text-[#0A2342] sm:text-4xl">Časté otázky · {product.name}</h2>
         <div className="mt-8 divide-y divide-[#DCE8EF] border-y border-[#DCE8EF]">
           {items.map((item, index) => (
             <details key={`${item.question}-${index}`} className="group py-5">

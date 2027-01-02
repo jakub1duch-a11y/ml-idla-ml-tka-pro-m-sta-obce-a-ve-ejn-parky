@@ -115,14 +115,14 @@
 @media(max-width:850px){.darwin-footer-intro,.darwin-home-journal{grid-template-columns:minmax(0,1fr);gap:24px}.darwin-tech-flow{grid-template-columns:1fr}.darwin-tech-flow>div{grid-template-columns:32px 1fr;align-items:center}.darwin-journal-filters{position:relative;top:0}}
 @media(prefers-reduced-motion:reduce){:is(.darwin-footer,.darwin-about,.darwin-support,.darwin-journal-page) *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 /* R05 — restrained cinematic opening */
-.darwin-home .mlz-home-cinematic{min-height:clamp(590px,calc(100svh - var(--site-header-height,68px)),1000px)}
-.darwin-home .mlz-home-cinematic-inner{min-height:inherit;justify-content:flex-end;gap:clamp(24px,4vw,52px);padding-top:clamp(40px,7vw,110px);padding-bottom:28px}
+.darwin-home .mlz-home-cinematic{min-height:clamp(640px,100svh,1040px)}
+.darwin-home .mlz-home-cinematic-inner{min-height:inherit;justify-content:flex-end;gap:clamp(24px,4vw,52px);padding-top:max(116px,calc(var(--site-header-height,82px) + 32px));padding-bottom:28px}
 .darwin-home .darwin-cinematic-title{max-width:15ch;font-size:clamp(3rem,7vw,7.2rem);line-height:.98;text-wrap:balance}
 .darwin-home .darwin-hero-cta{border-radius:999px;min-height:48px;padding-inline:24px}
 .darwin-home .darwin-hero-cta:not(.darwin-hero-cta--outline){background:#5edbe0;color:#071f29}
 .darwin-home .darwin-hero-cta--outline{background:#071f2955;color:white}
 .darwin-home .mlz-home-cinematic-actions button{min-height:44px}
-@media(max-width:600px){.darwin-home .mlz-home-cinematic{min-height:calc(100svh - var(--site-header-height,68px))}.darwin-home .mlz-home-cinematic-inner{padding-inline:20px;gap:22px;padding-bottom:24px}.darwin-home .darwin-cinematic-title{font-size:clamp(2.8rem,11vw,4.4rem)}.darwin-home .mlz-home-cinematic-actions{gap:8px}.darwin-home .mlz-home-cinematic-actions button{padding-inline:10px}}
+@media(max-width:600px){.darwin-home .mlz-home-cinematic{min-height:100svh}.darwin-home .mlz-home-cinematic-inner{padding-inline:20px;gap:22px;padding-bottom:24px}.darwin-home .darwin-cinematic-title{font-size:clamp(2.8rem,11vw,4.4rem)}.darwin-home .mlz-home-cinematic-actions{gap:8px}.darwin-home .mlz-home-cinematic-actions button{padding-inline:10px}}
 .darwin-footer-intro-actions{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .darwin-home-start{padding-block:clamp(28px,5vw,62px);background:#071f29;color:#f5fbfb}
 .darwin-home-start h2{margin-block:10px 24px;font-size:clamp(1.7rem,3vw,2.7rem);font-weight:650;line-height:1.12;letter-spacing:-.04em;text-wrap:balance}

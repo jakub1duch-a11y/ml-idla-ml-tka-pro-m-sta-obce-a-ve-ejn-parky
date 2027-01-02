@@ -6,7 +6,7 @@ const kids = {
   // 10–17 s from the original public MLŽIDLA.cz recording in ZooKidsVideoSection.
   scene: { src: '/media/reference-videos/r02/zoo-deti-hero.mp4', poster: '/media/reference-stills/r02/zoo-deti-hero.webp' },
   label: 'Děti a vodní mlha · Zoo Praha',
-  href: '/reference/mlzitka-pro-zoo-praha',
+  href: '/blog/zoo-praha-mlzitka-sest-nerezovych-soch',
   position: '50% 63%',
 };
 const scenes = [

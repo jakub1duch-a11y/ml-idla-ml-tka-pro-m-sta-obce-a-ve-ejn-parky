@@ -1,4 +1,5 @@
-import React, { useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
+import './review-form.css';
 
 function title(field) {
   const parent = field.labels?.[0] || field.previousElementSibling;
@@ -10,7 +11,8 @@ function title(field) {
 
 // Native validation precedes review. Uploads and persistence start only on confirmation.
 export default function ReviewForm({ onSubmit, children, ...props }) {
-  const dialog = useRef(null), lock = useRef(false);
+  const dialog = useRef(null), reviewBody = useRef(null), lock = useRef(false);
+  const headingId = useId();
   const [values,setValues] = useState([]);
   const [busy,setBusy] = useState(false);
   function review(event) {
@@ -27,6 +29,7 @@ export default function ReviewForm({ onSubmit, children, ...props }) {
     setValues([...fields.map(x=>[title(x),x.selectedOptions?.[0]?.textContent || x.value]),
       ['Přílohy ('+files.length+')', files.join('\n') || 'Žádné']]);
     dialog.current.showModal();
+    if (reviewBody.current) reviewBody.current.scrollTop = 0;
   }
   async function confirm(e) {
     const form=e.currentTarget.form;
@@ -41,19 +44,25 @@ export default function ReviewForm({ onSubmit, children, ...props }) {
   return <form {...props} aria-busy={busy || props['aria-busy']} onSubmit={review}>
     <p className="col-span-full text-sm font-medium" role="status">{busy ? 'Ukládáme vaše údaje a přílohy…' : '1 / 2 · Vyplňte údaje. Před odesláním je ještě zkontrolujete.'}</p>
     {children}
-    <dialog ref={dialog} className="m-auto max-h-[92dvh] w-[min(94vw,32rem)] overflow-auto rounded-3xl bg-white p-4 text-left text-slate-900 backdrop:bg-slate-950/60 sm:p-6" aria-label="Kontrola dotazu">
-      <p className="text-sm font-semibold text-cyan-800">2 / 2 · Kontrola údajů</p>
-      <h2 className="my-3 text-xl font-bold">Je všechno správně?</h2>
-      <dl className="max-h-[42dvh] overflow-auto">
-        {values.map(([label,value],i)=><div className="border-b py-2" key={i}>
-          <dt className="text-xs font-medium text-slate-600">{label}</dt>
-          <dd className="whitespace-pre-wrap [overflow-wrap:anywhere]">{value}</dd>
-        </div>)}
-      </dl>
-      <p className="my-4 text-sm">Zkontrolujte prosím kontakt i přiložené soubory. <a href="/gdpr" target="_blank" rel="noreferrer" className="underline">Ochrana údajů</a></p>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <button type="button" className="rounded-full border px-5 py-3" onClick={()=>dialog.current.close()}>Upravit</button>
-        <button type="button" className="rounded-full bg-cyan-800 px-5 py-3 text-white" onClick={confirm}>Potvrdit a odeslat</button>
+    <dialog ref={dialog} role="dialog" className="mlz-review-dialog" aria-labelledby={headingId}>
+      <div className="mlz-review-header">
+        <p className="mlz-review-step">2 / 2 · Kontrola údajů</p>
+        <h2 id={headingId}>Je všechno správně?</h2>
+      </div>
+      <div className="mlz-review-body" ref={reviewBody} tabIndex={0} role="region" aria-label="Údaje ke kontrole" data-lenis-prevent>
+        <dl className="mlz-review-values">
+          {values.map(([label,value],i)=><div className="mlz-review-row" key={i}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>)}
+        </dl>
+      </div>
+      <div className="mlz-review-footer">
+        <p>Kontaktní údaje a soubory odešleme až po potvrzení. <a href="/gdpr" target="_blank" rel="noreferrer">Ochrana údajů</a></p>
+        <div className="mlz-review-actions">
+          <button type="button" className="mlz-review-edit" onClick={()=>dialog.current.close()}>Upravit</button>
+          <button type="button" className="mlz-review-confirm" onClick={confirm}>Potvrdit a odeslat</button>
+        </div>
       </div>
     </dialog>
   </form>;

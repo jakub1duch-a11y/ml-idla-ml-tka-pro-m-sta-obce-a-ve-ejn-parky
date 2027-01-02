@@ -91,7 +91,7 @@ export default function Mlzitko() {
               <Link to="/poptavka" className="btn-metallic-mist px-7 py-3.5 text-sm font-bold">
                 Nezávazná poptávka <ArrowRight size={16} />
               </Link>
-              <Link to="/mlzidla-mlzitka" className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 border border-white/25 text-white text-sm font-medium rounded-full hover:bg-white/20 transition-all">
+              <Link to="/katalog-mlzitek" className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/10 border border-white/25 text-white text-sm font-medium rounded-full hover:bg-white/20 transition-all">
                 Zobrazit celou kolekci
               </Link>
             </div>
@@ -278,7 +278,7 @@ export default function Mlzitko() {
             <Link to="/poptavka" className="btn-metallic-mist px-8 py-4 text-sm font-bold">
               Nezávazná poptávka <ArrowRight size={16} />
             </Link>
-            <Link to="/mlzidla-mlzitka" className="inline-flex items-center gap-2 px-8 py-4 bg-slate-50 border border-slate-200 text-slate-700 text-sm font-medium rounded-full hover:bg-slate-100 transition-all">
+            <Link to="/katalog-mlzitek" className="inline-flex items-center gap-2 px-8 py-4 bg-slate-50 border border-slate-200 text-slate-700 text-sm font-medium rounded-full hover:bg-slate-100 transition-all">
               Celá kolekce mlžítek
             </Link>
           </div>

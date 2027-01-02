@@ -157,12 +157,12 @@ export default function BlogDetail() {
       <ReadingProgress />
 
       {/* Hero s overlay nadpisem */}
-      {hasImage && (
-        <div className="mlz-blog-hero relative isolate flex min-h-[460px] flex-col justify-end overflow-hidden bg-[#041c28] sm:min-h-[540px] lg:min-h-[640px]">
-          <img src={post.image_url} alt={post.image_alt || post.title} className="absolute inset-0 h-full w-full object-cover"  />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#041c28]/95 via-[#041c28]/40 to-[#041c28]/20" />
+      {hasImage ? (
+        <div className="mlz-blog-hero relative isolate flex min-h-[480px] flex-col justify-end overflow-hidden bg-[#041c28] sm:min-h-[560px] lg:min-h-[640px]">
+          <img src={post.image_url} alt={post.image_alt || post.title} className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#041c28]/95 via-[#041c28]/45 to-[#041c28]/55" />
           <div className="relative flex w-full items-end">
-            <div className="mx-auto w-full min-w-0 max-w-7xl px-5 pb-10 pt-12 sm:px-6 sm:pb-14 sm:pt-14 lg:px-10 lg:pb-16 lg:pt-16">
+            <div className="mx-auto w-full min-w-0 max-w-7xl px-5 pb-10 pt-28 sm:px-6 sm:pb-14 sm:pt-32 lg:px-10 lg:pb-16 lg:pt-36">
               <motion.div
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -193,44 +193,39 @@ export default function BlogDetail() {
             </div>
           </div>
         </div>
+      ) : (
+        <div className="mlz-blog-hero relative isolate overflow-hidden bg-[#041c28] pb-12 pt-28 text-white lg:pb-16 lg:pt-36">
+          <div className="mx-auto max-w-7xl px-6 lg:px-10">
+            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl">
+              <div className="mb-5 flex flex-wrap items-center gap-3">
+                <span className={`rounded-full px-3 py-1.5 font-mono text-xs uppercase tracking-widest text-white ${CATEGORY_COLORS[post.category] || 'bg-white/15'}`}>
+                  {CATEGORY_LABELS[post.category] || post.category || 'Článek'}
+                </span>
+                {post.published_date && (
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-white/70">
+                    <Clock size={12} /> {formatDate(post.published_date)}
+                  </span>
+                )}
+                <span className="font-mono text-xs text-white/55">· {readingTime} min čtení</span>
+                {viewCount > 0 && <span className="inline-flex items-center gap-1.5 font-mono text-xs text-white/55"><Eye size={12} /> {viewCount.toLocaleString('cs-CZ')} přečtení</span>}
+              </div>
+              <h1 className="font-heading text-3xl leading-[1.08] tracking-[-.035em] text-white sm:text-4xl lg:text-5xl">
+                {post.title}
+              </h1>
+              {post.perex && (
+                <p className="mt-5 max-w-3xl text-base leading-relaxed text-white/80 sm:text-lg">
+                  {post.perex}
+                </p>
+              )}
+            </motion.div>
+          </div>
+        </div>
       )}
 
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        {/* Meta bez obrázku */}
-        {!hasImage && (
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="pt-24 pb-6 max-w-5xl"
-          >
-            <div className="flex flex-wrap items-center gap-3 mb-6">
-              <span className={`px-3 py-1.5 rounded-full text-xs font-mono tracking-widest uppercase text-white ${CATEGORY_COLORS[post.category] || 'bg-slate-900'}`}>
-                {CATEGORY_LABELS[post.category] || post.category || 'Článek'}
-              </span>
-              {post.published_date && (
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400">
-                  <Clock size={12} /> {formatDate(post.published_date)}
-                </span>
-              )}
-              <span className="text-xs font-mono text-slate-400">· {readingTime} min čtení</span>
-              {viewCount > 0 && <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-400"><Eye size={12} /> {viewCount.toLocaleString('cs-CZ')} přečtení</span>}
-              {(post.tags || []).map((t) =>
-                <span key={t} className="text-xs font-mono text-slate-400 border border-slate-200 rounded-full px-2.5 py-1">#{t}</span>
-              )}
-            </div>
-            <h1 className="text-slate-900 tracking-[-.035em] leading-[1.03] mb-5 text-3xl sm:text-4xl lg:text-5xl font-heading font-medium">
-              {post.title}
-            </h1>
-            {post.perex && (
-              <p className="max-w-3xl text-slate-600 text-base sm:text-lg lg:text-xl leading-relaxed border-l-2 border-secondary pl-5">
-                {post.perex}
-              </p>
-            )}
-          </motion.div>
-        )}
 
         {/* Tags pod hero */}
-        {hasImage && (post.tags || []).length > 0 && (
+        {(post.tags || []).length > 0 && (
           <div className="flex flex-wrap items-center gap-2 pt-6 pb-2">
             {(post.tags || []).map((t) =>
               <span key={t} className="text-xs font-mono text-slate-400 border border-slate-200 rounded-full px-2.5 py-1">#{t}</span>

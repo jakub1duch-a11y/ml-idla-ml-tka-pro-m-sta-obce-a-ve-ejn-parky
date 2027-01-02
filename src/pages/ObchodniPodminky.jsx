@@ -116,7 +116,7 @@ export default function ObchodniPodminky() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white pt-24 pb-24">
+    <div className="min-h-screen bg-white pb-24 pt-28 lg:pt-32">
       <div className="max-w-5xl mx-auto px-6 lg:px-8">
 
         {/* Header */}

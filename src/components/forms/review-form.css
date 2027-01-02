@@ -1,0 +1,80 @@
+/* Shared second step of public inquiry forms. Native modal stays in the top
+   layer, with exactly one scrollable region. Footer is never pushed off-screen. */
+dialog.mlz-review-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(calc(100vw - 24px), 540px);
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - max(24px, env(safe-area-inset-top) + env(safe-area-inset-bottom) + 12px));
+  margin: auto !important;
+  padding: 0;
+  border: 1px solid #d5e4e6;
+  border-radius: 20px;
+  overflow: hidden;
+  color: #142e38;
+  background: #fff;
+  text-align: left;
+  box-shadow: 0 16px 70px #0e263644;
+}
+dialog.mlz-review-dialog:not([open]) { display: none; }
+dialog.mlz-review-dialog[open] { display: flex; flex-direction: column; }
+dialog.mlz-review-dialog::backdrop { background: rgb(7 24 33 / 68%); }
+.mlz-review-dialog .mlz-review-header,
+.mlz-review-dialog .mlz-review-footer { flex: 0 0 auto; padding: 14px 18px; background: #fff; }
+.mlz-review-dialog .mlz-review-header { border-bottom: 1px solid #dbe7e9; }
+.mlz-review-dialog .mlz-review-step { margin: 0; color: #075969; font-size: 13px !important; font-weight: 700; line-height: 1.3 !important; }
+dialog.mlz-review-dialog .mlz-review-header h2 {
+  margin: 5px 0 0; color: #142e38; font-family: var(--font-heading, system-ui, sans-serif);
+  font-size: clamp(20px, 5vw, 25px) !important; font-weight: 700 !important;
+  line-height: 1.18 !important; letter-spacing: -.025em !important; text-wrap: balance;
+}
+.mlz-review-dialog .mlz-review-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain; scroll-padding: 8px; padding: 4px 18px 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.mlz-review-dialog .mlz-review-body:focus-visible { outline: 2px solid #087c94; outline-offset: -3px; }
+.mlz-review-dialog .mlz-review-values { margin: 0; padding: 0; }
+.mlz-review-dialog .mlz-review-row {
+  display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: 8px; align-items: start; padding: 9px 0; border-bottom: 1px solid #e3edef;
+}
+.mlz-review-dialog .mlz-review-row:last-child { border-bottom: 0; }
+.mlz-review-dialog .mlz-review-row dt { color: #48606a; font-size: 12px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.mlz-review-dialog .mlz-review-row dd { color: #142e38; margin: 0; font-size: 14px; font-weight: 600; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.mlz-review-dialog .mlz-review-footer { border-top: 1px solid #dbe7e9; box-shadow: 0 -8px 18px #173a4409; }
+.mlz-review-dialog .mlz-review-footer p { margin: 0 0 10px; color: #48606a; font-size: 12px !important; line-height: 1.35 !important; }
+.mlz-review-dialog .mlz-review-footer a { color: #075969 !important; text-decoration: underline; text-underline-offset: 2px; }
+.mlz-review-dialog .mlz-review-actions { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 8px; }
+dialog.mlz-review-dialog .mlz-review-actions button {
+  display: flex; align-items: center; justify-content: center;
+  appearance: none; box-sizing: border-box; min-width: 0; min-height: 48px;
+  padding: 9px 12px; border: 1px solid transparent; border-radius: 10px;
+  font: 700 14px/1.3 var(--font-body, system-ui, sans-serif) !important;
+  text-align: center; white-space: normal; cursor: pointer; text-transform: none;
+  letter-spacing: normal; text-shadow: none; opacity: 1;
+}
+dialog.mlz-review-dialog .mlz-review-actions .mlz-review-edit {
+  color: #174858 !important; background: #fff !important; border-color: #9eb8bf;
+}
+dialog.mlz-review-dialog .mlz-review-actions .mlz-review-confirm {
+  color: #fff !important; background: #075969 !important; border-color: #075969;
+}
+dialog.mlz-review-dialog .mlz-review-actions .mlz-review-edit:hover { background: #eaf3f4 !important; }
+dialog.mlz-review-dialog .mlz-review-actions .mlz-review-confirm:hover { background: #064450 !important; }
+dialog.mlz-review-dialog .mlz-review-actions button:focus-visible { outline: 3px solid #087c94; outline-offset: 2px; }
+@media (max-width: 480px) {
+  dialog.mlz-review-dialog { width: calc(100vw - 16px); border-radius: 15px; }
+  .mlz-review-dialog .mlz-review-header, .mlz-review-dialog .mlz-review-footer { padding: 11px 12px; }
+  .mlz-review-dialog .mlz-review-body { padding-inline: 12px; }
+  .mlz-review-dialog .mlz-review-row { padding: 7px 0; gap: 7px; }
+  dialog.mlz-review-dialog .mlz-review-actions button { min-height: 48px; padding-inline: 8px; }
+}
+@media (max-height: 460px) {
+  .mlz-review-dialog .mlz-review-header, .mlz-review-dialog .mlz-review-footer { padding-block: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.mlz-review-dialog .mlz-review-actions button { transition: none; }
+}

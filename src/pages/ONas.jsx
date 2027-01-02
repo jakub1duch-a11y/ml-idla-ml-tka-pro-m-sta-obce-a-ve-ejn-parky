@@ -2,7 +2,7 @@ import BrandViewportVideo from '@/components/media/BrandViewportVideo';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { setSEO } from '@/lib/seo';
+import { setSEO, SEO_PAGES } from '@/lib/seo';
 import './o-nas-r01.css';
 
 const VIDEO = 'https://media.base44.com/videos/public/6a3ee88c10959cd3588c4d68/88e61f2bafaec4061641bffacc3cf409_MLZIDLA_O_nas_Od_nerezu_k_jemne_mlze_R02.mp4';
@@ -23,11 +23,7 @@ function AboutFilm() {
 
 export default function ONas() {
   useEffect(() => {
-    setSEO({
-      title: 'Česká výroba mlžítek a mlžných prvků | HolmTec',
-      description: 'HolmTec v Trutnově navrhuje a vyrábí nerezová mlžítka a mlžné brány pod značkou MLŽIDLA.cz. Poznejte naši výrobu a skutečné realizace.',
-      robots: 'index, follow',
-    });
+    setSEO(SEO_PAGES.oNas);
   }, []);
   return <main id="main-content" className="about-r01">
     <section className="about-r01-wrap about-r01-hero" aria-labelledby="about-r01-title">
@@ -54,8 +50,8 @@ export default function ONas() {
     <section className="about-r01-wrap about-r01-section" aria-labelledby="about-r01-references">
       <p className="about-r01-kicker">03 / SKUTEČNÉ REALIZACE</p><h2 id="about-r01-references">Jak mlžítka zapadají do prostoru.</h2>
       <div className="about-r01-two">
-        <article><h3>Zoo Praha</h3><p>Nerezové mlžné sochy v návštěvnickém areálu. Ukázku jejich provozu uvidíte ve videu nahoře.</p><Link className="about-r01-link" to="/reference/6a42491409abbf575447aaeb">Detail realizace <ArrowRight size={16} aria-hidden="true"/></Link></article>
-        <article><h3>Jičín · Valdštejnovo náměstí</h3><p>Městská instalace BENDY v historickém centru. Tvar je součástí konkrétního místa, ne jen samostatný objekt.</p><Link className="about-r01-link" to="/reference/6a71d1ff57598752eed27bfb">Detail realizace <ArrowRight size={16} aria-hidden="true"/></Link></article>
+        <article><h3>Zoo Praha</h3><p>Nerezové mlžné sochy v návštěvnickém areálu. Ukázku jejich provozu uvidíte ve videu nahoře.</p><Link className="about-r01-link" to="/blog/zoo-praha-mlzitka-sest-nerezovych-soch">Detail realizace <ArrowRight size={16} aria-hidden="true"/></Link></article>
+        <article><h3>Jičín · Valdštejnovo náměstí</h3><p>Městská instalace BENDY v historickém centru. Tvar je součástí konkrétního místa, ne jen samostatný objekt.</p><Link className="about-r01-link" to="/reference/bendy-jicinske-namesti">Detail realizace <ArrowRight size={16} aria-hidden="true"/></Link></article>
       </div>
       <Link className="about-r01-link about-r01-all" to="/reference">Všechny realizace <ArrowRight size={16} aria-hidden="true"/></Link>
     </section>

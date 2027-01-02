@@ -8,6 +8,7 @@ import MegaCatalogMenu from '@/components/layout/MegaCatalogMenu';
 import UsageMenu from '@/components/layout/UsageMenu';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import { getLocaleFromPath, ROUTE_MAP } from '@/lib/i18n';
+import { mistGuides } from '@/lib/mistGuides';
 
 const PRODUCT_LINKS = [
 { label: 'Všechny produkty', sub: 'Kompletní katalog MLŽIDLA®', path: '/katalog-mlzitek', image: '/media/optimized/cfc837b23_image.webp', featured: true },
@@ -38,7 +39,7 @@ const USAGE_LINKS = [
 
 
 const TECHNOLOGY_LINKS = [
-  { icon: Droplets, label: 'Mlha ve větru', sub: 'Interaktivní model počasí a proudění', path: '/mlha-ve-vetru' },
+  { icon: Droplets, label: 'Mlha ve větru', sub: 'Vyzkoušejte proudění mlhy a vliv počasí', path: '/mlha-ve-vetru' },
   { icon: Cpu, label: 'Princip technologie', sub: 'Jak funguje mlžení a evaporace', path: '/jak-to-funguje' },
   { icon: Droplets, label: 'Vodní mlha', sub: 'Princip, použití a návrh systému', path: '/vodni-mlha' },
   { icon: Wifi, label: 'Automatizace', sub: 'Smart řízení a provozní scénáře', path: '/smart-ovladani' },
@@ -56,13 +57,33 @@ const INFO_LINKS = [
 { icon: Calculator, label: 'Plánování projektu', path: '/planovani-projektu' },
 { icon: PlayCircle, label: 'Obrazové průvodce', path: '/obrazove-navody' },
 { icon: Building2, label: 'O společnosti', path: '/o-nas' },
+{ icon: Landmark, label: 'Spolupráce a partnerství', path: '/partnerstvi' },
 { icon: Calculator, label: 'Kalkulačka provozních nákladů', path: '/kalkulacka' },
 { icon: HelpCircle, label: 'Nejčastější dotazy', path: '/podpora' },
 { icon: ShieldCheck, label: 'Výhody a benefity', path: '/vyhody' },
 { icon: Wrench, label: 'Servis a údržba', path: '/servis-udrzba' },
+{ icon: Droplets, label: 'Úprava vody', path: '/uprava-vody' },
 { icon: ShieldCheck, label: 'Ochrana zdraví', path: '/ochrana-zdravi' },
+{ icon: Sparkles, label: 'Udržitelnost', path: '/udrzitelnost' },
 { icon: Download, label: 'Ke stažení a manuály', path: '/ke-stazeni' },
 { icon: PlayCircle, label: 'Videa a živé ukázky', path: '/blog?sekce=videa' }];
+
+const LIGHT_TOP_EXACT_PATHS = new Set([
+  '/kontakt', '/poptavka', '/zadost-o-podklady', '/podpora', '/blog',
+  '/blog/zazimovani-mlzitek', '/mlha-ve-vetru', '/o-nas', '/partnerstvi',
+  '/pronajem', '/linea', '/ke-stazeni', '/gdpr', '/obchodni-podminky',
+  '/vraceni-zbozi', '/dekujeme', '/poradce', '/connect', '/search-analytics',
+  '/obrazove-nabidky',
+  ...mistGuides.map((guide) => `/blog/${guide.slug}`),
+]);
+
+function hasLightPageTop(pathname = '/') {
+  const clean = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+  if (LIGHT_TOP_EXACT_PATHS.has(clean)) return true;
+  if (clean.startsWith('/ar/') || clean.startsWith('/p/')) return true;
+  if (clean.startsWith('/produkt/') && clean !== '/produkt/mlzitko-kruh') return true;
+  return false;
+}
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -76,7 +97,8 @@ export default function Header() {
   const location = useLocation();
   const locale = getLocaleFromPath(location.pathname);
   const productDetail = location.pathname.startsWith('/produkt/');
-  const lightHeader = true;
+  const anyMenuOpen = mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen;
+  const lightHeader = scrolled || anyMenuOpen || hasLightPageTop(location.pathname);
   const referenceDetail = location.pathname.startsWith('/reference/');
   const internationalCopy = INTERNATIONAL_NAV[locale];
   const homePath = ROUTE_MAP.home[locale];
@@ -88,6 +110,29 @@ export default function Header() {
   const mobileTriggerRef = useRef(null);
   const productTriggerRef = useRef(null);
   const lastScrollYRef = useRef(0);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    const bar = header?.querySelector('.mlz-header-bar');
+    if (!bar) return undefined;
+    const root = document.documentElement;
+    const reserve = () => {
+      const style = window.getComputedStyle(header);
+      const px = key => Number.parseFloat(style[key]) || 0;
+      // Use layout dimensions, not a rect affected by the hide-on-scroll transform.
+      const offset = px('top') + px('borderTopWidth') + bar.offsetHeight + px('borderBottomWidth') + 8;
+      root.style.setProperty('--site-header-height', Math.ceil(offset) + 'px');
+    };
+    reserve();
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(reserve) : null;
+    observer?.observe(bar);
+    window.addEventListener('resize', reserve, { passive: true });
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', reserve);
+      root.style.removeProperty('--site-header-height');
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -136,7 +181,7 @@ export default function Header() {
 
 
 
-      <header ref={headerRef} className={`mlz-site-header fixed left-3 right-3 top-3 z-50 mx-auto max-w-[1560px] rounded-[10px] border text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none ${lightHeader ? 'mlz-site-header--light' : ''} ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-[160%]'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
+      <header ref={headerRef} className={`mlz-site-header fixed left-3 right-3 top-3 z-50 mx-auto max-w-[1560px] rounded-[10px] border text-white backdrop-blur-2xl transition-all duration-150 ease-out motion-reduce:transition-none ${lightHeader ? 'mlz-site-header--light' : 'mlz-site-header--hero'} ${headerVisible || mobileOpen || megaOpen || usageOpen || technologyOpen || infoOpen ? 'translate-y-0' : '-translate-y-[160%]'} ${scrolled ? 'shadow-[0_18px_45px_rgba(7,26,47,.24)]' : 'shadow-none'}`}>
         <div className="mlz-header-bar mx-auto flex h-[60px] max-w-[1560px] xl:h-[68px] items-center justify-between gap-3 px-4 xl:px-6 lg:gap-4">
 
           {/* Logo */}
@@ -170,7 +215,7 @@ export default function Header() {
                 onClick={() => technologyOpen ? setTechnologyOpen(false) : openTechnology()}
                 aria-expanded={technologyOpen}
                 className={`flex items-center gap-1 px-3.5 py-2.5 rounded-full text-[14px] font-medium transition-all ${technologyOpen ? 'bg-white/15 text-white' : 'text-white/85 hover:text-white hover:bg-white/10'}`}>
-                Jak fungují <ChevronDown size={14} className={`transition-transform duration-200 ${technologyOpen ? 'rotate-180' : ''}`} />
+                Jak fungují <span className="rounded-full bg-[#C48F56] px-1.5 py-0.5 text-[10px] font-bold text-[#0D2A2A]">SIMULÁTOR</span> <ChevronDown size={14} className={`transition-transform duration-200 ${technologyOpen ? 'rotate-180' : ''}`} />
               </button>
               <AnimatePresence>
                 {technologyOpen && (
@@ -185,7 +230,7 @@ export default function Header() {
                       <Link key={link.path} to={link.path} onClick={() => setTechnologyOpen(false)} className="group flex items-start gap-3 rounded-xl px-3 py-3 transition hover:bg-white/10">
                         <link.icon size={17} className="mt-0.5 shrink-0 text-cyan-200 transition-colors group-hover:text-white" />
                         <span>
-                          <strong className="block text-sm font-semibold text-white">{link.label}</strong>
+                          <strong className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-white">{link.label}{link.path==='/mlha-ve-vetru'&&<span className="rounded-full bg-[#C48F56] px-2 py-0.5 text-[10px] font-bold text-[#0D2A2A]">INTERAKTIVNÍ SIMULÁTOR</span>}</strong>
                           <span className="mt-0.5 block text-[11px] leading-4 text-white/55">{link.sub}</span>
                         </span>
                       </Link>
